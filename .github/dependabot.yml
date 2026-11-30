@@ -17,8 +17,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      - "dependencies"
-      - "github-actions"
     commit-message:
       prefix: "ci(deps)"
       include: "scope"
