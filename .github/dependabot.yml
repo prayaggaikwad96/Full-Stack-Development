@@ -17,7 +17,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-    labels:
       - "dependencies"
       - "github-actions"
     commit-message:
