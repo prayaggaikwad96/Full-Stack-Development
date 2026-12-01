@@ -719,6 +719,17 @@
                 transform: none;
             }
         }
+
+        .demo-notice {
+            margin: 0 0 1rem;
+            padding: .75rem 1rem;
+            border: 1px solid rgba(180, 150, 90, .45);
+            border-radius: 12px;
+            background: rgba(180, 150, 90, .10);
+            color: inherit;
+            font-size: .875rem;
+            line-height: 1.5;
+        }
     </style>
 
 </head>
@@ -782,7 +793,9 @@
 
             <!-- REGISTER FORM -->
 
-            <form id="signup-form" action="#" method="post" novalidate>
+            <form id="signup-form" novalidate>
+
+                <p class="demo-notice" role="note">Demo only: this page performs local form validation. No account is created and no credentials are sent. Do not enter real passwords or personal information.</p>
 
                 <!-- FIRST NAME AND LAST NAME -->
 
@@ -866,7 +879,7 @@
 
                 <!-- CREATE ACCOUNT BUTTON -->
 
-                <button type="submit" class="create-btn">
+                <button type="submit" class="create-btn" disabled>
                     Create account
                 </button>
 
@@ -1205,10 +1218,15 @@
             }
 
             setStatusMessage(
-                `Account ready for ${firstNameInput.value.trim()} (${emailInput.value.trim()}). Connect your backend endpoint to persist registration.`,
+                "Demo only: local validation passed. No account was created and no credentials were sent.",
                 false
             );
+            form.reset();
+            updatePasswordStrength();
         });
+
+        // Keep submission disabled unless the local-only handler is installed.
+        form.querySelector('button[type="submit"]').disabled = false;
     </script>
 
 </body>
