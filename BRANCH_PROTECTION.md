@@ -30,18 +30,18 @@ The repository's CODEOWNERS file assigns the repository owner alone. Do not conf
 
 GitHub compare with `Developer` as base and `main` as head reports:
 
-- `main`: `28615ce80e287407cdad282fc953efcff91abd0e`
+- `main`: `b326ad9a03c1bbe2a5ecd33b8ee5c681b079df2f`
 - `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`
-- `main` is **95 commits ahead** and **0 commits behind**.
+- `main` is **97 commits ahead** and **0 commits behind**.
 - The merge base equals the `Developer` tip; the remote graph is fast-forward-compatible.
-- The comparison reports **224 changed paths**, **18,038 additions**, and **53 deletions** before this documentation refresh. The README/audit documentation maintenance changes are included in the live PR diff and must be refreshed after the final commit.
+- The comparison reports **224 changed paths**, **18,103 additions**, and **71 deletions** at the audit baseline (`b326ad9a03c1bbe2a5ecd33b8ee5c681b079df2f`), before this report was committed.
 - The five paths removed by the candidate were fetched from `Developer`; each is a zero-byte file with the empty-blob SHA `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`.
 
 This verifies remote commit ancestry and the contents of those five removed files. It does not prove that all learning materials are semantically equivalent or that local work is backed up. Keep PR #35 in draft until the entire updated diff has been reviewed and both local Windows worktrees have been inspected and independently backed up.
 
 ## Exact-head CI snapshot before this documentation refresh
 
-For PR head `b75f61b7c3f83a1dc29b8ce092305710b40b6f5b`, five PR-triggered jobs completed successfully on 1 December 2026:
+For the previous PR head `b75f61b7c3f83a1dc29b8ce092305710b40b6f5b`, five PR-triggered jobs completed successfully on 1 December 2026. These results are historical for that SHA; reruns for the newer audit head must complete before treating the latest head as green:
 
 - [CodeQL](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238794)
 - [Repository consistency audit](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238747)

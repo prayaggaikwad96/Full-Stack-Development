@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The live remote review on 1 December 2026 confirms that `main` is unprotected, `Developer` has GitHub's protected flag, and no repository rulesets are returned. The connected integration cannot read detailed classic branch-protection settings (HTTP 403), so effective reviews, required checks, and bypass rules remain unverified. `main` is 94 commits ahead of `Developer` and 0 behind at the reviewed refs. Local worktrees, independent backups, restore tests, and complete security-alert inventories cannot be verified remotely. See [the 1 December live audit](docs/live-github-audit-2026-12-01.md).
+> The live remote review on 1 December 2026 confirms that `main` is unprotected, `Developer` has GitHub's protected flag, and no repository rulesets are returned. The connected integration cannot read detailed classic branch-protection settings (HTTP 403), so effective reviews, required checks, and bypass rules remain unverified. At the audit baseline, `main` (`b326ad9a03c1bbe2a5ecd33b8ee5c681b079df2f`) was 97 commits ahead of `Developer` and 0 behind. Local worktrees, independent backups, restore tests, and complete security-alert inventories cannot be verified remotely. See [the 1 December live audit](docs/live-github-audit-2026-12-01.md).
 
 ## Learning path
 
@@ -54,14 +54,14 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 
 ### Live branch and protection snapshot — 1 December 2026
 
-The branch listing at that time reported the following protection flags: The detailed branch-protection and ruleset endpoints returned HTTP 403 through the connected integration, so the effective requirements and bypass rules could not be verified.
+The branch listing reported the following protection flags. The detailed classic branch-protection endpoints returned HTTP 403 through the connected integration, and the rulesets endpoint returned no rulesets; effective requirements and bypass rules could not be verified.
 
 | Branch | Branch API `protected` flag | Detailed enforcement |
 | --- | --- | --- |
 | `main` | `false` | Not readable; verify in repository Settings |
 | `Developer` | `true` | Not readable; verify in repository Settings |
 
-At the reviewed PR head `b75f61b7c3f83a1dc29b8ce092305710b40b6f5b`, five pull-request workflow jobs completed successfully:
+At the previous PR head `b75f61b7c3f83a1dc29b8ce092305710b40b6f5b`, five pull-request workflow jobs completed successfully. Those results are historical for that exact SHA, not proof that the newer audit commits have passed CI:
 
 1. [CodeQL](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238794)
 2. [Repository consistency audit](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238747)
@@ -75,7 +75,7 @@ These workflow jobs completed successfully, but this does not prove that they ar
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list; PR states and checks change. On 1 December 2026, PR #35 proposes the current `main` head into `Developer`: the remote graph is fast-forward-compatible (`main` is 94 commits ahead and 0 behind), and GitHub compare reports 224 changed paths (18,038 additions and 53 deletions). The five removed paths were fetched from `Developer` and each is an empty blob (zero bytes). The overall learning-content and workflow diff still requires review. Keep the PR in draft until affected content is reviewed, local worktrees and independent backups are verified, and the final candidate passes CI. A green check or GitHub's mergeable flag is not approval to merge.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list; PR states and checks change. At the audit baseline on 1 December 2026, PR #35 proposed `main` (`b326ad9a03c1bbe2a5ecd33b8ee5c681b079df2f`) into `Developer`: the remote graph was fast-forward-compatible (`main` was 97 commits ahead and 0 behind), and GitHub compare reported 224 changed paths (18,103 additions and 71 deletions). The five removed paths were fetched from `Developer` and each is an empty blob (zero bytes). The overall learning-content and workflow diff still requires review. Keep the PR in draft until affected content is reviewed, local worktrees and independent backups are verified, and the final candidate passes CI. A green check or GitHub's mergeable flag is not approval to merge.
 
 ## CI, quality, and security
 
