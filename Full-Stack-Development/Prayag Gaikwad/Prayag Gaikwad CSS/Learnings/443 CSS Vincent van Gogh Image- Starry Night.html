@@ -243,6 +243,18 @@
             grid-column: 1 / -1;
         }
 
+        .demo-notice {
+            grid-column: 1 / -1;
+            margin: 0;
+            padding: .75rem 1rem;
+            border: 1px solid rgba(180, 150, 90, .45);
+            border-radius: 8px;
+            background: rgba(180, 150, 90, .10);
+            color: inherit;
+            font-size: .875rem;
+            line-height: 1.5;
+        }
+
         .contact-form label {
             font-weight: bold;
             font-size: 0.875rem;
@@ -687,7 +699,8 @@
             <p>Responsive layout uses fluid spacing, <code>background-size: cover</code>, and adaptive grids across
                 phones, tablets, and desktops.</p>
 
-            <form id="commission-form" class="contact-form" action="#" method="post">
+            <form id="commission-form" class="contact-form">
+                <p class="demo-notice" role="note">Demo only: this form does not send inquiries or emails. Do not enter sensitive or personal information.</p>
                 <div>
                     <label for="name">Your Name</label>
                     <input type="text" id="name" name="name" placeholder="Vincent van Gogh" autocomplete="name"
@@ -716,7 +729,7 @@
                         placeholder="Describe canvas size, subject, and preferred timeline..." required></textarea>
                 </div>
 
-                <button type="submit" class="submit-btn">Send Inquiry</button>
+                <button type="submit" class="submit-btn" disabled>Send Inquiry</button>
             </form>
 
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
@@ -884,6 +897,8 @@
                     statusBox.classList.add("is-visible");
                     form.reset();
                 });
+                const submitButton = form.querySelector('button[type="submit"]');
+                if (submitButton) submitButton.disabled = false;
             }
 
             /* Gallery Category Filter */
