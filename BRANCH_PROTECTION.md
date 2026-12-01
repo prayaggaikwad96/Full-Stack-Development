@@ -52,7 +52,7 @@ This verifies remote commit ancestry only. It does not prove that content is sem
 - [PR #74 — local-only registration demos](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/74): open/draft; 13/13 check runs completed successfully for head `e9c5bd308de8f50cc834f598430f76cdf8c00852`.
 - [PR #75 — local-only inquiry forms](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/75): open/draft; 13/13 check runs completed successfully for head `7b9a82ba221d06bd65c08119a5d3457d262ccea7`.
 - PR #69, covering Practice pages 15–17, was merged on 30 November 2026.
-- The exact current `main` head `3c0cfed946979c5f5c81b16d929d76d338c9862f` has 23/23 completed successful check-run records.
+- The exact current `main` head `3c0cfed946979c5f5c81b16d929d76d338c9862f` has 24/24 completed successful check-run records.
 
 A green CI result is necessary but not sufficient approval. The nested-tree workflow writes a JSON/CSV comparison report but does not fail on substantive content differences. Its success means the report was generated; it does not prove that the trees match. The repository-consistency workflow reports branch divergence but does not synchronize refs.
 
@@ -61,9 +61,9 @@ A green CI result is necessary but not sufficient approval. The nested-tree work
 The latest complete branch search returned 32 refs after creating this documentation-refresh branch:
 
 - 2 primary refs: `main` and `Developer`.
-- 19 existing branches with commits not reachable from `main`.
+- 20 branches with commits not reachable from `main`.
 - 10 historical/current `safety/*` snapshots.
-- 1 documentation-refresh branch based on the current `main` tip (this branch, before its documentation commits).
+- This documentation-refresh branch is included in the 20 unique-history branches and currently has two commits not reachable from `main`.
 
 The 19 unique-history branches must be preserved for content and ownership review. The 10 safety refs must be retained until independent local backup copies and restore tests are verified. None is approved for deletion by this audit. The branch cleanup workflow is read-only and reports candidates; it does not delete, rewrite or force-update refs.
 
@@ -80,6 +80,7 @@ The unique-history branch set from the last complete comparison was:
 | `docs/live-state-review-2026-11-25` | 1 |
 | `docs/protect-default-branch-20261126` | 3 |
 | `docs/remote-audit-2026-10-30` | 7 |
+| `docs/refresh-live-audit-2026-12-01` | 2 |
 | `hardening/github-actions-security-2026-11-15` | 3 |
 | `prayaggaikwad96-complete-github-account-audit` | 1 |
 | `prayaggaikwad96-patch-1` | 1 |
