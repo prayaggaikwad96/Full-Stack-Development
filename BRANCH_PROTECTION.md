@@ -63,7 +63,7 @@ The latest complete branch search returned 32 refs after creating this documenta
 - 2 primary refs: `main` and `Developer`.
 - 20 branches with commits not reachable from `main`.
 - 10 historical/current `safety/*` snapshots.
-- This documentation-refresh branch is included in the 20 unique-history branches and currently has two commits not reachable from `main`.
+- The documentation-refresh branch is included in the 20 unique-history branches; see [PR #76](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/76) for its live head and change count.
 
 The 19 unique-history branches must be preserved for content and ownership review. The 10 safety refs must be retained until independent local backup copies and restore tests are verified. None is approved for deletion by this audit. The branch cleanup workflow is read-only and reports candidates; it does not delete, rewrite or force-update refs.
 
@@ -80,7 +80,6 @@ The unique-history branch set from the last complete comparison was:
 | `docs/live-state-review-2026-11-25` | 1 |
 | `docs/protect-default-branch-20261126` | 3 |
 | `docs/remote-audit-2026-10-30` | 7 |
-| `docs/refresh-live-audit-2026-12-01` | 2 |
 | `hardening/github-actions-security-2026-11-15` | 3 |
 | `prayaggaikwad96-complete-github-account-audit` | 1 |
 | `prayaggaikwad96-patch-1` | 1 |
