@@ -41,6 +41,7 @@ This repository contains learning materials, practical examples, and software pr
 - `.github/dependabot.yml` — dependency-update configuration.
 - `.gitignore` — excludes common generated files, local environments, and secrets.
 - `docs/` — maintenance, audit, and operational documentation.
+- `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 
 The archived nested-tree audit report records a point-in-time comparison. Its counts are not a guarantee that the two trees remain identical today. Keep the legacy nested copy until local repository/submodule state, unique files, and independent backups have been checked.
 
@@ -49,6 +50,7 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 - `main` is the default branch and the published source of truth.
 - `Developer` is the development branch. The branch API reports a protected flag, but detailed rules could not be inspected; compare exact commit refs before relying on synchronization.
 - Preserve recovery and archive branches until their unique commits and content have been reviewed and independently backed up.
+- Before synchronizing from either Windows PC, capture local state and verify independent backups using the [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md). Keep generated backup folders private; they may contain ignored secrets.
 - Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
