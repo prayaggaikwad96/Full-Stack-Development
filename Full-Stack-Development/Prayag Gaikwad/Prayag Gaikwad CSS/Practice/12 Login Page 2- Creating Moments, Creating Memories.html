@@ -450,6 +450,17 @@
                 font-size: 11px;
             }
         }
+
+        .demo-notice {
+            margin: 0 0 1rem;
+            padding: .75rem 1rem;
+            border: 1px solid rgba(180, 150, 90, .45);
+            border-radius: 12px;
+            background: rgba(180, 150, 90, .10);
+            color: inherit;
+            font-size: .875rem;
+            line-height: 1.5;
+        }
     </style>
 
 </head>
@@ -512,7 +523,9 @@
 
             <!-- REGISTER FORM -->
 
-            <form action="#" method="post">
+            <form id="signup-form">
+
+                <p class="demo-notice" role="note">Demo only: this page performs local form validation. No account is created and no credentials are sent. Do not enter real passwords or personal information.</p>
 
                 <!-- FIRST NAME AND LAST NAME -->
 
@@ -572,9 +585,11 @@
 
                 <!-- CREATE ACCOUNT BUTTON -->
 
-                <button type="submit" class="create-btn">
+                <button type="submit" class="create-btn" disabled>
                     Create account
                 </button>
+
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
 
             </form>
 
@@ -639,6 +654,19 @@
             }
 
         }
+
+        const signupForm = document.getElementById("signup-form");
+        const submitButton = signupForm.querySelector('button[type="submit"]');
+        const formStatus = document.getElementById("form-status");
+
+        signupForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            formStatus.textContent = "Demo only: local validation passed. No account was created and no credentials were sent.";
+            signupForm.reset();
+        });
+
+        // Keep submission disabled unless the local-only handler is installed.
+        submitButton.disabled = false;
 
     </script>
 
