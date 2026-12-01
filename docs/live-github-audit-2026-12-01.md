@@ -13,7 +13,7 @@ This is a remote-only GitHub audit. It does not certify either Windows PC's loca
 - GitHub compare (`Developer...main`): main is **106 commits ahead and 0 behind**; the merge base is the Developer tip. The remote graph is fast-forward-compatible.
 - Branch API: `main protected=false`; `Developer protected=true`.
 - Rulesets collection: empty. The classic branch-protection details endpoint is not readable through the connected integration (HTTP 403).
-- Exact current main SHA has **23/23 completed successful check-run records**.
+- Exact current main SHA has **24/24 completed successful check-run records**.
 
 Do not infer local synchronization or backup safety from remote ancestry.
 
@@ -81,9 +81,9 @@ The 21 substantive differences and 209 nested-only paths require an explicit sou
 The complete branch search returned **32 refs** after creation of the documentation-refresh branch:
 
 - 2 primary branches: `main`, `Developer`.
-- 19 branches with commits not reachable from `main`.
+- 20 branches with commits not reachable from `main` (including this documentation-refresh branch).
 - 10 safety/recovery snapshot refs.
-- 1 documentation-refresh branch based on current `main` (before its documentation commits).
+- This documentation-refresh branch is included in the 20 unique-history branches and currently has two commits not reachable from `main`.
 
 ### Branches with unique history relative to main
 
@@ -98,6 +98,7 @@ The complete branch search returned **32 refs** after creation of the documentat
 | `docs/live-state-review-2026-11-25` | 1 | Preserve pending review |
 | `docs/protect-default-branch-20261126` | 3 | Preserve pending governance review |
 | `docs/remote-audit-2026-10-30` | 7 | Preserve audit work |
+| `docs/refresh-live-audit-2026-12-01` | 2 | PR #76; documentation refresh pending review |
 | `hardening/github-actions-security-2026-11-15` | 3 | Preserve pending workflow review |
 | `prayaggaikwad96-complete-github-account-audit` | 1 | Preserve pending review |
 | `prayaggaikwad96-patch-1` | 1 | Preserve distinct tree state |
