@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: rgb(180, 217, 250);
+        }
+        div {
+            width: 100px;
+            height: 50px;
+            /* background-color: red */
+            font-weight: bold;
+            position: relative;
+            animation-name: myAnimation;
+            animation-duration: 3s;
+            animation-fill-mode:both;
+        }
+
+        #div1 {
+            animation-timing-function: linear; background-color: aliceblue;
+        }
+
+        #div2 {
+            animation-timing-function: ease; background-color: antiquewhite;
+        }
+
+        #div3 {
+            animation-timing-function: ease-in; background-color: aqua;
+        }
+
+        #div4 {
+            animation-timing-function: ease-out; background-color: aquamarine;
+        }
+
+        #div5 {
+            animation-timing-function: ease-in-out; background-color: azure;
+        }
+
+        @keyframes myAnimation {
+            from {
+                left: 0px;
+            }
+
+            to {
+                left: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS animation-timing-function Property</h1>
+
+    <p>The animation-timing-function property specifies the speed curve of the animation. The following example shows
+        some of the different speed curves that can be used:</p>
+
+    <div id="div1">linear</div>
+    <div id="div2">ease</div>
+    <div id="div3">ease-in</div>
+    <div id="div4">ease-out</div>
+    <div id="div5">ease-in-out</div>
+
+</body>
+
+</html>
