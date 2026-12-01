@@ -44,7 +44,7 @@ function New-And-VerifyBundle {
         throw "git bundle create failed in '$WorkingDirectory': $($createOutput -join ' ')"
     }
 
-    $verifyOutput = & git bundle verify $BundlePath 2>&1
+    $verifyOutput = & git -C $WorkingDirectory bundle verify $BundlePath 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw "git bundle verify failed for '$BundlePath': $($verifyOutput -join ' ')"
     }
