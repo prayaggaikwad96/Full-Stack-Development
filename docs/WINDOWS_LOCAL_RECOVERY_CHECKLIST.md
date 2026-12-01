@@ -1,6 +1,6 @@
 # Windows Git Worktree Backup and Verification
 
-Use this procedure on **each Windows PC** that has a local copy of Full-Stack-Development. It is intentionally separate from synchronization: capture local state first, and only then consider pulling, merging, or changing refs.
+Use this procedure on **each Windows PC** that has a local copy of Full-Stack-Development. It is intentionally separate from synchronization: capture local state first, and only then consider pulling, merging, or changing refs. The helper has been reviewed and its bundle-verification context corrected, but it has **not** been executed against your two PCs; do not treat either machine as backed up until its own run and independent restore checks pass.
 
 ## What the helper does
 
@@ -8,7 +8,7 @@ The helper at scripts/New-WindowsRepositoryBackup.ps1:
 
 - Records the current branch, commit, all refs, upstream tracking, remote names/URLs, staged/unstaged/untracked state, ignored-file names, and submodule status.
 - Records the remote main and Developer refs from origin when network access is available.
-- Creates a Git bundle of all refs and verifies it with git bundle verify, a mirror clone, and git fsck.
+- Creates a Git bundle of all refs and verifies it with `git -C <repository-root> bundle verify`, a mirror clone, and `git fsck`. The explicit repository context matters when the helper is launched from another working directory.
 - Detects nested Git repositories and creates a separate bundle and status report for each one.
 - Copies the complete working tree (including hidden, ignored, and untracked files) into a ZIP while excluding .git internals. It then opens and extracts the ZIP to verify that it is readable.
 - Writes a JSON manifest containing SHA-256 hashes of the backup bundles and working-tree archive.
