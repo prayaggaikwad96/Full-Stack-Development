@@ -78,3 +78,8 @@ Remote GitHub data cannot verify:
 - The account's full security configuration and alert inventories.
 
 Apply and verify protections in **Repository Settings → Rules → Rulesets** or **Settings → Branches**. Test the policy with a real pull request and an independent session where possible.
+
+
+## Prepared ruleset for owner-side import
+
+An importable branch ruleset targeting only `main` is prepared at [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). The import instructions and rationale are in [docs/BRANCH_PROTECTION_SETUP.md](docs/BRANCH_PROTECTION_SETUP.md). The connected GitHub integration does not expose a branch-protection/ruleset write action, so the owner must import and verify this ruleset in repository Settings. Do not claim protection is enabled until the active ruleset is visible in GitHub.
