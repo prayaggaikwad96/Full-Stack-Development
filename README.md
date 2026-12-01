@@ -6,13 +6,14 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Last live-state review:** 22 November 2026
+- **README maintenance update:** 1 December 2026
+- **Last verified repository-state snapshot:** 22 November 2026 (historical; not revalidated in this README update)
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> This README reflects a remote repository review on 22 November 2026. The branch API reports `main` as unprotected and `Developer` as protected, but the connected integration cannot read branch-protection or ruleset details (HTTP 403). Required reviews, required status checks, bypass rules, and effective enforcement are therefore not verified. Local worktrees, independent backups, restore tests, and complete security-alert inventories also cannot be verified through this integration. Re-check repository Settings and local machines before treating governance or synchronization as complete.
+> The repository-state details below are retained from the 22 November 2026 audit and were not revalidated as part of this README-only update. That audit reported `main` as unprotected and `Developer` as protected, but the connected integration could not read branch-protection or ruleset details (HTTP 403). Required reviews, required status checks, bypass rules, and effective enforcement are therefore not verified. Local worktrees, independent backups, restore tests, and complete security-alert inventories also cannot be verified through this integration. Re-check repository Settings and local machines before treating governance or synchronization as complete.
 
 ## Learning path
 
@@ -51,9 +52,9 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 - Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
-### Live branch and protection snapshot — 22 November 2026
+### Historical branch and protection snapshot — 22 November 2026
 
-The live branch listing reported the following protection flags. The detailed branch-protection and ruleset endpoints returned HTTP 403 through the connected integration, so the effective requirements and bypass rules could not be verified.
+The branch listing at that time reported the following protection flags: The detailed branch-protection and ruleset endpoints returned HTTP 403 through the connected integration, so the effective requirements and bypass rules could not be verified.
 
 | Branch | Branch API `protected` flag | Detailed enforcement |
 | --- | --- | --- |
