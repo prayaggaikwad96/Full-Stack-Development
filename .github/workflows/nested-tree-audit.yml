@@ -9,10 +9,6 @@ on:
       - ".github/workflows/nested-tree-audit.yml"
   pull_request:
     branches: [main, Developer]
-    paths:
-      - "Prayag Gaikwad/**"
-      - "Full-Stack-Development/Prayag Gaikwad/**"
-      - ".github/workflows/nested-tree-audit.yml"
   workflow_dispatch:
 
 permissions:

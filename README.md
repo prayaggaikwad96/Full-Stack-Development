@@ -6,13 +6,14 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Last live-state review:** 22 November 2026
+- **README maintenance update:** 1 December 2026
+- **Last verified repository-state snapshot:** 1 December 2026
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> This README reflects a remote repository review on 22 November 2026. The branch API reports `main` as unprotected and `Developer` as protected, but the connected integration cannot read branch-protection or ruleset details (HTTP 403). Required reviews, required status checks, bypass rules, and effective enforcement are therefore not verified. Local worktrees, independent backups, restore tests, and complete security-alert inventories also cannot be verified through this integration. Re-check repository Settings and local machines before treating governance or synchronization as complete.
+> The live remote review on 1 December 2026 confirms that `main` is unprotected, `Developer` has GitHub's protected flag, and no repository rulesets are returned. The connected integration cannot read detailed classic branch-protection settings (HTTP 403), so effective reviews, required checks, and bypass rules remain unverified. At the audit baseline, `main` (`b326ad9a03c1bbe2a5ecd33b8ee5c681b079df2f`) was 97 commits ahead of `Developer` and 0 behind. Local worktrees, independent backups, restore tests, and complete security-alert inventories cannot be verified remotely. See [the 1 December live audit](docs/live-github-audit-2026-12-01.md).
 
 ## Learning path
 
@@ -40,6 +41,8 @@ This repository contains learning materials, practical examples, and software pr
 - `.github/dependabot.yml` — dependency-update configuration.
 - `.gitignore` — excludes common generated files, local environments, and secrets.
 - `docs/` — maintenance, audit, and operational documentation.
+- `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
+- `docs/github-main-branch-ruleset.json` — importable protection ruleset for `main`; see [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 The archived nested-tree audit report records a point-in-time comparison. Its counts are not a guarantee that the two trees remain identical today. Keep the legacy nested copy until local repository/submodule state, unique files, and independent backups have been checked.
 
@@ -48,36 +51,34 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 - `main` is the default branch and the published source of truth.
 - `Developer` is the development branch. The branch API reports a protected flag, but detailed rules could not be inspected; compare exact commit refs before relying on synchronization.
 - Preserve recovery and archive branches until their unique commits and content have been reviewed and independently backed up.
+- Before synchronizing from either Windows PC, capture local state and verify independent backups using the [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md). Keep generated backup folders private; they may contain ignored secrets.
 - Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
-### Live branch and protection snapshot — 22 November 2026
+### Live branch and protection snapshot — 1 December 2026
 
-The live branch listing reported the following protection flags. The detailed branch-protection and ruleset endpoints returned HTTP 403 through the connected integration, so the effective requirements and bypass rules could not be verified.
+The branch listing reported the following protection flags. The detailed classic branch-protection endpoints returned HTTP 403 through the connected integration, and the rulesets endpoint returned no rulesets; effective requirements and bypass rules could not be verified.
 
 | Branch | Branch API `protected` flag | Detailed enforcement |
 | --- | --- | --- |
 | `main` | `false` | Not readable; verify in repository Settings |
 | `Developer` | `true` | Not readable; verify in repository Settings |
 
-A historical audit recorded ten required checks on `Developer`; that list is not confirmed as current and must not be copied into settings without checking the exact checks emitted by current workflows:
+At the previous PR head `b75f61b7c3f83a1dc29b8ce092305710b40b6f5b`, five pull-request workflow jobs completed successfully. Those results are historical for that exact SHA, not proof that the newer audit commits have passed CI:
 
-1. `Verify repository invariants`
-2. `CodeQL analysis`
-3. `Python 3.12 / Node.js 22`
-4. `Python 3.12 / Node.js 24`
-5. `Python 3.13 / Node.js 22`
-6. `Python 3.13 / Node.js 24`
-7. `Python 3.14 / Node.js 22`
-8. `Python 3.14 / Node.js 24`
-9. `Python 3.15 / Node.js 22`
-10. `Python 3.15 / Node.js 24`
+1. [CodeQL](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238794)
+2. [Repository consistency audit](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238747)
+3. [Root gitignore validation](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238662)
+4. [CodePilot tests](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238660)
+5. [Nested-tree audit](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46570238655)
+
+These workflow jobs completed successfully, but this does not prove that they are configured as required branch-protection checks. Verify the exact check contexts and enforcement in GitHub Settings.
 
 **Required owner action:** In repository Settings, protect `main`: require changes through pull requests, require stable checks that run on every relevant PR, resolve review conversations, and block force pushes and branch deletion. Require an independent approval when a reviewer is available; do not configure an impossible self-approval rule for a solo-maintained project. Keep any administrator bypass intentional and documented. Verify the saved rule and applicable rulesets after changing them.
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list; PR states and checks change. The current `main` to `Developer` proposal is a substantial 112-path change, including learning-content moves and five removed paths. Keep it in draft until every affected educational file is reviewed, local worktrees and independent backups are verified, and the final proposed result passes CI. A green check or GitHub's mergeable flag is not approval to merge.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list; PR states and checks change. At the audit baseline on 1 December 2026, PR #35 proposed `main` (`b326ad9a03c1bbe2a5ecd33b8ee5c681b079df2f`) into `Developer`: the remote graph was fast-forward-compatible (`main` was 97 commits ahead and 0 behind), and GitHub compare reported 224 changed paths (18,103 additions and 71 deletions). The five removed paths were fetched from `Developer` and each is an empty blob (zero bytes). The overall learning-content and workflow diff still requires review. Keep the PR in draft until affected content is reviewed, local worktrees and independent backups are verified, and the final candidate passes CI. A green check or GitHub's mergeable flag is not approval to merge.
 
 ## CI, quality, and security
 
@@ -100,7 +101,7 @@ The following cannot be proven by a remote README update:
 - Exact-head CI success after each new commit.
 - All repository and account security settings, including alert inventories and push-protection configuration.
 
-Use the [repository health audit](docs/repository-health-audit-2026-11-01.md) as historical context only; its dated observations must not be mistaken for today's live state. Refresh it after a new audit.
+Use the [1 December 2026 live GitHub audit](docs/live-github-audit-2026-12-01.md) for the current remote snapshot. Older repository-health and branch-preservation audits are historical context only.
 
 ## Adding examples
 
