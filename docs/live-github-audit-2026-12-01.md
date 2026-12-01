@@ -83,7 +83,7 @@ The complete branch search returned **32 refs** after creation of the documentat
 - 2 primary branches: `main`, `Developer`.
 - 20 branches with commits not reachable from `main` (including this documentation-refresh branch).
 - 10 safety/recovery snapshot refs.
-- This documentation-refresh branch is included in the 20 unique-history branches and currently has two commits not reachable from `main`.
+- The documentation-refresh branch is included in the 20 unique-history branches; see [PR #76](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/76) for its live head and change count.
 
 ### Branches with unique history relative to main
 
@@ -98,7 +98,6 @@ The complete branch search returned **32 refs** after creation of the documentat
 | `docs/live-state-review-2026-11-25` | 1 | Preserve pending review |
 | `docs/protect-default-branch-20261126` | 3 | Preserve pending governance review |
 | `docs/remote-audit-2026-10-30` | 7 | Preserve audit work |
-| `docs/refresh-live-audit-2026-12-01` | 2 | PR #76; documentation refresh pending review |
 | `hardening/github-actions-security-2026-11-15` | 3 | Preserve pending workflow review |
 | `prayaggaikwad96-complete-github-account-audit` | 1 | Preserve pending review |
 | `prayaggaikwad96-patch-1` | 1 | Preserve distinct tree state |
