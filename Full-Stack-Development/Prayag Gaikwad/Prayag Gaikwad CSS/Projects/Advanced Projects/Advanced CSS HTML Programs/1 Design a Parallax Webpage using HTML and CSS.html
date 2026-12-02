@@ -4,66 +4,836 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parallax Website</title>
+    <title>Thomas | Avengers: Doomsday Portfolio</title>
 
     <style>
-        * {
+        :root {
+            --bg-void: #070a09;
+            --bg-panel: #0f1614;
+            --bg-card: rgba(18, 26, 24, 0.88);
+            --border-subtle: rgba(52, 211, 153, 0.24);
+            --doom-emerald: #10b981;
+            --doom-emerald-bright: #34d399;
+            --doom-gold: #eab308;
+            --rift-violet: #6366f1;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-snappy: cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             line-height: 1.6;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            overflow-x: clip;
         }
 
-        /* Shared Parallax Style */
-        .parallax {
-            height: 600px;
-            background-image: url("https://media.geeksforgeeks.org/wp-content/uploads/20210402175040/back22.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        /* Fixed Top Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            padding: 0 clamp(16px, 3vw, 32px);
+            background: rgba(7, 10, 9, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.32);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+        }
 
+        .navbar.scrolled {
+            background: rgba(6, 9, 8, 0.96);
+            border-bottom-color: rgba(52, 211, 153, 0.52);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-brand {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+        }
+
+        .nav-brand:hover {
+            color: var(--doom-emerald-bright);
+            transform: translateY(-1px);
+        }
+
+        .nav-brand::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            background: var(--doom-emerald);
+            box-shadow: 0 0 12px var(--doom-emerald-bright);
+            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+        }
+
+        .nav-brand:hover::before {
+            transform: rotate(45deg) scale(1.1);
+            box-shadow: 0 0 16px var(--doom-emerald-bright);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: #d1dbd7;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 4px 0;
+            transition: color 0.25s var(--ease-smooth);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--doom-emerald), var(--doom-gold));
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.3s var(--ease-smooth);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--doom-emerald-bright);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: var(--doom-emerald-bright);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+        }
+
+        .nav-toggle:hover {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: var(--doom-emerald-bright);
+            transform: scale(1.04);
+        }
+
+        /* Scroll-Driven SVG Scene Banners */
+        .parallax {
+            position: relative;
+            height: clamp(380px, 62vh, 580px);
+            background-color: #070d0c;
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
+            isolation: isolate;
+            border-top: 1px solid rgba(52, 211, 153, 0.24);
+            border-bottom: 1px solid rgba(52, 211, 153, 0.24);
         }
 
-        .parallax h2 {
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 5px;
-            letter-spacing: 2px;
+        .parallax-bg {
+            position: absolute;
+            inset: -16% -6%;
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+            transform: translate3d(0, var(--bg-shift-y, 0px), 0) scale(var(--bg-scale, 1.04));
+            transition: transform 0.06s linear;
         }
 
-        .content {
-            padding: 50px;
-            background: #111;
-            color: white;
+        .parallax-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .banner-badge {
+            position: relative;
+            z-index: 2;
+            background: rgba(7, 11, 10, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            padding: clamp(16px, 2.5vw, 22px) clamp(24px, 4.5vw, 40px);
+            border-radius: 12px;
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(16, 185, 129, 0.24);
             text-align: center;
+            transition: transform 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
         }
 
-        .content p {
+        .parallax:hover .banner-badge {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(52, 211, 153, 0.85);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 34px rgba(16, 185, 129, 0.34);
+        }
+
+        .banner-eyebrow {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--doom-gold);
+            margin-bottom: 4px;
+            transition: letter-spacing 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+        }
+
+        .parallax:hover .banner-eyebrow {
+            letter-spacing: 3.6px;
+            color: #fde047;
+        }
+
+        .parallax h1,
+        .parallax h2 {
+            color: #fff;
+            letter-spacing: 2.5px;
+            font-size: clamp(22px, 3vw, 28px);
+        }
+
+        /* Content Sections */
+        .content {
+            position: relative;
+            padding: clamp(48px, 7vw, 72px) clamp(18px, 3.5vw, 32px);
+            background-color: #090e0d;
+            color: var(--text-main);
+            scroll-margin-top: 64px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
             max-width: 1000px;
-            margin: auto;
-            font-size: 17px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: clamp(15.5px, 1.4vw, 17px);
+            color: #e5e7eb;
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 32px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .meta-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
+        }
+
+        .meta-box:hover {
+            transform: translateY(-4px);
+            background: rgba(24, 34, 31, 0.94);
+            border-color: rgba(52, 211, 153, 0.58);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+        }
+
+        .meta-box h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--doom-emerald-bright);
+            margin-bottom: 12px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.34);
+            color: #ecfdf5;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: transform 0.22s var(--ease-snappy), background-color 0.22s var(--ease-snappy), border-color 0.22s var(--ease-snappy), color 0.22s var(--ease-snappy);
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            background: rgba(16, 185, 129, 0.26);
+            border-color: var(--doom-emerald-bright);
+            color: #ffffff;
+        }
+
+        /* Project Search & Filters */
+        .projects-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 40px 10px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(52, 211, 153, 0.34);
+            background: rgba(12, 18, 16, 0.92);
+            color: #f9fafb;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth), background-color 0.24s var(--ease-smooth);
+        }
+
+        .search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-input:hover {
+            border-color: rgba(52, 211, 153, 0.56);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--doom-emerald-bright);
+            background: rgba(15, 23, 20, 1);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #d1d5db;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
+        }
+
+        .search-clear[hidden] {
+            display: none;
+        }
+
+        .search-clear:hover {
+            background: rgba(52, 211, 153, 0.25);
+            color: #ffffff;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            color: #cbd5e1;
+            border: 1px solid rgba(52, 211, 153, 0.26);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.24s var(--ease-snappy), background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--doom-emerald-bright);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .filter-btn.active {
+            background: var(--doom-emerald);
+            color: #06100c;
+            border-color: var(--doom-emerald-bright);
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.34);
+        }
+
+        .project-count {
+            text-align: center;
+            font-size: 13px;
+            color: var(--doom-gold);
+            margin-bottom: 22px;
+            letter-spacing: 0.4px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: left;
+            transition: transform 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), background-color 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+        }
+
+        .project-card[hidden] {
+            display: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            background: rgba(24, 34, 31, 0.96);
+            border-color: rgba(52, 211, 153, 0.62);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(52, 211, 153, 0.18);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .project-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f9fafb;
+            transition: color 0.25s var(--ease-smooth);
+        }
+
+        .project-card:hover .project-title {
+            color: #ffffff;
+        }
+
+        .project-category {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--doom-emerald-bright);
+            white-space: nowrap;
+            transition: transform 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
+        }
+
+        .project-card:hover .project-category {
+            transform: translateX(2px);
+            color: var(--doom-gold);
+        }
+
+        .project-desc {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stack-badge {
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(129, 140, 248, 0.34);
+            color: #e0e7ff;
+            letter-spacing: 0.2px;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .project-link {
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: transform 0.2s var(--ease-snappy), background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+        }
+
+        .project-link.demo {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--doom-emerald-bright);
+            border: 1px solid rgba(52, 211, 153, 0.36);
+        }
+
+        .project-link.demo:hover {
+            background: rgba(16, 185, 129, 0.28);
+            border-color: var(--doom-emerald-bright);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .project-link.repo {
+            background: rgba(234, 179, 8, 0.12);
+            color: var(--doom-gold);
+            border: 1px solid rgba(234, 179, 8, 0.32);
+        }
+
+        .project-link.repo:hover {
+            background: rgba(234, 179, 8, 0.22);
+            border-color: var(--doom-gold);
+            color: #fef08a;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px dashed rgba(52, 211, 153, 0.35);
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .empty-state[hidden] {
+            display: none;
+        }
+
+        /* Achievements Grid */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .achievement-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            border-left: 3px solid var(--doom-gold);
+            border-radius: 8px;
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 16px;
+            transition: transform 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), background-color 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            background: rgba(28, 33, 27, 0.96);
+            border-color: rgba(234, 179, 8, 0.62);
+            border-left-width: 5px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            text-align: left;
+        }
+
+        .contact-card,
+        .contact-form {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            border-radius: 10px;
+            padding: 24px;
+            transition: transform 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+        }
+
+        .contact-card:hover,
+        .contact-form:hover {
+            transform: translateY(-3px);
+            border-color: rgba(52, 211, 153, 0.52);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
+        }
+
+        .contact-card h3,
+        .contact-form h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--doom-emerald-bright);
+        }
+
+        .contact-card p {
+            color: #d1d5db;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .contact-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            color: #f3f4f6;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.24s var(--ease-snappy), color 0.24s var(--ease-snappy);
+        }
+
+        .contact-links a:hover {
+            color: var(--doom-gold);
+            transform: translateX(4px);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .form-field {
+            margin-bottom: 14px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 13px;
+            color: #d1d5db;
+            margin-bottom: 6px;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(52, 211, 153, 0.24);
+            background: rgba(8, 12, 11, 0.9);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.24s var(--ease-smooth), background-color 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth);
+        }
+
+        .form-field input:hover,
+        .form-field textarea:hover {
+            border-color: rgba(52, 211, 153, 0.48);
+            background: rgba(11, 17, 15, 0.96);
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--doom-emerald-bright);
+            background: rgba(11, 18, 16, 1);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .submit-btn {
+            background: var(--doom-emerald);
+            color: #06100c;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.24s var(--ease-snappy), background-color 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            background: var(--doom-emerald-bright);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.38);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .form-status {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--doom-gold);
+            min-height: 20px;
+        }
+
+        .footer {
+            padding: 24px clamp(16px, 3vw, 32px);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(52, 211, 153, 0.25);
+            background: #060908;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+            .parallax-bg {
+                transform: none !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: flex;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                background: rgba(9, 14, 13, 0.98);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(52, 211, 153, 0.32);
+                opacity: 0;
+                transform: translateY(-8px);
+                pointer-events: none;
+                transition: opacity 0.26s var(--ease-smooth), transform 0.26s var(--ease-smooth);
+            }
+
+            .nav-links.open {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .nav-links li {
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
             .parallax {
-                background-attachment: scroll;
-                height: 400px;
+                height: 340px;
             }
 
-            .parallax h2 {
-                font-size: 22px;
+            .meta-grid,
+            .achievements-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .filter-bar {
+                gap: 8px;
             }
 
-            .content {
-                padding: 30px;
+            .filter-btn {
+                padding: 7px 13px;
+                font-size: 13px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card,
+            .contact-form {
+                padding: 18px;
             }
         }
     </style>
@@ -71,54 +841,771 @@
 
 <body>
 
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar" aria-label="Primary Navigation">
+        <a href="#top" class="nav-brand">THOMAS</a>
+
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
     <!-- Hero Section -->
-    <section class="parallax">
-        <h2>THOMAS</h2>
+    <section id="top" class="parallax bg-hero" data-parallax-speed="42" data-parallax-scale="0.08">
+        <div class="parallax-bg" aria-hidden="true">
+            <svg class="parallax-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <radialGradient id="heroGlow" cx="50%" cy="50%" r="60%">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.45" />
+                        <stop offset="55%" stop-color="#6366f1" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#070d0c" stop-opacity="1" />
+                    </radialGradient>
+                </defs>
+                <rect width="1440" height="600" fill="url(#heroGlow)" />
+                <circle cx="720" cy="300" r="240" fill="none" stroke="#34d399" stroke-opacity="0.35" stroke-width="2" />
+                <circle cx="720" cy="300" r="185" fill="none" stroke="#10b981" stroke-opacity="0.55" stroke-width="2.5"
+                    stroke-dasharray="14 8" />
+                <circle cx="720" cy="300" r="130" fill="none" stroke="#eab308" stroke-opacity="0.45"
+                    stroke-width="1.5" />
+                <ellipse cx="720" cy="300" rx="360" ry="95" fill="none" stroke="#6366f1" stroke-opacity="0.4"
+                    stroke-width="1.5" transform="rotate(-14 720 300)" />
+                <ellipse cx="720" cy="300" rx="360" ry="95" fill="none" stroke="#34d399" stroke-opacity="0.3"
+                    stroke-width="1.5" transform="rotate(14 720 300)" />
+                <line x1="180" y1="300" x2="1260" y2="300" stroke="#34d399" stroke-opacity="0.18" stroke-width="1" />
+                <line x1="720" y1="40" x2="720" y2="560" stroke="#34d399" stroke-opacity="0.18" stroke-width="1" />
+                <circle cx="360" cy="190" r="5" fill="#34d399" fill-opacity="0.8" />
+                <circle cx="1080" cy="410" r="5" fill="#6366f1" fill-opacity="0.85" />
+                <circle cx="960" cy="150" r="4" fill="#eab308" fill-opacity="0.85" />
+                <circle cx="480" cy="450" r="4" fill="#34d399" fill-opacity="0.75" />
+            </svg>
+        </div>
+        <div class="banner-badge">
+            <span class="banner-eyebrow">Avengers: Doomsday Edition</span>
+            <h1>THOMAS</h1>
+        </div>
     </section>
 
     <!-- About -->
-    <section class="content">
-        <p>
-            Thank you for visiting my website. My programming journey began in 2019 before starting
-            Computer Science Engineering. I enjoy solving programming problems, building web applications,
-            and creating interactive projects.
+    <section id="about" class="content">
+        <div class="container">
+            <p class="about-text">
+                Thank you for visiting my website. My programming journey began in 2019 before starting
+                Computer Science Engineering. I enjoy solving programming problems, building web applications,
+                and creating interactive projects across every timeline.
+            </p>
 
-            <br><br>
+            <div class="meta-grid">
+                <div class="meta-box">
+                    <h3>Languages</h3>
+                    <div class="tag-list">
+                        <span class="tag">C</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">MySQL</span>
+                    </div>
+                </div>
 
-            <strong>Languages:</strong> C, C++, Java, Python, JavaScript, MySQL
-
-            <br>
-
-            <strong>Skills:</strong> Data Structures & Algorithms, Object-Oriented Programming,
-            HTML, CSS, Linux, Git, GitHub
-        </p>
+                <div class="meta-box">
+                    <h3>Skills</h3>
+                    <div class="tag-list">
+                        <span class="tag">Data Structures & Algorithms</span>
+                        <span class="tag">Object-Oriented Programming</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- Projects -->
-    <section class="parallax">
-        <h2>PROJECTS</h2>
+    <!-- Projects Banner -->
+    <section class="parallax bg-projects" aria-hidden="true" data-parallax-speed="-40" data-parallax-scale="0.075">
+        <div class="parallax-bg">
+            <svg class="parallax-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <pattern id="tacticalGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#34d399" stroke-opacity="0.22"
+                            stroke-width="1" />
+                    </pattern>
+                    <linearGradient id="projFade" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0b1d18" />
+                        <stop offset="100%" stop-color="#0e192b" />
+                    </linearGradient>
+                </defs>
+                <rect width="1440" height="600" fill="url(#projFade)" />
+                <rect width="1440" height="600" fill="url(#tacticalGrid)" />
+                <rect x="260" y="110" width="920" height="380" rx="16" fill="none" stroke="#34d399" stroke-opacity="0.4"
+                    stroke-width="1.5" />
+                <circle cx="1060" cy="210" r="85" fill="none" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"
+                    stroke-dasharray="6 6" />
+                <circle cx="1060" cy="210" r="42" fill="none" stroke="#eab308" stroke-opacity="0.55"
+                    stroke-width="1.5" />
+                <polyline points="120,480 340,360 580,410 860,250 1320,310" fill="none" stroke="#34d399"
+                    stroke-opacity="0.45" stroke-width="2" />
+                <circle cx="340" cy="360" r="5" fill="#34d399" />
+                <circle cx="580" cy="410" r="5" fill="#34d399" />
+                <circle cx="860" cy="250" r="5" fill="#eab308" />
+            </svg>
+        </div>
+        <div class="banner-badge">
+            <span class="banner-eyebrow">Multiverse Builds</span>
+            <h2>PROJECTS</h2>
+        </div>
     </section>
 
-    <section class="content">
-        <p>
-            Calendar • Tic-Tac-Toe • Quiz Game • Survey Form • Chat Bot • Tribute Page • Portfolio Website •
-            Guess the Number • Rock Paper Scissors • To-Do List • Notes App • BMI Calculator • Loan Calculator •
-            Travel Management System • Password Generator
-        </p>
+    <!-- Projects Content -->
+    <section id="projects" class="content">
+        <div class="container">
+            <div class="projects-controls">
+                <div class="search-box">
+                    <input id="projectSearch" class="search-input" type="search"
+                        placeholder="Search by keyword or stack (e.g., JavaScript, Python, SQL)..."
+                        aria-label="Search projects by keyword or tech stack">
+                    <button id="searchClear" class="search-clear" type="button" aria-label="Clear search"
+                        hidden>×</button>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All
+                        Realms</button>
+                    <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web & UI</button>
+                    <button class="filter-btn" type="button" data-filter="games" aria-pressed="false">Games &
+                        Logic</button>
+                    <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Tools &
+                        Utilities</button>
+                </div>
+            </div>
+            <p class="project-count" id="projectCount" aria-live="polite">Showing 15 projects across all realms</p>
+
+            <div class="projects-grid">
+                <div class="project-card" data-category="tools" data-stack="html css javascript">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Calendar</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Interactive monthly calendar view with date navigation and event
+                            highlights.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                            <span class="stack-badge">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/calendar-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/calendar" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="games" data-stack="html css javascript">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Tic-Tac-Toe</div>
+                            <span class="project-category">Games & Logic</span>
+                        </div>
+                        <p class="project-desc">Turn-based 3x3 grid game with win detection, draw state, and reset
+                            controls.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                            <span class="stack-badge">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/tic-tac-toe-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/tic-tac-toe" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="games" data-stack="javascript html css json">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Quiz Game</div>
+                            <span class="project-category">Games & Logic</span>
+                        </div>
+                        <p class="project-desc">Multiple-choice trivia app featuring score tracking and instant answer
+                            feedback.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">JSON</span>
+                            <span class="stack-badge">HTML/CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/quiz-game-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/quiz-game" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web" data-stack="html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Survey Form</div>
+                            <span class="project-category">Web & UI</span>
+                        </div>
+                        <p class="project-desc">Responsive feedback form with field validation and accessible form
+                            controls.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/survey-form-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/survey-form" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web" data-stack="python javascript html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Chat Bot</div>
+                            <span class="project-category">Web & UI</span>
+                        </div>
+                        <p class="project-desc">Conversational chat interface with rule-based responses and message
+                            history.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Python</span>
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/chat-bot-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/chat-bot" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web" data-stack="html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Tribute Page</div>
+                            <span class="project-category">Web & UI</span>
+                        </div>
+                        <p class="project-desc">Editorial layout highlighting milestones and biography with clean
+                            typography.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/tribute-page-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/tribute-page" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web" data-stack="html css javascript svg">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Portfolio Website</div>
+                            <span class="project-category">Web & UI</span>
+                        </div>
+                        <p class="project-desc">Personal showcase featuring project filtering, smooth scrolling, and
+                            responsive cards.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                            <span class="stack-badge">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/portfolio-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/portfolio" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="games" data-stack="python javascript html">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Guess the Number</div>
+                            <span class="project-category">Games & Logic</span>
+                        </div>
+                        <p class="project-desc">Number-guessing challenge with higher/lower hints and attempt counter.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Python</span>
+                            <span class="stack-badge">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/guess-number-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/guess-the-number"
+                            target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="games" data-stack="javascript html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Rock Paper Scissors</div>
+                            <span class="project-category">Games & Logic</span>
+                        </div>
+                        <p class="project-desc">Classic hand-gesture game against computer picks with round score tally.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/rps-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/rock-paper-scissors"
+                            target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tools" data-stack="javascript html css localstorage">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">To-Do List</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Task manager to add, complete, filter, and clear daily action items.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">HTML/CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/todo-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/todo-list" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tools" data-stack="javascript html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Notes App</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Quick note-taking pad for creating, editing, and organizing snippets.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/notes-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/notes-app" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tools" data-stack="javascript html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">BMI Calculator</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Body Mass Index calculator computing score and standard category ranges.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/bmi-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/bmi-calculator" target="_blank"
+                            rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tools" data-stack="javascript html css">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Loan Calculator</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Monthly installment estimator calculating EMI, total interest, and
+                            payoff.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">JavaScript</span>
+                            <span class="stack-badge">HTML</span>
+                            <span class="stack-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/loan-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/loan-calculator"
+                            target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tools" data-stack="java mysql oop">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Travel Management System</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Itinerary and booking planner for organizing destinations, schedules,
+                            and costs.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Java</span>
+                            <span class="stack-badge">MySQL</span>
+                            <span class="stack-badge">OOP</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/travel-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/travel-management"
+                            target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tools" data-stack="python javascript">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-title">Password Generator</div>
+                            <span class="project-category">Tools & Utilities</span>
+                        </div>
+                        <p class="project-desc">Random credential generator with configurable length and character sets.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Python</span>
+                            <span class="stack-badge">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a class="project-link demo" href="https://example.com/password-demo" target="_blank"
+                            rel="noopener noreferrer">Live Demo</a>
+                        <a class="project-link repo" href="https://github.com/thomas-dev/password-generator"
+                            target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyProjects" hidden>
+                No projects match your current search and realm filter. Try clearing the search box or switching to
+                <strong>All Realms</strong>.
+            </div>
+        </div>
     </section>
 
-    <!-- Achievements -->
-    <section class="parallax">
-        <h2>ACHIEVEMENTS</h2>
+    <!-- Achievements Banner -->
+    <section class="parallax bg-achievements" aria-hidden="true" data-parallax-speed="38" data-parallax-scale="0.08">
+        <div class="parallax-bg">
+            <svg class="parallax-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <pattern id="goldLattice" width="80" height="80" patternUnits="userSpaceOnUse"
+                        patternTransform="rotate(45)">
+                        <rect width="80" height="80" fill="none" stroke="#eab308" stroke-opacity="0.2"
+                            stroke-width="1" />
+                        <circle cx="40" cy="40" r="2" fill="#34d399" fill-opacity="0.45" />
+                    </pattern>
+                </defs>
+                <rect width="1440" height="600" fill="#111714" />
+                <rect width="1440" height="600" fill="url(#goldLattice)" />
+                <polygon points="720,90 980,300 720,510 460,300" fill="none" stroke="#eab308" stroke-opacity="0.5"
+                    stroke-width="2" />
+                <polygon points="720,140 930,300 720,460 510,300" fill="none" stroke="#34d399" stroke-opacity="0.4"
+                    stroke-width="1.5" />
+                <circle cx="320" cy="300" r="64" fill="none" stroke="#eab308" stroke-opacity="0.35"
+                    stroke-width="1.5" />
+                <circle cx="1120" cy="300" r="64" fill="none" stroke="#eab308" stroke-opacity="0.35"
+                    stroke-width="1.5" />
+            </svg>
+        </div>
+        <div class="banner-badge">
+            <span class="banner-eyebrow">Sovereign Milestones</span>
+            <h2>ACHIEVEMENTS</h2>
+        </div>
     </section>
 
-    <section class="content">
-        <p>
-            Technical Content Engineer Intern at GeeksforGeeks • Microsoft Learn Student Ambassador •
-            GirlScript Summer of Code Participant • Hackathon Mentor
-        </p>
+    <!-- Achievements Content -->
+    <section id="achievements" class="content">
+        <div class="container">
+            <div class="achievements-grid">
+                <div class="achievement-card">Technical Content Engineer Intern at GeeksforGeeks</div>
+                <div class="achievement-card">Microsoft Learn Student Ambassador</div>
+                <div class="achievement-card">GirlScript Summer of Code Participant</div>
+                <div class="achievement-card">Hackathon Mentor</div>
+            </div>
+        </div>
     </section>
 
+    <!-- Contact Banner -->
+    <section class="parallax bg-contact" aria-hidden="true" data-parallax-speed="-36" data-parallax-scale="0.075">
+        <div class="parallax-bg">
+            <svg class="parallax-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <radialGradient id="beaconBg" cx="50%" cy="50%" r="65%">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+                        <stop offset="60%" stop-color="#6366f1" stop-opacity="0.2" />
+                        <stop offset="100%" stop-color="#080d12" stop-opacity="1" />
+                    </radialGradient>
+                </defs>
+                <rect width="1440" height="600" fill="url(#beaconBg)" />
+                <circle cx="720" cy="300" r="70" fill="none" stroke="#34d399" stroke-opacity="0.7" stroke-width="2" />
+                <circle cx="720" cy="300" r="140" fill="none" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"
+                    stroke-dasharray="10 8" />
+                <circle cx="720" cy="300" r="210" fill="none" stroke="#eab308" stroke-opacity="0.4"
+                    stroke-width="1.5" />
+                <circle cx="720" cy="300" r="280" fill="none" stroke="#6366f1" stroke-opacity="0.35"
+                    stroke-width="1.5" />
+                <line x1="720" y1="300" x2="1120" y2="120" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5" />
+                <line x1="720" y1="300" x2="320" y2="480" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.5" />
+                <circle cx="720" cy="300" r="7" fill="#34d399" />
+            </svg>
+        </div>
+        <div class="banner-badge">
+            <span class="banner-eyebrow">Cross-Universe Signal</span>
+            <h2>CONTACT</h2>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section id="contact" class="content">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Establish Signal</h3>
+                    <p>Open to collaborations, open-source builds, and software engineering roles across any timeline.
+                    </p>
+                    <ul class="contact-links">
+                        <li><a href="mailto:thomas@example.com">Email: thomas@example.com</a></li>
+                        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <h3>Send a Transmission</h3>
+                    <div class="form-field">
+                        <label for="senderName">Your Name</label>
+                        <input id="senderName" name="name" type="text" required placeholder="Victor Von Doom">
+                    </div>
+                    <div class="form-field">
+                        <label for="senderEmail">Email Address</label>
+                        <input id="senderEmail" name="email" type="email" required placeholder="victor@latveria.io">
+                    </div>
+                    <div class="form-field">
+                        <label for="senderMessage">Message</label>
+                        <textarea id="senderMessage" name="message" rows="4" required
+                            placeholder="Share project details or an opportunity..."></textarea>
+                    </div>
+                    <button class="submit-btn" type="submit">Transmit Signal</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Thomas Portfolio — Crafted for every timeline.</p>
+    </footer>
+
+    <script>
+        const navbar = document.querySelector(".navbar");
+        const navToggle = document.querySelector(".nav-toggle");
+        const navLinksList = document.querySelector(".nav-links");
+        const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+        const sections = navLinks
+            .map((link) => document.querySelector(link.getAttribute("href")))
+            .filter(Boolean);
+
+        // Mobile menu toggle
+        if (navToggle && navLinksList) {
+            navToggle.addEventListener("click", () => {
+                const isOpen = navLinksList.classList.toggle("open");
+                navToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            navLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    navLinksList.classList.remove("open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                });
+            });
+        }
+
+        // Combined project category & keyword/stack search filter
+        const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+        const projectCards = Array.from(document.querySelectorAll(".project-card"));
+        const projectCount = document.getElementById("projectCount");
+        const searchInput = document.getElementById("projectSearch");
+        const searchClear = document.getElementById("searchClear");
+        const emptyProjects = document.getElementById("emptyProjects");
+
+        let activeCategory = "all";
+
+        const realmLabels = {
+            all: "all realms",
+            web: "Web & UI",
+            games: "Games & Logic",
+            tools: "Tools & Utilities"
+        };
+
+        function applyProjectFilters() {
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+            if (searchClear) {
+                searchClear.hidden = query.length === 0;
+            }
+
+            let visible = 0;
+            projectCards.forEach((card) => {
+                const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+                const cardText = `${card.textContent} ${card.dataset.stack || ""}`.toLowerCase();
+                const matchesQuery = query === "" || cardText.includes(query);
+
+                const show = matchesCategory && matchesQuery;
+                card.hidden = !show;
+                if (show) visible += 1;
+            });
+
+            if (emptyProjects) {
+                emptyProjects.hidden = visible > 0;
+            }
+
+            if (projectCount) {
+                const noun = visible === 1 ? "project" : "projects";
+                const scope = activeCategory === "all" ? "across all realms" : `in ${realmLabels[activeCategory] || activeCategory}`;
+                const queryNote = query ? ` matching "${searchInput.value.trim()}"` : "";
+                projectCount.textContent = `Showing ${visible} ${noun} ${scope}${queryNote}`;
+            }
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                activeCategory = btn.dataset.filter || "all";
+
+                filterButtons.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle("active", active);
+                    b.setAttribute("aria-pressed", String(active));
+                });
+
+                applyProjectFilters();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener("input", applyProjectFilters);
+        }
+
+        if (searchClear && searchInput) {
+            searchClear.addEventListener("click", () => {
+                searchInput.value = "";
+                searchInput.focus();
+                applyProjectFilters();
+            });
+        }
+
+        // Scroll-driven parallax + navbar state + active section highlight
+        const parallaxSections = Array.from(document.querySelectorAll(".parallax"));
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let ticking = false;
+
+        function updateScrollEffects() {
+            const scrollY = window.scrollY;
+            const vh = window.innerHeight || 1;
+
+            if (navbar) {
+                navbar.classList.toggle("scrolled", scrollY > 16);
+            }
+
+            if (!prefersReducedMotion.matches) {
+                parallaxSections.forEach((sec) => {
+                    const bg = sec.querySelector(".parallax-bg");
+                    if (!bg) return;
+
+                    const rect = sec.getBoundingClientRect();
+                    const speed = parseFloat(sec.dataset.parallaxSpeed || "30");
+                    const scaleAmt = parseFloat(sec.dataset.parallaxScale || "0.06");
+
+                    const progress = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
+                    const shiftY = (progress * speed).toFixed(2);
+                    const scale = (1.04 + Math.abs(progress) * scaleAmt).toFixed(3);
+
+                    bg.style.setProperty("--bg-shift-y", `${shiftY}px`);
+                    bg.style.setProperty("--bg-scale", scale);
+                });
+            }
+
+            // Highlight active nav link near top of viewport
+            let currentId = "";
+            sections.forEach((sec) => {
+                const top = sec.getBoundingClientRect().top;
+                if (top <= 140) {
+                    currentId = `#${sec.id}`;
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === currentId);
+            });
+
+            ticking = false;
+        }
+
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateScrollEffects);
+                    ticking = true;
+                }
+            },
+            { passive: true }
+        );
+
+        updateScrollEffects();
+
+        // Contact form status feedback
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        if (contactForm && formStatus) {
+            contactForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const nameInput = document.getElementById("senderName");
+                const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : "there";
+                formStatus.textContent = `Signal queued for ${name}. Connect your backend or form endpoint to send live messages.`;
+                contactForm.reset();
+            });
+        }
+    </script>
 </body>
 
 </html>

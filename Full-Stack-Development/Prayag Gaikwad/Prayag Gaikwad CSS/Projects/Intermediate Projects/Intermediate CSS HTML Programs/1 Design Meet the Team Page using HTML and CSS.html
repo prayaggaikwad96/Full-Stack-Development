@@ -1,99 +1,370 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet The Team</title>
 
-    <!-- linking font awesome for icons -->
-    <link rel="stylesheet" href="D:\Prayag Gaikwad 1\Full-Stack-Development\Prayag Gaikwad\Prayag Gaikwad CSS\Projects\Intermediate Projects\Intermediate CSS Files\1 Design Meet the Team Page using HTML and CSS.css">
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background-color: rgb(179, 218, 253);
+            text-align: center;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .page-header h1 {
+            margin-bottom: 12px;
+        }
+
+        .page-header hr {
+            max-width: 720px;
+            margin: 0 auto 28px;
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .column {
+            flex: 1 1 220px;
+            max-width: 250px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 24px 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .avatar-icon {
+            font-size: 68px;
+            color: #2b5b84;
+            margin-bottom: 12px;
+        }
+
+        .container h2 {
+            margin: 8px 0 4px;
+            font-size: 1.2rem;
+        }
+
+        .role {
+            color: #555555;
+            font-weight: bold;
+            margin: 0 0 10px;
+        }
+
+        .bio {
+            color: #333333;
+            font-size: 0.95rem;
+            margin: 0 0 18px;
+        }
+
+        .button {
+            background-color: #2b5b84;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .button:hover {
+            background-color: #1e4261;
+        }
+
+        /* Modal Styles */
+        .modal-backdrop[hidden] {
+            display: none;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: #ffffff;
+            color: #222222;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 10px;
+            padding: 28px 24px 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            text-align: left;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: transparent;
+            border: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            color: #555555;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .modal-close:hover {
+            color: #000000;
+        }
+
+        .modal-avatar {
+            display: block;
+            font-size: 64px;
+            color: #2b5b84;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .modal-content h2 {
+            margin: 0 0 4px;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+
+        .modal-role {
+            text-align: center;
+            font-weight: bold;
+            color: #2b5b84;
+            margin: 0 0 12px;
+        }
+
+        .modal-bio {
+            text-align: center;
+            color: #444444;
+            margin: 0 0 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-details {
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .modal-details div {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 8px;
+            align-items: baseline;
+        }
+
+        .modal-details dt {
+            font-weight: bold;
+            color: #555555;
+            font-size: 0.9rem;
+        }
+
+        .modal-details dd {
+            margin: 0;
+            color: #222222;
+            font-size: 0.92rem;
+            word-break: break-word;
+        }
+    </style>
 </head>
-<style>
-    body{
-        background-color: rgb(186, 219, 248);
-    }
-</style>
 
 <body>
-    <center>
+    <header class="page-header">
         <h1>Meet The Team Page</h1>
         <hr>
+    </header>
 
-        <!-- First member of the team -->
-        <div class="row">
-            <div class="column" id="gfg">
-                <div class="card">
-                    <i class="fa fa-user-circle" style="font-size:68px;">
-                    </i>
-
-                    <div class="container">
-                        <h2>Mike Tyson</h2>
-                        <p>CEO & Founder</p>
-                        <p>
-                            Feel your customer make
-                            them happy
-                        </p>
-
-                        <button class="button">
-                            View
-                        </button>
-                    </div>
+    <main class="team-grid">
+        <div class="column" id="gfg">
+            <div class="card">
+                <i class="fa fa-user-circle avatar-icon" aria-hidden="true"></i>
+                <div class="container">
+                    <h2>Mike Tyson</h2>
+                    <p class="role">CEO & Founder</p>
+                    <p class="bio">Feel your customer make them happy</p>
+                    <button type="button" class="button view-btn" data-name="Mike Tyson" data-role="CEO & Founder"
+                        data-bio="Feel your customer make them happy" data-department="Executive Leadership"
+                        data-location="Mumbai, India" data-email="mike.tyson@example.com"
+                        data-focus="Company vision, customer-first culture, and strategic partnerships.">
+                        View
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- Other members of the team -->
-        <div class="row">
-            <div class="column">
-                <div class="card">
-                    <i class="fa fa-user-circle" style="font-size:68px;"></i>
-                    <div class="container">
-                        <h2>Ching Lee</h2>
-                        <p>Developer Head</p>
-                        <p>
-                            A website should be user-friendly
-                            and attractive
-                        </p>
-
-                        <button class="button">
-                            View
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="column">
-                <div class="card">
-                    <i class="fa fa-user-circle" style="font-size:68px;"></i>
-                    <div class="container">
-                        <h2>Hashim Ahmed</h2>
-                        <p>Content Head</p>
-                        <p>
-                            Content should be popular
-                            and trending
-                        </p>
-
-                        <button class="button">View</button>
-                    </div>
-                </div>
-            </div>
-            <div class="column">
-                <div class="card">
-                    <i class="fa fa-user-circle" style="font-size:68px;"></i>
-                    <div class="container">
-                        <h2>Rihana Gomez</h2>
-                        <p>Marketing Head</p>
-                        <p>
-                            Sell the product like
-                            Greatest Mary Kay Ash
-                        </p>
-                        <button class="button">
-                            View
-                        </button>
-                    </div>
+        <div class="column">
+            <div class="card">
+                <i class="fa fa-user-circle avatar-icon" aria-hidden="true"></i>
+                <div class="container">
+                    <h2>Ching Lee</h2>
+                    <p class="role">Developer Head</p>
+                    <p class="bio">A website should be user-friendly and attractive</p>
+                    <button type="button" class="button view-btn" data-name="Ching Lee" data-role="Developer Head"
+                        data-bio="A website should be user-friendly and attractive" data-department="Engineering"
+                        data-location="Bengaluru, India" data-email="ching.lee@example.com"
+                        data-focus="Frontend architecture, UI performance, and accessible web standards.">
+                        View
+                    </button>
                 </div>
             </div>
         </div>
-    </center>
+
+        <div class="column">
+            <div class="card">
+                <i class="fa fa-user-circle avatar-icon" aria-hidden="true"></i>
+                <div class="container">
+                    <h2>Hashim Ahmed</h2>
+                    <p class="role">Content Head</p>
+                    <p class="bio">Content should be popular and trending</p>
+                    <button type="button" class="button view-btn" data-name="Hashim Ahmed" data-role="Content Head"
+                        data-bio="Content should be popular and trending" data-department="Editorial & Content"
+                        data-location="Pune, India" data-email="hashim.ahmed@example.com"
+                        data-focus="Editorial strategy, storytelling, and high-engagement campaigns.">
+                        View
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="card">
+                <i class="fa fa-user-circle avatar-icon" aria-hidden="true"></i>
+                <div class="container">
+                    <h2>Rihana Gomez</h2>
+                    <p class="role">Marketing Head</p>
+                    <p class="bio">Sell the product like Greatest Mary Kay Ash</p>
+                    <button type="button" class="button view-btn" data-name="Rihana Gomez" data-role="Marketing Head"
+                        data-bio="Sell the product like Greatest Mary Kay Ash" data-department="Growth & Marketing"
+                        data-location="Delhi NCR, India" data-email="rihana.gomez@example.com"
+                        data-focus="Brand positioning, growth loops, and community outreach.">
+                        View
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Member Details Modal -->
+    <div class="modal-backdrop" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="closeModal" aria-label="Close modal">×</button>
+            <i class="fa fa-user-circle modal-avatar" aria-hidden="true"></i>
+            <h2 id="modalName"></h2>
+            <p class="modal-role" id="modalRole"></p>
+            <p class="modal-bio" id="modalBio"></p>
+
+            <dl class="modal-details">
+                <div>
+                    <dt>Department</dt>
+                    <dd id="modalDepartment"></dd>
+                </div>
+                <div>
+                    <dt>Location</dt>
+                    <dd id="modalLocation"></dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd id="modalEmail"></dd>
+                </div>
+                <div>
+                    <dt>Key Focus</dt>
+                    <dd id="modalFocus"></dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById("memberModal");
+            const closeBtn = document.getElementById("closeModal");
+            const viewButtons = document.querySelectorAll(".view-btn");
+
+            const modalName = document.getElementById("modalName");
+            const modalRole = document.getElementById("modalRole");
+            const modalBio = document.getElementById("modalBio");
+            const modalDepartment = document.getElementById("modalDepartment");
+            const modalLocation = document.getElementById("modalLocation");
+            const modalEmail = document.getElementById("modalEmail");
+            const modalFocus = document.getElementById("modalFocus");
+
+            let lastFocusedButton = null;
+
+            function openModal(button) {
+                lastFocusedButton = button;
+
+                modalName.textContent = button.dataset.name || "";
+                modalRole.textContent = button.dataset.role || "";
+                modalBio.textContent = button.dataset.bio || "";
+                modalDepartment.textContent = button.dataset.department || "";
+                modalLocation.textContent = button.dataset.location || "";
+                modalEmail.textContent = button.dataset.email || "";
+                modalFocus.textContent = button.dataset.focus || "";
+
+                modal.hidden = false;
+                document.body.classList.add("modal-open");
+                closeBtn.focus();
+            }
+
+            function closeModal() {
+                modal.hidden = true;
+                document.body.classList.remove("modal-open");
+                if (lastFocusedButton) {
+                    lastFocusedButton.focus();
+                    lastFocusedButton = null;
+                }
+            }
+
+            viewButtons.forEach((button) => {
+                button.addEventListener("click", () => openModal(button));
+            });
+
+            closeBtn.addEventListener("click", closeModal);
+
+            modal.addEventListener("click", (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && !modal.hidden) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

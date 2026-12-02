@@ -1,96 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>Image Gallery</title>
-    <link rel="stylesheet" href="D:\Prayag Gaikwad 1\Prayag Gaikwad CSS\Projects\CSS Files\7 How to Create Image Gallery using JavaScript.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: lightgoldenrodyellow;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 24px 16px;
+            font-family: system-ui, -apple-system, Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .heading h1 {
+            margin: 0 0 24px;
+            font-size: 2rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            width: 100%;
+            max-width: 1040px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+            filter: brightness(1.04);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            padding: 40px 64px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            max-width: 88%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            transform: scale(0.94);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease;
+        }
+
+        .modal.open .modal-content {
+            transform: scale(1);
+        }
+
+        .close {
+            position: fixed;
+            top: 16px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .close:hover {
+            background-color: rgba(255, 255, 255, 0.28);
+            transform: rotate(90deg);
+        }
+
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.32);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-50%) scale(0.96);
+        }
+
+        .prev-btn {
+            left: 18px;
+        }
+
+        .next-btn {
+            right: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .modal {
+                padding: 32px 16px;
+            }
+
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 22px;
+            }
+
+            .prev-btn {
+                left: 10px;
+            }
+
+            .next-btn {
+                right: 10px;
+            }
+        }
+    </style>
 </head>
-<style>
-    body{
-        background-color: powderblue;
-        text-align: center;
-    }
-</style>
+
 <body>
-    <!-- Heading Name -->
     <div class="heading">
         <h1>Image Gallery</h1>
     </div>
-    <!-- Image Gallery section all images in one div -->
+
     <div class="gallery">
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240311163321/Types-of-Wastes-(Banner).webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240311163321/Types-of-Wastes-(Banner).webp')"
-                alt="Image 1">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240311163321/Types-of-Wastes-(Banner).webp"
+                alt="Types of Wastes">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240311125007/Invertebrates-(Banner).webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240311125007/Invertebrates-(Banner).webp')"
-                alt="Image 2">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240311125007/Invertebrates-(Banner).webp"
+                alt="Invertebrates">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240311120816/GBlog-banner.webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240311120816/GBlog-banner.webp')"
-                alt="Image 3">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240311120816/GBlog-banner.webp"
+                alt="GBlog Banner">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240308123700/Layers-of-Atmosphere-Banner-02.webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240308123700/Layers-of-Atmosphere-Banner-02.webp')"
-                alt="Image 4">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240308123700/Layers-of-Atmosphere-Banner-02.webp"
+                alt="Layers of Atmosphere">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240307180031/List-of-Rocket-Launching-Stations-in-India---banner.webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240307180031/List-of-Rocket-Launching-Stations-in-India---banner.webp')"
-                alt="Image 5">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240307180031/List-of-Rocket-Launching-Stations-in-India---banner.webp"
+                alt="Rocket Launching Stations in India">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240215134226/Russia-Banner-copy-2.webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240215134226/Russia-Banner-copy-2.webp')"
-                alt="Image 6">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240215134226/Russia-Banner-copy-2.webp"
+                alt="Russia Banner">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240226155245/girl-dog-names-banner.webp"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240226155245/girl-dog-names-banner.webp')"
-                alt="Image 7">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240226155245/girl-dog-names-banner.webp"
+                alt="Girl Dog Names">
         </div>
         <div class="gallery-item">
-            <img src=
-"https://media.geeksforgeeks.org/wp-content/uploads/20240215151423/Types-of-Microscope-(Banner).png"
-                onclick="openModal(
-'https://media.geeksforgeeks.org/wp-content/uploads/20240215151423/Types-of-Microscope-(Banner).png')"
-                alt="Image 8">
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20240215151423/Types-of-Microscope-(Banner).png"
+                alt="Types of Microscope">
         </div>
     </div>
-    <!-- Modal for Image Display -->
-    <div id="myModal" class="modal">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <img class="modal-content" id="modalImage">
+
+    <div id="myModal" class="modal" onclick="handleBackdropClick(event)">
+        <button type="button" class="close" onclick="handleCloseClick(event)" aria-label="Close modal">&times;</button>
+        <button type="button" class="nav-btn prev-btn" onclick="handlePrevClick(event)"
+            aria-label="Previous image">&#8249;</button>
+        <img class="modal-content" id="modalImage" alt="">
+        <button type="button" class="nav-btn next-btn" onclick="handleNextClick(event)"
+            aria-label="Next image">&#8250;</button>
     </div>
-    <!-- JavaScript for Modal -->
+
     <script>
-        function openModal(src) {
-            document.getElementById("modalImage").src = src;
-            document.getElementById("myModal").style.display = "block";
+        const modal = document.getElementById("myModal");
+        const modalImage = document.getElementById("modalImage");
+        const galleryImages = Array.from(document.querySelectorAll(".gallery-item img"));
+        let currentIndex = 0;
+        let clearSrcTimer = null;
+
+        function renderImageAt(index) {
+            currentIndex = (index + galleryImages.length) % galleryImages.length;
+            const targetImg = galleryImages[currentIndex];
+            modalImage.src = targetImg.src;
+            modalImage.alt = targetImg.alt;
         }
+
+        function openModalAt(index) {
+            clearTimeout(clearSrcTimer);
+            renderImageAt(index);
+            modal.classList.add("open");
+        }
+
+        galleryImages.forEach((img, index) => {
+            img.addEventListener("click", () => openModalAt(index));
+        });
+
+        function showNextImage() {
+            renderImageAt(currentIndex + 1);
+        }
+
+        function showPrevImage() {
+            renderImageAt(currentIndex - 1);
+        }
+
         function closeModal() {
-            document.getElementById("myModal").style.display = "none";
+            modal.classList.remove("open");
+            clearTimeout(clearSrcTimer);
+            clearSrcTimer = setTimeout(() => {
+                if (!modal.classList.contains("open")) {
+                    modalImage.src = "";
+                    modalImage.alt = "";
+                }
+            }, 260);
         }
+
+        function handleCloseClick(event) {
+            event.stopPropagation();
+            closeModal();
+        }
+
+        function handlePrevClick(event) {
+            event.stopPropagation();
+            showPrevImage();
+        }
+
+        function handleNextClick(event) {
+            event.stopPropagation();
+            showNextImage();
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (!modal.classList.contains("open")) {
+                return;
+            }
+            if (event.key === "Escape") {
+                closeModal();
+            } else if (event.key === "ArrowRight") {
+                showNextImage();
+            } else if (event.key === "ArrowLeft") {
+                showPrevImage();
+            }
+        });
     </script>
 </body>
+
 </html>

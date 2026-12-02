@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Shapes Animation</title>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --box-width: 500px;
+            --side-width: 120px;
+            --shape-size: 64px;
+            --box-height: 400px;
+            --anim-duration: 3s;
+            --travel-y: calc(var(--box-height) * 0.1);
+
+            /* Default: Light Pastel */
+            --page-bg: #fdf2f8;
+            --box-bg: #eef2ff;
+            --box-border: #334155;
+            --box-shadow: 0 10px 25px rgba(51, 65, 85, 0.08);
+            --btn-bg: #ffffff;
+            --btn-border: #cbd5e1;
+            --focus-ring: #2563eb;
+            --circle-color: #f472b6;
+            --triangle-color: #fbbf24;
+            --square-color: #60a5fa;
+            --kite-color: #c084fc;
+            --hexagon-color: #34d399;
+            --octagon-color: #fb7185;
+
+            /* Distance from shape center in side column to center of .outer-box */
+            --travel-x: calc(var(--side-width) / 2 + var(--box-width) / 2 - var(--shape-size) / 2);
+        }
+
+        /* Dark Neon Theme */
+        :root[data-theme="neon"] {
+            --page-bg: #090d16;
+            --box-bg: #111827;
+            --box-border: #38bdf8;
+            --box-shadow: 0 0 28px rgba(56, 189, 248, 0.18);
+            --btn-bg: #1e293b;
+            --btn-border: #38bdf8;
+            --focus-ring: #38bdf8;
+            --circle-color: #ff2a85;
+            --triangle-color: #facc15;
+            --square-color: #00f5d4;
+            --kite-color: #a855f7;
+            --hexagon-color: #4ade80;
+            --octagon-color: #ff6b35;
+        }
+
+        /* Earthy Theme */
+        :root[data-theme="earthy"] {
+            --page-bg: #efe6d5;
+            --box-bg: #dfd3c3;
+            --box-border: #4a3525;
+            --box-shadow: 0 10px 25px rgba(74, 53, 37, 0.12);
+            --btn-bg: #f7f1e5;
+            --btn-border: #8c6d53;
+            --focus-ring: #9c4221;
+            --circle-color: #c05621;
+            --triangle-color: #b7791f;
+            --square-color: #4a6b53;
+            --kite-color: #7b4b3a;
+            --hexagon-color: #2f6f6d;
+            --octagon-color: #9b2c2c;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: var(--page-bg);
+            color: var(--box-border);
+            font-family: system-ui, -apple-system, Arial, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        body.is-paused .shape {
+            animation-play-state: paused;
+        }
+
+        .header {
+            text-align: center;
+            margin: 25px 0 36px;
+            padding: 0 16px;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+        }
+
+        .controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .control-btn {
+            appearance: none;
+            background-color: var(--btn-bg);
+            color: var(--box-border);
+            border: 2px solid var(--btn-border);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .control-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .control-btn:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .palette-label {
+            font-size: 14px;
+            opacity: 0.88;
+        }
+
+        .container {
+            width: min(740px, calc(100% - 20px));
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: var(--side-width) minmax(0, 1fr) var(--side-width);
+            align-items: center;
+        }
+
+        .outer-box {
+            width: 100%;
+            height: var(--box-height);
+            border: 3px solid var(--box-border);
+            border-radius: 12px;
+            background-color: var(--box-bg);
+            box-shadow: var(--box-shadow);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .side {
+            width: var(--side-width);
+            height: var(--box-height);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .shape {
+            width: var(--shape-size);
+            height: var(--shape-size);
+            flex-shrink: 0;
+            translate: 0 0;
+            rotate: 0deg;
+            animation-duration: var(--anim-duration);
+            animation-delay: 0.6s;
+            animation-iteration-count: infinite;
+            animation-fill-mode: both;
+            animation-timing-function: ease-in-out;
+            animation-play-state: running;
+            transition: background-color 0.25s ease;
+        }
+
+        /* Left Side Shapes */
+        .circle {
+            background-color: var(--circle-color);
+            border-radius: 50%;
+            animation-name: circleAnimation;
+        }
+
+        .triangle {
+            background-color: var(--triangle-color);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation-name: triangleAnimation;
+        }
+
+        .square {
+            background-color: var(--square-color);
+            border-radius: 6px;
+            animation-name: squareAnimation;
+        }
+
+        /* Right Side Shapes */
+        .kite {
+            width: calc(var(--shape-size) * 0.9);
+            height: calc(var(--shape-size) * 1.15);
+            background-color: var(--kite-color);
+            clip-path: polygon(50% 0%, 100% 35%, 50% 100%, 0% 35%);
+            animation-name: kiteAnimation;
+        }
+
+        .hexagon {
+            width: calc(var(--shape-size) * 1.05);
+            height: calc(var(--shape-size) * 0.9);
+            background-color: var(--hexagon-color);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            animation-name: hexagonAnimation;
+        }
+
+        .octagon {
+            background-color: var(--octagon-color);
+            clip-path: polygon(30% 0%, 70% 0%,
+                    100% 30%, 100% 70%,
+                    70% 100%, 30% 100%,
+                    0% 70%, 0% 30%);
+            animation-name: octagonAnimation;
+        }
+
+        /* Left to Center Box Animations */
+        @keyframes circleAnimation {
+
+            0%,
+            100% {
+                translate: 0 0;
+                rotate: 0deg;
+            }
+
+            50% {
+                translate: var(--travel-x) 0;
+                rotate: 360deg;
+            }
+        }
+
+        @keyframes squareAnimation {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: var(--travel-x) 0;
+            }
+        }
+
+        @keyframes triangleAnimation {
+
+            0%,
+            100% {
+                translate: 0 0;
+                rotate: 0deg;
+            }
+
+            50% {
+                translate: var(--travel-x) calc(var(--travel-y) * -1);
+                rotate: 180deg;
+            }
+        }
+
+        /* Right to Center Box Animations */
+        @keyframes kiteAnimation {
+
+            0%,
+            100% {
+                translate: 0 0;
+                rotate: 0deg;
+            }
+
+            50% {
+                translate: calc(var(--travel-x) * -1) var(--travel-y);
+                rotate: 180deg;
+            }
+        }
+
+        @keyframes hexagonAnimation {
+
+            0%,
+            100% {
+                translate: 0 0;
+                rotate: 0deg;
+            }
+
+            50% {
+                translate: calc(var(--travel-x) * -1) 0;
+                rotate: 180deg;
+            }
+        }
+
+        @keyframes octagonAnimation {
+
+            0%,
+            100% {
+                translate: 0 0;
+                rotate: 0deg;
+            }
+
+            50% {
+                translate: calc(var(--travel-x) * -1) 0;
+                rotate: 360deg;
+            }
+        }
+
+        /* Tablet / Mobile */
+        @media screen and (max-width: 760px) {
+            :root {
+                --side-width: 80px;
+                --shape-size: 56px;
+                --box-height: 350px;
+            }
+        }
+
+        /* Small Mobile Screens */
+        @media screen and (max-width: 480px) {
+            :root {
+                --side-width: 65px;
+                --shape-size: 46px;
+                --box-height: 300px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .shape {
+                animation: none;
+                translate: 0 0;
+                rotate: 0deg;
+            }
+
+            .control-btn,
+            body,
+            .outer-box,
+            .shape {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>CSS Shapes Animation</h1>
+        <div class="controls">
+            <button type="button" class="control-btn" id="togglePlayBtn" aria-pressed="false">Pause</button>
+            <button type="button" class="control-btn" id="speedBtn" aria-label="Change animation speed">Speed:
+                1x</button>
+            <button type="button" class="control-btn" id="paletteBtn">Switch Palette</button>
+            <span class="palette-label" id="paletteLabel" aria-live="polite">Palette: Light Pastel</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="side" aria-label="Left shapes">
+            <div class="shape circle"></div>
+            <div class="shape triangle"></div>
+            <div class="shape square"></div>
+        </section>
+
+        <div class="outer-box" id="outerBox"></div>
+
+        <section class="side" aria-label="Right shapes">
+            <div class="shape kite"></div>
+            <div class="shape hexagon"></div>
+            <div class="shape octagon"></div>
+        </section>
+    </main>
+
+    <script>
+        const outerBox = document.getElementById('outerBox');
+        const togglePlayBtn = document.getElementById('togglePlayBtn');
+        const speedBtn = document.getElementById('speedBtn');
+        const paletteBtn = document.getElementById('paletteBtn');
+        const paletteLabel = document.getElementById('paletteLabel');
+        const root = document.documentElement;
+        const body = document.body;
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        let isPaused = false;
+        const syncReducedMotion = () => {
+            if (reducedMotionQuery.matches) {
+                togglePlayBtn.disabled = true;
+                togglePlayBtn.textContent = 'Motion Off';
+            } else {
+                togglePlayBtn.disabled = false;
+                togglePlayBtn.textContent = isPaused ? 'Play' : 'Pause';
+            }
+        };
+
+        togglePlayBtn.addEventListener('click', () => {
+            if (togglePlayBtn.disabled) return;
+            isPaused = !isPaused;
+            body.classList.toggle('is-paused', isPaused);
+            togglePlayBtn.textContent = isPaused ? 'Play' : 'Pause';
+            togglePlayBtn.setAttribute('aria-pressed', String(isPaused));
+        });
+
+        const speeds = [
+            { label: '1x', duration: '3s' },
+            { label: '1.5x', duration: '2s' },
+            { label: '0.5x', duration: '6s' }
+        ];
+        let speedIndex = 0;
+
+        speedBtn.addEventListener('click', () => {
+            speedIndex = (speedIndex + 1) % speeds.length;
+            const current = speeds[speedIndex];
+            root.style.setProperty('--anim-duration', current.duration);
+            speedBtn.textContent = `Speed: ${current.label}`;
+        });
+
+        const palettes = [
+            { id: 'pastel', name: 'Light Pastel' },
+            { id: 'neon', name: 'Dark Neon' },
+            { id: 'earthy', name: 'Earthy' }
+        ];
+        let paletteIndex = 0;
+
+        const applyPalette = (index) => {
+            const palette = palettes[index];
+            if (palette.id === 'pastel') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', palette.id);
+            }
+            paletteLabel.textContent = `Palette: ${palette.name}`;
+        };
+
+        paletteBtn.addEventListener('click', () => {
+            paletteIndex = (paletteIndex + 1) % palettes.length;
+            applyPalette(paletteIndex);
+        });
+
+        const syncBoxWidth = () => {
+            const width = Math.round(outerBox.getBoundingClientRect().width);
+            root.style.setProperty('--box-width', `${width}px`);
+        };
+
+        syncBoxWidth();
+        syncReducedMotion();
+
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(syncBoxWidth);
+            observer.observe(outerBox);
+        } else {
+            window.addEventListener('resize', syncBoxWidth, { passive: true });
+        }
+
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+            reducedMotionQuery.addEventListener('change', syncReducedMotion);
+        } else if (typeof reducedMotionQuery.addListener === 'function') {
+            reducedMotionQuery.addListener(syncReducedMotion);
+        }
+    </script>
+
+</body>
+
+</html>

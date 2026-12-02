@@ -2,56 +2,1172 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="D:\Prayag Gaikwad 1\Full-Stack-Development\Prayag Gaikwad\Prayag Gaikwad CSS\Projects\Advanced Projects\Advanced CSS Files\2 Instagram Clone using HTML and CSS.css">
-    <title>Instagram Clone</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Instagram</title>
+    <style>
+        :root {
+            --bg-page: #fafafa;
+            --bg-card: #ffffff;
+            --border-light: #dbdbdb;
+            --text-primary: #262626;
+            --text-secondary: #8e8e8e;
+            --link-blue: #0095f6;
+            --like-red: #ed4956;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.4;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 975px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-family: "Trebuchet MS", "Segoe UI", cursive, sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .searchbar {
+            position: relative;
+            background: #efefef;
+            border-radius: 8px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 268px;
+        }
+
+        .searchbar i {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .searchbar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .nav-group {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-item i {
+            font-size: 21px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .action {
+            position: relative;
+        }
+
+        .profile {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+        }
+
+        .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 40px;
+            width: 210px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: 6px 0;
+            z-index: 200;
+        }
+
+        .profile-menu.open {
+            display: block;
+        }
+
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 16px;
+            font-size: 14px;
+        }
+
+        .profile-menu a:hover {
+            background: #fafafa;
+        }
+
+        .profile-menu hr {
+            border: none;
+            border-top: 1px solid #efefef;
+            margin: 4px 0;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 935px;
+            margin: 24px auto 48px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 319px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .feed-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Stories */
+        .statuses {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .statuses::-webkit-scrollbar {
+            display: none;
+        }
+
+        .status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .story-ring {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .status.seen .story-ring {
+            background: #dbdbdb;
+        }
+
+        .story-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-card);
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        .story-inner img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .status span {
+            font-size: 12px;
+            color: var(--text-primary);
+            max-width: 68px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Post Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+        }
+
+        .card .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+        }
+
+        .userDetails {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-sm {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #efefef;
+            flex-shrink: 0;
+        }
+
+        .avatar-sm img,
+        .avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .userDetails h3 {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .userDetails h3 span {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .dot {
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 4px;
+            background: none;
+            border: none;
+            font-size: 16px;
+        }
+
+        .imgBx {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 4;
+            background: #000;
+            overflow: hidden;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .imgBx img.cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .big-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: #ffffff;
+            font-size: 82px;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .big-heart.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0.92;
+        }
+
+        .bottom {
+            padding: 10px 16px 14px;
+        }
+
+        .actionBtns {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .actionBtns .left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            font-size: 22px;
+            color: var(--text-primary);
+            transition: transform 0.12s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.88);
+        }
+
+        .heart.liked i {
+            color: var(--like-red);
+            font-weight: 900;
+        }
+
+        .save-icon.saved i {
+            color: var(--text-primary);
+            font-weight: 900;
+        }
+
+        .likes {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .message {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .message span.hashtag {
+            color: #00376b;
+        }
+
+        .comments-list {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .comment-item {
+            margin: 4px 0;
+        }
+
+        .comments-toggle {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin: 6px 0 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .postTime {
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .addComments {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #efefef;
+            padding-top: 10px;
+        }
+
+        .addComments .reaction i {
+            font-size: 20px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .addComments input.text {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: var(--text-primary);
+            background: transparent;
+        }
+
+        .post-comment-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--link-blue);
+            opacity: 0.45;
+            pointer-events: none;
+            cursor: pointer;
+        }
+
+        .post-comment-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 84px;
+        }
+
+        .current-user {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding: 4px;
+        }
+
+        .avatar-lg {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #efefef;
+            flex-shrink: 0;
+        }
+
+        .current-user-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .current-user-info .handle {
+            font-size: 14px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .current-user-info .sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .switch-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--link-blue);
+        }
+
+        .suggestions-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .suggestions-header h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .suggestions-header a {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .suggestion-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 0;
+        }
+
+        .follow {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--link-blue);
+        }
+
+        .follow.following {
+            color: var(--text-primary);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #8e8e8e;
+            line-height: 1.65;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 36px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .empty-state.show {
+            display: block;
+        }
+
+        /* Shared Modal Backdrop */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-close-outer {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 520;
+            line-height: 1;
+        }
+
+        /* Story Viewer Modal */
+        .story-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            height: 82vh;
+            max-height: 690px;
+            background: #121212;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+
+        .story-progress-row {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            gap: 4px;
+            z-index: 20;
+        }
+
+        .story-progress-seg {
+            flex: 1;
+            height: 2.5px;
+            background: rgba(255, 255, 255, 0.32);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .story-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #ffffff;
+            transition: width 0.05s linear;
+        }
+
+        .story-modal-header {
+            position: absolute;
+            top: 24px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            z-index: 20;
+        }
+
+        .story-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .story-author img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .story-author-name {
+            font-size: 13px;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .story-author-time {
+            font-size: 12px;
+            opacity: 0.78;
+            margin-left: 4px;
+        }
+
+        .story-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .story-controls button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .story-media {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-caption-overlay {
+            position: absolute;
+            bottom: 72px;
+            left: 16px;
+            right: 16px;
+            color: #ffffff;
+            font-size: 14px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 8px 12px;
+            border-radius: 8px;
+            z-index: 15;
+        }
+
+        .story-tap-zone {
+            position: absolute;
+            top: 64px;
+            bottom: 68px;
+            width: 35%;
+            z-index: 15;
+            cursor: pointer;
+        }
+
+        .story-tap-left {
+            left: 0;
+        }
+
+        .story-tap-right {
+            right: 0;
+        }
+
+        .story-nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.85);
+            color: #262626;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 520;
+        }
+
+        .story-nav-prev {
+            left: calc(50% - 245px);
+        }
+
+        .story-nav-next {
+            right: calc(50% - 245px);
+        }
+
+        .story-reply-bar {
+            position: absolute;
+            bottom: 14px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .story-reply-bar input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 22px;
+            padding: 9px 14px;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .story-reply-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .story-reply-bar button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Create Post Modal */
+        .create-modal-card {
+            width: 100%;
+            max-width: 720px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .create-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .create-modal-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .create-cancel-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .create-share-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--link-blue);
+            cursor: pointer;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .create-share-btn.ready {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .create-modal-body {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            min-height: 410px;
+        }
+
+        .create-preview-pane {
+            background: #fafafa;
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .create-preview-pane img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .create-preview-pane.has-image img {
+            display: block;
+        }
+
+        .create-upload-prompt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .create-preview-pane.has-image .create-upload-prompt {
+            display: none;
+        }
+
+        .create-upload-prompt i {
+            font-size: 46px;
+            color: var(--text-primary);
+        }
+
+        .create-upload-prompt p {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .btn-primary-blue {
+            background: var(--link-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .change-photo-chip {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.72);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            z-index: 5;
+        }
+
+        .create-preview-pane.has-image .change-photo-chip {
+            display: inline-block;
+        }
+
+        .create-details-pane {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 14px;
+        }
+
+        .create-author-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .create-details-pane textarea {
+            width: 100%;
+            height: 135px;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .create-field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #efefef;
+            padding-top: 11px;
+            gap: 8px;
+        }
+
+        .create-field-row input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .create-field-row i {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .sample-presets {
+            border-top: 1px solid #efefef;
+            padding-top: 11px;
+        }
+
+        .sample-presets span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .preset-thumbs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .preset-thumbs img {
+            width: 46px;
+            height: 46px;
+            border-radius: 6px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .preset-thumbs img:hover {
+            border-color: var(--link-blue);
+        }
+
+        /* Toast feedback */
+        .toast-banner {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #262626;
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 900;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 860px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .searchbar {
+                display: none;
+            }
+
+            .story-nav-prev {
+                left: 12px;
+            }
+
+            .story-nav-next {
+                right: 12px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .create-modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .create-preview-pane {
+                min-height: 240px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Our Header section Starts from here -->
+    <!-- Header section -->
     <header>
         <nav class="navbar">
-            <div class="container">
+            <div class="nav-container">
                 <div class="logo">
-                    <a href="https://www.instagram.com/">
+                    <a href="#top" aria-label="Instagram Home">
                         <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609090809/download-200x200.png"
-                            alt="img1" height="30px">
+                            alt="Instagram icon" width="28" height="28">
+                        <span class="logo-text">Instagram</span>
                     </a>
                 </div>
-                <div class="searchbar">
-                    <input type="text" placeholder="Search">
 
-                    <a href="https://www.geeksforgeeks.org/">
-                        
-                    <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093658/search-200x200.png"
-                        height="18" alt="img2">
+                <div class="searchbar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="feedSearch" placeholder="Search posts or creators"
+                        aria-label="Search posts or creators">
                 </div>
+
                 <div class="nav-links">
                     <ul class="nav-group">
                         <li class="nav-item">
-                            <a href="#">
-                                <i class="fas fa-home"></i>
-                            </a>
+                            <a href="#top" title="Home"><i class="fas fa-home"></i></a>
                         </li>
                         <li class="nav-item">
-                            <a href="">
+                            <a href="#messages" title="Messages"
+                                onclick="toastAction('Direct messages opened'); return false;">
                                 <i class="fab fa-facebook-messenger"></i>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="">
+                            <a href="#create" title="Create Post" onclick="openCreateModal(); return false;">
+                                <i class="far fa-plus-square"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#explore" title="Explore" onclick="resetSearch(); return false;">
                                 <i class="far fa-compass"></i>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="">
+                            <a href="#activity" title="Notifications"
+                                onclick="toastAction('No new notifications'); return false;">
                                 <i class="far fa-heart"></i>
                             </a>
                         </li>
                         <li class="nav-item">
                             <div class="action">
-                                <div class="profile" onclick="menuToggle()">
+                                <button type="button" class="profile" onclick="menuToggle(event)" title="Profile menu"
+                                    aria-label="Profile menu">
                                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
-                                        alt="user Avatar">
+                                        alt="User avatar">
+                                </button>
+                                <div class="profile-menu" id="profileMenu">
+                                    <a href="#profile" onclick="toastAction('Viewing @dev_india'); return false;">
+                                        <i class="far fa-user-circle"></i> Profile
+                                    </a>
+                                    <a href="#create" onclick="openCreateModal(); return false;">
+                                        <i class="far fa-plus-square"></i> Create Post
+                                    </a>
+                                    <a href="#saved" onclick="toastAction('Viewing saved posts'); return false;">
+                                        <i class="far fa-bookmark"></i> Saved
+                                    </a>
+                                    <hr>
+                                    <a href="#switch" onclick="toastAction('Account switched'); return false;">
+                                        Switch Accounts
+                                    </a>
                                 </div>
                             </div>
                         </li>
@@ -60,506 +1176,709 @@
             </div>
         </nav>
     </header>
-    <!-- Code for Showing the Status -->
-    <main>
-        <div class="container">
-            <div class="col-9">
-                <div class="statuses">
-                    <div class="status">
-                        <div class="image">
-                        <a href="https://www.geeksforgeeks.org/">
-                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png"
-                                alt="img3">
-                        </div>
-                    </div>
-                    <div class="status">
-                        <div class="image">
-                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
-                                alt="img4">
-                        </div>
-                    </div>
-                    <div class="status">
-                        <div class="image">
-                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png"
-                                alt="img5">
-                        </div>
-                    </div>
-                    <div class="status">
-                        <div class="image">
-                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
-                                alt="img6">
-                        </div>
-                    </div>
-                    <div class="status">
-                        <div class="image">
-                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
-                                alt="img7">
-                        </div>
-                    </div>
-                    <div class="status">
-                        <div class="image">
-                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png"
-                                alt="img8">
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Code for viewing the Post -->
-                <div class="card">
-                    <div class="top">
-                        <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
-                                            alt="img8">
-                                    </div>
-                                </div>
+    <!-- Main content -->
+    <main id="top">
+        <div class="main-container">
+            <div class="feed-col" id="feedColumn">
+                <!-- Stories -->
+                <section class="statuses" id="storiesBar" aria-label="Stories">
+                    <div class="status" data-story-index="0">
+                        <div class="story-ring">
+                            <div class="story-inner">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png"
+                                    alt="Your story">
                             </div>
-                            <h3>Prayag Gaikwad
-                                <br>
-                                <span>Mumbai, India</span>
-                            </h3>
                         </div>
-                        <div>
-                            <span class="dot">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </span>
+                        <span>Your story</span>
+                    </div>
+                    <div class="status" data-story-index="1">
+                        <div class="story-ring">
+                            <div class="story-inner">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
+                                    alt="prayag_g">
+                            </div>
                         </div>
+                        <span>prayag_g</span>
                     </div>
-                    <div class="imgBx">
-                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609090112/gfg1-298x300.jpeg"
-                            alt="post-1" class="cover">
+                    <div class="status" data-story-index="2">
+                        <div class="story-ring">
+                            <div class="story-inner">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png"
+                                    alt="piyush.a">
+                            </div>
+                        </div>
+                        <span>piyush.a</span>
                     </div>
-                    <div class="bottom">
-                        <div class="actionBtns">
-                            <div class="left">
-                                <span class="heart" onclick="addlike()">
-                                    <span>
-                                        <svg aria-label="Like" color="#262626" fill="#262626" height="24" role="img"
-                                            viewBox="0 0 48 48" width="24">
-                                            <!-- Coordinate path  -->
+                    <div class="status" data-story-index="3">
+                        <div class="story-ring">
+                            <div class="story-inner">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
+                                    alt="keshav_k">
+                            </div>
+                        </div>
+                        <span>keshav_k</span>
+                    </div>
+                    <div class="status" data-story-index="4">
+                        <div class="story-ring">
+                            <div class="story-inner">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
+                                    alt="ananya_r">
+                            </div>
+                        </div>
+                        <span>ananya_r</span>
+                    </div>
+                </section>
 
-                                            <path d="M34.6 6.1c5.7 0 10.4 5.2 10.4 
-                                                11.5 0 6.8-5.9 11-11.5 16S25 41.3 24 
-                                                41.9c-1.1-.7-4.7-4-9.5-8.3-5.7-5-11.5-9.2-11.5-16C3 
-                                                11.3 7.7 6.1 13.4 6.1c4.2 0 6.5 2 8.1 4.3 
-                                                1.9 2.6 2.2 3.9 2.5 3.9.3 0 .6-1.3 2.5-3.9 
-                                                1.6-2.3 3.9-4.3 8.1-4.3m0-3c-4.5 0-7.9 
-                                                1.8-10.6 5.6-2.7-3.7-6.1-5.5-10.6-5.5C6 3.1 
-                                                0 9.6 0 17.6c0 7.3 5.4 12 10.6 16.5.6.5 1.3 
-                                                1.1 1.9 1.7l2.3 2c4.4 3.9 6.6 5.9 7.6 6.5.5.3 
-                                                1.1.5 1.6.5.6 0 1.1-.2 1.6-.5 1-.6 2.8-2.2 
-                                                7.8-6.8l2-1.8c.7-.6 1.3-1.2 2-1.7C42.7 29.6 
-                                                48 25 48 17.6c0-8-6-14.5-13.4-14.5z">
-                                            </path>
-                                        </svg>
-                                    </span>
-                                </span>
-                                <svg aria-label="Comment" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
+                <!-- Posts container -->
+                <div id="postsList"></div>
 
-                                    <!-- Coordinate path  -->
-                                    <path clip-rule="evenodd" d="M47.5 46.1l-2.8-11c1.8-3.3 2.8-7.1 2.8-11.1C47.5 
-                                        11 37 .5 24 .5S.5 11 .5 24 11 47.5 24 47.5c4 0 
-                                        7.8-1 11.1-2.8l11 2.8c.8.2 1.6-.6 1.4-1.4zm-3-22.1c0 
-                                        4-1 7-2.6 10-.2.4-.3.9-.2 1.4l2.1 
-                                        8.4-8.3-2.1c-.5-.1-1-.1-1.4.2-1.8 1-5.2 2.6-10 
-                                        2.6-11.4 0-20.6-9.2-20.6-20.5S12.7 3.5 24 3.5 
-                                        44.5 12.7 44.5 24z" fill-rule="evenodd">
-                                    </path>
-                                </svg>
-                                <svg aria-label="Share Post" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <path d="M47.8 3.8c-.3-.5-.8-.8-1.3-.8h-45C.9 3.1.3 
-                                        3.5.1 4S0 5.2.4 5.7l15.9 15.6 5.5 22.6c.1.6.6 
-                                        1 1.2 1.1h.2c.5 0 1-.3 
-                                        1.3-.7l23.2-39c.4-.4.4-1 .1-1.5zM5.2 
-                                        6.1h35.5L18 18.7 5.2 6.1zm18.7 
-                                        33.6l-4.4-18.4L42.4 8.6 23.9 39.7z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div class="right">
-                                <svg aria-label="Save" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <!-- Coordinate path  -->
-                                    <path d="M43.5 48c-.4 0-.8-.2-1.1-.4L24 29 5.6 
-                                        47.6c-.4.4-1.1.6-1.6.3-.6-.2-1-.8-1-1.4v-45C3 .7 
-                                        3.7 0 4.5 0h39c.8 0 1.5.7 1.5 1.5v45c0 .6-.4 
-                                        1.2-.9 1.4-.2.1-.4.1-.6.1zM24 26c.8 
-                                        0 1.6.3 2.2.9l15.8 16V3H6v39.9l15.8-16c.6-.6 
-                                        1.4-.9 2.2-.9z">
-                                    </path>
-                                </svg>
-                            </div>
-                        </div>
-                        <a href="#">
-                            <p class="likes">203 likes</p>
-
-                        </a>
-                        <a href="#">
-                            <p class="message">
-                                <b>Raju Modi</b>
-                            </p>
-
-                        </a>
-                        <a href="#">
-                            <h4 class="comments">View all 32 comments</h4>
-                        </a>
-                        <a href="#">
-                            <h5 class="postTime">2 hours ago</h5>
-                        </a>
-                        <div class="addComments">
-                            <div class="reaction">
-                                <h3>
-                                    <i class="far fa-smile"></i>
-                                </h3>
-                            </div>
-                            <input type="text" class="text" placeholder="Add a comment...">
-                            <a href="#">Post</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="top">
-                        <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png"
-                                            alt="img9">
-                                    </div>
-                                </div>
-                            </div>
-                            <h3>Piyush Agarwal<br>
-                                <span>Delhi, India</span>
-                            </h3>
-                        </div>
-                        <div>
-                            <span class="dot">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="imgBx">
-                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609090119/gfg2-300x297.jpeg"
-                            alt="post-1" class="cover">
-                    </div>
-                    <div class="bottom">
-                        <div class="actionBtns">
-                            <div class="left">
-                                <span class="heart" onclick="addlike()">
-                                    <span>
-                                        <svg aria-label="Like" color="#262626" fill="#262626" height="24" role="img"
-                                            viewBox="0 0 48 48" width="24">
-                                            <!-- Coordinate path  -->
-                                            <path d="M34.6 6.1c5.7 0 10.4 5.2 10.4 11.5 
-                                                0 6.8-5.9 11-11.5 16S25 41.3 24 
-                                                41.9c-1.1-.7-4.7-4-9.5-8.3-5.7-5-11.5-9.2-11.5-16C3 
-                                                11.3 7.7 6.1 13.4 6.1c4.2 0 6.5 2 8.1 
-                                                4.3 1.9 2.6 2.2 3.9 2.5 3.9.3 0 .6-1.3 
-                                                2.5-3.9 1.6-2.3 3.9-4.3 8.1-4.3m0-3c-4.5 
-                                                0-7.9 1.8-10.6 5.6-2.7-3.7-6.1-5.5-10.6-5.5C6 
-                                                3.1 0 9.6 0 17.6c0 7.3 5.4 12 10.6 
-                                                16.5.6.5 1.3 1.1 1.9 1.7l2.3 2c4.4 3.9 
-                                                6.6 5.9 7.6 6.5.5.3 1.1.5 1.6.5.6 0 
-                                                1.1-.2 1.6-.5 1-.6 2.8-2.2 
-                                                7.8-6.8l2-1.8c.7-.6 1.3-1.2 2-1.7C42.7 
-                                                29.6 48 25 48 17.6c0-8-6-14.5-13.4-14.5z">
-                                            </path>
-                                        </svg>
-                                    </span>
-                                </span>
-                                <svg aria-label="Comment" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <path clip-rule="evenodd" <!-- Coordinate path -->
-                                        d="M47.5 46.1l-2.8-11c1.8-3.3 2.8-7.1
-                                        2.8-11.1C47.5 11 37 .5 24 .5S.5 11 .5 24 11
-                                        47.5 24 47.5c4 0 7.8-1 11.1-2.8l11 2.8c.8.2
-                                        1.6-.6 1.4-1.4zm-3-22.1c0 4-1 7-2.6 10-.2.4-.3.9-.2
-                                        1.4l2.1 8.4-8.3-2.1c-.5-.1-1-.1-1.4.2-1.8
-                                        1-5.2 2.6-10 2.6-11.4 0-20.6-9.2-20.6-20.5S12.7
-                                        3.5 24 3.5 44.5 12.7 44.5 24z"
-                                        fill-rule="evenodd"></path>
-                                </svg>
-                                <svg aria-label="Share Post" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <path d="M47.8 3.8c-.3-.5-.8-.8-1.3-.8h-45C.9 3.1.3 
-                                        3.5.1 4S0 5.2.4 5.7l15.9 15.6 5.5 22.6c.1.6.6 
-                                        1 1.2 1.1h.2c.5 0 1-.3 1.3-.7l23.2-39c.4-.4.4-1 .1-1.5zM5.2 
-                                        6.1h35.5L18 18.7 5.2 6.1zm18.7 33.6l-4.4-18.4L42.4 
-                                        8.6 23.9 39.7z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div class="right">
-                                <svg aria-label="Save" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <!-- Coordinate path  -->
-
-                                    <path d="M43.5 48c-.4 0-.8-.2-1.1-.4L24 29 5.6 
-                                        47.6c-.4.4-1.1.6-1.6.3-.6-.2-1-.8-1-1.4v-45C3 .7 
-                                        3.7 0 4.5 0h39c.8 0 1.5.7 1.5 1.5v45c0 .6-.4 
-                                        1.2-.9 1.4-.2.1-.4.1-.6.1zM24 26c.8 0 1.6.3 
-                                        2.2.9l15.8 16V3H6v39.9l15.8-16c.6-.6 1.4-.9 2.2-.9z">
-                                    </path>
-                                </svg>
-                            </div>
-                        </div>
-                        <!-- Adding number of like and name of people  -->
-                        <a href="#">
-                            <p class="likes">119 likes</p>
-                        </a>
-                        <a href="#">
-                            <p class="message">
-                                <b>Piyush Agarwal</b>
-                            </p>
-                        </a>
-                        <a href="#">
-                            <h4 class="comments">View all 20 comments</h4>
-                        </a>
-                        <a href="#">
-                            <h5 class="postTime">4 hours ago</h5>
-                        </a>
-                        <div class="addComments">
-                            <div class="reaction">
-                                <h3><i class="far fa-smile"></i></h3>
-                            </div>
-                            <input type="text" class="text" placeholder="Add a comment...">
-                            <a href="#">Post</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="top">
-                        <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="./assets/images/user-3.jpeg" alt="img10">
-                                    </div>
-                                </div>
-                            </div>
-                            <h3>Keshav Agarwal<br>
-                                <span>Kolkata, India</span>
-                            </h3>
-                        </div>
-                        <div>
-                            <span class="dot">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="imgBx">
-                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609090130/gfg3-299x300.jpeg"
-                            alt="post-1" class="cover">
-                    </div>
-                    <div class="bottom">
-                        <div class="actionBtns">
-                            <div class="left">
-                                <span class="heart" onclick="addlike()">
-                                    <span>
-                                        <svg aria-label="Like" color="#262626" fill="#262626" height="24" role="img"
-                                            viewBox="0 0 48 48" width="24">
-                                            <path d="M34.6 6.1c5.7 0 10.4 5.2 10.4 
-                                                11.5 0 6.8-5.9 11-11.5 16S25 41.3 
-                                                24 41.9c-1.1-.7-4.7-4-9.5-8.3-5.7-5-11.5-9.2-11.5-16C3 
-                                                11.3 7.7 6.1 13.4 6.1c4.2 0 6.5 2 8.1 
-                                                4.3 1.9 2.6 2.2 3.9 2.5 3.9.3 0 .6-1.3 
-                                                2.5-3.9 1.6-2.3 3.9-4.3 8.1-4.3m0-3c-4.5 
-                                                0-7.9 1.8-10.6 5.6-2.7-3.7-6.1-5.5-10.6-5.5C6 
-                                                3.1 0 9.6 0 17.6c0 7.3 5.4 12 10.6 16.5.6.5 
-                                                1.3 1.1 1.9 1.7l2.3 2c4.4 3.9 6.6 5.9 7.6 
-                                                6.5.5.3 1.1.5 1.6.5.6 0 1.1-.2 1.6-.5 1-.6 
-                                                2.8-2.2 7.8-6.8l2-1.8c.7-.6 1.3-1.2 2-1.7C42.7 
-                                                29.6 48 25 48 17.6c0-8-6-14.5-13.4-14.5z">
-                                            </path>
-                                        </svg>
-                                    </span>
-                                </span>
-                                <svg aria-label="Comment" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <path clip-rule="evenodd" d="M47.5 46.1l-2.8-11c1.8-3.3 2.8-7.1 
-                                        2.8-11.1C47.5 11 37 .5 24 .5S.5 11 .5 24 11 
-                                        47.5 24 47.5c4 0 7.8-1 11.1-2.8l11 2.8c.8.2 
-                                        1.6-.6 1.4-1.4zm-3-22.1c0 4-1 7-2.6 10-.2.4-.3.9-.2 
-                                        1.4l2.1 8.4-8.3-2.1c-.5-.1-1-.1-1.4.2-1.8 
-                                        1-5.2 2.6-10 2.6-11.4 0-20.6-9.2-20.6-20.5S12.7 
-                                        3.5 24 3.5 44.5 12.7 44.5 24z" fill-rule="evenodd">
-                                    </path>
-                                </svg>
-                                <svg aria-label="Share Post" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <path d="M47.8 3.8c-.3-.5-.8-.8-1.3-.8h-45C.9 
-                                        3.1.3 3.5.1 4S0 5.2.4 5.7l15.9 15.6 5.5 
-                                        22.6c.1.6.6 1 1.2 1.1h.2c.5 0 1-.3 
-                                        1.3-.7l23.2-39c.4-.4.4-1 .1-1.5zM5.2 
-                                        6.1h35.5L18 18.7 5.2 6.1zm18.7 
-                                        33.6l-4.4-18.4L42.4 8.6 23.9 39.7z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div class="right">
-                                <svg aria-label="Save" class="_8-yf5 " color="#262626" fill="#262626" height="24"
-                                    role="img" viewBox="0 0 48 48" width="24">
-                                    <path d="M43.5 48c-.4 0-.8-.2-1.1-.4L24 29 5.6 
-                                        47.6c-.4.4-1.1.6-1.6.3-.6-.2-1-.8-1-1.4v-45C3 .7 
-                                        3.7 0 4.5 0h39c.8 0 1.5.7 1.5 1.5v45c0 .6-.4 
-                                        1.2-.9 1.4-.2.1-.4.1-.6.1zM24 26c.8 0 
-                                        1.6.3 2.2.9l15.8 16V3H6v39.9l15.8-16c.6-.6 
-                                        1.4-.9 2.2-.9z">
-                                    </path>
-                                </svg>
-                            </div>
-                        </div>
-                        <a href="#">
-                            <p class="likes">184 likes</p>
-                        </a>
-                        <a href="#">
-                            <p class="message">
-                                <b>Mayank</b> Nature
-                                <span>#love</span>
-                                <span>#2021</span>
-                            </p>
-                        </a>
-                        <a href="#">
-                            <h4 class="comments">View all 25 comments</h4>
-                        </a>
-                        <a href="#">
-                            <h5 class="postTime">9 hours ago</h5>
-                        </a>
-                        <div class="addComments">
-                            <div class="reaction">
-                                <h3>
-                                    <i class="far fa-smile"></i>
-                                </h3>
-                            </div>
-                            <input type="text" class="text" placeholder="Add a comment...">
-                            <a href="#">Post</a>
-                        </div>
-                    </div>
+                <div class="empty-state" id="emptyFeedState">
+                    No matching posts found. Try another search or clear your filter.
                 </div>
             </div>
-            <div class="col-3">
-                <div class="card">
-                    <h4>Suggestions For You</h4>
-                    <div class="top">
-                        <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
-                                            alt="img12">
-                                    </div>
-                                </div>
-                            </div>
-                            <h3>Aditya Verma<br>
-                                <span>Follows You</span>
-                            </h3>
+
+            <!-- Sidebar -->
+            <aside class="sidebar" aria-label="Sidebar">
+                <div class="current-user">
+                    <div class="current-user-info">
+                        <div class="avatar-lg">
+                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
+                                alt="dev_india avatar">
                         </div>
                         <div>
-                            <a href="#" class="follow">follow
-                            </a>
+                            <span class="handle">dev_india</span>
+                            <span class="sub">Aarav Sharma</span>
                         </div>
                     </div>
-                    <div class="top">
-                        <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
-                                            alt="img13">
-                                    </div>
-                                </div>
-                            </div>
-                            <h3>Amit Singh<br>
-                                <span>Follows You</span>
-                            </h3>
-                        </div>
-                        <div>
-                            <a href="#" class="follow">follow
-                            </a>
-                        </div>
+                    <a href="#switch" class="switch-link"
+                        onclick="toastAction('Account switched'); return false;">Switch</a>
+                </div>
+
+                <div class="suggestions-box">
+                    <div class="suggestions-header">
+                        <h4>Suggestions For You</h4>
+                        <a href="#all" onclick="toastAction('Showing all suggestions'); return false;">See All</a>
                     </div>
-                    <div class="top">
+
+                    <div class="suggestion-row">
                         <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
-                                            alt="img14">
-                                    </div>
-                                </div>
+                            <div class="avatar-sm">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png"
+                                    alt="rohan.codes">
                             </div>
-                            <h3>Piyush Agarwal<br>
-                                <span>Followed by Keshav Agarwal</span>
-                            </h3>
+                            <h3>rohan.codes <span>Followed by piyush.a</span></h3>
                         </div>
-                        <div>
-                            <a href="#" class="follow">follow</a>
-                        </div>
+                        <button type="button" class="follow" onclick="toggleFollow(this)">Follow</button>
                     </div>
-                    <div class="top">
+
+                    <div class="suggestion-row">
                         <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
-                                            alt="img15">
-                                    </div>
-                                </div>
+                            <div class="avatar-sm">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
+                                    alt="meera.designs">
                             </div>
-                            <h3>Amit Sharma<br>
-                                <span>Follows You</span>
-                            </h3>
+                            <h3>meera.designs <span>New to Instagram</span></h3>
                         </div>
-                        <div>
-                            <a href="#" class="follow">follow
-                            </a>
-                        </div>
+                        <button type="button" class="follow" onclick="toggleFollow(this)">Follow</button>
                     </div>
-                    <div class="top">
+
+                    <div class="suggestion-row">
                         <div class="userDetails">
-                            <div class="profilepic">
-                                <div class="profile_img">
-                                    <div class="image">
-                                        <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png"
-                                            alt="img16" class="cover">
-                                    </div>
-                                </div>
+                            <div class="avatar-sm">
+                                <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png"
+                                    alt="kabir.builds">
                             </div>
-                            <h3>Raj Goel<br>
-                                <span>Followed by Keshav Agarwal</span>
-                            </h3>
+                            <h3>kabir.builds <span>Suggested for you</span></h3>
                         </div>
-                        <div>
-                            <a href="#" class="follow">follow
-                            </a>
-                        </div>
+                        <button type="button" class="follow" onclick="toggleFollow(this)">Follow</button>
                     </div>
                 </div>
-                <!-- Our Footer Section will start from Here -->
-                <div class="footer">
-                    <a class="footer-section" href="#">About</a>
-                    <a class="footer-section" href="#">Help</a>
-                    <a class="footer-section" href="#">API</a>
-                    <a class="footer-section" href="#">Jobs</a>
-                    <a class="footer-section" href="#">Privacy</a>
-                    <a class="footer-section" href="#">Terms</a>
-                    <a class="footer-section" href="#">Locations</a>
-                    <br>
-                    <a class="footer-section" href="#">Top Accounts</a>
-                    <a class="footer-section" href="#">Hashtag</a>
-                    <a class="footer-section" href="#">Language</a>
-                    <br><br>
-                    <span class="footer-section">
-                        &copy; 2023 INSTAGRAM FROM FACEBOOK
-                    </span>
+
+                <footer class="footer">
+                    <div class="footer-links">
+                        <a href="#about" onclick="return false;">About</a>
+                        <a href="#help" onclick="return false;">Help</a>
+                        <a href="#press" onclick="return false;">Press</a>
+                        <a href="#api" onclick="return false;">API</a>
+                        <a href="#jobs" onclick="return false;">Jobs</a>
+                        <a href="#privacy" onclick="return false;">Privacy</a>
+                        <a href="#terms" onclick="return false;">Terms</a>
+                    </div>
+                    <div class="footer-copy">© 2026 INSTAGRAM CLONE</div>
+                </footer>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Story Modal -->
+    <div class="modal-backdrop" id="storyModal" aria-hidden="true">
+        <button type="button" class="modal-close-outer" onclick="closeStoryModal()" aria-label="Close story">×</button>
+        <button type="button" class="story-nav-arrow story-nav-prev" onclick="prevStory()" aria-label="Previous story">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="story-modal-card" role="dialog" aria-label="Story viewer">
+            <div class="story-progress-row" id="storyProgressRow"></div>
+            <div class="story-modal-header">
+                <div class="story-author">
+                    <img id="storyAuthorAvatar" src="" alt="">
+                    <div>
+                        <span class="story-author-name" id="storyAuthorName"></span>
+                        <span class="story-author-time" id="storyAuthorTime"></span>
+                    </div>
+                </div>
+                <div class="story-controls">
+                    <button type="button" onclick="toggleStoryPause()" id="storyPauseBtn"
+                        aria-label="Pause or play story">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                    <button type="button" onclick="closeStoryModal()" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="story-media">
+                <img id="storyImage" src="" alt="">
+                <div class="story-caption-overlay" id="storyCaption"></div>
+                <div class="story-tap-zone story-tap-left" onclick="prevStory()"></div>
+                <div class="story-tap-zone story-tap-right" onclick="nextStory()"></div>
+            </div>
+            <form class="story-reply-bar" onsubmit="sendStoryReply(event)">
+                <input type="text" id="storyReplyInput" placeholder="Send message...">
+                <button type="submit" aria-label="Send reply"><i class="far fa-paper-plane"></i></button>
+            </form>
+        </div>
+        <button type="button" class="story-nav-arrow story-nav-next" onclick="nextStory()" aria-label="Next story">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal-backdrop" id="createModal" aria-hidden="true">
+        <button type="button" class="modal-close-outer" onclick="closeCreateModal()"
+            aria-label="Close create modal">×</button>
+        <div class="create-modal-card" role="dialog" aria-label="Create new post">
+            <div class="create-modal-header">
+                <button type="button" class="create-cancel-btn" onclick="closeCreateModal()">Cancel</button>
+                <h3>Create new post</h3>
+                <button type="button" class="create-share-btn" id="createShareBtn"
+                    onclick="publishNewPost()">Share</button>
+            </div>
+            <div class="create-modal-body">
+                <div class="create-preview-pane" id="createPreviewPane">
+                    <img id="createPreviewImg" src="" alt="Preview">
+                    <div class="create-upload-prompt">
+                        <i class="fas fa-photo-film"></i>
+                        <p>Select a photo or choose a sample</p>
+                        <button type="button" class="btn-primary-blue"
+                            onclick="document.getElementById('postFileInput').click()">Select from device</button>
+                        <input type="file" id="postFileInput" accept="image/*" hidden
+                            onchange="handleFileSelect(event)">
+                    </div>
+                    <button type="button" class="change-photo-chip"
+                        onclick="document.getElementById('postFileInput').click()">Change photo</button>
+                </div>
+
+                <div class="create-details-pane">
+                    <div class="create-author-row">
+                        <div class="avatar-sm">
+                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg"
+                                alt="dev_india">
+                        </div>
+                        <span>dev_india</span>
+                    </div>
+                    <textarea id="newPostCaption" placeholder="Write a caption..."
+                        oninput="updateShareState()"></textarea>
+                    <div class="create-field-row">
+                        <input type="text" id="newPostLocation" placeholder="Add location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="sample-presets">
+                        <span>Quick sample images</span>
+                        <div class="preset-thumbs">
+                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png"
+                                alt="Sample 1" onclick="selectPresetImage(this.src)">
+                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png"
+                                alt="Sample 2" onclick="selectPresetImage(this.src)">
+                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png"
+                                alt="Sample 3" onclick="selectPresetImage(this.src)">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <script>
+        const storiesData = [
+            {
+                user: "Your story",
+                time: "2h",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png",
+                caption: "Morning coding session & coffee"
+            },
+            {
+                user: "prayag_g",
+                time: "4h",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg",
+                caption: "Shipped a new side project today"
+            },
+            {
+                user: "piyush.a",
+                time: "6h",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png",
+                caption: "UI polish in progress"
+            },
+            {
+                user: "keshav_k",
+                time: "9h",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png",
+                caption: "Weekend trek views"
+            },
+            {
+                user: "ananya_r",
+                time: "12h",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png",
+                caption: "Design system notes"
+            }
+        ];
+
+        const initialPosts = [
+            {
+                id: 1,
+                username: "prayag_g",
+                location: "Pune, Maharashtra",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png",
+                caption: "Practicing data structures and clean frontend layouts today.",
+                hashtags: "#coding #webdev #learning",
+                likes: 128,
+                liked: false,
+                saved: false,
+                time: "2 HOURS AGO",
+                comments: [
+                    { user: "piyush.a", text: "Clean work!" },
+                    { user: "keshav_k", text: "Keep going!" }
+                ]
+            },
+            {
+                id: 2,
+                username: "piyush.a",
+                location: "Bengaluru, Karnataka",
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093241/g3-200x200.png",
+                image: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093229/g-200x200.png",
+                caption: "Minimalist interfaces make everyday tools feel effortless.",
+                hashtags: "#design #ui #frontend",
+                likes: 243,
+                liked: true,
+                saved: false,
+                time: "5 HOURS AGO",
+                comments: [
+                    { user: "prayag_g", text: "Love the spacing." }
+                ]
+            }
+        ];
+
+        let posts = JSON.parse(JSON.stringify(initialPosts));
+        let activeStoryIndex = 0;
+        let storyProgress = 0;
+        let storyTimer = null;
+        let storyPaused = false;
+        let draftImageSrc = "";
+        let toastTimeout = null;
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function toastAction(message) {
+            const banner = document.getElementById("toastBanner");
+            banner.textContent = message;
+            banner.classList.add("show");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove("show");
+            }, 2200);
+        }
+
+        function menuToggle(event) {
+            event.stopPropagation();
+            document.getElementById("profileMenu").classList.toggle("open");
+        }
+
+        document.addEventListener("click", (event) => {
+            const menu = document.getElementById("profileMenu");
+            if (!event.target.closest(".action")) {
+                menu.classList.remove("open");
+            }
+        });
+
+        function toggleFollow(btn) {
+            const isFollowing = btn.classList.toggle("following");
+            btn.textContent = isFollowing ? "Following" : "Follow";
+            toastAction(isFollowing ? "Following creator" : "Unfollowed creator");
+        }
+
+        function renderPosts(filterText = "") {
+            const list = document.getElementById("postsList");
+            const emptyState = document.getElementById("emptyFeedState");
+            const query = filterText.trim().toLowerCase();
+
+            const filtered = posts.filter((post) => {
+                if (!query) return true;
+                return (
+                    post.username.toLowerCase().includes(query) ||
+                    post.caption.toLowerCase().includes(query) ||
+                    post.location.toLowerCase().includes(query) ||
+                    post.hashtags.toLowerCase().includes(query)
+                );
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = "";
+                emptyState.classList.add("show");
+                return;
+            }
+
+            emptyState.classList.remove("show");
+            list.innerHTML = filtered
+                .map(
+                    (post) => `
+                <article class="card" data-post-id="${post.id}">
+                    <div class="top">
+                        <div class="userDetails">
+                            <div class="avatar-sm">
+                                <img src="${escapeHtml(post.avatar)}" alt="${escapeHtml(post.username)}">
+                            </div>
+                            <h3>
+                                ${escapeHtml(post.username)}
+                                <span>${escapeHtml(post.location)}</span>
+                            </h3>
+                        </div>
+                        <button type="button" class="dot" onclick="toastAction('Post options')" aria-label="More options">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+
+                    <div class="imgBx" ondblclick="doubleTapLike(${post.id}, this)">
+                        <img src="${escapeHtml(post.image)}" alt="Post by ${escapeHtml(post.username)}" class="cover">
+                        <i class="fas fa-heart big-heart"></i>
+                    </div>
+
+                    <div class="bottom">
+                        <div class="actionBtns">
+                            <div class="left">
+                                <button type="button" class="action-btn heart ${post.liked ? "liked" : ""}"
+                                    onclick="toggleLike(${post.id})" aria-label="Like post">
+                                    <i class="${post.liked ? "fas" : "far"} fa-heart"></i>
+                                </button>
+                                <button type="button" class="action-btn comment-icon"
+                                    onclick="focusComment(${post.id})" aria-label="Comment on post">
+                                    <i class="far fa-comment"></i>
+                                </button>
+                                <button type="button" class="action-btn share-icon"
+                                    onclick="toastAction('Link copied to clipboard')" aria-label="Share post">
+                                    <i class="far fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <button type="button" class="action-btn save-icon ${post.saved ? "saved" : ""}"
+                                onclick="toggleSave(${post.id})" aria-label="Save post">
+                                <i class="${post.saved ? "fas" : "far"} fa-bookmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="likes">${post.likes.toLocaleString("en-IN")} likes</div>
+
+                        <p class="message">
+                            <strong>${escapeHtml(post.username)}</strong> ${escapeHtml(post.caption)}
+                            <span class="hashtag">${escapeHtml(post.hashtags)}</span>
+                        </p>
+
+                        <div class="comments-list">
+                            ${post.comments
+                            .map(
+                                (c) => `
+                                <div class="comment-item">
+                                    <strong>${escapeHtml(c.user)}</strong> ${escapeHtml(c.text)}
+                                </div>`
+                            )
+                            .join("")}
+                        </div>
+
+                        <div class="postTime">${escapeHtml(post.time)}</div>
+
+                        <form class="addComments" onsubmit="addComment(event, ${post.id})">
+                            <span class="reaction" onclick="toastAction('Emojis ready')"><i class="far fa-smile"></i></span>
+                            <input type="text" class="text" id="commentInput-${post.id}"
+                                placeholder="Add a comment..." oninput="toggleCommentSubmit(${post.id}, this.value)">
+                            <button type="submit" class="post-comment-btn" id="commentBtn-${post.id}">Post</button>
+                        </form>
+                    </div>
+                </article>
+            `
+                )
+                .join("");
+        }
+
+        function toggleLike(postId) {
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            renderPosts(document.getElementById("feedSearch").value);
+        }
+
+        function doubleTapLike(postId, imgBox) {
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            if (!post.liked) {
+                post.liked = true;
+                post.likes += 1;
+                renderPosts(document.getElementById("feedSearch").value);
+            }
+            const updatedBox = document.querySelector(`[data-post-id="${postId}"] .imgBx`) || imgBox;
+            const heart = updatedBox.querySelector(".big-heart");
+            if (heart) {
+                heart.classList.add("show");
+                setTimeout(() => heart.classList.remove("show"), 550);
+            }
+        }
+
+        function toggleSave(postId) {
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            post.saved = !post.saved;
+            renderPosts(document.getElementById("feedSearch").value);
+            toastAction(post.saved ? "Saved to profile" : "Removed from saved");
+        }
+
+        function focusComment(postId) {
+            const input = document.getElementById(`commentInput-${postId}`);
+            if (input) input.focus();
+        }
+
+        function toggleCommentSubmit(postId, value) {
+            const btn = document.getElementById(`commentBtn-${postId}`);
+            if (!btn) return;
+            btn.classList.toggle("active", value.trim().length > 0);
+        }
+
+        function addComment(event, postId) {
+            event.preventDefault();
+            const input = document.getElementById(`commentInput-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            post.comments.push({ user: "dev_india", text });
+            renderPosts(document.getElementById("feedSearch").value);
+        }
+
+        function resetSearch() {
+            const input = document.getElementById("feedSearch");
+            input.value = "";
+            renderPosts("");
+            toastAction("Showing all feed posts");
+        }
+
+        document.getElementById("feedSearch").addEventListener("input", (e) => {
+            renderPosts(e.target.value);
+        });
+
+        /* Story Viewer */
+        document.querySelectorAll(".status[data-story-index]").forEach((el) => {
+            el.addEventListener("click", () => {
+                const index = Number(el.dataset.storyIndex);
+                openStoryModal(index);
+            });
+        });
+
+        function buildStoryProgressBars() {
+            const row = document.getElementById("storyProgressRow");
+            row.innerHTML = storiesData
+                .map(
+                    (_, idx) => `
+                <div class="story-progress-seg">
+                    <div class="story-progress-fill" id="storyFill-${idx}"></div>
+                </div>`
+                )
+                .join("");
+        }
+
+        function openStoryModal(index) {
+            activeStoryIndex = index;
+            storyPaused = false;
+            document.getElementById("storyPauseBtn").innerHTML = '<i class="fas fa-pause"></i>';
+            buildStoryProgressBars();
+            document.getElementById("storyModal").classList.add("open");
+            document.getElementById("storyModal").setAttribute("aria-hidden", "false");
+            showStory(activeStoryIndex);
+        }
+
+        function showStory(index) {
+            const story = storiesData[index];
+            if (!story) return;
+
+            const statusEl = document.querySelector(`.status[data-story-index="${index}"]`);
+            if (statusEl) statusEl.classList.add("seen");
+
+            document.getElementById("storyAuthorAvatar").src = story.avatar;
+            document.getElementById("storyAuthorName").textContent = story.user;
+            document.getElementById("storyAuthorTime").textContent = story.time;
+            document.getElementById("storyImage").src = story.image;
+            document.getElementById("storyCaption").textContent = story.caption;
+
+            storiesData.forEach((_, idx) => {
+                const fill = document.getElementById(`storyFill-${idx}`);
+                if (!fill) return;
+                if (idx < index) fill.style.width = "100%";
+                else if (idx > index) fill.style.width = "0%";
+                else fill.style.width = "0%";
+            });
+
+            clearInterval(storyTimer);
+            storyProgress = 0;
+            storyTimer = setInterval(() => {
+                if (storyPaused) return;
+                storyProgress += 2;
+                const currentFill = document.getElementById(`storyFill-${activeStoryIndex}`);
+                if (currentFill) currentFill.style.width = `${Math.min(storyProgress, 100)}%`;
+                if (storyProgress >= 100) {
+                    nextStory();
+                }
+            }, 100);
+        }
+
+        function nextStory() {
+            if (activeStoryIndex < storiesData.length - 1) {
+                activeStoryIndex += 1;
+                showStory(activeStoryIndex);
+            } else {
+                closeStoryModal();
+            }
+        }
+
+        function prevStory() {
+            if (activeStoryIndex > 0) {
+                activeStoryIndex -= 1;
+                showStory(activeStoryIndex);
+            }
+        }
+
+        function toggleStoryPause() {
+            storyPaused = !storyPaused;
+            document.getElementById("storyPauseBtn").innerHTML = storyPaused
+                ? '<i class="fas fa-play"></i>'
+                : '<i class="fas fa-pause"></i>';
+        }
+
+        function sendStoryReply(event) {
+            event.preventDefault();
+            const input = document.getElementById("storyReplyInput");
+            const msg = input.value.trim();
+            if (!msg) return;
+            toastAction(`Reply sent to ${storiesData[activeStoryIndex].user}`);
+            input.value = "";
+        }
+
+        function closeStoryModal() {
+            clearInterval(storyTimer);
+            const modal = document.getElementById("storyModal");
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        /* Create Post Modal */
+        function openCreateModal() {
+            draftImageSrc = "";
+            document.getElementById("createPreviewImg").src = "";
+            document.getElementById("createPreviewPane").classList.remove("has-image");
+            document.getElementById("newPostCaption").value = "";
+            document.getElementById("newPostLocation").value = "";
+            document.getElementById("postFileInput").value = "";
+            updateShareState();
+
+            const modal = document.getElementById("createModal");
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeCreateModal() {
+            const modal = document.getElementById("createModal");
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        function selectPresetImage(src) {
+            draftImageSrc = src;
+            document.getElementById("createPreviewImg").src = src;
+            document.getElementById("createPreviewPane").classList.add("has-image");
+            updateShareState();
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                selectPresetImage(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateShareState() {
+            const btn = document.getElementById("createShareBtn");
+            const hasCaption = document.getElementById("newPostCaption").value.trim().length > 0;
+            btn.classList.toggle("ready", Boolean(draftImageSrc) || hasCaption);
+        }
+
+        function publishNewPost() {
+            const captionRaw = document.getElementById("newPostCaption").value.trim();
+            const location = document.getElementById("newPostLocation").value.trim() || "India";
+            if (!draftImageSrc && !captionRaw) return;
+
+            const tags = (captionRaw.match(/#\w+/g) || []).join(" ");
+            const cleanCaption = captionRaw.replace(/#\w+/g, "").trim() || "Shared a new post.";
+
+            posts.unshift({
+                id: Date.now(),
+                username: "dev_india",
+                location,
+                avatar: "https://media.geeksforgeeks.org/wp-content/uploads/20220609093221/g2-200x200.jpg",
+                image: draftImageSrc || "https://media.geeksforgeeks.org/wp-content/uploads/20220604085434/GeeksForGeeks-300x243.png",
+                caption: cleanCaption,
+                hashtags: tags,
+                likes: 1,
+                liked: true,
+                saved: false,
+                time: "JUST NOW",
+                comments: []
+            });
+
+            closeCreateModal();
+            renderPosts(document.getElementById("feedSearch").value);
+            toastAction("Post shared to your feed");
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeStoryModal();
+                closeCreateModal();
+            }
+        });
+
+        renderPosts();
+    </script>
 </body>
 
 </html>
