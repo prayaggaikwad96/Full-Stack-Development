@@ -17,7 +17,7 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | PR #74 | Merged; registration demo remediation |
 | PR #75 | Merged; inquiry and newsletter demo remediation |
 | PR #76 | Merged; previous documentation refresh |
-| PR #79 | Open, ready for review; current documentation refresh |
+| PR #79 | Current documentation refresh; see linked PR for state |
 | PR #78 | Merged; local-only form safety regression tests |
 
 The remote commit graph is fast-forward-compatible. This does not prove local Windows worktrees are synchronized or independently backed up. See [the live audit](docs/live-github-audit-2026-12-03.md).
