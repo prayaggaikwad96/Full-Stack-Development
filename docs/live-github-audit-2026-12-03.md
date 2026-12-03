@@ -1,0 +1,92 @@
+# Live GitHub Repository Audit — 3 December 2026
+
+Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
+
+This is a remote-only snapshot. It does not verify either Windows PC's local worktree, uncommitted or ignored files, independent backup copy, physical restore test, browser behavior, or security settings that are not exposed through the connected GitHub integration.
+
+## Executive status
+
+- Default branch: `main`; repository is public and not archived.
+- Current `main`: `96ead770164809b3e72c96631f1f5a28c94305fb`.
+- Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
+- GitHub compare (`Developer` base, `main` head): `main` is **112 commits ahead, 0 behind**; the merge base is the Developer tip.
+- `main` branch API: `protected=false`; the repository rulesets query returned an empty list.
+- `Developer` branch API: `protected=true`; required status checks are exposed, but detailed classic protection settings could not be read (HTTP 403).
+- Branch listing: **34 refs** — 2 primary refs, 18 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs until their unique content/history and external recovery are reviewed.
+- Main exact-head check-run inventory: **24 records; 22 completed successfully, 2 CodeQL jobs in progress, 0 completed failures** at audit time. Recheck the exact SHA before relying on these results.
+
+The remote graph is fast-forward-compatible. This does not mean local PCs are synchronized or safely backed up.
+
+## Open pull requests
+
+| PR | State | Base ← head | Scope / disposition |
+| --- | --- | --- | --- |
+| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 112 commits; 298 changed paths; 38,773 additions; 738 deletions. Do not merge until all synchronization gates pass. |
+| [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Open, ready for review | `main` ← `docs/live-github-audit-2026-12-03` | Three documentation files; documentation refresh and audit snapshot. |
+
+PR #74 (registration form remediation), #75 (inquiry/newsletter remediation), and #78 (local-only form safety regression tests) are merged. PR #76 (the prior audit documentation refresh) is also merged. Confirm merged PRs and commit details from GitHub before relying on their effects; this audit does not replace review of their code.
+
+## PR #35 — synchronization safety
+
+The live compare has `main` 112 commits ahead of `Developer`, with `Developer` 0 commits ahead. The PR is open and draft, and GitHub reports 298 changed paths, 38,773 additions, and 738 deletions. A mergeable flag does not mean the complete changeset is approved or safe.
+
+Do not merge or fast-forward `Developer` yet. These gates remain:
+
+1. `main` has no active protection ruleset; the live rulesets query is empty.
+2. The complete 298-path content and workflow diff requires final review.
+3. The canonical `Prayag Gaikwad/` versus legacy nested `Full-Stack-Development/Prayag Gaikwad/` content policy and differences require an owner decision and content review.
+4. Neither Windows PC's complete worktree state nor an independent copied and restore-tested backup has been verified.
+5. No independent APPROVED review is recorded.
+
+A non-force fast-forward is graph-compatible, but only after every gate above is closed. Do not force-push, reset, or delete either primary branch.
+
+## Security remediation and regression coverage
+
+- PR #74 is merged and addressed local-only registration practice forms.
+- PR #75 is merged and addressed local-only inquiry/newsletter demonstrations.
+- PR #78 is merged and adds automated regression coverage for form submission safety.
+
+The examples must remain clearly described as demonstrations, not production authentication, contact delivery, or newsletter subscription services. Do not enter real passwords, passphrases, or personal data in local-only examples. Automated checks do not replace browser/manual QA across supported browsers.
+
+## Branch protection and required checks
+
+The branch API reports `main protected=false`; the rulesets query returned no rulesets. The prepared [main-only ruleset JSON](github-main-branch-ruleset.json) is a template and is **not active**.
+
+It targets only `refs/heads/main`, requires pull requests and resolved review conversations, requires configured CI contexts, blocks branch deletion and non-fast-forward updates, and has no bypass actors. Required approvals are zero because CODEOWNERS currently names only the owner, who cannot approve their own PR. Request independent review for important changes and revise the policy when a qualified second reviewer is available.
+
+Reconfirm all check names against recent runs immediately before importing. The nested-tree workflow generates a comparison report; it does not prove tree equality.
+
+The connected GitHub integration exposes read-only ruleset and branch-protection inspection, not ruleset creation or branch-protection writes. Import and verify the template manually in [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Do not describe `main` as protected until GitHub reports an active ruleset and the effective configuration is verified.
+
+## CI, dependency, and alert coverage
+
+- CodeQL and repository-specific GitHub Actions workflows are configured.
+- At the snapshot, 22 of 24 check-run records on current main had completed successfully; two CodeQL jobs were still running; no completed failures were returned.
+- Dependabot configuration exists, but that does not prove there are no outstanding dependency alerts or update PRs.
+- The connection did not expose complete code-scanning, Dependabot-alert, or secret-scanning-alert inventories. No claim of zero alerts is made.
+- A passing check proves only the workflow and commit SHA it covers.
+- The repository's full security posture, including secret scanning, push protection, alert inventories, tokens, and organization-level settings, has not been certified by this remote audit.
+
+## Branch inventory and recovery preservation
+
+The live branch listing contained 34 refs: `main`, `Developer`, 18 other non-primary refs, and 14 `safety/*` snapshots. Do not delete or rewrite any non-primary branch as part of this documentation update. Review unique commits, branch purpose, open PR references, and independent external backups before separately approving cleanup.
+
+GitHub safety refs preserve Git commit history only. They do not capture either PC's uncommitted, untracked, ignored, or local-only files and do not count as independent machine backups.
+
+## Windows recovery — outstanding
+
+The repository contains [scripts/New-WindowsRepositoryBackup.ps1](https://github.com/prayaggaikwad96/Full-Stack-Development/blob/main/scripts/New-WindowsRepositoryBackup.ps1) and [the Windows local recovery checklist](https://github.com/prayaggaikwad96/Full-Stack-Development/blob/main/docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md). Execution on both PCs has not been verified.
+
+Before synchronization, run the checklist separately on each PC, inspect local status and nested repositories, produce private encrypted backups, copy each to a second independent storage location, verify hashes, and restore-test from that second copy. Do not upload backup archives to GitHub; ignored files may contain secrets or personal data.
+
+## Required next actions
+
+1. Import and verify the prepared main-only ruleset in GitHub Settings.
+2. Complete local worktree inspection and independent restore tests on both PCs.
+3. Recheck current CodeQL and other exact-head check results before merging any PR.
+4. Review the complete current #35 diff, including learning content, workflows, scripts, and assets.
+5. Obtain independent review where available; resolve all review threads.
+6. Only then merge #35 as a normal fast-forward-compatible PR, without force-pushing or rewriting history.
+7. Recheck both primary branch SHAs and CI after synchronization; retain unique-history and safety branches until separately approved for cleanup.
+
+This audit documents a remote point-in-time view only. It does not claim that all Markdown documents are current, that main is protected, or that either local PC is fully synchronized and restore-safe.
