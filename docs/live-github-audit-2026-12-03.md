@@ -11,8 +11,8 @@ This is a remote-only snapshot. It does not verify either Windows PC's local wor
 - Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
 - GitHub compare (`Developer` base, `main` head): `main` is **109 commits ahead, 0 behind**; the merge base is the Developer tip.
 - `main` branch API: `protected=false`; no repository rulesets are returned.
-- `Developer` branch API: `protected=true`; the effective detailed settings are not verified.
-- Branch search: **32 refs** (2 primary branches, 20 other unique-history branches including the current documentation branch, and 10 `safety/*` recovery snapshots).
+- `Developer` branch API: `protected=true`; the protection summary exposes 10 required status-check contexts with enforcement level `everyone`, but detailed classic protection settings were denied (HTTP 403).
+- Branch search after preservation snapshots: **34 refs** (2 primary branches, 20 other unique-history branches including the current documentation branch, and 12 `safety/*` remote recovery snapshots).
 - PR #76 merged on 3 December 2026 as squash commit `eeeb459e0f1fbf5033b4de00fb59ba31875ee165`.
 
 The remote graph is fast-forward-compatible. This does not mean the local PCs are synchronized or safely backed up.
@@ -72,7 +72,13 @@ The connected GitHub integration used for this audit exposes read-only ruleset/b
 
 ## Branch inventory and recovery preservation
 
-The latest branch search returned 32 refs: `main`, `Developer`, 20 non-primary branches containing history not reachable from `main` (including `docs/live-github-audit-2026-12-03`), and 10 `safety/*` snapshots. Preserve all unique-history and safety refs until their contents have been reviewed and independent backups are restore-tested. No cleanup/deletion is authorized by this report.
+The latest branch search returned 34 refs: `main`, `Developer`, 20 non-primary branches containing history not reachable from `main` (including `docs/live-github-audit-2026-12-03`), and 12 `safety/*` snapshots. Preserve all unique-history and safety refs until their contents have been reviewed and independent backups are restore-tested. No cleanup/deletion is authorized by this report.
+
+Two additional GitHub-only snapshots were created before further synchronization work:
+- `safety/snapshot-main-pre-sync-2026-12-03` → `eeeb459e0f1fbf5033b4de00fb59ba31875ee165`.
+- `safety/snapshot-developer-pre-sync-2026-12-03` → `50702be32d21c0216a45a2647cd6ebca100a9dda`.
+
+These refs preserve commit history only. They do not capture either PC's uncommitted, untracked, ignored, or local-only files and are not independent machine backups.
 
 Remote recovery refs preserve Git commit tips only. They do not contain local uncommitted, untracked, ignored or local-only files from either PC.
 
