@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> As of 3 December 2026, `main` is `eeeb459e0f1fbf5033b4de00fb59ba31875ee165` and is 109 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. `Developer` has a protected flag, but its effective rules remain unverified. PR #76 delivered the prior audit refresh; PR #35 remains a draft synchronization proposal. Use the live pull-request list for the current state of all security-remediation and documentation reviews. Local recovery tests and complete security-alert inventories have not been verified remotely. See [the 3 December live audit](docs/live-github-audit-2026-12-03.md).
+> As of 3 December 2026, `main` is `96ead770164809b3e72c96631f1f5a28c94305fb` and is 112 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. `Developer` is protected and exposes 10 required check contexts, but detailed review, bypass, force-push and deletion settings could not be read. PRs #74, #75 and #78 have merged; PR #77 is the documentation refresh under review; PR #35 remains a draft synchronization proposal. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 3 December live audit](docs/live-github-audit-2026-12-03.md).
 
 ## Learning path
 
@@ -42,6 +42,8 @@ This repository contains learning materials, practical examples, and software pr
 - `.gitignore` — excludes common generated files, local environments, and secrets.
 - `docs/` — maintenance, audit, and operational documentation.
 - `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
+- `scripts/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
+- `.github/workflows/form-demo-safety.yml` — pull-request and push check for local-only form demo safety.
 - `docs/github-main-branch-ruleset.json` — importable protection ruleset for `main`; see [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 The archived nested-tree audit report records a point-in-time comparison. Its counts are not a guarantee that the two trees remain identical today. Keep the legacy nested copy until local repository/submodule state, unique files, and independent backups have been checked.
@@ -49,7 +51,7 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 ## Branch workflow and synchronization
 
 - `main` is the default branch and the published source of truth.
-- `Developer` is the development branch. The branch API reports a protected flag, but detailed rules could not be inspected; compare exact commit refs before relying on synchronization.
+- `Developer` is the development branch. GitHub reports it protected and exposes 10 required status-check contexts; detailed classic rules (independent reviews, bypass actors, force-push and deletion controls) could not be read through the connected integration.
 - Preserve recovery and archive branches until their unique commits and content have been reviewed and independently backed up.
 - Before synchronizing from either Windows PC, capture local state and verify independent backups using the [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md). Keep generated backup folders private; they may contain ignored secrets.
 - Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
@@ -57,13 +59,13 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 
 ### Live branch and protection snapshot — 3 December 2026
 
-The current remote snapshot is maintained in [the 3 December live GitHub audit](docs/live-github-audit-2026-12-03.md). `main` is currently unprotected (`protected: false`), and the repository rulesets collection is empty. `Developer` reports `protected: true`, but its effective rules have not been independently verified.
+The current remote snapshot is maintained in [the 3 December live GitHub audit](docs/live-github-audit-2026-12-03.md). `main` is currently unprotected (`protected: false`), and the repository rulesets collection is empty. `Developer` reports `protected: true` and exposes 10 required checks, but its detailed review, bypass, force-push, and deletion settings remain unverified.
 
 **Required owner action:** Import and verify the main-only ruleset described in [the branch protection guide](BRANCH_PROTECTION.md) and [the prepared JSON](docs/github-main-branch-ruleset.json). Do not claim protection until GitHub shows the ruleset as Active and the effective required checks are visible.
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 3 December 2026 snapshot, #76 has merged; #74 and #75 remain open draft security-remediation PRs; #35 remains an open draft `main` → `Developer` synchronization PR affecting 296 paths. See [the live audit](docs/live-github-audit-2026-12-03.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 3 December 2026 snapshot, #74 and #75 (security remediation) and #78 (form-safety regression testing) have merged. #77 is the documentation refresh under review; #35 remains a draft `main` → `Developer` synchronization PR affecting 298 paths. See [the live audit](docs/live-github-audit-2026-12-03.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
 
 ## CI, quality, and security
 
