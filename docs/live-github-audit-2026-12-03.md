@@ -26,7 +26,7 @@ The remote graph is fast-forward-compatible. This does not mean the local PCs ar
 | [#75](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/75) | Open, draft | `main` ← inquiry-form branch | 4 files; latest changes clarify that inquiries are not sent or stored | 13/13 current exact-head checks completed successfully; browser/manual validation and independent review remain outstanding |
 | [#77](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/77) | Open, ready for review | `main` ← documentation branch | 3 documentation files | Current README, branch-protection guidance, and remote audit snapshot; check runs must complete before merge |
 
-PR #69, covering Practice pages 15–17, was previously merged. PR #76 refreshed audit/protection documentation and was merged with squash; its merge commit is the current `main` head. PR #77 is the current documentation-refresh proposal and remains open pending its own exact-head checks and review.
+PR #69, covering Practice pages 15–17, was previously merged. PR #76 refreshed audit/protection documentation and was merged with squash; its merge commit is the current `main` head. PR #77 is the documentation-refresh proposal that publishes this 3 December audit and the current branch-protection guidance.
 
 ## PR #35 — synchronization safety
 
@@ -91,4 +91,4 @@ Before synchronization, run the checklist separately on each PC, inspect local s
 5. Only then merge #35 as a normal fast-forward-compatible PR, with no force push or history rewrite.
 6. Recheck both primary branch SHAs and CI after synchronization; retain unique-history and safety branches until separately approved for cleanup.
 
-No PR other than #76 was merged during this audit. This report does not claim the repository is fully protected or locally synchronized.
+PR #76 was merged before this audit snapshot; this report is the documentation baseline proposed through PR #77. This report does not claim the repository is fully protected or locally synchronized.
