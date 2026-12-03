@@ -11,61 +11,66 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Current Developer SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
 | Main ahead / Developer behind | 112 / 0 commits |
 | Main protected flag | `false` |
-| Developer protected flag | `true` (effective settings not fully verified) |
+| Developer protected flag | `true` (full effective settings not verified) |
 | Repository rulesets | 0 returned |
 | Main → Developer PR #35 | Open, draft; 298 changed paths |
-| PR #74 | Merged; registration demo remediation |
-| PR #75 | Merged; inquiry and newsletter demo remediation |
-| PR #76 | Merged; previous documentation refresh |
-| PR #79 | Current documentation refresh; see linked PR for state |
-| PR #78 | Merged; local-only form safety regression tests |
+| Documentation audit PR #79 | Open; 3 documentation paths |
 
-The remote commit graph is fast-forward-compatible. This does not prove local Windows worktrees are synchronized or independently backed up. See [the live audit](docs/live-github-audit-2026-12-03.md).
+The remote commit graph is fast-forward-compatible: `Developer` is the merge base and `main` is 112 commits ahead with no commits behind. This does not prove local Windows worktrees are synchronized, semantically equivalent, or independently backed up.
 
-## Main branch ruleset
+## Protection status and recommended policy
 
-Import [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json) from [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Verify before creating it:
+The live rulesets query returned an empty list and the branch API reports `main protected=false`. Do not describe `main` as protected until an active ruleset targeting exactly `refs/heads/main` is visible in GitHub.
 
-- Target exactly `refs/heads/main`.
-- Enforcement is Active.
-- Bypass list is empty.
-- Pull requests are required; all review conversations must be resolved.
-- Required status checks are current, correct, and strict/up-to-date.
-- Branch deletion and non-fast-forward updates are blocked.
-- Allowed merge methods match repository settings.
+The prepared template is [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). Before importing through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), verify the current check contexts and repository merge methods. Recommended controls:
 
-The JSON is a template, not an active policy. The live rulesets query returned no rulesets and the `main` branch reports `protected=false`.
+1. Require pull requests for changes to `main`.
+2. Require all review conversations to be resolved.
+3. Require stable, current status checks that run for every relevant pull request.
+4. Block force pushes and branch deletion.
+5. Keep bypass actors empty unless a documented emergency policy requires otherwise.
+6. Use independent human review for security-sensitive and high-impact changes.
+7. Do not count the author's own review as independent approval.
 
-## Review policy
+The branch API reports `Developer protected=true` and exposes 10 required status-check contexts. The detailed classic protection endpoint returned HTTP 403 through the connected integration. Therefore independent approval, stale-review dismissal, administrator enforcement, bypass actors, force-push restrictions, and deletion restrictions remain unverified.
 
-The current `.github/CODEOWNERS` names only `@prayaggaikwad96`. Authors cannot approve their own pull requests. The prepared ruleset uses zero required approvals so a solo maintainer is not locked out; it still requires a PR, passing checks, and resolved conversations. Request genuine independent review for security-sensitive and high-impact changes. Once a qualified second reviewer is available, update CODEOWNERS and require at least one independent approval.
+## Required check contexts
 
-## Required status checks
+The prepared template currently lists 13 contexts: CodeQL, canonical/nested tree audit, local-only form demo safety, ignore-rule validation, repository invariants, and eight Python/Node matrix jobs. Reconfirm their exact current names, workflow source, and successful exact-head results immediately before enabling them as required checks.
 
-The prepared template lists these observed job-level contexts:
+Important: the nested-tree audit currently generates a comparison report; a successful job does not mean the trees are identical. The workflow must be interpreted as an audit/report, not an equality gate.
 
-- `CodeQL analysis`
-- `Compare canonical and nested learning trees`
-- `Local-only form demo safety`
-- `Validate ignore rules`
-- `Verify repository invariants`
-- `Python 3.12 / Node.js 22` and `Python 3.12 / Node.js 24`
-- `Python 3.13 / Node.js 22` and `Python 3.13 / Node.js 24`
-- `Python 3.14 / Node.js 22` and `Python 3.14 / Node.js 24`
-- `Python 3.15 / Node.js 22` and `Python 3.15 / Node.js 24`
+## PR #35 — main to Developer synchronization
 
-Reconfirm exact names and their GitHub Actions source immediately before importing the ruleset. The nested-tree audit generates a report; it does not assert that the two trees are identical.
+[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) is open and draft, with base `Developer` and head `main`. Its current change inventory is 298 paths (38,773 additions and 738 deletions as recorded in PR metadata). Keep it in draft.
 
-## Developer protection
+Before synchronizing, require all of the following:
 
-The branch object reports `protected=true`. The protection summary exposes required status checks, but the detailed classic branch-protection endpoint returned HTTP 403. Independent approval count, stale-review dismissal, administrator enforcement, bypass actors, force-push restrictions, and deletion restrictions therefore remain unverified. Inspect them in GitHub Settings.
+- Review the complete 298-path change set, including learning content, renamed/removed files, workflows, scripts, and assets.
+- Decide and document canonical ownership between `Prayag Gaikwad/` and the legacy nested `Full-Stack-Development/Prayag Gaikwad/` tree.
+- Inspect both Windows worktrees, including untracked, ignored, and local-only work.
+- Create independent private backups on both PCs, copy them to separate storage, verify hashes, and restore-test.
+- Obtain an independent review and recheck CI on the exact final head.
+- Confirm active protection for `main` and inspect the effective settings on `Developer`.
 
-## Verification after import
+The non-force fast-forward is graph-compatible, but it is not authorized merely by ancestry or GitHub's `mergeable` flag. Do not merge, force-push, reset, or delete refs until these gates have evidence.
 
-1. Confirm the ruleset appears as Active and targets only `main`.
-2. Verify the effective required-check list and absence of unintended bypass actors.
-3. Open a harmless test PR and confirm expected checks run and pass.
-4. Verify direct pushes, force pushes, and branch deletion are restricted.
-5. Re-fetch branch and ruleset state. Do not claim success until GitHub reports it.
+## Current pull requests
 
-The connected GitHub integration exposes read-only ruleset and branch-protection inspection, not ruleset creation or branch-protection writes. An administrator must import the template in GitHub Settings.
+- [PR #79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79): documentation audit refresh; validate its exact-head checks and review findings before merge.
+- [PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35): synchronization proposal; keep draft until all safety gates pass.
+- PRs #74, #75, #76, and #78 are reported merged in the current live audit; use GitHub's live PR records for authoritative state.
+
+## Branch retention
+
+The complete current branch search returned 34 refs: 2 primary branches, 18 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs until unique history/content has been reviewed and external backups have been verified. A remote safety ref preserves a commit tip; it does not capture local uncommitted, ignored, untracked, or local-only files.
+
+## Verification after enabling protection
+
+1. Confirm the ruleset is Active and targets only `main`.
+2. Verify the effective required checks and absence of unintended bypass actors.
+3. Confirm force-push and branch deletion are blocked.
+4. Open a harmless test PR and verify required checks execute and are enforced.
+5. Re-fetch ruleset and branch state before declaring protection complete.
+
+The connected GitHub integration can inspect repository state but cannot create or edit rulesets/classic branch protection. An administrator must perform this setup in GitHub Settings.
