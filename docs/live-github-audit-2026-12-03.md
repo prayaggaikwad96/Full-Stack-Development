@@ -22,7 +22,7 @@ The remote graph is fast-forward-compatible. This does not mean local PCs are sy
 | PR | State | Base ← head | Scope / disposition |
 | --- | --- | --- | --- |
 | [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 112 commits; 298 changed paths; 38,773 additions; 738 deletions. Do not merge until all synchronization gates pass. |
-| [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Current documentation refresh | `main` ← documentation branch | Three documentation files; see linked PR for current state. |
+| [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Open, non-draft documentation refresh | `main` ← documentation branch | Three documentation files; see linked PR for current state. |
 
 PR #74 (registration form remediation), #75 (inquiry/newsletter remediation), and #78 (local-only form safety regression tests) are merged. PR #76 (the prior audit documentation refresh) is also merged. Confirm merged PRs and commit details from GitHub before relying on their effects; this audit does not replace review of their code.
 
