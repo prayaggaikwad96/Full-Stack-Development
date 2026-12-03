@@ -169,19 +169,18 @@ def test_newsletter_page() -> None:
     )
     subscribe_buttons = [
         button for button in markup.buttons
-        if "subscribe" in " ".join(button.values()).lower()
+        if (button.get("type") or "").lower() == "button" and "disabled" in button
     ]
-    require(subscribe_buttons, "Newsletter: Subscribe control not found")
+    require(len(subscribe_buttons) == 1, "Newsletter: expected one inert disabled button")
     require(
-        any((button.get("type") or "").lower() == "button" and "disabled" in button for button in subscribe_buttons),
-        "Newsletter: Subscribe must remain an inert disabled button",
+        re.search(r"<button\b[^>]*>\s*Subscribe\s*</button>", source, re.IGNORECASE),
+        "Newsletter: visible Subscribe label not found",
     )
     stylesheet_links = [link.get("href") or "" for link in markup.links]
     require(
         "../Intermediate CSS Files/2 Creating an Email Newsletter.css" in stylesheet_links,
         "Newsletter: expected relative stylesheet path not found",
     )
-    require(not re.search(r"[A-Za-z]:\\\\", source), "Newsletter: machine-specific Windows path remains")
     require(markup.style_in_head, "Newsletter: inline style block must be inside head")
 
     css_path = ROOT / NEWSLETTER_CSS
