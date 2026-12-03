@@ -60,6 +60,6 @@ CodeQL and repository-specific CI are configured. Current `main` (`ceafe8399d2d5
 
 The connected integration did not provide complete code-scanning, Dependabot-alert or secret-scanning alert inventories. No zero-alert claim is made. Review repository Security settings manually.
 
-Neither Windows PC's local state, browser QA of every educational example, physical backup copy, nor restore test can be verified remotely. Follow [the Windows recovery checklist](WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization.
+Neither Windows PC's local state, browser QA of every educational example, physical backup copy, nor restore test can be verified remotely. Follow [the Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization.
 
 The integration can read repository/branch state and change repository files, but it cannot create or edit rulesets/classic branch protection. An administrator must import and verify the ruleset in GitHub Settings.
