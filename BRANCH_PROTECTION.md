@@ -46,6 +46,7 @@ The prepared template lists these observed job-level contexts:
 
 - `CodeQL analysis`
 - `Compare canonical and nested learning trees`
+- `Local-only form demo safety`
 - `Validate ignore rules`
 - `Verify repository invariants`
 - `Python 3.12 / Node.js 22` and `Python 3.12 / Node.js 24`
