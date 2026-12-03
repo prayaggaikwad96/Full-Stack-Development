@@ -57,7 +57,7 @@ Reconfirm these exact names and their GitHub Actions source in a recent PR immed
 
 ## Developer protection
 
-Keep `Developer` protected. The branch API's `protected=true` flag does not prove required reviews, status checks, bypass rules, or force-push/deletion restrictions. Inspect its effective settings in GitHub Settings separately.
+Keep `Developer` protected. The branch object reports `protected=true` and exposes required status checks enforced for everyone: `Verify repository invariants`, `CodeQL analysis`, and the eight Python 3.12–3.15 / Node.js 22/24 matrix contexts. The detailed classic branch-protection endpoint returned HTTP 403, so independent approval count, stale-review dismissal, administrator enforcement, bypass actors, force-push restrictions, and deletion restrictions remain unverified. Inspect these settings in GitHub Settings separately.
 
 ## Verification after import
 
