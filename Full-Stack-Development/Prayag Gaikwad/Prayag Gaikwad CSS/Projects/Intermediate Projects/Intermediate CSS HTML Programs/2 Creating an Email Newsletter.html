@@ -4,18 +4,27 @@
 <head>
     <title>Email Newsletter</title>
 
-    <link rel="stylesheet"
-        href="D:\Prayag Gaikwad 1\Full-Stack-Development\Prayag Gaikwad\Prayag Gaikwad CSS\Projects\Intermediate Projects\Intermediate CSS Files\2 Creating an Email Newsletter.css"
-</head>
-
+    <link rel="stylesheet" href="../Intermediate CSS Files/2 Creating an Email Newsletter.css">
     <style>
         body {
             background-color: rgb(182, 210, 250);
         }
+        .demo-notice {
+            margin: 1rem 0;
+            padding: .75rem 1rem;
+            border: 1px solid #b48f4a;
+            border-radius: 8px;
+            background: #fff8e8;
+            color: #382b12;
+            font-size: .9rem;
+            line-height: 1.5;
+        }
     </style>
+</head>
 
 <body>
-    <form action="#" method="POST">
+    <form id="newsletter-form">
+        <p class="demo-notice" role="note">Demo only: this page is not connected to a newsletter service. No subscription is created and no information is sent. Do not enter real contact details.</p>
 
         <!-- Title and the content -->
         <h1>GeeksforGeeks</h1>
@@ -34,7 +43,7 @@
         <div class="container">
             <input type="text" placeholder="Name" name="name" required>
 
-            <input type="text" placeholder="E-mail" name="email" required>
+            <input type="email" placeholder="E-mail" name="email" required>
 
             <img src="https://media.geeksforgeeks.org/wp-content/uploads/20191212104429/logo8.png">
 
@@ -48,7 +57,7 @@
 
         <!-- Button to subscribe -->
         <div class="btn">
-            <button type="submit" placeholder="Subscribe" value="Subscribe">
+            <button type="button" disabled aria-disabled="true" title="Demo only; no newsletter service is connected">
                 Subscribe
             </button>
 
