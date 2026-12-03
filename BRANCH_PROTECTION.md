@@ -15,6 +15,11 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Repository rulesets | 0 returned |
 | Main → Developer PR #35 | Open, draft; 296 changed paths |
 | PR #76 | Merged on 3 December 2026 |
+| PR #69 | Merged; form demo remediation |
+| PR #74 | Merged; registration demo remediation |
+| PR #75 | Merged; inquiry and newsletter demo remediation |
+| PR #77 | Open, ready for review; documentation refresh |
+| PR #78 | Open, ready for review; local-only form safety regression suite |
 
 The remote commit graph is fast-forward-compatible, but local Windows worktrees and independent restore-tested backups remain unverified. See [the 3 December live audit](docs/live-github-audit-2026-12-03.md) for full details.
 
