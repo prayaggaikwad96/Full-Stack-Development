@@ -13,7 +13,7 @@ This is a remote-only snapshot. It does not verify either Windows PC's local wor
 - `main` branch API: `protected=false`; the repository rulesets query returned an empty list.
 - `Developer` branch API: `protected=true`; required status checks are exposed, but detailed classic protection settings could not be read (HTTP 403).
 - Branch listing: **34 refs** — 2 primary refs, 18 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs until their unique content/history and external recovery are reviewed.
-- Main exact-head check-run inventory: **24 records; 22 completed successfully, 2 CodeQL jobs in progress, 0 completed failures** at audit time. Recheck the exact SHA before relying on these results.
+- Main exact-head check-run inventory: **24 records; 22 completed successfully, 2 CodeQL jobs in progress, 0 completed failures** at the captured audit time. This is a point-in-time check-run inventory; do not describe it as 25/25 successful. Re-fetch checks for the exact SHA before relying on them.
 
 The remote graph is fast-forward-compatible. This does not mean local PCs are synchronized or safely backed up.
 
@@ -61,7 +61,7 @@ The connected GitHub integration exposes read-only ruleset and branch-protection
 ## CI, dependency, and alert coverage
 
 - CodeQL and repository-specific GitHub Actions workflows are configured.
-- On current main `96ead770164809b3e72c96631f1f5a28c94305fb`, all **25/25 check-run records completed successfully**, including CodeQL and the local-only form-safety job.
+- On current main `96ead770164809b3e72c96631f1f5a28c94305fb`, the captured inventory above showed 24 records: 22 successful and 2 CodeQL jobs still in progress. That observation is consistent with the executive status and is not a final all-green claim.
 - Dependabot configuration exists, but that does not prove there are no outstanding dependency alerts or update PRs.
 - The connection did not expose complete code-scanning, Dependabot-alert, or secret-scanning-alert inventories. No claim of zero alerts is made.
 - A passing check proves only the workflow and commit SHA it covers.
