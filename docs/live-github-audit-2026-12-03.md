@@ -79,6 +79,10 @@ The repository contains [scripts/New-WindowsRepositoryBackup.ps1](https://github
 
 Before synchronization, run the checklist separately on each PC, inspect local status and nested repositories, produce private encrypted backups, copy each to a second independent storage location, verify hashes, and restore-test from that second copy. Do not upload backup archives to GitHub; ignored files may contain secrets or personal data.
 
+## PR #79 documentation corrections
+
+The documentation audit PR corrects the README's malformed PR-status sentence, replaces stale branch-protection comparison data with the verified 3 December remote state, and reconciles the historical main check-run summary to its captured 24-record inventory (22 success, 2 CodeQL in progress, no completed failures). Later commits to PR #79 must be reported with their own exact-head check data; do not carry the main-branch check totals over to the PR head. PR #79 is open and non-draft; its check suite was observed to be queued/in progress after the latest documentation commit. No merge or branch synchronization is performed by this update.
+
 ## Required next actions
 
 1. Import and verify the prepared main-only ruleset in GitHub Settings.
