@@ -11,70 +11,60 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Current Developer SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
 | Main ahead / Developer behind | 112 / 0 commits |
 | Main protected flag | `false` |
-| Developer protected flag | `true`; 10 required check contexts exposed |
+| Developer protected flag | `true` (effective settings not fully verified) |
 | Repository rulesets | 0 returned |
-| PR #35 | Open, draft; 298 changed paths |
-| PR #74 / #75 | Merged; local-only registration and inquiry/newsletter remediations |
-| PR #78 | Merged; local-only form-demo regression tests and CI |
-| PR #77 | Open; this documentation refresh |
+| Main → Developer PR #35 | Open, draft; 298 changed paths |
+| PR #74 | Merged; registration demo remediation |
+| PR #75 | Merged; inquiry and newsletter demo remediation |
+| PR #76 | Merged; previous documentation refresh |
+| PR #77 | Open, ready for review; current documentation refresh |
+| PR #78 | Merged; local-only form safety regression tests |
 
-Remote ancestry is fast-forward-compatible, but it does not establish that either Windows worktree is clean or independently restorable. The current branch comparison is 112 ahead / 0 behind; do not treat it as local synchronization evidence.
+The remote commit graph is fast-forward-compatible. This does not prove local Windows worktrees are synchronized or independently backed up. See [the live audit](docs/live-github-audit-2026-12-03.md).
 
-## Main ruleset — prepared, not active
+## Main branch ruleset
 
-Import [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json) from [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). The live rulesets endpoint returned an empty list and the `main` branch object reports `protected=false`.
+Import [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json) from [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Verify before creating it:
 
-Before creating the ruleset, verify:
 - Target exactly `refs/heads/main`.
-- Enforcement set to **Active**.
-- No routine bypass actors.
-- Pull requests required and review conversations must be resolved.
-- Strict/up-to-date required checks enabled.
-- Branch deletion and non-fast-forward updates blocked.
-- Merge methods match the repository's preferred policy.
+- Enforcement is Active.
+- Bypass list is empty.
+- Pull requests are required; all review conversations must be resolved.
+- Required status checks are current, correct, and strict/up-to-date.
+- Branch deletion and non-fast-forward updates are blocked.
+- Allowed merge methods match repository settings.
 
-The JSON is only a template until the ruleset appears as Active in GitHub.
+The JSON is a template, not an active policy. The live rulesets query returned no rulesets and the `main` branch reports `protected=false`.
 
-## Required status-check contexts in the prepared template
+## Review policy
 
-The prepared ruleset now includes the local-only form regression check introduced in PR #78. It lists these job-level contexts (all from GitHub Actions, integration ID 15368):
+The current `.github/CODEOWNERS` names only `@prayaggaikwad96`. Authors cannot approve their own pull requests. The prepared ruleset uses zero required approvals so a solo maintainer is not locked out; it still requires a PR, passing checks, and resolved conversations. Request genuine independent review for security-sensitive and high-impact changes. Once a qualified second reviewer is available, update CODEOWNERS and require at least one independent approval.
+
+## Required status checks
+
+The prepared template lists these observed job-level contexts:
 
 - `CodeQL analysis`
 - `Compare canonical and nested learning trees`
-- `Local-only form demo safety`
 - `Validate ignore rules`
 - `Verify repository invariants`
-- `Python 3.12 / Node.js 22`
-- `Python 3.12 / Node.js 24`
-- `Python 3.13 / Node.js 22`
-- `Python 3.13 / Node.js 24`
-- `Python 3.14 / Node.js 22`
-- `Python 3.14 / Node.js 24`
-- `Python 3.15 / Node.js 22`
-- `Python 3.15 / Node.js 24`
+- `Python 3.12 / Node.js 22` and `Python 3.12 / Node.js 24`
+- `Python 3.13 / Node.js 22` and `Python 3.13 / Node.js 24`
+- `Python 3.14 / Node.js 22` and `Python 3.14 / Node.js 24`
+- `Python 3.15 / Node.js 22` and `Python 3.15 / Node.js 24`
 
-The nested-tree job generates a report; it does not assert semantic equality between the canonical and legacy nested learning trees. The dedicated form-safety check statically guards local-only examples; it is not a substitute for browser QA.
-
-## Review policy and CODEOWNERS
-
-The current `.github/CODEOWNERS` names only `@prayaggaikwad96`. The prepared ruleset uses zero required approvals so a solo maintainer is not locked out; it still requires PRs, checks, and resolved conversations. Do not treat an author's own review as independent approval. Once a qualified second reviewer is consistently available, update CODEOWNERS and require at least one independent approval for appropriate changes.
+Reconfirm exact names and their GitHub Actions source immediately before importing the ruleset. The nested-tree audit generates a report; it does not assert that the two trees are identical.
 
 ## Developer protection
 
-GitHub reports `Developer protected=true` and exposes these 10 required contexts with enforcement level `everyone`:
+The branch object reports `protected=true`. The protection summary exposes required status checks, but the detailed classic branch-protection endpoint returned HTTP 403. Independent approval count, stale-review dismissal, administrator enforcement, bypass actors, force-push restrictions, and deletion restrictions therefore remain unverified. Inspect them in GitHub Settings.
 
-- `Verify repository invariants`
-- `CodeQL analysis`
-- The eight Python 3.12–3.15 / Node.js 22/24 matrix jobs.
-
-The detailed classic branch-protection endpoint returned HTTP 403 through the connected integration. Consequently, the effective independent-approval count, stale-review dismissal, administrator enforcement, bypass actors, force-push restrictions, and deletion restrictions are not verified. Inspect those settings separately in GitHub Settings.
-
-## Verification after importing the main ruleset
+## Verification after import
 
 1. Confirm the ruleset appears as Active and targets only `main`.
-2. Verify the required contexts and no bypass actors.
-3. Open a harmless test PR and confirm all required checks run and pass.
-4. Confirm direct pushes, force pushes, and deletion are blocked as intended.
-5. Re-fetch the branch and ruleset state; do not claim protection until GitHub confirms it.
+2. Verify the effective required-check list and absence of unintended bypass actors.
+3. Open a harmless test PR and confirm expected checks run and pass.
+4. Verify direct pushes, force pushes, and branch deletion are restricted.
+5. Re-fetch branch and ruleset state. Do not claim success until GitHub reports it.
 
-The connected GitHub integration used for this audit exposes read-only branch/ruleset inspection, not ruleset creation or branch-protection writes. A repository administrator must import and verify the template in GitHub Settings.
+The connected GitHub integration exposes read-only ruleset and branch-protection inspection, not ruleset creation or branch-protection writes. An administrator must import the template in GitHub Settings.
