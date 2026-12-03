@@ -61,7 +61,7 @@ The connected GitHub integration exposes read-only ruleset and branch-protection
 ## CI, dependency, and alert coverage
 
 - CodeQL and repository-specific GitHub Actions workflows are configured.
-- At the snapshot, 22 of 24 check-run records on current main had completed successfully; two CodeQL jobs were still running; no completed failures were returned.
+- On current main `96ead770164809b3e72c96631f1f5a28c94305fb`, all **25/25 check-run records completed successfully**, including CodeQL and the local-only form-safety job.
 - Dependabot configuration exists, but that does not prove there are no outstanding dependency alerts or update PRs.
 - The connection did not expose complete code-scanning, Dependabot-alert, or secret-scanning-alert inventories. No claim of zero alerts is made.
 - A passing check proves only the workflow and commit SHA it covers.
