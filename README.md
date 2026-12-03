@@ -65,7 +65,7 @@ The current remote snapshot is maintained in [the 4 December live GitHub audit](
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, #74 and #75 (security remediation) and #78 (form-safety regression testing) have merged. #79 is the current open documentation refresh; check its live record for final review and exact-head status; #35 remains a draft `main` → `Developer` synchronization PR affecting 298 paths. See [the live audit](docs/live-github-audit-2026-12-03.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, #74, #75, #78 and #79 have merged. #35 is the only open PR: a draft `main` → `Developer` synchronization proposal affecting 299 paths (38,762 additions and 738 deletions). See [the live audit](docs/live-github-audit-2026-12-03.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
 
 ## CI, quality, and security
 
