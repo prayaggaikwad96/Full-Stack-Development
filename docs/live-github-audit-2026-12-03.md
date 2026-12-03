@@ -12,7 +12,7 @@ This is a remote-only snapshot. It does not verify either Windows PC's local wor
 - GitHub compare (`Developer` base, `main` head): `main` is **109 commits ahead, 0 behind**; the merge base is the Developer tip.
 - `main` branch API: `protected=false`; no repository rulesets are returned.
 - `Developer` branch API: `protected=true`; the effective detailed settings are not verified.
-- Branch search: **31 refs** (2 primary branches, 19 other unique-history branches, and 10 `safety/*` recovery snapshots).
+- Branch search: **32 refs** (2 primary branches, 20 other unique-history branches including the current documentation branch, and 10 `safety/*` recovery snapshots).
 - PR #76 merged on 3 December 2026 as squash commit `eeeb459e0f1fbf5033b4de00fb59ba31875ee165`.
 
 The remote graph is fast-forward-compatible. This does not mean the local PCs are synchronized or safely backed up.
@@ -23,9 +23,10 @@ The remote graph is fast-forward-compatible. This does not mean the local PCs ar
 | --- | --- | --- | --- | --- |
 | [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 109 commits; 296 files; 38,415 additions; 738 deletions | Do not merge until content, local recovery, and governance gates pass |
 | [#74](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/74) | Open, draft | `main` ← registration-demo branch | 3 files; 71 additions; 9 deletions | Focused local-only registration remediation; exact-head CI passed at last audit; browser/manual review still outstanding |
-| [#75](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/75) | Open, draft | `main` ← inquiry-form branch | 4 files; latest changes clarify that inquiries are not sent or stored | Focused local-only inquiry/newsletter remediation; exact-head CI rerunning after wording correction |
+| [#75](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/75) | Open, draft | `main` ← inquiry-form branch | 4 files; latest changes clarify that inquiries are not sent or stored | Fresh exact-head checks queued/running after wording correction; do not rely on earlier-head green checks |
+| [#77](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/77) | Open, ready for review | `main` ← documentation branch | 3 documentation files | Current README, branch-protection guidance, and remote audit snapshot; check runs must complete before merge |
 
-PR #69, covering Practice pages 15–17, was previously merged. PR #76 refreshed audit/protection documentation and was merged with squash; its merge commit is the current `main` head.
+PR #69, covering Practice pages 15–17, was previously merged. PR #76 refreshed audit/protection documentation and was merged with squash; its merge commit is the current `main` head. PR #77 is the current documentation-refresh proposal and remains open pending its own exact-head checks and review.
 
 ## PR #35 — synchronization safety
 
@@ -45,7 +46,7 @@ A non-force fast-forward is graph-compatible, but only after the above gates are
 
 The focused HTML-form changes remove native POST fallbacks, add local-only disclosures, prevent default submission, clear fields after local validation, and keep the submit control disabled until the local handler is installed.
 
-A further source review found misleading confirmation text in the Van Gogh and Tesla examples. PR #75 now changes those messages to state that local validation occurred and that no inquiry was sent or stored. The latest PR #75 head is `2f868c98264f082d0a931680281698af56739955`; GitHub returned 13/13 check runs completed successfully on that exact SHA. Browser/manual validation and independent review remain outstanding.
+A further source review found misleading confirmation text in the Van Gogh and Tesla examples. PR #75 now changes those messages to state that local validation occurred and that no inquiry was sent or stored. The current PR #75 head is `88c3ef401e0eacf18b4469f7171bae88d08b2b8c`. Its latest wording-only follow-up has triggered fresh checks; the preceding head's 13/13 successful checks do not certify this newer SHA. Browser/manual validation and independent review remain outstanding.
 
 Static source review is not browser/manual QA. The GitHub Actions workflows do not prove the rendered pages behave correctly across supported browsers. Keep #74 and #75 in draft until a human browser check and independent review can be completed where available.
 
@@ -71,7 +72,7 @@ The connected GitHub integration used for this audit exposes read-only ruleset/b
 
 ## Branch inventory and recovery preservation
 
-The latest branch search returned 31 refs: `main`, `Developer`, 19 non-primary branches containing history not reachable from `main`, and 10 `safety/*` snapshots. Preserve all unique-history and safety refs until their contents have been reviewed and independent backups are restore-tested. No cleanup/deletion is authorized by this report.
+The latest branch search returned 32 refs: `main`, `Developer`, 20 non-primary branches containing history not reachable from `main` (including `docs/live-github-audit-2026-12-03`), and 10 `safety/*` snapshots. Preserve all unique-history and safety refs until their contents have been reviewed and independent backups are restore-tested. No cleanup/deletion is authorized by this report.
 
 Remote recovery refs preserve Git commit tips only. They do not contain local uncommitted, untracked, ignored or local-only files from either PC.
 
