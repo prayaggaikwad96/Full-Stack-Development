@@ -81,7 +81,7 @@ Before synchronization, run the checklist separately on each PC, inspect local s
 
 ## PR #79 documentation corrections
 
-PR #79 changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this audit. At the previously captured PR head `04e43b2a7a72e2e1d7691141d585f44dd0b31f70`, 12 of 13 check-run records had succeeded and CodeQL was still in progress, with no completed failures; the current edit changes the PR head and requires a fresh exact-head check. The PR has no submitted review or inline review threads at this audit snapshot. PR #77 was closed unmerged and is superseded by PR #79. Do not treat the 25/25 main-branch results as PR #79 check results. No merge or primary-branch synchronization is performed by this documentation update.
+PR #79 changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this audit. At the latest inspected PR head `80e49532a149258420c28d18232c9647f659509b`, 12 of 13 check-run records had succeeded and CodeQL was still in progress, with no completed failures. Any subsequent documentation commit requires another exact-head check. The PR has no submitted review or inline review threads at this audit snapshot. PR #77 was closed unmerged and is superseded by PR #79. Do not treat the 25/25 main-branch results as PR #79 check results. No merge or primary-branch synchronization is performed by this documentation update.
 
 ## Required next actions
 
