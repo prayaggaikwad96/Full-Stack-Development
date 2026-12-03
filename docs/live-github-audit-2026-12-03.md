@@ -52,7 +52,7 @@ The examples must remain clearly described as demonstrations, not production aut
 
 The branch API reports `main protected=false`; the rulesets query returned no rulesets. The prepared [main-only ruleset JSON](github-main-branch-ruleset.json) is a template and is **not active**.
 
-It targets only `refs/heads/main`, requires pull requests and resolved review conversations, requires configured CI contexts, blocks branch deletion and non-fast-forward updates, and has no bypass actors. Required approvals are zero because CODEOWNERS currently names only the owner, who cannot approve their own PR. Request independent review for important changes and revise the policy when a qualified second reviewer is available.
+It targets only `refs/heads/main`, requires pull requests and resolved review conversations, requires twelve CI contexts (CodeQL, form-demo safety, ignore-rule validation, repository invariants and eight Python/Node matrix jobs), blocks branch deletion and non-fast-forward updates, and has no bypass actors. The nested-tree comparison report is excluded as a required check because it does not assert equality. Required approvals are zero because CODEOWNERS currently names only the owner, who cannot approve their own PR. Request independent review for important changes and revise the policy when a qualified second reviewer is available.
 
 Reconfirm all check names against recent runs immediately before importing. The nested-tree workflow generates a comparison report; it does not prove tree equality.
 
