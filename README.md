@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> As of 3 December 2026, `main` is `eeeb459e0f1fbf5033b4de00fb59ba31875ee165` and is 109 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. `Developer` has a protected flag, but its effective rules remain unverified. PR #76 is merged; PRs #35, #74, #75, and #77 remain open, with #35 still a draft synchronization proposal and #77 refreshing this status documentation. Local recovery tests and complete security-alert inventories have not been verified remotely. See [the 3 December live audit](docs/live-github-audit-2026-12-03.md).
+> As of 3 December 2026, `main` is `eeeb459e0f1fbf5033b4de00fb59ba31875ee165` and is 109 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. `Developer` has a protected flag, but its effective rules remain unverified. PR #76 delivered the prior audit refresh; PR #35 remains a draft synchronization proposal. Use the live pull-request list for the current state of all security-remediation and documentation reviews. Local recovery tests and complete security-alert inventories have not been verified remotely. See [the 3 December live audit](docs/live-github-audit-2026-12-03.md).
 
 ## Learning path
 
