@@ -1,4 +1,4 @@
-# Live GitHub Repository Audit — 3 December 2026
+# Live GitHub Repository Audit — 4 December 2026
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
@@ -7,13 +7,13 @@ This is a remote-only snapshot. It does not verify either Windows PC's local wor
 ## Executive status
 
 - Default branch: `main`; repository is public and not archived.
-- Current `main`: `96ead770164809b3e72c96631f1f5a28c94305fb`.
+- Current `main`: `ceafe8399d2d5d3ecd800be67d79284abb8a210c`.
 - Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
-- GitHub compare (`Developer` base, `main` head): `main` is **112 commits ahead, 0 behind**; the merge base is the Developer tip.
+- GitHub compare (`Developer` base, `main` head): `main` is **113 commits ahead, 0 behind**; the merge base is the Developer tip.
 - `main` branch API: `protected=false`; the repository rulesets query returned an empty list.
 - `Developer` branch API: `protected=true`; required status checks are exposed, but detailed classic protection settings could not be read (HTTP 403).
-- Branch listing: **35 refs** — 2 primary refs, 19 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs until their unique content/history and external recovery are reviewed.
-- Main exact-head check-run inventory: **25 records; 25 completed successfully, 0 in progress, 0 completed failures** for `96ead770164809b3e72c96631f1f5a28c94305fb` at the captured audit time. This is a point-in-time result; re-fetch checks for the exact SHA before relying on them.
+- Branch listing: **36 refs** — 2 primary refs, 20 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs until their unique content/history and external recovery are reviewed.
+- Main exact-head check-run inventory: **26 records; 26 completed successfully, 0 in progress, 0 completed failures** for `ceafe8399d2d5d3ecd800be67d79284abb8a210c` at the captured audit time. This is a point-in-time result; re-fetch checks for the exact SHA before relying on them.
 
 The remote graph is fast-forward-compatible. This does not mean local PCs are synchronized or safely backed up.
 
@@ -21,14 +21,14 @@ The remote graph is fast-forward-compatible. This does not mean local PCs are sy
 
 | PR | State | Base ← head | Scope / disposition |
 | --- | --- | --- | --- |
-| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 112 commits; 298 changed paths; 38,773 additions; 738 deletions. Do not merge until all synchronization gates pass. |
-| [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Open, non-draft documentation refresh | `main` ← documentation branch | Five documentation/governance files: README, branch policy, setup guide, ruleset template, and live audit. Recheck exact-head CI after the latest commit. |
+| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 113 commits; 299 changed paths; 38,762 additions; 738 deletions. Do not merge until all synchronization gates pass. |
+| [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Merged | `main` ← documentation branch | Five documentation/governance files; merged 3 December 2026. |
 
 PR #74 (registration form remediation), #75 (inquiry/newsletter remediation), and #78 (local-only form safety regression tests) are merged. PR #76 (the prior audit documentation refresh) is also merged. Confirm merged PRs and commit details from GitHub before relying on their effects; this audit does not replace review of their code.
 
 ## PR #35 — synchronization safety
 
-The live compare has `main` 112 commits ahead of `Developer`, with `Developer` 0 commits ahead. The PR is open and draft, and GitHub reports 298 changed paths, 38,773 additions, and 738 deletions. A mergeable flag does not mean the complete changeset is approved or safe.
+The live compare has `main` 113 commits ahead of `Developer`, with `Developer` 0 commits ahead. The PR is open and draft, and GitHub reports 299 changed paths, 38,762 additions, and 738 deletions. A mergeable flag does not mean the complete changeset is approved or safe.
 
 Do not merge or fast-forward `Developer` yet. These gates remain:
 
@@ -61,7 +61,7 @@ The connected GitHub integration exposes read-only ruleset and branch-protection
 ## CI, dependency, and alert coverage
 
 - CodeQL and repository-specific GitHub Actions workflows are configured.
-- On current main `96ead770164809b3e72c96631f1f5a28c94305fb`, the captured inventory above showed 25/25 check-run records completed successfully. This does not prove zero security alerts or validate local/browser behavior.
+- On current main `ceafe8399d2d5d3ecd800be67d79284abb8a210c`, the captured inventory above showed 26/26 check-run records completed successfully. This does not prove zero security alerts or validate local/browser behavior.
 - Dependabot configuration exists, but that does not prove there are no outstanding dependency alerts or update PRs.
 - The connection did not expose complete code-scanning, Dependabot-alert, or secret-scanning-alert inventories. No claim of zero alerts is made.
 - A passing check proves only the workflow and commit SHA it covers.
@@ -69,7 +69,7 @@ The connected GitHub integration exposes read-only ruleset and branch-protection
 
 ## Branch inventory and recovery preservation
 
-The live branch listing contained 35 refs: `main`, `Developer`, 19 other non-primary refs, and 14 `safety/*` snapshots. Do not delete or rewrite any non-primary branch as part of this documentation update. Review unique commits, branch purpose, open PR references, and independent external backups before separately approving cleanup.
+The live branch listing contained 36 refs: `main`, `Developer`, 20 other non-primary refs, and 14 `safety/*` snapshots. Do not delete or rewrite any non-primary branch as part of this documentation update. Review unique commits, branch purpose, open PR references, and independent external backups before separately approving cleanup.
 
 GitHub safety refs preserve Git commit history only. They do not capture either PC's uncommitted, untracked, ignored, or local-only files and do not count as independent machine backups.
 
@@ -79,9 +79,9 @@ The repository contains [scripts/New-WindowsRepositoryBackup.ps1](https://github
 
 Before synchronization, run the checklist separately on each PC, inspect local status and nested repositories, produce private encrypted backups, copy each to a second independent storage location, verify hashes, and restore-test from that second copy. Do not upload backup archives to GitHub; ignored files may contain secrets or personal data.
 
-## PR #79 documentation corrections
+## PR #79 documentation corrections — merged
 
-PR #79 changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this audit. The prior PR head `d866c865ab517dfee357447ab78bfe2314f33953` had 14/14 successful check-run records, including CodeQL. This documentation correction creates a new head; recheck its exact-head workflows before merge. The PR has no submitted review or inline review threads at this audit snapshot. PR #77 was closed unmerged and is superseded by PR #79. Do not treat the 25/25 main-branch results as PR #79 check results. No merge or primary-branch synchronization is performed by this documentation update.
+PR #79 changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this audit. The prior PR head `d866c865ab517dfee357447ab78bfe2314f33953` had 14/14 successful check-run records, including CodeQL. This documentation correction creates a new head; recheck its exact-head workflows before merge. The PR has no submitted review or inline review threads at this audit snapshot. PR #77 was closed unmerged and superseded by PR #79. PR #79 is now merged. Do not treat the 25/25 main-branch results as PR #79 check results. No merge or primary-branch synchronization is performed by this documentation update.
 
 ## Required next actions
 
