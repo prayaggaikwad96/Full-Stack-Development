@@ -30,11 +30,11 @@ The API reports `Developer protected=true` and exposes ten enforced required-che
 
 The current proposed template requires 12 contexts: CodeQL, form-demo safety, gitignore validation, repository invariants, and the eight Python/Node matrix jobs. The nested-tree comparison report is deliberately **not** a required check: it produces an audit artifact but does not assert that the two content trees are equal. A green report-generation job must not be mistaken for successful equality validation.
 
-PR #79 check results are commit-specific. The prior PR head `d866c865ab517dfee357447ab78bfe2314f33953` had 14/14 successful check-run records, including CodeQL. This documentation correction creates a new head, so its exact-head checks must pass before merge. PR #79 merged on 3 December 2026 as commit `ceafe8399d2d5d3ecd800be67d79284abb8a210c`.
+PR #79 merged on 3 December 2026 as commit `ceafe8399d2d5d3ecd800be67d79284abb8a210c`. Its check results apply only to its merged head; new documentation changes must pass their own exact-head checks.
 
 ## PR #35 — synchronization
 
-[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and draft from `main` into `Developer`. It changes 298 paths (38,762 additions and 738 deletions according to PR metadata).
+[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and draft from `main` into `Developer`. It changes 299 paths (38,762 additions and 738 deletions according to PR metadata).
 
 Keep it in draft until:
 - Every changed path, including learning content, renamed/removed files, workflows, scripts and assets, has been reviewed.
