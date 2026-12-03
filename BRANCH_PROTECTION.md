@@ -14,7 +14,7 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Developer protected flag | `true` (full effective settings not verified) |
 | Repository rulesets | 0 returned |
 | Main → Developer PR #35 | Open, draft; 298 changed paths |
-| Documentation audit PR #79 | Open, non-draft; 3 documentation paths |
+| Documentation audit PR #79 | Open, non-draft; 5 documentation/governance paths |
 
 The remote graph is fast-forward-compatible: `Developer` is the merge base and `main` is 112 commits ahead with no commits behind. This proves remote ancestry only, not local worktree synchronization, semantic equivalence, or restorable machine backups.
 
@@ -30,7 +30,7 @@ The API reports `Developer protected=true` and exposes ten enforced required-che
 
 The current proposed template requires 12 contexts: CodeQL, form-demo safety, gitignore validation, repository invariants, and the eight Python/Node matrix jobs. The nested-tree comparison report is deliberately **not** a required check: it produces an audit artifact but does not assert that the two content trees are equal. A green report-generation job must not be mistaken for successful equality validation.
 
-The prepared matrix and job-level contexts have completed successfully on the latest PR #79 head checked during this review. Reconfirm exact names and success on the exact candidate commit immediately before enabling them as required contexts.
+PR #79 check results are commit-specific. At the captured head `04e43b2a7a72e2e1d7691141d585f44dd0b31f70`, 12 of 13 displayed checks had succeeded and CodeQL was still running, with no completed failures. This documentation update will trigger fresh validation; recheck the new exact head before enabling or relying on any context.
 
 ## PR #35 — synchronization
 
@@ -48,15 +48,15 @@ Graph compatibility and a mergeable flag do not authorize synchronization. Do no
 
 ## PR #79 — documentation refresh
 
-[PR #79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) changes only `README.md`, `BRANCH_PROTECTION.md`, and this dated audit. Its latest inspected exact-head run returned 14 successful checks. It remains open; inspect current PR state and reviews before merging.
+[PR #79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this dated audit. It remains open and has no submitted review or inline review threads at the time of this audit. Recheck its exact-head CI after the latest documentation commit before considering merge.
 
 ## Branch retention
 
-The current complete branch listing contains 34 refs: two primary refs, 18 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs pending unique-history review and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files.
+The current complete branch listing contains 35 refs: two primary refs, 19 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs pending unique-history review and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files.
 
 ## Security and local validation
 
-CodeQL and repository-specific CI are configured. Current main exact-head checks returned 25 successful check-run records, including matrix, CodeQL, form safety, gitignore validation, repository invariants and nested-tree report generation. A check result proves only the workflow and SHA it covers.
+CodeQL and repository-specific CI are configured. Current `main` (`96ead770164809b3e72c96631f1f5a28c94305fb`) has 25 check-run records, all 25 completed successfully, with no pending or failed records at the time of this audit. The records include matrix, CodeQL, form safety, gitignore validation, repository invariants and nested-tree report generation. A check result proves only the workflow and SHA it covers.
 
 The connected integration did not provide complete code-scanning, Dependabot-alert or secret-scanning alert inventories. No zero-alert claim is made. Review repository Security settings manually.
 
