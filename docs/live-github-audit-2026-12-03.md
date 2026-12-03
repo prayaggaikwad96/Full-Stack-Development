@@ -23,7 +23,7 @@ The remote graph is fast-forward-compatible. This does not mean the local PCs ar
 | --- | --- | --- | --- | --- |
 | [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 109 commits; 296 files; 38,415 additions; 738 deletions | Do not merge until content, local recovery, and governance gates pass |
 | [#74](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/74) | Open, draft | `main` ← registration-demo branch | 3 files; 71 additions; 9 deletions | Focused local-only registration remediation; exact-head CI passed at last audit; browser/manual review still outstanding |
-| [#75](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/75) | Open, draft | `main` ← inquiry-form branch | 4 files; latest changes clarify that inquiries are not sent or stored | Fresh exact-head checks queued/running after wording correction; do not rely on earlier-head green checks |
+| [#75](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/75) | Open, draft | `main` ← inquiry-form branch | 4 files; latest changes clarify that inquiries are not sent or stored | 13/13 current exact-head checks completed successfully; browser/manual validation and independent review remain outstanding |
 | [#77](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/77) | Open, ready for review | `main` ← documentation branch | 3 documentation files | Current README, branch-protection guidance, and remote audit snapshot; check runs must complete before merge |
 
 PR #69, covering Practice pages 15–17, was previously merged. PR #76 refreshed audit/protection documentation and was merged with squash; its merge commit is the current `main` head. PR #77 is the current documentation-refresh proposal and remains open pending its own exact-head checks and review.
@@ -46,7 +46,7 @@ A non-force fast-forward is graph-compatible, but only after the above gates are
 
 The focused HTML-form changes remove native POST fallbacks, add local-only disclosures, prevent default submission, clear fields after local validation, and keep the submit control disabled until the local handler is installed.
 
-A further source review found misleading confirmation text in the Van Gogh and Tesla examples. PR #75 now changes those messages to state that local validation occurred and that no inquiry was sent or stored. The current PR #75 head is `88c3ef401e0eacf18b4469f7171bae88d08b2b8c`. Its latest wording-only follow-up has triggered fresh checks; the preceding head's 13/13 successful checks do not certify this newer SHA. Browser/manual validation and independent review remain outstanding.
+A further source review found misleading confirmation text in the Van Gogh and Tesla examples. PR #75 now changes those messages to state that local validation occurred and that no inquiry was sent or stored. The current PR #75 head is `88c3ef401e0eacf18b4469f7171bae88d08b2b8c`; GitHub returned **13/13 checks completed successfully** on this exact SHA. Browser/manual validation and independent review remain outstanding.
 
 Static source review is not browser/manual QA. The GitHub Actions workflows do not prove the rendered pages behave correctly across supported browsers. Keep #74 and #75 in draft until a human browser check and independent review can be completed where available.
 
