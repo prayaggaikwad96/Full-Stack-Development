@@ -2,106 +2,165 @@
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
-This report is a remote-only GitHub audit. It cannot certify either Windows PC's working tree, independent backup, restore test, or settings not exposed by the connected GitHub integration.
+This is a remote-only GitHub audit. It does not certify either Windows PC's local worktree, independent backup copy, physical restore test, browser behavior, or settings unavailable through the connected GitHub integration.
 
 ## Repository and primary refs
 
-- Visibility: Public. Default branch: `main`. Repository is not archived.
-- Connected account permissions previously verified: admin, maintain, push, and pull.
-- Current `main`: `c5cd901b71c944c6c321166582f2a547a864214d`.
+- Visibility: public. Default branch: `main`. Repository is not archived.
+- Connected account permissions previously verified: admin, maintain, push and pull.
+- Current `main`: `3c0cfed946979c5f5c81b16d929d76d338c9862f`.
 - Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
-- GitHub compare (`Developer...main`): `main` is **102 commits ahead and 0 behind**; merge base equals the `Developer` tip. The remote graph is fast-forward-compatible.
-- Do not infer local synchronization from this remote graph.
+- GitHub compare (`Developer...main`): main is **106 commits ahead and 0 behind**; the merge base is the Developer tip. The remote graph is fast-forward-compatible.
+- Branch API: `main protected=false`; `Developer protected=true`.
+- Rulesets collection: empty. The classic branch-protection details endpoint is not readable through the connected integration (HTTP 403).
+- Exact current main SHA has **24/24 completed successful check-run records**.
 
-## Pull request #35
+Do not infer local synchronization or backup safety from remote ancestry.
+
+## PR #35 — synchronization candidate
 
 [PR #35 — chore(sync): bring Developer up to date with main](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35)
 
-- State: open; draft: yes; mergeable: yes; head: `main`; base: `Developer`.
-- It is the only open PR returned by the repository's all-open-PR endpoint.
-- The PR API reports 229 changed files, 24,563 additions, and 144 deletions. A separate commit-compare wrapper returned the same 229 paths but its per-file statistics sum to 18,105 additions and 75 deletions. Because these statistics disagree, use the paginated PR files endpoint as the PR summary source and inspect the actual diff; do not quote the wrapper aggregate as a definitive total.
-- Five removed paths were verified against `Developer`; each was a zero-byte empty blob. These specific removals contain no file data.
-- The 229-file PR diff includes educational content, assets, duplicated canonical/nested project trees, workflow changes, governance documentation, and the Windows backup helper. No env, key, token, password, or database-named path appeared in the paginated changed-file list; this is a filename check only, not a content secret scan.
-- No inline review threads were returned. Recorded PR reviews were COMMENTED by the repository owner; no independent approving review is recorded.
+- State: open; draft: yes; head: `main`; base: `Developer`.
+- GitHub reports 249 changed files. The paginated changed-file list and per-file patch inventory both returned 249.
+- Main is 106 commits ahead; Developer is 0 ahead.
+- No independent APPROVED review is recorded. Existing review submissions are owner-authored COMMENTED reviews.
+- The 249-path diff is not approved for merge or fast-forward until content, governance and both-PC recovery gates are complete.
 
-### Nested learning-tree report
+### 249-path inventory
 
-The nested-tree workflow succeeded on the PR head `c5cd901b71c944c6c321166582f2a547a864214d`. Its artifact is attached to [workflow run 46575290819](https://github.com/prayaggaikwad96/Full-Stack-Development/actions/runs/46575290819) and retained by GitHub until its expiry date.
+The changed paths include:
+- 185 nested CSS learning pages.
+- 16 practice pages.
+- 19 project paths.
+- 4 image assets.
+- 7 root workflow/Dependabot configuration files.
+- 1 nested workflow.
+- 14 documentation/governance files.
+- 3 other application/script/config paths.
 
-The artifact compared 720 relative paths across `Prayag Gaikwad/` and `Full-Stack-Development/Prayag Gaikwad/`:
+The file-type inventory contains 209 HTML, 8 YAML, 13 Markdown, 5 text, 5 CSS, 1 JavaScript, 1 JSON, 2 Python, 1 PowerShell and 4 image files.
+
+A static scan of added patch lines identified HTML form action/method patterns, inline event handlers, scripts, external resource references and some `innerHTML` assignments. These are review targets, not automatically vulnerabilities. The inspected SVG toggle and slide-tagline examples use fixed static markup rather than user-controlled content. The targeted scan did not find added `fetch()`, `XMLHttpRequest`, `/api/auth`, `eval()` or an obvious embedded secret assignment; this is not a complete secret scan.
+
+### Specific educational form findings
+
+- Practice pages 12–14: draft PR #74 removes native POST behavior and makes registration demonstrations explicitly local-only.
+- Practice pages 15–17: PR #69 was merged on 30 November 2026; the pages use local-only validation rather than claiming real authentication.
+- Learning page 443 (Van Gogh inquiry): native POST fallback could submit contact data if JavaScript failed. PR #75 removes the native action, adds a local-only warning, disables submit until the handler is registered, prevents default and resets the form.
+- Learning page 452 (Tesla laboratory inquiry): native POST fallback included a “Lab Access Passphrase” field; the local handler originally retained the value. PR #75 removes native submission, warns not to enter real passwords, disables submit until handler registration, prevents default, resets and refreshes the strength indicator.
+- Intermediate Email Newsletter example: it had an unconnected native POST form and no newsletter handler, plus a machine-specific Windows stylesheet path. PR #75 makes subscription inert/disabled, adds an offline-demo notice, fixes the relative stylesheet path and normalizes the form document head.
+
+These PR #75 edits passed static source checks. They are not production authentication, inquiry delivery or newsletter subscription implementations.
+
+### Exact-head PR checks
+
+- PR #74 head `e9c5bd308de8f50cc834f598430f76cdf8c00852`: 13/13 checks completed successfully.
+- PR #75 head `7b9a82ba221d06bd65c08119a5d3457d262ccea7`: 13/13 checks completed successfully.
+- PR #35 remains draft. CI success does not replace independent review or local restore evidence.
+
+### Nested learning-tree comparison
+
+The nested-tree workflow compares canonical `Prayag Gaikwad/` and nested `Full-Stack-Development/Prayag Gaikwad/` paths and generates JSON/CSV artifacts.
+
+The last retrieved comparison contained **740 relative paths**:
 
 | Result | Files |
 | --- | ---: |
 | Byte-identical | 156 |
 | Line-ending-only differences | 349 |
-| Content differences | 21 |
+| Substantive text differences | 21 |
 | Canonical-only | 5 |
-| Nested-only | 189 |
+| Nested-only | 209 |
+| Binary-different | 0 |
 
-The 189 nested-only paths include additional CSS learning examples, images, and project files. The five canonical-only paths include the chapter examples page and four animation practice pages; they remain in the canonical tree. Do not delete either tree based on this comparison alone.
-
-The 21 content-different files require review before anyone claims the two trees are synchronized. Representative examples:
-- `49 Block & Inline Div HTML.html`: the canonical copy includes a comment explaining that CSS has no `spacing` property; the nested copy still contains `spacing: 10px`.
-- `361 ... Respect User Preferences.html`: animation duration differs (4s canonical, 3s nested).
-- `355 ... Equal specificity...`: nested copy adds a body background style.
-- `362 ... link button...`: the nested copy is a substantially expanded example.
-- `4 Portfolio Gallery...`: the nested copy is much larger and branded differently, so it is not a safe automatic overwrite.
-
-The nested-tree workflow reports differences and uploads JSON/CSV artifacts; it does not fail merely because the trees differ. A green check means the comparison report was generated, not that the two trees match.
-
-One additional duplicate was detected within the nested tree: two differently named flex-wrap HTML pages have the same Git blob SHA. Preserve for manual review; do not silently remove educational files.
+The 21 substantive differences and 209 nested-only paths require an explicit source-of-truth/ownership policy and content review. The workflow does not fail merely because substantive differences exist. A green result proves report generation, not tree equivalence. Do not overwrite either directory or delete example files based only on this artifact.
 
 ## Branch inventory and preservation
 
-The live branch listing returned **27 branches**: `main`, `Developer`, 17 branches with unique history, and 8 safety snapshots whose tips are already reachable from `main`.
+The complete branch search returned **32 refs** after creation of the documentation-refresh branch:
 
-Unique-history branches (branch-only commit counts are relative to `main`):
+- 2 primary branches: `main`, `Developer`.
+- 20 branches with commits not reachable from `main` (including this documentation-refresh branch).
+- 10 safety/recovery snapshot refs.
+- The documentation-refresh branch is included in the 20 unique-history branches; see [PR #76](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/76) for its live head and change count.
 
-| Branch | Unique commits | Disposition |
+### Branches with unique history relative to main
+
+| Branch | Ahead commits | Status / disposition |
 | --- | ---: | --- |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 34 | Preserve |
-| `audit/fix-stale-readme-status-2026-11-22` | 2 | Preserve pending content review |
-| `audit-remediation-2026-11-30` | 1 | Preserve pending content review |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 34 | Preserve; archived CodePilot history |
+| `audit/fix-stale-readme-status-2026-11-22` | 2 | Preserve pending review |
+| `audit-remediation-2026-11-30` | 1 | Preserve pending review |
 | `ci/nested-tree-audit-developer-2026-11-15` | 1 | Preserve pending workflow review |
-| `docs/account-wide-github-audit-2026-11-22` | 7 | Preserve |
-| `docs/github-recommendations-2026-10-29` | 3 | Preserve |
-| `docs/live-state-review-2026-11-25` | 1 | Preserve pending content review |
-| `docs/protect-default-branch-20261126` | 3 | Preserve pending content review |
-| `docs/remote-audit-2026-10-30` | 7 | Preserve |
+| `docs/account-wide-github-audit-2026-11-22` | 7 | Preserve audit work |
+| `docs/github-recommendations-2026-10-29` | 3 | Preserve documentation |
+| `docs/live-state-review-2026-11-25` | 1 | Preserve pending review |
+| `docs/protect-default-branch-20261126` | 3 | Preserve pending governance review |
+| `docs/remote-audit-2026-10-30` | 7 | Preserve audit work |
 | `hardening/github-actions-security-2026-11-15` | 3 | Preserve pending workflow review |
-| `prayaggaikwad96-complete-github-account-audit` | 1 | Preserve pending workflow review |
-| `prayaggaikwad96-patch-1` | 1 | Preserve; contains a distinct 300-path tree state |
-| `prayaggaikwad96-repository-synchronization-6a0` | 1 | Preserve; contains a distinct 300-path tree state |
+| `prayaggaikwad96-complete-github-account-audit` | 1 | Preserve pending review |
+| `prayaggaikwad96-patch-1` | 1 | Preserve distinct tree state |
+| `prayaggaikwad96-repository-synchronization-6a0` | 1 | Preserve pending review |
 | `security/bound-zip-manifest-decompression-2026-11-22` | 3 | Preserve pending security review |
-| `sync/main-to-developer-2026-11-07` | 2 | Preserve; contains a distinct 300-path tree state |
+| `security/local-only-inquiry-forms-2026-12-01` | 4 | PR #75; preserve pending review |
+| `security/local-only-registration-demos-2026-12-01` | 3 | PR #74; preserve pending review |
+| `sync/main-to-developer-2026-11-07` | 2 | Preserve pending content review |
 | `sync/main-to-developer-2026-11-21-audit` | 2 | Preserve pending content review |
 | `test/codepilot-public-github-import` | 1 | Preserve pending test review |
 
-Eight safety snapshot refs are fully reachable from `main`: `safety/backup-developer-2026-10-30`, `safety/backup-main-2026-10-30`, `safety/backup-main-current-2026-10-30`, `safety/backup-main-pre-merge-candidate-2026-10-30`, `safety/backup-main-pre-pr13-2026-10-30`, `safety/backup-main-pre-reconcile-2026-10-30`, `safety/recovery-snapshot-developer-2026-10-31`, and `safety/recovery-snapshot-main-2026-10-31`.
+### Safety and recovery refs
 
-None of the 17 unique-history refs or 8 named recovery refs is approved for deletion by this audit. The connected GitHub tools do not expose a branch-delete action, and no remote refs were deleted.
+The 10 snapshot branches are:
+- `safety/backup-developer-2026-10-30`
+- `safety/backup-developer-pre-sync-2026-12-01`
+- `safety/backup-main-2026-10-30`
+- `safety/backup-main-current-2026-10-30`
+- `safety/backup-main-pre-merge-candidate-2026-10-30`
+- `safety/backup-main-pre-pr13-2026-10-30`
+- `safety/backup-main-pre-reconcile-2026-10-30`
+- `safety/backup-main-pre-sync-2026-12-01`
+- `safety/recovery-snapshot-developer-2026-10-31`
+- `safety/recovery-snapshot-main-2026-10-31`
 
-## Protection and workflow status
+Relative to current main, all ten have zero branch-only commits; the current main pre-sync snapshot is identical to main, while the other snapshots are historical ancestors. Retain them until independent local backup copies and restore tests are proven. This audit does not authorize deleting any of the 19 unique-history refs or the 10 snapshots.
 
-- Live branch API flags: `main` is unprotected; `Developer` has the protected flag.
-- Repository rulesets endpoint returned an empty array. Detailed classic protection endpoints are not readable through the connected integration (HTTP 403).
-- The importable ruleset is at [docs/github-main-branch-ruleset.json](https://github.com/prayaggaikwad96/Full-Stack-Development/blob/main/docs/github-main-branch-ruleset.json); steps are at [docs/BRANCH_PROTECTION_SETUP.md](https://github.com/prayaggaikwad96/Full-Stack-Development/blob/main/docs/BRANCH_PROTECTION_SETUP.md). No ruleset can be created through the available GitHub actions in this connection. Owner-side import and verification are required.
-- Exact-head checks for the previous head `fd852bf32064d8507d8a18e02557a7a0744d3cb3` all completed successfully (25 check runs). The current head `c5cd901b71c944c6c321166582f2a547a864214d` had 22 successful check runs and one CodeQL analysis still in progress at the time of this report. Recheck the current SHA before merging.
-- Workflows use top-level `contents: read`; CodeQL scopes `security-events: write` to its analysis job. Third-party actions are pinned to full commit SHAs, and checkout steps set `persist-credentials: false`.
-- The branch cleanup workflow is read-only and reports all remote branch reachability; it never deletes or moves refs.
+## Remote recovery refs and two-PC backup procedure
 
-## Backup helper review
+Fresh remote refs created earlier preserve:
+- `safety/backup-main-pre-sync-2026-12-01` -> `3c0cfed946979c5f5c81b16d929d76d338c9862f`.
+- `safety/backup-developer-pre-sync-2026-12-01` -> `50702be32d21c0216a45a2647cd6ebca100a9dda`.
 
-The PowerShell helper is committed at [scripts/New-WindowsRepositoryBackup.ps1](https://github.com/prayaggaikwad96/Full-Stack-Development/blob/main/scripts/New-WindowsRepositoryBackup.ps1). Commit `c5cd901b71c944c6c321166582f2a547a864214d` fixes bundle verification to run in the source repository context (`git -C $WorkingDirectory bundle verify ...`).
+These are GitHub refs only; they do not capture either PC's uncommitted, ignored, untracked, nested-repository or local-only data.
 
-The script has not been executed on either of the user's Windows PCs, and no PowerShell runtime is available in this audit environment. Therefore no local backup, bundle restore, archive restore, second-copy hash verification, or working-tree status report is claimed. Follow [the Windows recovery checklist](WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization. Backups may include secrets and must remain private and encrypted.
+The reviewed helper is [scripts/New-WindowsRepositoryBackup.ps1](https://github.com/prayaggaikwad96/Full-Stack-Development/blob/main/scripts/New-WindowsRepositoryBackup.ps1). It records Git state, creates Git bundles and verifies them with `git bundle verify`, mirror clone and `git fsck`; it copies working-tree files (including ignored files) to ZIP and tests extraction; it hashes backup outputs. It has not been run on either PC.
 
-## Required owner actions and disposition
+Follow [docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md](WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) separately on each PC, before pulling/syncing. Copy each output folder to second independent storage, validate hashes against its manifest, and perform a restore test from that second copy. Backup contents may include secrets or personal data; keep them encrypted/private and never commit or upload them.
 
-1. Import the prepared ruleset through repository Settings and verify it is Active, targets only `refs/heads/main`, and has no bypass actors.
-2. Run the corrected backup helper on both PCs before pulling or synchronizing; inspect local-only commits, uncommitted and ignored files, nested repositories, and remotes.
-3. Copy each backup to separate storage, verify SHA-256 hashes, and restore-test from that second location.
-4. Review all 229 PR paths, especially 21 content-different tree files, 189 nested-only files, and the exact duplicate flex-wrap example.
-5. Recheck all required checks on the latest PR head and obtain independent human review where available.
+## Workflow, application and security review
 
-**Disposition: keep PR #35 open and in draft. Do not merge, force-push, reset, or delete recovery refs yet.** A fast-forward-compatible remote graph and green CI do not prove local recovery safety or content correctness.
+- Root workflow permissions default to read-only; CodeQL scopes `security-events: write` to its analysis job. Third-party Actions are pinned to full commit SHAs; checkout uses `persist-credentials: false`.
+- The branch cleanup workflow is read-only and does not delete or rewrite refs.
+- The repository-consistency workflow reports main/Developer divergence but does not synchronize them.
+- The nested-tree audit generates reports but does not enforce equality or fail on substantive differences.
+- CodePilot includes ZIP entry-count preflight, ZIP64/multidisk rejection, bounded decompression/CRC checks, path validation, file limits and tests. Exact-head CI passed; an independent fuzz/penetration test campaign was not performed.
+- The backup helper is statically reviewed but unexecuted on the two local machines.
+- The connected integration cannot inspect complete code-scanning, Dependabot or secret-scanning alert inventories.
+
+## Protection and governance
+
+- Main is unprotected; Developer has only a true protected flag observed. Effective detailed settings remain unverified.
+- No repository rulesets currently exist.
+- `.github/CODEOWNERS` names only the repository owner. Owner-authored COMMENTED reviews are not independent approvals.
+- A main-only ruleset template exists at [docs/github-main-branch-ruleset.json](github-main-branch-ruleset.json); setup steps are in [docs/BRANCH_PROTECTION_SETUP.md](BRANCH_PROTECTION_SETUP.md). The connected integration has no branch-protection/ruleset write capability. Import and verify through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Do not describe main as protected until GitHub visibly reports an active ruleset.
+
+## Disposition
+
+Keep PR #35 open and in draft. Preserve all branches and remote recovery refs. Do not merge, fast-forward Developer, force-push, reset, or delete branches until:
+1. Main protection/ruleset is active and verified.
+2. Both PCs have inspected worktrees and independent encrypted copies with successful restore tests.
+3. The canonical/nested source-of-truth policy and 21 substantive tree differences are reviewed.
+4. PRs #74 and #75 pass final checks, browser/manual checks and independent review.
+5. PR #35 receives independent review and exact-head CI is rechecked.
+
+The remote graph is fast-forward-compatible, but synchronization safety has not been established.
