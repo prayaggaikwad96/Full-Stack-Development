@@ -690,6 +690,17 @@
                 transform: none;
             }
         }
+
+        .demo-notice {
+            margin: 0 0 1rem;
+            padding: .75rem 1rem;
+            border: 1px solid rgba(180, 150, 90, .45);
+            border-radius: 12px;
+            background: rgba(180, 150, 90, .10);
+            color: inherit;
+            font-size: .875rem;
+            line-height: 1.5;
+        }
     </style>
 </head>
 
@@ -754,7 +765,9 @@
                 <a href="login.html">Log in</a>
             </p>
 
-            <form id="signup-form" action="#" method="post" novalidate>
+            <form id="signup-form" novalidate>
+
+                <p class="demo-notice" role="note">Demo only: this page performs local form validation. No account is created and no credentials are sent. Do not enter real passwords or personal information.</p>
 
                 <div class="name-group">
 
@@ -815,7 +828,7 @@
 
                 <div class="form-status" id="form-status" aria-live="polite"></div>
 
-                <button type="submit" class="create-btn">
+                <button type="submit" class="create-btn" disabled>
                     Create account
                 </button>
 
@@ -1101,9 +1114,12 @@
                 return;
             }
 
-            const { label } = getPasswordStrength(passwordInput.value);
-            setStatusMessage(`Form validated (${label} password). Ready to submit.`, false);
+            setStatusMessage("Demo only: local validation passed. No account was created and no credentials were sent.", false);
+            form.reset();
         });
+
+        // Keep submission disabled unless the local-only handler is installed.
+        form.querySelector('button[type="submit"]').disabled = false;
     </script>
 
 </body>
