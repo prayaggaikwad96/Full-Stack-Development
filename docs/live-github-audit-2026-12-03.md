@@ -45,7 +45,7 @@ A non-force fast-forward is graph-compatible, but only after the above gates are
 
 The focused HTML-form changes remove native POST fallbacks, add local-only disclosures, prevent default submission, clear fields after local validation, and keep the submit control disabled until the local handler is installed.
 
-A further source review found misleading confirmation text in the Van Gogh and Tesla examples. PR #75 now changes those messages to state that local validation occurred and that no inquiry was sent or stored. The latest PR #75 head is `2f868c98264f082d0a931680281698af56739955`; its checks must be re-read at that exact SHA before merge.
+A further source review found misleading confirmation text in the Van Gogh and Tesla examples. PR #75 now changes those messages to state that local validation occurred and that no inquiry was sent or stored. The latest PR #75 head is `2f868c98264f082d0a931680281698af56739955`; GitHub returned 13/13 check runs completed successfully on that exact SHA. Browser/manual validation and independent review remain outstanding.
 
 Static source review is not browser/manual QA. The GitHub Actions workflows do not prove the rendered pages behave correctly across supported browsers. Keep #74 and #75 in draft until a human browser check and independent review can be completed where available.
 
