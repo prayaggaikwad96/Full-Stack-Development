@@ -1,8 +1,8 @@
 # Protecting the main branch
 
-**Prepared: 3 December 2026**
+**Updated: 4 December 2026**
 
-The live repository audit found that `main` is unprotected, the repository rulesets collection is empty, and detailed classic branch-protection settings are not readable through the connected GitHub integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`.
+The 4 December 2026 live repository audit found that `main` is unprotected, the repository rulesets collection is empty, and detailed classic branch-protection settings are not readable through the connected GitHub integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`.
 
 ## What this ruleset enforces
 
