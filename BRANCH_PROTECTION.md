@@ -30,7 +30,7 @@ The API reports `Developer protected=true` and exposes ten enforced required-che
 
 The current proposed template requires 12 contexts: CodeQL, form-demo safety, gitignore validation, repository invariants, and the eight Python/Node matrix jobs. The nested-tree comparison report is deliberately **not** a required check: it produces an audit artifact but does not assert that the two content trees are equal. A green report-generation job must not be mistaken for successful equality validation.
 
-PR #79 check results are commit-specific. At current PR head `d866c865ab517dfee357447ab78bfe2314f33953`, all 14/14 check-run records completed successfully, including CodeQL. Re-fetch the exact head after any subsequent commit. PR #79 remains open and ready for review; the latest review query returned no submitted reviews or inline review threads.
+PR #79 check results are commit-specific. The prior PR head `d866c865ab517dfee357447ab78bfe2314f33953` had 14/14 successful check-run records, including CodeQL. This documentation correction creates a new head, so its exact-head checks must pass before merge. PR #79 remains open and ready for review; the latest review query returned no submitted reviews or inline review threads.
 
 ## PR #35 — synchronization
 
