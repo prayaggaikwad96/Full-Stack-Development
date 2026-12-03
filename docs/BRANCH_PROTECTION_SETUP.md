@@ -1,6 +1,6 @@
 # Protecting the main branch
 
-**Prepared: 1 December 2026**
+**Prepared: 3 December 2026**
 
 The live repository audit found that `main` is unprotected, the repository rulesets collection is empty, and detailed classic branch-protection settings are not readable through the connected GitHub integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`.
 
@@ -14,7 +14,7 @@ The live repository audit found that `main` is unprotected, the repository rules
 - Merge, squash, and rebase are allowed to match the repository's current settings.
 - Required approval count is zero because CODEOWNERS currently identifies only the repository owner. Do not make one approval mandatory until an independent reviewer is available; self-approval is not independent review.
 
-The required check list is based on the exact check-run contexts returned by GitHub Actions for the current PR. GitHub Actions integration ID `15368` is specified as the expected source.
+The proposed ruleset contains twelve required contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and the eight supported Python/Node matrix combinations. GitHub Actions integration ID `15368` is the expected source. The nested-tree report is intentionally excluded from required checks because it reports differences but does not fail on substantive mismatches. Reconfirm exact check names on the candidate PR head before import.
 
 ## Import the ruleset
 
@@ -38,7 +38,7 @@ GitHub documents repository ruleset import and management in [Creating rulesets 
 
 The root gitignore validation and nested-tree report workflows have been configured to run on every pull request targeting `main` or `Developer`. This avoids a path-filtered workflow being skipped on a documentation-only PR while its check is marked required. Push triggers retain their path filters where appropriate.
 
-The nested-tree workflow produces a comparison report; it does not assert that the canonical and nested trees are identical. Its required check confirms that the audit report was generated, not that no differences exist.
+The nested-tree workflow produces a comparison report; it does not assert that the canonical and nested trees are identical. It is not included as a required check. Review its artifact when learning-tree changes are proposed.
 
 ## Solo-maintainer note
 
