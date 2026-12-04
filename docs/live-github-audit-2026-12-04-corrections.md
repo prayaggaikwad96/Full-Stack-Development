@@ -2,28 +2,32 @@
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
-This is a remote-only audit snapshot captured on 4 December 2026. It cannot verify local files, uncommitted changes, external backups, physical restore tests, browser behavior, or security settings not exposed to the connected integration.
+This is a remote-only audit snapshot refreshed on 4 December 2026. It cannot verify local files, uncommitted changes, external backups, physical restore tests, browser behavior, or security settings not exposed to the connected integration.
 
 ## Executive status
 
 - Default branch: `main`; visibility: public; repository is not archived.
-- `main`: `ceafe8399d2d5d3ecd800be67d79284abb8a210c` at the time of the initial 4 December check.
-- `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
-- The later live compare returned `main` 114 commits ahead of `Developer`, 0 behind. Re-fetch both refs before acting because commits can arrive at any time.
-- `main` is unprotected. The repository rulesets endpoint returned an empty list.
+- Current `main`: `2c39e8ec51ee98ee8b2ab0e7e4be52d3c688d657`.
+- Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
+- Live compare (`Developer` base, `main` head): `main` is **114 commits ahead, 0 behind**.
+- PR #35 metadata: **329 changed files, 39,935 additions, 738 deletions**.
+- The exact current `main` SHA has **26/26 check-run records completed successfully** at the time of this refresh. These results apply only to that SHA.
+- `main` is unprotected (`protected=false`); the repository rulesets endpoint returned an empty list.
 - The classic branch-protection endpoint returned HTTP 403 through this integration. This is an access limitation, not proof that no classic protection exists.
-- The `Developer` branch was reported protected, with required checks exposed; its full effective configuration could not be inspected.
-- The branch search returned 36 refs in the captured listing: 2 primary refs, 20 other non-primary refs, and 14 `safety/*` refs. Preserve them until purpose, unique history, PR references, and independent backups are reviewed.
+- `Developer` reports `protected=true` and exposes 10 required check contexts. Its full effective review, bypass, force-push and deletion settings were not fully inspected.
+- Current branch inventory: **37 refs** — 2 primary refs, 14 `safety/*` snapshots, and 21 other non-primary refs.
+- Each of the 21 non-primary, non-safety branches was compared with `main`: every one has at least one commit ahead of `main`. These refs contain work not reachable from current `main`; do not delete them based on age or naming alone.
 
 ## Open pull requests reviewed
 
-| PR | Status | Disposition |
-| --- | --- | --- |
-| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; `main` → `Developer` | Do not merge. Large learning-content change set; local recovery and semantic review gates remain open. |
-| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Open, non-draft; `docs/refresh-live-repository-status-2026-12-04` → `main` | Contains README-only status refresh. Its branch is behind `main`; rebase/update and verify exact-head checks before review. |
-| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open, non-draft; `docs/refresh-live-github-audit-2026-12-04` → `main` | Documentation-only refresh, but branch comparison reports 7 commits ahead and 1 behind `main`. Exact-head check snapshot has 14 check runs, 13 completed successfully and 1 still in progress at capture. Reconcile against current refs and verify all checks before merge. |
+| PR | Status | Current head comparison / checks | Disposition |
+| --- | --- | --- | --- |
+| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; `main` → `Developer` | 114 commits ahead; 329 changed files | Do not merge. Local recovery, semantic content review, protection and independent-review gates remain open. |
+| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Open, non-draft; README-only update → `main` | Head is 1 ahead / 1 behind; 14/14 check runs successful | Refresh its stale README facts against current refs, then rerun exact-head checks before review. |
+| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open, non-draft; documentation refresh → `main` | Head is 7 ahead / 1 behind; 13/14 check runs successful, one still in progress at capture | Reconcile with current refs and verify exact-head checks before review. |
+| [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82) | Open, draft; this audit correction → `main` | Head is 1 ahead / 0 behind; 12/13 check runs successful, CodeQL analysis still in progress at capture | Keep draft until refreshed documentation and exact-head checks are verified. |
 
-PR #35 recorded reviews are owner-authored COMMENTED reviews, not an independent APPROVED review. PRs #80 and #81 had no submitted reviews or inline review threads at capture time.
+Do not delete the head branches of open PRs. Their current check-run results are point-in-time snapshots and must be fetched again before merge decisions.
 
 ## Synchronization: PR #35
 
@@ -31,7 +35,7 @@ The remote compare is graph-compatible: `Developer` is the merge base and `main`
 
 Keep PR #35 in draft until every gate below has evidence:
 
-1. Review all changed paths and content, including additions, removals, renames, assets, scripts, workflows, exercises, and projects.
+1. Review all 329 changed paths and content, including additions, removals, renames, assets, scripts, workflows, exercises, and projects.
 2. Decide and document the canonical versus legacy nested learning-tree ownership policy. Review substantive differences and unique paths individually; do not copy one tree wholesale over the other.
 3. Inspect both Windows PCs for branch, worktree, staged, unstaged, untracked, ignored, nested-repository/submodule, and local-only commit state.
 4. Create encrypted backups from each PC, copy them to independent storage, verify hashes, and restore-test from those independent copies.
@@ -43,29 +47,29 @@ Do not force-push, reset, rewrite history, fast-forward `Developer`, or delete p
 
 ## Branch protection
 
-The repository rulesets endpoint returned an empty list. The `main` branch API reports unprotected in the captured audit. The classic protection read was denied to this integration (HTTP 403), so inspect that setting directly in GitHub.
+The repository rulesets endpoint returned an empty list. The `main` branch API reports `protected=false`. The classic protection read was denied to this integration (HTTP 403), so inspect that setting directly in GitHub.
 
 A prepared template exists at [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). It is not active merely because it is committed. Review current required check names and enforcement preview, then import through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Confirm the target is exactly `refs/heads/main`, enforcement is Active, bypass actors are intentional, and deletion/force-push restrictions and pull-request/check requirements match the intended policy. Re-query effective settings after setup. Preserve and separately inspect `Developer` protection.
 
 ## CI and security evidence
 
-For PR #81 head `d45301b98ce122d7b13fbc6fb3757b030d67a0cd`, the check-runs endpoint returned 14 records at capture: 13 completed successfully and one Python 3.15 / Node.js 22 job was still in progress. Re-fetch the check-run inventory before relying on it. The legacy commit-status endpoint returned no statuses; this does not mean the check-runs are absent or that all checks passed.
+For current `main` SHA `2c39e8ec51ee98ee8b2ab0e7e4be52d3c688d657`, 26/26 check-run records were completed successfully at capture. A check result proves only the workflow and commit SHA it covers.
 
-The repository has CodeQL and project-specific workflows and Dependabot configuration. Their existence does not prove that all code-scanning, dependency, secret-scanning, or push-protection alerts are clear or enabled. This integration did not expose complete alert inventories. No zero-alert claim is made.
+The repository has CodeQL and project-specific GitHub Actions workflows and Dependabot configuration. Their existence does not prove that all code-scanning, dependency, secret-scanning, or push-protection alerts are clear or enabled. This integration did not expose complete alert inventories. No zero-alert claim is made.
 
 ## Branch retention and backups
 
-Do not delete non-primary branches as cosmetic cleanup. First determine whether each branch contains unique commits, is referenced by an open PR or workflow, and has an independently verified backup. Remote safety refs preserve Git history only; they do not include uncommitted, untracked, ignored, or local-only data on either PC.
+Do not delete non-primary branches as cosmetic cleanup. All 21 non-primary, non-safety branches have commits ahead of current `main`, and the 14 safety snapshots are recovery references. Before any future cleanup, identify each branch's purpose, unique commits, open-PR/workflow references, and independent recovery status. Remote safety refs preserve Git history only; they do not include uncommitted, untracked, ignored, or local-only data on either PC.
 
 Use [the Windows local recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) and [the backup helper](scripts/New-WindowsRepositoryBackup.ps1) separately on both PCs. Keep generated backups private and encrypted because ignored files may contain secrets or personal data.
 
 ## Next actions
 
-1. Update PR #80 and #81 from the current `main` without force-pushing, then re-fetch their diffs and exact-head checks.
+1. Refresh PR #80 and #81's documentation against the live repository state; do not force-push.
 2. Import and verify the prepared main ruleset in GitHub Settings.
 3. Complete both-PC worktree inspection and independent backup restore tests.
 4. Review the full semantic content diff and canonical/nested tree policy for PR #35.
 5. Obtain independent review and only then reconsider synchronization.
-6. Perform branch cleanup only after unique-history and recovery verification.
+6. Revisit branch cleanup only after unique-history and recovery verification; no branch is currently proven safe to delete.
 
 This document is an audit record, not a certification that all repository categories are perfect, local machines are synchronized, or backups are restorable.
