@@ -1,4 +1,4 @@
-# Branch Protection Baseline — 3 December 2026
+# Branch Protection Baseline — 4 December 2026
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
@@ -7,16 +7,16 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Item | Result |
 | --- | --- |
 | Default branch | `main` |
-| Current main SHA | `96ead770164809b3e72c96631f1f5a28c94305fb` |
-| Current Developer SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
-| Main ahead / Developer behind | 112 / 0 commits |
+| Current `main` SHA | `5b7184b9cd2c73df16415832a484baa9bd2979ef` |
+| Current `Developer` SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
+| Main ahead / Developer behind | 115 / 0 commits |
 | Main protected flag | `false` |
 | Developer protected flag | `true` (full effective settings not verified) |
 | Repository rulesets | 0 returned |
-| Main → Developer PR #35 | Open, draft; 298 changed paths |
-| Documentation audit PR #79 | Open, non-draft; 5 documentation/governance paths |
+| Main → Developer PR #35 | Open, draft; 330 changed files (40,011 additions; 738 deletions) |
+| Audit correction PR #82 | Merged 4 December 2026 |
 
-The remote graph is fast-forward-compatible: `Developer` is the merge base and `main` is 112 commits ahead with no commits behind. This proves remote ancestry only, not local worktree synchronization, semantic equivalence, or restorable machine backups.
+The remote graph is fast-forward-compatible: `Developer` is the merge base and `main` is 115 commits ahead with no commits behind. This proves remote ancestry only, not local worktree synchronization, semantic equivalence, or restorable machine backups.
 
 ## Protection status
 
@@ -24,17 +24,17 @@ The live rulesets endpoint returned an empty list and `main` reports `protected=
 
 The prepared ruleset is [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) only after checking the import preview and current check names. Recommended controls: require pull requests, resolve conversations, require stable required checks, block force pushes and deletion, and use no routine bypass actors.
 
-The API reports `Developer protected=true` and exposes ten enforced required-check contexts. Detailed classic settings could not be read through the connection (HTTP 403), so its independent approval, stale-review dismissal, bypass, force-push, and deletion configuration remain unverified.
+The API reports `Developer protected=true` and exposes ten required-check contexts. Detailed classic settings could not be read through the connection (HTTP 403), so its independent approval, stale-review dismissal, bypass, force-push, and deletion configuration remain unverified.
 
 ## Required checks
 
-The current proposed template requires 12 contexts: CodeQL, form-demo safety, gitignore validation, repository invariants, and the eight Python/Node matrix jobs. The nested-tree comparison report is deliberately **not** a required check: it produces an audit artifact but does not assert that the two content trees are equal. A green report-generation job must not be mistaken for successful equality validation.
+Do not hard-code a required-check list from an old audit. Confirm the exact current check names and that they run reliably on every applicable pull request before requiring them. The nested-tree comparison job generates an audit report; it does not assert that the two content trees are equal. A green report-generation job must not be mistaken for successful equality validation.
 
-PR #79 check results are commit-specific. The prior PR head `d866c865ab517dfee357447ab78bfe2314f33953` had 14/14 successful check-run records, including CodeQL. This documentation correction creates a new head, so its exact-head checks must pass before merge. PR #79 remains open and ready for review; the latest review query returned no submitted reviews or inline review threads.
+The captured main-head check inventory for `5b7184b9cd2c73df16415832a484baa9bd2979ef` had 24 records: 22 successful and 2 CodeQL analyses still in progress. Re-fetch checks for the exact commit before relying on them.
 
 ## PR #35 — synchronization
 
-[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and draft from `main` into `Developer`. It changes 298 paths (38,773 additions and 738 deletions according to PR metadata).
+[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and draft from `main` into `Developer`. It changes 330 files (40,011 additions and 738 deletions according to live PR metadata).
 
 Keep it in draft until:
 - Every changed path, including learning content, renamed/removed files, workflows, scripts and assets, has been reviewed.
@@ -46,20 +46,18 @@ Keep it in draft until:
 
 Graph compatibility and a mergeable flag do not authorize synchronization. Do not merge, force-push, reset, or delete refs until all gates have evidence.
 
-## PR #79 — documentation refresh
+## Previous documentation PRs
 
-[PR #79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this dated audit. It remains open and has no submitted review or inline review threads at the time of this audit. Recheck its exact-head CI after the latest documentation commit before considering merge.
+PRs #80 and #81 were closed unmerged; their source branches remain preserved in the remote branch inventory. PR #82 merged the corrected audit document on 4 December 2026. These outcomes do not resolve the PR #35 synchronization gates.
 
 ## Branch retention
 
-The current complete branch listing contains 35 refs: two primary refs, 19 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs pending unique-history review and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files.
+The current remote branch listing contains 39 refs: two primary refs, 21 other non-primary refs, and 16 `safety/*` refs. Preserve non-primary refs pending unique-history review, open-PR/workflow reference checks, and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files.
 
 ## Security and local validation
 
-CodeQL and repository-specific CI are configured. Current `main` (`96ead770164809b3e72c96631f1f5a28c94305fb`) has 25 check-run records, all 25 completed successfully, with no pending or failed records at the time of this audit. The records include matrix, CodeQL, form safety, gitignore validation, repository invariants and nested-tree report generation. A check result proves only the workflow and SHA it covers.
+CodeQL and repository-specific CI are configured. The captured check inventory is commit-specific and does not establish that all repository alerts or all example applications are secure. The connected integration did not provide complete code-scanning, Dependabot-alert or secret-scanning alert inventories. No zero-alert claim is made.
 
-The connected integration did not provide complete code-scanning, Dependabot-alert or secret-scanning alert inventories. No zero-alert claim is made. Review repository Security settings manually.
+Neither Windows PC's local state, browser QA of every educational example, physical backup copy, nor restore test can be verified remotely. Follow [the Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization.
 
-Neither Windows PC's local state, browser QA of every educational example, physical backup copy, nor restore test can be verified remotely. Follow [the Windows recovery checklist](WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization.
-
-The integration can read repository/branch state and change repository files, but it cannot create or edit rulesets/classic branch protection. An administrator must import and verify the ruleset in GitHub Settings.
+The connected integration can read repository/branch state and change repository files, but it cannot create or edit rulesets/classic branch protection. An administrator must import and verify the ruleset in GitHub Settings.
