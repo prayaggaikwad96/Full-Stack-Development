@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> As of 4 December 2026, `main` is `2c39e8ec51ee98ee8b2ab0e7e4be52d3c688d657` and is 114 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. The live branch listing returned 39 refs (2 primary, 21 other non-primary, 16 safety snapshots). `Developer` is protected and exposes 10 required check contexts, but its complete effective settings have not been verified. PRs #74, #75, #78 and #79 have merged. PR #35 remains a draft synchronization proposal affecting 329 files (39,935 additions and 738 deletions); #80 and #81 are open documentation PRs, and #82 is an open draft audit correction. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 4 December live audit](docs/live-github-audit-2026-12-03.md).
+> As of 4 December 2026, `main` is `2c39e8ec51ee98ee8b2ab0e7e4be52d3c688d657` and is 114 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. The live branch listing returned 39 refs (2 primary, 21 other non-primary, 16 safety snapshots). `Developer` is protected and exposes 10 required check contexts, but its complete effective settings have not been verified. PRs #74, #75, #78 and #79 have merged. PR #35 remains a draft synchronization proposal affecting 329 files (39,935 additions and 738 deletions); #80 has been closed as superseded by #81, which is an open draft documentation refresh, and #82 is an open draft audit correction. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 4 December live audit](docs/live-github-audit-2026-12-03.md).
 
 ## Learning path
 
@@ -65,7 +65,7 @@ The current remote snapshot is maintained in [the 4 December live GitHub audit](
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, #74, #75, #78 and #79 have merged. Open PRs are #35 (draft synchronization proposal: 114 commits, 329 files, 39,935 additions, 738 deletions), #80 (README status refresh), #81 (documentation and branch-protection refresh), and #82 (draft live-audit correction). Re-fetch exact heads and checks before review or merge. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, #74, #75, #78 and #79 have merged. Open PRs are #35 (draft synchronization proposal: 114 commits, 329 files, 39,935 additions, 738 deletions), #81 (draft documentation and branch-protection refresh), and #82 (draft live-audit correction). PR #80 was closed as superseded by #81. Re-fetch exact heads and checks before review or merge. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
 
 ## CI, quality, and security
 
