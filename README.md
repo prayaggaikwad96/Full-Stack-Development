@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> As of 4 December 2026, `main` is `5b7184b9cd2c73df16415832a484baa9bd2979ef` and is 115 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. The live branch listing returned 39 refs (2 primary, 21 other non-primary, 16 safety snapshots). `Developer` reports protected and exposes 10 required check contexts, but detailed review, bypass, force-push and deletion settings could not be read. PR #35 remains a draft synchronization proposal affecting 330 files (40,011 additions and 738 deletions). PRs #80 and #81 are closed unmerged; audit PR #82 merged on 4 December. The captured exact-main check inventory had 24 runs, 22 successful and 2 CodeQL checks still in progress. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 4 December live audit](docs/live-github-audit-2026-12-04-corrections.md).
+> As of 4 December 2026, `main` is `5b7184b9cd2c73df16415832a484baa9bd2979ef` and is 115 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. The live branch listing returned 39 refs (2 primary, 21 other non-primary, 16 safety snapshots). `Developer` reports protected and exposes 10 required check contexts, but detailed review, bypass, force-push and deletion settings could not be read. PR #35 remains a draft synchronization proposal affecting 330 files (40,011 additions and 738 deletions). PRs #80 and #81 are closed unmerged; audit PR #82 merged on 4 December. The 4 December README and governance refresh is tracked in PR #83; consult the live pull-request list for its current state. The captured exact-main check inventory had 24 runs, 22 successful and 2 CodeQL checks still in progress. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 4 December live audit](docs/live-github-audit-2026-12-04-corrections.md).
 
 ## Learning path
 
@@ -65,7 +65,7 @@ The current remote snapshot is maintained in [the 4 December live GitHub audit](
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, PR #35 is the only open pull request: a draft `main` → `Developer` synchronization proposal affecting 330 files (40,011 additions, 738 deletions). PRs #80 and #81 were closed unmerged; PR #82 merged the corrected audit. See [the live audit](docs/live-github-audit-2026-12-04-corrections.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, PR #35 is the draft `main` → `Developer` synchronization proposal affecting 330 files (40,011 additions, 738 deletions). PR #83 is the documentation-only README/governance refresh. PRs #80 and #81 were closed unmerged; PR #82 merged the corrected audit. See [the live audit](docs/live-github-audit-2026-12-04-corrections.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
 
 ## CI, quality, and security
 
@@ -88,7 +88,7 @@ The following cannot be proven by a remote README update:
 - Exact-head CI success after each new commit.
 - All repository and account security settings, including alert inventories and push-protection configuration.
 
-Use the [3 December 2026 live GitHub audit](docs/live-github-audit-2026-12-03.md) for the current remote snapshot. The 1 December report is historical context only.
+Use the [4 December 2026 live GitHub audit](docs/live-github-audit-2026-12-04-corrections.md) for the current remote snapshot. The 1 December report is historical context only.
 
 ## Adding examples
 
