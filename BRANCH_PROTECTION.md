@@ -7,26 +7,26 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Item | Result |
 | --- | --- |
 | Default branch | `main` |
-| Current `main` SHA | `a1eeacbad5f497109b3160cdfdb04e854fe4313d` |
+| Current `main` SHA | `70798568de2ce0fe4986ce1d8c98fe7da338531e` |
 | Current `Developer` SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
-| Main ahead / Developer behind | 116 / 0 commits |
+| Main ahead / Developer behind | 117 / 0 commits |
 | Main protected flag | `false` |
 | Developer protected flag | `true` (full effective settings not verified) |
 | Repository rulesets | 0 returned |
-| Main → Developer PR #35 | Open, draft; 330 changed files (40,011 additions; 738 deletions) |
-| Exact main / PR-head checks | 26 completed successful records across 14 distinct check names; duplicate names reflect separate push and PR events |
-| Branch inventory | 39 refs: 2 primary, 21 other non-primary, 16 safety snapshots (includes this PR branch) |
-| Open PRs | PRs #35 and #84 open/draft at this snapshot; #84 is this documentation correction |
+| Main → Developer PR #35 | Open, draft; 330 files (40,044 additions; 738 deletions) |
+| Exact main / PR-head checks | 26/26 check-run records completed successfully across 14 distinct names |
+| Branch inventory | 38 refs: 2 primary, 20 other non-primary, 16 safety snapshots |
+| Open PRs | PR #35 only in the latest open-PR search |
 
-The remote graph is fast-forward-compatible: `Developer` is the merge base and `main` is 116 commits ahead with no commits behind. This proves remote ancestry only, not local worktree synchronization, semantic equivalence, or restorable machine backups.
+The remote graph is fast-forward-compatible: `Developer` is the merge base and `main` is 117 commits ahead with no commits behind. This proves remote ancestry only, not local worktree synchronization, semantic equivalence, or restorable machine backups.
 
 ## Protection status
 
 The live rulesets endpoint returned an empty list and the branch API reports `main protected=false`. Do not describe `main` as protected until an active ruleset targeting exactly `refs/heads/main` is visible in GitHub.
 
-The prepared ruleset is [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) only after checking the import preview and current check names. The prepared template proposes pull requests, strict required checks, conversation resolution, no routine bypass actors, and restrictions on branch deletion and force pushes.
+The prepared ruleset is [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) only after checking the import preview and exact current check names. The prepared template proposes pull requests, strict required checks, conversation resolution, no routine bypass actors, and restrictions on branch deletion and force pushes.
 
-The prepared template contains twelve required contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and the eight Python/Node matrix combinations. The current `main` head has successful runs for these contexts. Confirm the names in GitHub's import preview before activating the ruleset. The nested-tree comparison job is intentionally excluded: it generates a report but does not fail on substantive differences.
+The prepared template contains twelve proposed required contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and eight Python/Node matrix combinations. The current `main` head has successful runs for these contexts. Confirm all exact check names in GitHub's import preview before activation. The nested-tree comparison job is intentionally excluded: it generates a report but does not fail on substantive differences and must not be treated as a content-equality gate.
 
 The API reports `Developer protected=true` and exposes ten required-check contexts:
 - `Verify repository invariants`
@@ -44,7 +44,7 @@ The detailed classic protection endpoint returned HTTP 403 through the connected
 
 ## Current checks and security interpretation
 
-For exact `main` / PR #35 head `a1eeacbad5f497109b3160cdfdb04e854fe4313d`, GitHub returned 26 check-run records, all completed successfully, representing 14 distinct names. Duplicate names arise from separate push and pull-request workflow events. The inventory includes CodeQL, the eight Python/Node matrix combinations, local-only form-demo safety, ignore-rule validation, repository invariants, and nested-tree reporting.
+For exact `main` / PR #35 head `70798568de2ce0fe4986ce1d8c98fe7da338531e`, GitHub returned 26 check-run records, all completed successfully, representing 14 distinct names. Duplicate names arise from separate push and pull-request workflow events. The inventory includes CodeQL, eight Python/Node matrix combinations, local-only form-demo safety, ignore-rule validation, repository invariants, and nested-tree reporting.
 
 A successful nested-tree report does not prove that the canonical and legacy learning trees are equal. The root README identifies `Prayag Gaikwad/` as canonical and `Full-Stack-Development/Prayag Gaikwad/` as a legacy nested copy. Review the current artifact and substantive differences before copying or deleting content.
 
@@ -52,7 +52,7 @@ The connected integration did not provide complete code-scanning, Dependabot-ale
 
 ## PR #35 — synchronization
 
-[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and in draft from `main` into `Developer`. It changes 330 files (40,011 additions and 738 deletions). Its exact current head has successful check-run records, but passing checks and a mergeable flag do not approve the learning-content changes.
+[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and in draft from `main` into `Developer`. It changes 330 files (40,044 additions and 738 deletions). Its exact current head has successful check-run records, but passing checks and a mergeable flag do not approve the learning-content changes.
 
 Keep it in draft until:
 - Every changed path, including learning content, renamed/removed files, workflows, scripts, assets and project files, has been reviewed.
@@ -66,16 +66,16 @@ Graph compatibility and a mergeable flag do not authorize synchronization. Do no
 
 ## Focused remediation PRs already merged
 
-PRs #74 and #75 implemented local-only handling for educational registration and inquiry forms; PR #76 and #79 refreshed audit documentation; PR #82 and #83 corrected the 4 December audit and README/governance status. These merges do not resolve the separate PR #35 synchronization gates.
+PRs #74 and #75 implemented local-only handling for educational registration and inquiry forms; PR #76 and #79 refreshed audit documentation; PRs #82 and #83 corrected the 4 December audit and README/governance status; PR #84 merged the subsequent post-audit README and branch-protection correction. These merges do not resolve PR #35's synchronization gates.
 
 ## Branch retention
 
-The current complete branch search returned 39 refs, including the branch for this documentation PR:
+The current complete branch search returned 38 refs:
 - 2 primary refs: `main` and `Developer`.
 - 16 `safety/*` snapshots.
-- 21 other non-primary refs with history or purpose requiring review (including this documentation branch).
+- 20 other non-primary refs with history or purpose requiring review.
 
-Preserve every non-primary ref pending unique-history review, open-PR/workflow reference checks, and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files. Do not delete branches based only on age, naming, or apparent reachability.
+Preserve all non-primary refs pending unique-history review, open-PR/workflow reference checks, and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files. Do not delete branches based only on age, naming, or apparent reachability.
 
 ## Two-PC recovery verification
 
@@ -94,4 +94,4 @@ Owner actions before synchronization:
 4. Review the complete PR #35 diff and obtain independent review where available.
 5. Re-fetch both branch refs and run final checks immediately before any synchronization.
 
-This document is a live remote-state snapshot as of 4 December 2026. It does not claim that main is protected, that all security alerts are zero, that all learning examples have passed browser QA, or that local PCs are synchronized and recoverable.
+This is a live remote-state snapshot as of 4 December 2026. It does not claim that main is protected, that all security alerts are zero, that all learning examples have passed browser QA, or that local PCs are synchronized and recoverable.
