@@ -21,12 +21,14 @@ This is a remote-only snapshot. It cannot verify local files, uncommitted change
 | PR | Status | Current comparison / checks | Disposition |
 | --- | --- | --- | --- |
 | [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; `main` → `Developer` | 115 commits; 330 changed files | Keep draft. Semantic content, nested-tree, local recovery, branch protection and independent-review gates remain open. |
+| [#83](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/83) | Open, draft; documentation refresh → `main` | 3 documentation files; 3 commits ahead, 0 behind | Exact-head CI has started; review the final diff and verify checks before merge. |
 
 ## Closed or merged documentation PRs
 
 - [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80): closed unmerged as superseded. Source branch preserved.
 - [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81): closed unmerged because its branch was 12 commits ahead / 1 behind `main`. Its captured checks passed 14/14; the divergent history and stale audit state remained unresolved. Source branch preserved.
 - [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82): merged on 4 December 2026 as `5b7184b9cd2c73df16415832a484baa9bd2979ef`. It publishes this remote-only audit correction.
+- [#83](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/83): open draft documentation refresh at the time this snapshot was updated; it updates the README, branch protection baseline and this audit with the post-#82 state.
 - No force-push, reset, or deletion of safety snapshots was performed during this pass.
 
 ## Synchronization: PR #35
