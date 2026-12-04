@@ -23,11 +23,11 @@ This is a remote-only audit snapshot refreshed on 4 December 2026. It cannot ver
 | PR | Status | Current head comparison / checks | Disposition |
 | --- | --- | --- | --- |
 | [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; `main` → `Developer` | 114 commits ahead; 329 changed files | Do not merge. Local recovery, semantic content review, protection and independent-review gates remain open. |
-| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Open, non-draft; README-only update → `main` | Head is 1 ahead / 1 behind; 14/14 check runs successful | Refresh its stale README facts against current refs, then rerun exact-head checks before review. |
-| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open, non-draft; documentation refresh → `main` | Head is 7 ahead / 1 behind; 13/14 check runs successful, one still in progress at capture | Reconcile with current refs and verify exact-head checks before review. |
-| [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82) | Open, draft; this audit correction → `main` | Head is 1 ahead / 0 behind; 12/13 check runs successful, CodeQL analysis still in progress at capture | Keep draft until refreshed documentation and exact-head checks are verified. |
+| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Closed, unmerged | README-only status update | Superseded by the broader README and governance refresh in PR #81; source branch is preserved pending cleanup review. |
+| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open, draft; documentation refresh → `main` | Head is 10 ahead / 1 behind; 12/13 check runs successful, CodeQL still in progress at capture | Reconcile and recheck after CI completes; keep draft for review. |
+| [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82) | Open, draft; this audit correction → `main` | Head is 3 ahead / 0 behind; 14/14 exact-head check runs successful at capture | Keep draft pending review; re-fetch checks before any merge. |
 
-Do not delete the head branches of open PRs. Their current check-run results are point-in-time snapshots and must be fetched again before merge decisions.
+Do not delete the head branches of open PRs. PR #80 is closed but its branch is still retained because its README change is represented in draft PR #81; delete it only after PR #81 is reviewed and merged. Check-run results are point-in-time snapshots and must be fetched again before merge decisions.
 
 ## Synchronization: PR #35
 
