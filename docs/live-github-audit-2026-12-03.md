@@ -7,13 +7,13 @@ This is a remote-only snapshot. It does not verify either Windows PC's local wor
 ## Executive status
 
 - Default branch: `main`; repository is public and not archived.
-- Current `main`: `ceafe8399d2d5d3ecd800be67d79284abb8a210c`.
+- Current `main`: `2c39e8ec51ee98ee8b2ab0e7e4be52d3c688d657`.
 - Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
-- GitHub compare (`Developer` base, `main` head): `main` is **113 commits ahead, 0 behind**; the merge base is the Developer tip.
+- GitHub compare (`Developer` base, `main` head): `main` is **114 commits ahead, 0 behind**; the merge base is the Developer tip.
 - `main` branch API: `protected=false`; the repository rulesets query returned an empty list.
 - `Developer` branch API: `protected=true`; required status checks are exposed, but detailed classic protection settings could not be read (HTTP 403).
-- Branch listing: **36 refs** — 2 primary refs, 20 other non-primary refs, and 14 `safety/*` refs. Preserve all non-primary refs until their unique content/history and external recovery are reviewed.
-- Main exact-head check-run inventory: **26 records; 26 completed successfully, 0 in progress, 0 completed failures** for `ceafe8399d2d5d3ecd800be67d79284abb8a210c` at the captured audit time. This is a point-in-time result; re-fetch checks for the exact SHA before relying on them.
+- Branch listing: **39 refs** — 2 primary refs, 21 other non-primary refs, and 16 `safety/*` refs. Preserve all non-primary refs until their unique content/history and external recovery are reviewed.
+- Main exact-head check-run inventory: **26 records; 26 completed successfully, 0 in progress, 0 completed failures** for `2c39e8ec51ee98ee8b2ab0e7e4be52d3c688d657` at the captured audit time. This is a point-in-time result; re-fetch checks for the exact SHA before relying on them.
 
 The remote graph is fast-forward-compatible. This does not mean local PCs are synchronized or safely backed up.
 
@@ -21,19 +21,22 @@ The remote graph is fast-forward-compatible. This does not mean local PCs are sy
 
 | PR | State | Base ← head | Scope / disposition |
 | --- | --- | --- | --- |
-| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 113 commits; 299 changed paths; 38,762 additions; 738 deletions. Do not merge until all synchronization gates pass. |
+| [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 114 commits; 329 changed files; 39,935 additions; 738 deletions. Do not merge until all synchronization gates pass. |
+| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Open | `main` ← README status branch | 1 ahead / 1 behind; 14/14 check-run records successful at capture. Refresh stale status facts and recheck exact-head CI. |
+| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open | `main` ← documentation branch | 7 ahead / 1 behind; 13/14 check-run records successful and one in progress at capture. Recheck after updates. |
+| [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82) | Open, draft | `main` ← audit-correction branch | 1 ahead / 0 behind; documentation correction, exact-head checks still being refreshed. |
 | [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Merged | `main` ← documentation branch | Five documentation/governance files; merged 3 December 2026. |
 
 PR #74 (registration form remediation), #75 (inquiry/newsletter remediation), and #78 (local-only form safety regression tests) are merged. PR #76 (the prior audit documentation refresh) is also merged. Confirm merged PRs and commit details from GitHub before relying on their effects; this audit does not replace review of their code.
 
 ## PR #35 — synchronization safety
 
-The live compare has `main` 113 commits ahead of `Developer`, with `Developer` 0 commits ahead. The PR is open and draft, and GitHub reports 299 changed paths, 38,762 additions, and 738 deletions. A mergeable flag does not mean the complete changeset is approved or safe.
+The live compare has `main` 114 commits ahead of `Developer`, with `Developer` 0 commits ahead. The PR is open and draft, and GitHub reports 329 changed files, 39,935 additions, and 738 deletions. A mergeable flag does not mean the complete changeset is approved or safe.
 
 Do not merge or fast-forward `Developer` yet. These gates remain:
 
 1. `main` has no active protection ruleset; the live rulesets query is empty.
-2. The complete 298-path content and workflow diff requires final review.
+2. The complete 329-file content and workflow diff requires final review.
 3. The canonical `Prayag Gaikwad/` versus legacy nested `Full-Stack-Development/Prayag Gaikwad/` content policy and differences require an owner decision and content review.
 4. Neither Windows PC's complete worktree state nor an independent copied and restore-tested backup has been verified.
 5. No independent APPROVED review is recorded.
@@ -69,7 +72,7 @@ The connected GitHub integration exposes read-only ruleset and branch-protection
 
 ## Branch inventory and recovery preservation
 
-The live branch listing contained 36 refs: `main`, `Developer`, 20 other non-primary refs, and 14 `safety/*` snapshots. Do not delete or rewrite any non-primary branch as part of this documentation update. Review unique commits, branch purpose, open PR references, and independent external backups before separately approving cleanup.
+The live branch listing contained 39 refs: `main`, `Developer`, 21 other non-primary refs, and 16 `safety/*` snapshots. Do not delete or rewrite any non-primary branch as part of this documentation update. Review unique commits, branch purpose, open PR references, and independent external backups before separately approving cleanup.
 
 GitHub safety refs preserve Git commit history only. They do not capture either PC's uncommitted, untracked, ignored, or local-only files and do not count as independent machine backups.
 
@@ -81,7 +84,7 @@ Before synchronization, run the checklist separately on each PC, inspect local s
 
 ## PR #79 documentation corrections — merged
 
-PR #79 changes five files: `README.md`, `BRANCH_PROTECTION.md`, `docs/BRANCH_PROTECTION_SETUP.md`, `docs/github-main-branch-ruleset.json`, and this audit. The prior PR head `d866c865ab517dfee357447ab78bfe2314f33953` had 14/14 successful check-run records, including CodeQL. This documentation correction creates a new head; recheck its exact-head workflows before merge. The PR has no submitted review or inline review threads at this audit snapshot. PR #77 was closed unmerged and superseded by PR #79. PR #79 is now merged. Do not treat the 25/25 main-branch results as PR #79 check results. No merge or primary-branch synchronization is performed by this documentation update.
+PR #79 changed five documentation/governance files and merged on 3 December 2026 as commit `ceafe8399d2d5d3ecd800be67d79284abb8a210c`. Its merge did not activate branch protection or verify local backups. PR #77 was closed unmerged and superseded by PR #79.
 
 ## Required next actions
 
