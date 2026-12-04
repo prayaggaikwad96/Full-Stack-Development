@@ -6,14 +6,14 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **README maintenance update:** 3 December 2026
-- **Last verified repository-state snapshot:** 3 December 2026
+- **README maintenance update:** 4 December 2026
+- **Last verified repository-state snapshot:** 4 December 2026
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> As of 3 December 2026, `main` is `96ead770164809b3e72c96631f1f5a28c94305fb` and is 112 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. The live branch search returned 35 refs (2 primary, 19 other non-primary, 14 safety snapshots). `Developer` is protected and exposes 10 required check contexts, but detailed review, bypass, force-push and deletion settings could not be read. PRs #74, #75 and #78 have merged; PR #79 is the current documentation refresh and is open, ready for review; PR #35 remains a draft synchronization proposal. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 3 December live audit](docs/live-github-audit-2026-12-03.md).
+> As of 4 December 2026, `main` is `5b7184b9cd2c73df16415832a484baa9bd2979ef` and is 115 commits ahead of `Developer` (zero behind); this is remote graph compatibility, not proof that the Windows worktrees are synchronized. `main` is unprotected and the repository has no active rulesets. The live branch listing returned 39 refs (2 primary, 21 other non-primary, 16 safety snapshots). `Developer` reports protected and exposes 10 required check contexts, but detailed review, bypass, force-push and deletion settings could not be read. PR #35 remains a draft synchronization proposal affecting 330 files (40,011 additions and 738 deletions). PRs #80 and #81 are closed unmerged; audit PR #82 merged on 4 December. The captured exact-main check inventory had 24 runs, 22 successful and 2 CodeQL checks still in progress. Local recovery tests and full security-alert inventories have not been verified remotely. See [the 4 December live audit](docs/live-github-audit-2026-12-04-corrections.md).
 
 ## Learning path
 
@@ -57,15 +57,15 @@ The archived nested-tree audit report records a point-in-time comparison. Its co
 - Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
-### Live branch and protection snapshot — 3 December 2026
+### Live branch and protection snapshot — 4 December 2026
 
-The current remote snapshot is maintained in [the 3 December live GitHub audit](docs/live-github-audit-2026-12-03.md). `main` is currently unprotected (`protected: false`), and the repository rulesets collection is empty. `Developer` reports `protected: true` and exposes 10 required checks, but its detailed review, bypass, force-push, and deletion settings remain unverified.
+The current remote snapshot is maintained in [the 4 December live GitHub audit](docs/live-github-audit-2026-12-04-corrections.md). `main` is currently unprotected (`protected: false`), and the repository rulesets collection is empty. `Developer` reports `protected: true` and exposes 10 required checks, but its detailed review, bypass, force-push, and deletion settings remain unverified.
 
 **Required owner action:** Import and verify the main-only ruleset described in [the branch protection guide](BRANCH_PROTECTION.md) and [the prepared JSON](docs/github-main-branch-ruleset.json). Do not claim protection until GitHub shows the ruleset as Active and the effective required checks are visible.
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 3 December 2026 snapshot, #74 and #75 (security remediation) and #78 (form-safety regression testing) have merged. #79 is the current open documentation refresh; check its live record for final review and exact-head status; #35 remains a draft `main` → `Developer` synchronization PR affecting 298 paths. See [the live audit](docs/live-github-audit-2026-12-03.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
+Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the 4 December 2026 snapshot, PR #35 is the only open pull request: a draft `main` → `Developer` synchronization proposal affecting 330 files (40,011 additions, 738 deletions). PRs #80 and #81 were closed unmerged; PR #82 merged the corrected audit. See [the live audit](docs/live-github-audit-2026-12-04-corrections.md) for exact heads, checks, and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
 
 ## CI, quality, and security
 
