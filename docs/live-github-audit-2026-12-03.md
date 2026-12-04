@@ -22,9 +22,9 @@ The remote graph is fast-forward-compatible. This does not mean local PCs are sy
 | PR | State | Base ← head | Scope / disposition |
 | --- | --- | --- | --- |
 | [#35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft | `Developer` ← `main` | 114 commits; 329 changed files; 39,935 additions; 738 deletions. Do not merge until all synchronization gates pass. |
-| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Open | `main` ← README status branch | 1 ahead / 1 behind; 14/14 check-run records successful at capture. Refresh stale status facts and recheck exact-head CI. |
-| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open | `main` ← documentation branch | 7 ahead / 1 behind; 13/14 check-run records successful and one in progress at capture. Recheck after updates. |
-| [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82) | Open, draft | `main` ← audit-correction branch | 1 ahead / 0 behind; documentation correction, exact-head checks still being refreshed. |
+| [#80](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/80) | Closed, unmerged | README status branch | Superseded by the broader README and governance refresh in PR #81; branch ref preserved pending cleanup review. |
+| [#81](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/81) | Open, draft | `main` ← documentation branch | 10 ahead / 1 behind; 12/13 check-run records successful and CodeQL still in progress at capture. Reconcile and recheck after CI completes. |
+| [#82](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/82) | Open, draft | `main` ← audit-correction branch | 3 ahead / 0 behind; 14/14 exact-head check-run records successful at capture. Keep draft pending review. |
 | [#79](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/79) | Merged | `main` ← documentation branch | Five documentation/governance files; merged 3 December 2026. |
 
 PR #74 (registration form remediation), #75 (inquiry/newsletter remediation), and #78 (local-only form safety regression tests) are merged. PR #76 (the prior audit documentation refresh) is also merged. Confirm merged PRs and commit details from GitHub before relying on their effects; this audit does not replace review of their code.
@@ -84,7 +84,7 @@ Before synchronization, run the checklist separately on each PC, inspect local s
 
 ## PR #79 documentation corrections — merged
 
-PR #79 changed five documentation/governance files and merged on 3 December 2026 as commit `ceafe8399d2d5d3ecd800be67d79284abb8a210c`. Its merge did not activate branch protection or verify local backups. PR #77 was closed unmerged and superseded by PR #79.
+PR #79 changed five documentation/governance files and merged on 3 December 2026 as commit `ceafe8399d2d5d3ecd800be67d79284abb8a210c`. Its merge did not activate branch protection or verify local backups. PR #77 was closed unmerged and superseded by PR #79. PR #80 was subsequently closed unmerged as superseded by the broader README and governance refresh in PR #81; its source branch remains preserved until eligible for safe deletion.
 
 ## Required next actions
 
