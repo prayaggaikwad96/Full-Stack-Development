@@ -15,7 +15,7 @@ This is a remote-only audit snapshot refreshed on 4 December 2026. It cannot ver
 - `main` is unprotected (`protected=false`); the repository rulesets endpoint returned an empty list.
 - The classic branch-protection endpoint returned HTTP 403 through this integration. This is an access limitation, not proof that no classic protection exists.
 - `Developer` reports `protected=true` and exposes 10 required check contexts. Its full effective review, bypass, force-push and deletion settings were not fully inspected.
-- Current branch inventory: **37 refs** — 2 primary refs, 14 `safety/*` snapshots, and 21 other non-primary refs.
+- Current branch inventory: **39 refs** — 2 primary refs, 16 `safety/*` snapshots, and 21 other non-primary refs.
 - Each of the 21 non-primary, non-safety branches was compared with `main`: every one has at least one commit ahead of `main`. These refs contain work not reachable from current `main`; do not delete them based on age or naming alone.
 
 ## Open pull requests reviewed
