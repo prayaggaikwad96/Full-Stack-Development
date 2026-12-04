@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+            text-align: center;
+        }
+        .image-container {
+            width: 200px;
+            height: 300px;
+            border: 1px solid black;
+            margin-bottom: 25px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Using object-fit: fill</h2>
+
+    <p>The object-fit: fill; value does not preserve the aspect ratio, and the image is resized to fill the container
+        (the image will be stretched or squeezed to fit):</p>
+
+    <div class="image-container">
+        <img src="https://contabo.com/blog/wp-content/uploads/2025/12/github.png" alt="Paris" width="400" height="300">
+    </div>
+
+    <div class="image-container">
+        <img src="https://contabo.com/blog/wp-content/uploads/2025/12/github.png" alt="Pineapple" width="300" height="300">
+    </div>
+
+</body>
+
+</html>

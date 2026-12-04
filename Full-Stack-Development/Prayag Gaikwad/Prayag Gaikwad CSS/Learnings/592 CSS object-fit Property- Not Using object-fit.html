@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .image-container {
+            width: 100%;
+            height: 400px;
+            border: 1px solid black;
+        }
+
+        .image-container img {
+            width: 50%;
+            height: 100%;
+            float: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Not Using object-fit</h2>
+
+    <p>Here we do not use "object-fit", so when we resize the browser window, the aspect ratio of the images will be
+        destroyed:</p>
+
+    <div class="image-container">
+        <img src="https://i.natgeofe.com/n/34277625-71ac-4952-8255-853bc87725fe/Norway_AWL_IBLHAB12320819_HR.jpg" alt="Norway" width="600" height="400">
+        <img src="https://media.architecturaldigest.com/photos/56c5f46800777f0f265e4942/1:1/w_3744,h_3744,c_limit/paris-landmarks-15.jpg" alt="Paris" width="400" height="300">
+    </div>
+
+</body>
+
+</html>

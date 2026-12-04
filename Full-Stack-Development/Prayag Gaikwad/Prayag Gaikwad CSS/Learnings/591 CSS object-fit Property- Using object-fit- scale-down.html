@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: blanchedalmond;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .image-container {
+            width: 200px;
+            height: 300px;
+            border: 1px solid black;
+            margin-bottom: 25px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: scale-down;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Using object-fit: scale-down</h2>
+
+    <p>The object-fit: scale-down; value scales the image down to the smallest version of none or contain:</p>
+
+    <div class="image-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzF7Jlk7YiQqVcL5OD3-lhbLzyh34RrRbxkkOwjCoj7Y3OQm4rmybgx1A&s=10" alt="Paris" width="400" height="300">
+    </div>
+
+    <div class="image-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9gUVHUfnNJu72buRhcIBZguPIx-LDUZXwL5MIdeswfWeS3VnJugx0M6R7&s=10" alt="Pineapple" width="300" height="300">
+    </div>
+
+</body>
+
+</html>

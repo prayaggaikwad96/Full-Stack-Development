@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The mask-position Property</title>
+    <style>
+        .photo {
+            display: block;
+            width: 600px;
+            max-width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .mask1 {
+            --w3-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Ctext x='150' y='155' font-family='Arial Black, Arial, sans-serif' font-size='150' font-weight='900' text-anchor='middle' fill='black'%3EW3%3C/text%3E%3C/svg%3E");
+            -webkit-mask-image: var(--w3-logo);
+            mask-image: var(--w3-logo);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            -webkit-mask-size: 80% 80%;
+            mask-size: 80% 80%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The mask-position Property</h1>
+
+    <p>Position the mask layer image in center:</p>
+    <img class="photo mask1"
+        src="https://image.jimcdn.com/app/cms/image/transf/none/path/sa6549607c78f5c11/image/i418fdc0c2b92eae3/version/1586006506/best-places-to-visit-in-france.jpg"
+        alt="Travel scene with centered W3 logo mask">
+
+    <p>Original image:</p>
+    <img class="photo"
+        src="https://image.jimcdn.com/app/cms/image/transf/none/path/sa6549607c78f5c11/image/i418fdc0c2b92eae3/version/1586006506/best-places-to-visit-in-france.jpg"
+        alt="Original travel scene">
+
+</body>
+
+</html>
