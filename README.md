@@ -105,3 +105,8 @@ See [the 5 December live audit](docs/live-github-audit-2026-12-05.md) for comple
 ### Documentation update after the audit capture — 5 December 2026
 
 The audit documentation commits advanced `main` to `279d7cecd16b568b9bb408ced10c7cd13a45ba72`; the graph is now 124 commits ahead of `Developer` and zero behind. PR #35 consequently reports 351 files (40,975 additions, 740 deletions). Exact-head checks for this new SHA were still running at the post-write verification. The earlier 26/26 CI result applies to the previous commit only. Keep #35 in draft and follow the remaining gates in the live audit.
+
+
+### Final post-documentation verification — 5 December 2026
+
+The latest remote `main` captured after the audit-documentation commits is `0f52f3d32aa71e9d3d8b24fe3f9b86de66bc826f`. `Developer` remains `50702be32d21c0216a45a2647cd6ebca100a9dda`; the current comparison is **127 commits ahead / 0 behind**. PR #35 is still open and draft, and its updated scope is **351 files, 40,992 additions, 739 deletions**. The check-run inventory for this latest SHA contains 23 records: **0 completed successes, 0 completed failures, and 23 queued/in progress** at capture. Earlier green results for prior main commits are stale for this head. Branch inventory remains 38; only `Developer` reports protected; rulesets collection remains empty. Do not merge PR #35 or claim current-head CI is green.
