@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+<style>
+    body{
+        background-color: aliceblue;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+</style>
+
+<body>
+
+    <h1>SVG mask layer</h1>
+
+    <p>An SVG mask layer (formed as an ellipse):</p>
+    <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+        <mask id="svgmask1">
+            <ellipse cx="220" cy="150" rx="200" ry="100" fill="#ffffff" />
+        </mask>
+        <image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://external-preview.redd.it/winter-night-in-bern-switzerland-2048x1365-v0-vwDnAnCwpF2sJpBIV9ExCPjP14RXyvF6_tD6hZ7W38Q.jpg?auto=webp&s=f8431954be2ed71a862636ddd7fc400c9caab7c0" mask="url(#svgmask1)"></image>
+    </svg>
+
+    <p>Original image:</p>
+    <img src="https://external-preview.redd.it/winter-night-in-bern-switzerland-2048x1365-v0-vwDnAnCwpF2sJpBIV9ExCPjP14RXyvF6_tD6hZ7W38Q.jpg?auto=webp&s=f8431954be2ed71a862636ddd7fc400c9caab7c0" alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+
+

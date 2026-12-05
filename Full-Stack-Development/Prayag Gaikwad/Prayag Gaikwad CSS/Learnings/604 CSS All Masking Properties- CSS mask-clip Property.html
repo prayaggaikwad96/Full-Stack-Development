@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The mask-clip Property</title>
+    <style>
+        body {
+            background-color: aliceblue;
+            background: linear-gradient(140deg, #bbf9f1 0%, #1a98d3 100%);
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 24px;
+            margin: 0;
+        }
+
+        h3 {
+            margin: 12px 0 4px;
+        }
+
+        .masked {
+            box-sizing: border-box;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #16a34a 0%, #0ea5e9 100%);
+            border: 30px solid rgba(0, 0, 255, 0.35);
+            padding: 20px;
+
+            --circle-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='white'/%3E%3C/svg%3E");
+            -webkit-mask-image: var(--circle-mask);
+            mask-image: var(--circle-mask);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+        }
+
+        .masked img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mask1 {
+            -webkit-mask-clip: border-box;
+            mask-clip: border-box;
+        }
+
+        .mask2 {
+            -webkit-mask-clip: content-box;
+            mask-clip: content-box;
+        }
+
+        .mask3 {
+            -webkit-mask-clip: padding-box;
+            mask-clip: padding-box;
+        }
+
+        .mask4 {
+            -webkit-mask-clip: fill-box;
+            mask-clip: fill-box;
+        }
+
+        .mask5 {
+            -webkit-mask-clip: stroke-box;
+            mask-clip: stroke-box;
+        }
+
+        .original-img {
+            width: 600px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The mask-clip Property</h1>
+
+    <h3>Set mask-clip: border-box:</h3>
+    <div class="masked mask1">
+        <img src="https://journeywoman.com/wp-content/uploads/2025/02/shutterstock_1636760575-1.jpg" alt="Cinque Terre">
+    </div>
+
+    <h3>Set mask-clip: content-box:</h3>
+    <div class="masked mask2">
+        <img src="https://journeywoman.com/wp-content/uploads/2025/02/shutterstock_1636760575-1.jpg" alt="Cinque Terre">
+    </div>
+
+    <h3>Set mask-clip: padding-box:</h3>
+    <div class="masked mask3">
+        <img src="https://journeywoman.com/wp-content/uploads/2025/02/shutterstock_1636760575-1.jpg" alt="Cinque Terre">
+    </div>
+
+    <h3>Set mask-clip: fill-box:</h3>
+    <div class="masked mask4">
+        <img src="https://journeywoman.com/wp-content/uploads/2025/02/shutterstock_1636760575-1.jpg" alt="Cinque Terre">
+    </div>
+
+    <h3>Set mask-clip: stroke-box:</h3>
+    <div class="masked mask5">
+        <img src="https://journeywoman.com/wp-content/uploads/2025/02/shutterstock_1636760575-1.jpg" alt="Cinque Terre">
+    </div>
+
+    <h3>Original image:</h3>
+    <img class="original-img" src="https://journeywoman.com/wp-content/uploads/2025/02/shutterstock_1636760575-1.jpg"
+        alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+</html>

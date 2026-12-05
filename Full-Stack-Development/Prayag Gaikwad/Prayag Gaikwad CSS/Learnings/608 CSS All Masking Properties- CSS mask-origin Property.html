@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .masked {
+            background: green;
+            border: 30px solid blue;
+            padding: 20px;
+            -webkit-mask-image: url(https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png);
+            mask-image: url(https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png);
+            mask-size: 50%;
+            mask-repeat: no-repeat;
+        }
+
+        .mask1 {
+            mask-origin: border-box;
+        }
+
+        .mask2 {
+            mask-origin: content-box;
+        }
+
+        .mask3 {
+            mask-origin: padding-box;
+        }
+
+        .mask4 {
+            mask-origin: fill-box;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The mask-origin Property</h1>
+
+    <h3>Set mask-origin: border-box:</h3>
+    <div class="masked mask1">
+        <img src="https://res-3.cloudinary.com/gorealtravel/image/upload/,f_auto,q_50/v1563440684/production/marketing/city/5cf11743781c320008c93649/city_main_image/lucerne_main_full.webp" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Set mask-origin: content-box:</h3>
+    <div class="masked mask2">
+        <img src="https://res-3.cloudinary.com/gorealtravel/image/upload/,f_auto,q_50/v1563440684/production/marketing/city/5cf11743781c320008c93649/city_main_image/lucerne_main_full.webp" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Set mask-origin: padding-box:</h3>
+    <div class="masked mask3">
+        <img src="https://res-3.cloudinary.com/gorealtravel/image/upload/,f_auto,q_50/v1563440684/production/marketing/city/5cf11743781c320008c93649/city_main_image/lucerne_main_full.webp" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Set mask-origin: fill-box:</h3>
+    <div class="masked mask4">
+        <img src="https://res-3.cloudinary.com/gorealtravel/image/upload/,f_auto,q_50/v1563440684/production/marketing/city/5cf11743781c320008c93649/city_main_image/lucerne_main_full.webp" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Original image:</h3>
+    <img src="https://res-3.cloudinary.com/gorealtravel/image/upload/,f_auto,q_50/v1563440684/production/marketing/city/5cf11743781c320008c93649/city_main_image/lucerne_main_full.webp" alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+</html>

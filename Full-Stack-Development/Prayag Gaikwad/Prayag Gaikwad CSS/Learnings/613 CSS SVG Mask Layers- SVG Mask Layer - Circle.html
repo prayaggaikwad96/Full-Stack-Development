@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<style>
+    body{
+        background-color: aliceblue;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+</style>
+<body>
+    <h1>SVG mask layer</h1>
+
+    <p>An SVG mask layer (formed as a circle):</p>
+
+    <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+        <mask id="svgmask1">
+            <circle r="150" cx="200" cy="200" fill="#ffffff" />
+        </mask>
+        <image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://images.trvl-media.com/place/6120418/54e68f8a-37a1-41a3-9c21-17c826225ef6.jpg" mask="url(#svgmask1)"></image>
+    </svg>
+
+    <p>Original image:</p>
+    <img src="https://images.trvl-media.com/place/6120418/54e68f8a-37a1-41a3-9c21-17c826225ef6.jpg" alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+</html>

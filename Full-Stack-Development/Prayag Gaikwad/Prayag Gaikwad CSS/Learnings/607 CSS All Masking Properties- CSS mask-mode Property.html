@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: rgb(205, 229, 250);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mask1 {
+            -webkit-mask-image: url(https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png);
+            mask-image: url(https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png);
+            mask-size: 70%;
+            mask-repeat: no-repeat;
+            mask-mode: luminance;
+        }
+
+        .mask2 {
+            -webkit-mask-image: url(https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png);
+            mask-image: url(https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png);
+            mask-size: 70%;
+            mask-repeat: no-repeat;
+            mask-mode: alpha;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The mask-mode Property</h1>
+
+    <h3>Let the mask layer image be treated as a luminance mask:</h3>
+    <div class="mask1">
+        <img src="https://images.pickyourtrail.com/caption_18_1ae2ea6a4f.jpg?w=1152&h=440&fit=crop&dpr=1&q=75&auto=format" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Let the mask layer image be treated as an alpha mask:</h3>
+    <div class="mask2">
+        <img src="https://images.pickyourtrail.com/caption_18_1ae2ea6a4f.jpg?w=1152&h=440&fit=crop&dpr=1&q=75&auto=format" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Original image:</h3>
+    <img src="https://images.pickyourtrail.com/caption_18_1ae2ea6a4f.jpg?w=1152&h=440&fit=crop&dpr=1&q=75&auto=format" alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+</html>

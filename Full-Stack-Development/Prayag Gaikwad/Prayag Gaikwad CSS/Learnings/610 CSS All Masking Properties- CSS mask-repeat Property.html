@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .mask1 {
+            -webkit-mask-image: url(https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/logos/w3schools-8h6dtkmibbkkzyh8z36s9n.png/w3schools-w5lnk5ddv9hm8qugkc603s.png);
+            mask-image: url(https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/logos/w3schools-8h6dtkmibbkkzyh8z36s9n.png/w3schools-w5lnk5ddv9hm8qugkc603s.png);
+            mask-size: 50%;
+            mask-repeat: no-repeat;
+        }
+
+        .mask2 {
+            -webkit-mask-image: url(https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/logos/w3schools-8h6dtkmibbkkzyh8z36s9n.png/w3schools-w5lnk5ddv9hm8qugkc603s.png);
+            mask-image: url(https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/logos/w3schools-8h6dtkmibbkkzyh8z36s9n.png/w3schools-w5lnk5ddv9hm8qugkc603s.png);
+            mask-size: 50%;
+            mask-repeat: repeat;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The mask-repeat Property</h1>
+
+    <h3>Set mask-repeat: no-repeat:</h3>
+    <div class="mask1">
+        <img src="https://images.onthegotours.com/Bern-896411733218735.jpg" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Set mask-repeat: repeat:</h3>
+    <div class="mask2">
+        <img src="https://images.onthegotours.com/Bern-896411733218735.jpg" alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Original image:</h3>
+    <img src="https://images.onthegotours.com/Bern-896411733218735.jpg" alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+</html>

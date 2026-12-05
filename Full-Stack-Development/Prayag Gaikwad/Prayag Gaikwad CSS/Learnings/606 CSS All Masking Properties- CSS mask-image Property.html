@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background-color: rgb(197, 224, 248);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mask1 {
+            --w3-mask: url("https://billing.w3schools.com/lib/image/w3schools_logo_436_2.png");
+            -webkit-mask-image: var(--w3-mask);
+            mask-image: var(--w3-mask);
+            -webkit-mask-size: 70%;
+            mask-size: 70%;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The mask-image Property</h1>
+
+    <h3>An image with a mask layer image:</h3>
+    <div class="mask1">
+        <img src="https://framerusercontent.com/images/BLUlMX4Sj7Q7wkj8fsv8ezU4Mg.jpeg?width=5000&height=2565"
+            alt="Cinque Terre" width="600" height="400">
+    </div>
+
+    <h3>Original image:</h3>
+    <img src="https://framerusercontent.com/images/BLUlMX4Sj7Q7wkj8fsv8ezU4Mg.jpeg?width=5000&height=2565"
+        alt="Cinque Terre" width="600" height="400">
+
+</body>
+
+</html>
