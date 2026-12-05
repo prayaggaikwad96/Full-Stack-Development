@@ -54,7 +54,7 @@ The connected integration did not expose complete code-scanning, Dependabot-aler
 
 ## Documentation integrity
 
-The 4 December README and branch baseline were stale after the latest main commits. This audit updates the status text and records the exact current remote SHA. Re-audit again after subsequent changes; do not hard-code a prior snapshot as current.
+This audit was added on 5 December 2026 and records the remote state before the audit-documentation commits. Those documentation commits advance main but do not change the PR #35 head content already assessed at capture time. Re-fetch the main SHA and checks after every subsequent commit; do not treat the captured SHA as perpetually current.
 
 ## Remaining owner-side actions
 
