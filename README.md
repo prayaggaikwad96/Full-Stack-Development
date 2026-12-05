@@ -100,3 +100,8 @@ Before submitting a change:
 7. After merge, verify the target branch SHA and relevant workflow results.
 
 See [the 5 December live audit](docs/live-github-audit-2026-12-05.md) for complete remote evidence and remaining owner-side tasks.
+
+
+### Documentation update after the audit capture — 5 December 2026
+
+The audit documentation commits advanced `main` to `279d7cecd16b568b9bb408ced10c7cd13a45ba72`; the graph is now 124 commits ahead of `Developer` and zero behind. PR #35 consequently reports 351 files (40,975 additions, 740 deletions). Exact-head checks for this new SHA were still running at the post-write verification. The earlier 26/26 CI result applies to the previous commit only. Keep #35 in draft and follow the remaining gates in the live audit.
