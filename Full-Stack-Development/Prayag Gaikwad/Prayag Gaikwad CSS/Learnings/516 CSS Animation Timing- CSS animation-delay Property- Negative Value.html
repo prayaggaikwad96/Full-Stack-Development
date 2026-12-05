@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: rgb(176, 209, 238);
+        }
+        div {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            position: relative;
+            animation-name: myAnimation;
+            animation-duration: 2s;
+            animation-delay: -1s;
+        }
+
+        @keyframes myAnimation {
+            0% {
+                background-color: red;
+                left: 0px;
+                top: 0px;
+            }
+
+            25% {
+                background-color: yellow;
+                left: 200px;
+                top: 0px;
+            }
+
+            50% {
+                background-color: blue;
+                left: 200px;
+                top: 200px;
+            }
+
+            75% {
+                background-color: green;
+                left: 0px;
+                top: 200px;
+            }
+
+            100% {
+                background-color: red;
+                left: 0px;
+                top: 0px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS animation-delay Property</h1>
+
+    <p>Using negative values in the animation-delay property: Here, the animation will start as if it had already been
+        playing for 2 seconds:</p>
+
+    <div></div>
+
+</body>
+
+</html>

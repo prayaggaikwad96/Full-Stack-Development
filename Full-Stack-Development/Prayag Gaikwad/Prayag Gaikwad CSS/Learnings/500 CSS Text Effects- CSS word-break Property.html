@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        p.test1 {
+            width: 150px;
+            border: 1px solid;
+            padding: 8px;
+            word-break: normal;
+        }
+
+        p.test2 {
+            width: 150px;
+            border: 1px solid;
+            padding: 8px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>The word-break Property</h1>
+
+    <p class="test1">This paragraph contains some text. This line will-break-at-hyphens.</p>
+
+    <p class="test2">This paragraph contains some text. The lines will break at any character.</p>
+
+</body>
+
+</html>

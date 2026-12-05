@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .container ul {
+            list-style-position: inside;
+            padding-left: 0;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #b8cde0;
+            border-radius: 24px;
+            background-color: #ffffff;
+            color: #1f2d3d;
+            font-size: 0.95rem;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: #2b6cb0;
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.16);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #b8cde0;
+            border-radius: 20px;
+            background-color: #ffffff;
+            color: #1f2d3d;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #2b6cb0;
+            background-color: #ebf4ff;
+            transform: translateY(-1px);
+        }
+
+        .filter-btn.active {
+            background-color: #2b6cb0;
+            border-color: #2b6cb0;
+            color: #ffffff;
+        }
+
+        div.gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        div.gallery-item {
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: calc(25% - 20px);
+            background-color: #ffffff;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition:
+                opacity 0.28s ease,
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        div.gallery-item.filtering-out {
+            opacity: 0;
+            transform: translateY(8px) scale(0.96);
+            pointer-events: none;
+        }
+
+        div.gallery-item.hidden {
+            display: none;
+        }
+
+        div.gallery-item:hover {
+            border-color: #2b6cb0;
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        div.gallery-item .img-wrapper {
+            overflow: hidden;
+            height: 220px;
+        }
+
+        div.gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        div.gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        div.gallery-item div.desc {
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+            color: #1f2d3d;
+        }
+
+        .empty-state {
+            display: none;
+            width: 100%;
+            padding: 28px 16px;
+            color: #4a5568;
+            font-size: 1rem;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        @media only screen and (max-width: 768px) {
+            div.gallery-item {
+                width: calc(50% - 20px);
+            }
+        }
+
+        @media only screen and (max-width: 480px) {
+            div.gallery-item {
+                width: calc(100% - 20px);
+            }
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .lightbox.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 85vw;
+            max-height: 78vh;
+            border-radius: 6px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            margin-top: 14px;
+            color: #ffffff;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+
+        .lightbox-close,
+        .lightbox-nav {
+            position: fixed;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+            transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-nav:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.08);
+        }
+
+        .lightbox-close {
+            top: 18px;
+            right: 26px;
+            width: 44px;
+            height: 44px;
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .lightbox-nav {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .lightbox-nav:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .lightbox-prev {
+            left: 22px;
+        }
+
+        .lightbox-next {
+            right: 22px;
+        }
+
+        @media only screen and (max-width: 480px) {
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Responsive Image Gallery</h2>
+
+        <h4>Resize the browser window, search, or filter by country!</h4>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="search" id="gallerySearch" class="search-input"
+                    placeholder="Search landmarks or countries..." aria-label="Search landmarks or countries" />
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter gallery by country">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="India">India</button>
+                <button class="filter-btn" data-filter="Japan">Japan</button>
+                <button class="filter-btn" data-filter="Greece">Greece</button>
+                <button class="filter-btn" data-filter="Peru">Peru</button>
+                <button class="filter-btn" data-filter="China">China</button>
+                <button class="filter-btn" data-filter="France">France</button>
+                <button class="filter-btn" data-filter="Italy">Italy</button>
+                <button class="filter-btn" data-filter="USA">USA</button>
+                <button class="filter-btn" data-filter="Vietnam">Vietnam</button>
+            </div>
+        </div>
+
+        <div class="gallery">
+
+            <div class="gallery-item" data-country="India" data-caption="Taj Mahal, India">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80"
+                        alt="Taj Mahal, India" width="600" height="400">
+                </div>
+                <div class="desc">Taj Mahal, India</div>
+            </div>
+
+            <div class="gallery-item" data-country="Japan" data-caption="Kyoto, Japan">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+                        alt="Kyoto, Japan" width="600" height="400">
+                </div>
+                <div class="desc">Kyoto, Japan</div>
+            </div>
+
+            <div class="gallery-item" data-country="Greece" data-caption="Santorini, Greece">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80"
+                        alt="Santorini, Greece" width="600" height="400">
+                </div>
+                <div class="desc">Santorini, Greece</div>
+            </div>
+
+            <div class="gallery-item" data-country="Peru" data-caption="Machu Picchu, Peru">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=800&q=80"
+                        alt="Machu Picchu, Peru" width="600" height="400">
+                </div>
+                <div class="desc">Machu Picchu, Peru</div>
+            </div>
+
+            <div class="gallery-item" data-country="China" data-caption="Great Wall, China">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80"
+                        alt="Great Wall, China" width="600" height="400">
+                </div>
+                <div class="desc">Great Wall, China</div>
+            </div>
+
+            <div class="gallery-item" data-country="France" data-caption="Eiffel Tower, France">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+                        alt="Eiffel Tower, France" width="600" height="400">
+                </div>
+                <div class="desc">Eiffel Tower, France</div>
+            </div>
+
+            <div class="gallery-item" data-country="Italy" data-caption="Colosseum, Italy">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80"
+                        alt="Colosseum, Italy" width="600" height="400">
+                </div>
+                <div class="desc">Colosseum, Italy</div>
+            </div>
+
+            <div class="gallery-item" data-country="USA" data-caption="Grand Canyon, USA">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=800&q=80"
+                        alt="Grand Canyon, USA" width="600" height="400">
+                </div>
+                <div class="desc">Grand Canyon, USA</div>
+            </div>
+
+            <div class="gallery-item" data-country="Vietnam" data-caption="Ha Long Bay, Vietnam">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80"
+                        alt="Ha Long Bay, Vietnam" width="600" height="400">
+                </div>
+                <div class="desc">Ha Long Bay, Vietnam</div>
+            </div>
+
+            <div class="empty-state" id="emptyState">No matching destinations found.</div>
+
+        </div>
+
+        <p>Here we use media queries to re-arrange the images on different screen sizes:</p>
+        <ul>
+            <li>If screen is larger than 768px wide - show four images side by side</li>
+            <li>If screen is smaller than 768px - show two images side by side</li>
+            <li>If screens is smaller than 480px - stack the images vertically (100%)</li>
+        </ul>
+        <p><strong>Tip:</strong> You will learn more about media queries later in our CSS Tutorial.</p>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image view">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">›</button>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('gallerySearch');
+        const emptyState = document.getElementById('emptyState');
+        const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+
+        let activeCountry = 'all';
+        let searchQuery = '';
+
+        const ANIMATION_DURATION = 240;
+
+        function applyFilters() {
+            let visibleCount = 0;
+
+            galleryItems.forEach((item) => {
+                const itemCountry = (item.dataset.country || '').toLowerCase();
+                const itemCaption = (item.dataset.caption || item.textContent || '').toLowerCase();
+                const matchesCountry = activeCountry === 'all' || item.dataset.country === activeCountry;
+                const matchesSearch =
+                    !searchQuery ||
+                    itemCountry.includes(searchQuery) ||
+                    itemCaption.includes(searchQuery);
+                const shouldShow = matchesCountry && matchesSearch;
+
+                if (shouldShow) {
+                    visibleCount += 1;
+                    item.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            item.classList.remove('filtering-out');
+                        });
+                    });
+                } else {
+                    if (!item.classList.contains('hidden')) {
+                        item.classList.add('filtering-out');
+                        clearTimeout(item._hideTimer);
+                        item._hideTimer = setTimeout(() => {
+                            if (item.classList.contains('filtering-out')) {
+                                item.classList.add('hidden');
+                            }
+                        }, ANIMATION_DURATION);
+                    }
+                }
+            });
+
+            emptyState.classList.toggle('visible', visibleCount === 0);
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeCountry = btn.dataset.filter;
+                filterButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilters();
+            });
+        });
+
+        searchInput.addEventListener('input', (event) => {
+            searchQuery = event.target.value.trim().toLowerCase();
+            applyFilters();
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        let visibleItems = [];
+        let currentIndex = 0;
+
+        function getVisibleItems() {
+            return galleryItems.filter(
+                (item) => !item.classList.contains('hidden') && !item.classList.contains('filtering-out')
+            );
+        }
+
+        function renderLightboxItem(index) {
+            if (!visibleItems.length) return;
+            currentIndex = (index + visibleItems.length) % visibleItems.length;
+            const currentItem = visibleItems[currentIndex];
+            const img = currentItem.querySelector('img');
+            const caption = currentItem.dataset.caption || img.alt;
+
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxCaption.textContent = `${caption} (${currentIndex + 1} / ${visibleItems.length})`;
+        }
+
+        function openLightbox(item) {
+            visibleItems = getVisibleItems();
+            const startIndex = visibleItems.indexOf(item);
+            if (startIndex === -1) return;
+
+            renderLightboxItem(startIndex);
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+        }
+
+        function showPrev() {
+            renderLightboxItem(currentIndex - 1);
+        }
+
+        function showNext() {
+            renderLightboxItem(currentIndex + 1);
+        }
+
+        galleryItems.forEach((item) => {
+            item.addEventListener('click', () => openLightbox(item));
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', showPrev);
+        lightboxNext.addEventListener('click', showNext);
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (!lightbox.classList.contains('open')) return;
+
+            if (event.key === 'Escape') {
+                closeLightbox();
+            } else if (event.key === 'ArrowLeft') {
+                showPrev();
+            } else if (event.key === 'ArrowRight') {
+                showNext();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

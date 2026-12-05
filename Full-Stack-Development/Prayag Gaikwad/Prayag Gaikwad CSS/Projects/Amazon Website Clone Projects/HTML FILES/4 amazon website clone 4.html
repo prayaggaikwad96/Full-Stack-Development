@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon.in Clone</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e3e6e6;
+            color: #0f1111;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav {
+            background: #131921;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #febd69;
+            font-size: 14px;
+        }
+
+        .search-box {
+            flex: 1;
+            display: flex;
+            height: 38px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-box select {
+            background: #f3f3f3;
+            border: none;
+            padding: 0 8px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 0 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #febd69;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .top-btn {
+            background: none;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .top-btn:hover {
+            border-color: #fff;
+        }
+
+        .sub-nav {
+            background: #232f3e;
+            display: flex;
+            gap: 6px;
+            padding: 6px 16px;
+            overflow-x: auto;
+        }
+
+        .sub-nav button {
+            background: none;
+            border: 1px solid transparent;
+            color: #fff;
+            padding: 4px 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        .sub-nav button.active,
+        .sub-nav button:hover {
+            border-color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            padding: 40px 20px 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        /* Grid */
+        .wrap {
+            max-width: 1300px;
+            margin: -50px auto 30px;
+            padding: 0 16px;
+        }
+
+        .bar {
+            background: #fff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 16px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body {
+            cursor: pointer;
+        }
+
+        .thumb {
+            height: 140px;
+            background: #f7f7f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .cat {
+            font-size: 12px;
+            color: #007185;
+            font-weight: bold;
+        }
+
+        .title {
+            font-size: 14px;
+            margin: 4px 0 6px;
+            line-height: 1.3;
+        }
+
+        .card-body:hover .title {
+            color: #c7511f;
+        }
+
+        .rating {
+            color: #ffa41c;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .rating span {
+            color: #007185;
+            font-size: 12px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .mrp {
+            font-size: 12px;
+            color: #565959;
+            margin-bottom: 8px;
+        }
+
+        .prime {
+            font-size: 12px;
+            color: #00a8e1;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .add-btn {
+            width: 100%;
+            background: #ffd814;
+            border: 1px solid #fcd200;
+            padding: 8px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background: #f7ca00;
+        }
+
+        .wish-btn {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #d5d9d9;
+            color: #0f1111;
+            padding: 6px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .wish-btn:hover {
+            background: #f7fafa;
+        }
+
+        .wish-btn.saved {
+            border-color: #c7511f;
+            color: #c7511f;
+            font-weight: bold;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            width: 100%;
+            max-width: 580px;
+            max-height: 85vh;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-head {
+            background: #232f3e;
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-head button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-content {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-icon {
+            flex: 0 0 150px;
+            height: 150px;
+            background: #f7f7f7;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            margin: 0 auto;
+        }
+
+        .modal-info {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .modal-info h2 {
+            font-size: 18px;
+            margin: 4px 0 8px;
+            line-height: 1.35;
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .wish-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wish-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .wish-row-info {
+            flex: 1;
+        }
+
+        .wish-row-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .small-btn {
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            border: 1px solid #fcd200;
+            background: #ffd814;
+            font-weight: bold;
+        }
+
+        .small-btn.remove {
+            background: #fff;
+            border-color: #ccc;
+            font-weight: normal;
+        }
+
+        /* Cart Drawer */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 20;
+        }
+
+        .overlay.open {
+            display: block;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -360px;
+            width: 350px;
+            max-width: 90vw;
+            height: 100%;
+            background: #fff;
+            z-index: 21;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.2s;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-head {
+            background: #232f3e;
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-head button {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+        }
+
+        .cart-row {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .qty button {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .drawer-foot {
+            border-top: 1px solid #ddd;
+            padding: 14px;
+            background: #f8f8f8;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: #ffd814;
+            border: 1px solid #fcd200;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #232f3e;
+            color: #ddd;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav">
+            <div class="logo" onclick="resetAll()">amazon<span>.in</span></div>
+            <div class="search-box">
+                <select id="catSelect" onchange="updateView()">
+                    <option>All</option>
+                    <option>Mobiles</option>
+                    <option>Electronics</option>
+                    <option>Home & Kitchen</option>
+                    <option>Fashion</option>
+                    <option>Books</option>
+                </select>
+                <input id="searchBox" type="text" placeholder="Search Amazon.in" oninput="updateView()" />
+                <button onclick="updateView()">Search</button>
+            </div>
+            <button class="top-btn" onclick="openWishlist()">♡ Wishlist (<span id="wishCount">0</span>)</button>
+            <button class="top-btn" onclick="toggleCart(true)">🛒 Cart (<span id="cartCount">0</span>)</button>
+        </div>
+        <div class="sub-nav" id="subNav">
+            <button class="active" onclick="pickCat('All', this)">All</button>
+            <button onclick="pickCat('Mobiles', this)">Mobiles</button>
+            <button onclick="pickCat('Electronics', this)">Electronics</button>
+            <button onclick="pickCat('Home & Kitchen', this)">Home & Kitchen</button>
+            <button onclick="pickCat('Fashion', this)">Fashion</button>
+            <button onclick="pickCat('Books', this)">Books</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Great Indian Deals — Up to 60% Off</h1>
+        <p>Delivering to Pimpri-Chinchwad 411018 • No-cost EMI & UPI offers</p>
+    </section>
+
+    <main class="wrap">
+        <div class="bar">
+            <span id="countText"></span>
+            <select id="sortSelect" onchange="updateView()">
+                <option value="featured">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+            </select>
+        </div>
+        <div class="grid" id="grid"></div>
+    </main>
+
+    <!-- Quick-View / Wishlist Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+        <div class="modal">
+            <div class="modal-head">
+                <strong id="modalTitle">Product Quick View</strong>
+                <button onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+    <aside class="drawer" id="drawer">
+        <div class="drawer-head">
+            <strong>Shopping Cart</strong>
+            <button onclick="toggleCart(false)">✕</button>
+        </div>
+        <div class="drawer-body" id="cartBody"></div>
+        <div class="drawer-foot">
+            <div><strong>Subtotal: <span id="subtotal">₹0</span></strong></div>
+            <button class="buy-btn" onclick="checkout()">Proceed to Buy</button>
+        </div>
+    </aside>
+
+    <footer>Amazon.in Simple Clone • Demo Storefront</footer>
+
+    <script>
+        const CART_KEY = "amazon_in_simple_cart_v1";
+        const WISH_KEY = "amazon_in_simple_wish_v1";
+
+        const products = [
+            { id: 1, title: "OnePlus 13R 5G (12GB, 256GB)", cat: "Mobiles", price: 42999, mrp: 45999, rating: 4.5, reviews: "3,420", icon: "📱", desc: "Fast performance with 12GB RAM, 256GB storage, 5G connectivity, and a sharp display for daily multitasking." },
+            { id: 2, title: "Sony WH-1000XM5 Noise Cancelling Headphones", cat: "Electronics", price: 26990, mrp: 34990, rating: 4.7, reviews: "8,910", icon: "🎧", desc: "Industry-leading active noise cancellation, clear hands-free calling, and long battery life for travel and work." },
+            { id: 3, title: "Prestige Iris Plus 750W Mixer Grinder", cat: "Home & Kitchen", price: 3199, mrp: 5495, rating: 4.2, reviews: "41,205", icon: "🍹", desc: "Powerful 750W motor with sturdy jars for smooth chutneys, batters, spices, and fresh juices." },
+            { id: 4, title: "Atomic Habits by James Clear", cat: "Books", price: 499, mrp: 799, rating: 4.8, reviews: "94,112", icon: "📘", desc: "Practical guide on building good habits, breaking bad ones, and making small daily improvements." },
+            { id: 5, title: "Allen Solly Men's Cotton Polo T-Shirt", cat: "Fashion", price: 699, mrp: 1299, rating: 4.1, reviews: "18,540", icon: "👕", desc: "Breathable cotton polo t-shirt designed for comfortable everyday wear and casual outings." },
+            { id: 6, title: "Apple MacBook Air M3 (16GB, 256GB)", cat: "Electronics", price: 104900, mrp: 114900, rating: 4.8, reviews: "2,190", icon: "💻", desc: "Lightweight aluminium laptop with M3 chip, 16GB unified memory, silent fanless design, and all-day battery." },
+            { id: 7, title: "Samsung Galaxy S24 Ultra 5G (256GB)", cat: "Mobiles", price: 119999, mrp: 134999, rating: 4.6, reviews: "5,670", icon: "📲", desc: "Flagship smartphone with built-in S Pen, high-resolution camera system, and bright display." },
+            { id: 8, title: "Philips Digital Air Fryer 4.1L", cat: "Home & Kitchen", price: 7499, mrp: 11995, rating: 4.4, reviews: "14,880", icon: "🍟", desc: "Cook crispy snacks and meals using little to no oil with digital temperature and time controls." }
+        ];
+
+        let cart = loadList(CART_KEY);
+        let wishlist = loadList(WISH_KEY);
+        const inr = n => "₹" + n.toLocaleString("en-IN");
+
+        function loadList(key) {
+            try {
+                const saved = JSON.parse(localStorage.getItem(key));
+                return Array.isArray(saved) ? saved : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        }
+
+        function saveWishlist() {
+            localStorage.setItem(WISH_KEY, JSON.stringify(wishlist));
+            wishCount.textContent = wishlist.length;
+        }
+
+        function isWished(id) {
+            return wishlist.includes(id);
+        }
+
+        function toggleWish(id) {
+            if (isWished(id)) wishlist = wishlist.filter(x => x !== id);
+            else wishlist.push(id);
+            saveWishlist();
+            updateView();
+            if (modalTitle.textContent === "Your Wishlist") openWishlist();
+        }
+
+        function starsText(rating) {
+            return "★".repeat(Math.floor(rating)) + "☆".repeat(5 - Math.floor(rating));
+        }
+
+        function updateView() {
+            const q = searchBox.value.toLowerCase();
+            const cat = catSelect.value;
+            const sort = sortSelect.value;
+
+            let list = products.filter(p =>
+                (cat === "All" || p.cat === cat) &&
+                (p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+            );
+
+            if (sort === "low") list.sort((a, b) => a.price - b.price);
+            if (sort === "high") list.sort((a, b) => b.price - a.price);
+            if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+
+            countText.textContent = `Showing ${list.length} product(s)`;
+            grid.innerHTML = list.length ? list.map(p => {
+                const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+                const saved = isWished(p.id);
+                return `
+          <div class="card">
+            <div class="card-body" onclick="openQuickView(${p.id})">
+              <div class="thumb">${p.icon}</div>
+              <div class="cat">${p.cat}</div>
+              <div class="title">${p.title}</div>
+              <div class="rating">${starsText(p.rating)} <span>(${p.reviews})</span></div>
+              <div class="price">${inr(p.price)}</div>
+              <div class="mrp">M.R.P.: <del>${inr(p.mrp)}</del> (${off}% off)</div>
+              <div class="prime">✓prime FREE delivery Tomorrow</div>
+            </div>
+            <div class="card-actions">
+              <button class="add-btn" onclick="addItem(${p.id})">Add to Cart</button>
+              <button class="wish-btn ${saved ? "saved" : ""}" onclick="toggleWish(${p.id})">
+                ${saved ? "♥ Saved in Wishlist" : "♡ Add to Wishlist"}
+              </button>
+            </div>
+          </div>
+        `;
+            }).join("") : "<p>No matching products.</p>";
+        }
+
+        function openQuickView(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+            const saved = isWished(p.id);
+            modalTitle.textContent = "Product Quick View";
+            modalContent.innerHTML = `
+        <div class="modal-icon">${p.icon}</div>
+        <div class="modal-info">
+          <div class="cat">${p.cat}</div>
+          <h2>${p.title}</h2>
+          <div class="rating">${starsText(p.rating)} <span>(${p.reviews} ratings)</span></div>
+          <div class="price">${inr(p.price)}</div>
+          <div class="mrp">M.R.P.: <del>${inr(p.mrp)}</del> (${off}% off)</div>
+          <div class="prime">✓prime FREE delivery Tomorrow</div>
+          <p class="modal-desc">${p.desc}</p>
+          <div class="card-actions">
+            <button class="add-btn" onclick="addItem(${p.id}); closeModal();">Add to Cart</button>
+            <button class="wish-btn ${saved ? "saved" : ""}" onclick="toggleWish(${p.id}); openQuickView(${p.id});">
+              ${saved ? "♥ Saved in Wishlist" : "♡ Add to Wishlist"}
+            </button>
+          </div>
+        </div>
+      `;
+            modalBackdrop.classList.add("open");
+        }
+
+        function openWishlist() {
+            const items = products.filter(p => wishlist.includes(p.id));
+            modalTitle.textContent = "Your Wishlist";
+            modalContent.innerHTML = items.length ? `
+        <div class="wish-list">
+          ${items.map(p => `
+            <div class="wish-row">
+              <div style="font-size:34px">${p.icon}</div>
+              <div class="wish-row-info">
+                <div style="font-size:14px;font-weight:bold">${p.title}</div>
+                <div style="font-size:14px">${inr(p.price)}</div>
+              </div>
+              <div class="wish-row-btns">
+                <button class="small-btn" onclick="addItem(${p.id}); toggleWish(${p.id}); closeModal();">Move to Cart</button>
+                <button class="small-btn remove" onclick="toggleWish(${p.id})">Remove</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "<p>Your wishlist is empty. Click ♡ Add to Wishlist on any item.</p>";
+            modalBackdrop.classList.add("open");
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.remove("open");
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target === modalBackdrop) closeModal();
+        }
+
+        function pickCat(cat, btn) {
+            catSelect.value = cat;
+            document.querySelectorAll("#subNav button").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            updateView();
+        }
+
+        function resetAll() {
+            searchBox.value = "";
+            catSelect.value = "All";
+            sortSelect.value = "featured";
+            document.querySelectorAll("#subNav button").forEach((b, i) => b.classList.toggle("active", i === 0));
+            updateView();
+        }
+
+        function addItem(id) {
+            const found = cart.find(i => i.id === id);
+            if (found) found.qty++;
+            else cart.push({ ...products.find(p => p.id === id), qty: 1 });
+            saveCart();
+            renderCart();
+            toggleCart(true);
+        }
+
+        function changeQty(id, d) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += d;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveCart();
+            renderCart();
+        }
+
+        function renderCart() {
+            cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+            subtotal.textContent = inr(cart.reduce((s, i) => s + i.price * i.qty, 0));
+            cartBody.innerHTML = cart.length ? cart.map(i => `
+        <div class="cart-row">
+          <div style="font-size:32px">${i.icon}</div>
+          <div>
+            <div style="font-size:13px;font-weight:bold">${i.title}</div>
+            <div>${inr(i.price)}</div>
+            <div class="qty">
+              <button onclick="changeQty(${i.id}, -1)">-</button>
+              <span>${i.qty}</span>
+              <button onclick="changeQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("") : "<p>Your cart is empty.</p>";
+        }
+
+        function toggleCart(open) {
+            overlay.classList.toggle("open", open);
+            drawer.classList.toggle("open", open);
+        }
+
+        function checkout() {
+            if (!cart.length) return alert("Your cart is empty.");
+            alert("Order placed! Thank you for shopping on Amazon.in.");
+            cart = [];
+            saveCart();
+            renderCart();
+            toggleCart(false);
+        }
+
+        saveWishlist();
+        updateView();
+        renderCart();
+    </script>
+</body>
+
+</html>

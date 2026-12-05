@@ -4,115 +4,372 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Amazon</title>
-
+    <title>Amazon.in - Navigation &amp; Storefront Layout</title>
     <style>
-        ul {
-            list-style-type: none;
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            color: #0f1111;
+        }
+
+        /* Top Navbar (#131921) */
+        .top-nav {
+            background-color: #131921;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+            padding: 6px 8px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+        }
+
+        .nav-logo span {
+            color: #febd69;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .nav-logo:hover {
+            border-color: #ffffff;
+        }
+
+        .nav-location {
+            font-size: 12px;
+            line-height: 1.25;
+            padding: 6px 8px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            cursor: default;
+        }
+
+        .nav-location .muted {
+            color: #cccccc;
+            font-size: 11px;
+        }
+
+        .nav-location .bold {
+            font-weight: bold;
+        }
+
+        .nav-location:hover {
+            border-color: #ffffff;
+        }
+
+        /* Search Bar */
+        .search-form {
+            display: flex;
+            flex: 1;
+            min-width: 240px;
+            max-width: 720px;
+            height: 40px;
+            border-radius: 4px;
             overflow: hidden;
-            background-color: black;
         }
 
-        li {
-            float: left;
+        .search-select {
+            background-color: #e6e6e6;
+            color: #0f1111;
+            border: none;
+            padding: 0 10px;
+            font-size: 12px;
+            cursor: pointer;
+            border-right: 1px solid #cdcdcd;
         }
 
-        li a {
-            display: block;
-            color: white;
-            text-align: center;
-            padding: 16px;
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 0 12px;
+            font-size: 14px;
+            outline: none;
+            color: #0f1111;
+        }
+
+        .search-btn {
+            background-color: #febd69;
+            color: #111111;
+            border: none;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-btn:hover {
+            background-color: #f3a847;
+        }
+
+        .nav-account {
+            font-size: 12px;
+            line-height: 1.25;
+            padding: 6px 8px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            color: #ffffff;
             text-decoration: none;
         }
 
-        li a:hover {
-            background-color: #ecbF2d;
-            color: black;
+        .nav-account:hover {
+            border-color: #ffffff;
         }
 
-        h2 {
-            color: #232f3e;
-            text-align: center;
+        .nav-account .bold {
+            font-weight: bold;
         }
 
-        p {
+        /* Category Sub-Nav (#232f3e) */
+        .sub-nav {
+            background-color: #232f3e;
+            padding: 0 12px;
+        }
+
+        .sub-nav ul {
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .sub-nav li a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 10px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+        }
+
+        .sub-nav li a:hover {
+            border-color: #ffffff;
+            background-color: #2c3a4c;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #232f3e 0%, #37475a 60%, #febd69 100%);
+            color: #ffffff;
+            padding: 28px 24px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .hero-banner h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .hero-banner p {
+            font-size: 14px;
+            color: #f0f2f2;
+        }
+
+        /* Main Cards Grid */
+        .page-container {
+            max-width: 1440px;
+            margin: -18px auto 32px;
+            padding: 0 16px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 18px;
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #0f1111;
+        }
+
+        .card-box {
+            background-color: #f7fafa;
+            border: 1px solid #e7e7e7;
+            padding: 24px 14px;
             text-align: center;
+            font-size: 13px;
+            color: #565959;
+            margin-bottom: 14px;
+        }
+
+        .card a.see-more {
+            color: #007185;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .card a.see-more:hover {
+            color: #c7511f;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .back-to-top {
+            display: block;
+            text-align: center;
+            background-color: #37475a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .back-to-top:hover {
+            background-color: #485769;
+        }
+
+        .footer-bottom {
+            background-color: #131921;
+            color: #dddddd;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
         }
     </style>
 </head>
 
-<body style="background-color: beige;">
+<body id="top">
 
-    <h2>Amazon</h2>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <a class="nav-logo" href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer">
+            amazon<span>.in</span>
+        </a>
 
-    <p>
-        In this example, we use CSS to style the
-        list horizontally
-        to create a navigation menu:
-    </p>
+        <div class="nav-location">
+            <div class="muted">Delivering to Pimpri-Chinchwad</div>
+            <div class="bold">Update location</div>
+        </div>
 
-    <ul>
-        <li>
-            <a href="https://www.amazon.in/" target="_blank">All</a>
-        </li>
+        <form class="search-form" action="https://www.amazon.in/s" method="get" target="_blank">
+            <select class="search-select" name="url" aria-label="Search category">
+                <option value="search-alias=aps">All</option>
+                <option value="search-alias=electronics">Electronics</option>
+                <option value="search-alias=fashion">Fashion</option>
+                <option value="search-alias=kitchen">Home &amp; Kitchen</option>
+                <option value="search-alias=mobile-apps">Mobiles</option>
+            </select>
+            <input class="search-input" type="text" name="k" placeholder="Search Amazon.in"
+                aria-label="Search Amazon.in">
+            <button class="search-btn" type="submit">Search</button>
+        </form>
 
-        <li>
-            <a href="https://www.amazon.in/alms/storefront?almBrandId=ctnow&ref_=nav_cs_grocery"
-                target="_blank">Fresh</a>
-        </li>
+        <a class="nav-account" href="https://www.amazon.in/gp/css/homepage.html" target="_blank"
+            rel="noopener noreferrer">
+            <div>Hello, sign in</div>
+            <div class="bold">Account &amp; Lists</div>
+        </a>
+    </header>
 
-        <li>
-            <a href="https://www.primevideo.com/offers/nonprimehomepage/ref_=nav_dvm_crs_in_s_gw_bt_dk_p_hamburg?ref_=avoid_desktop_topnav"
-                target="_blank">Prime Video</a>
-        </li>
+    <!-- Horizontal Category Navigation Menu -->
+    <nav class="sub-nav" aria-label="Primary categories">
+        <ul>
+            <li><a href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer">All</a></li>
+            <li><a href="https://www.amazon.in/alms/storefront?almBrandId=ctnow&ref_=nav_cs_grocery" target="_blank"
+                    rel="noopener noreferrer">Fresh</a></li>
+            <li><a href="https://www.primevideo.com/offers/nonprimehomepage/ref_=nav_dvm_crs_in_s_gw_bt_dk_p_hamburg?ref_=avoid_desktop_topnav"
+                    target="_blank" rel="noopener noreferrer">Prime Video</a></li>
+            <li><a href="https://www.amazon.in/b/32702023031?node=32702023031&ld=AZINSOANavDesktop_T3&ref_=nav_cs_sell_T3"
+                    target="_blank" rel="noopener noreferrer">Sell</a></li>
+            <li><a href="https://www.amazon.in/gp/bestsellers/?ref_=nav_cs_bestsellers" target="_blank"
+                    rel="noopener noreferrer">Best Sellers</a></li>
+            <li><a href="https://www.amazon.in/gp/goldbox/?ref_=nav_cs_gb" target="_blank"
+                    rel="noopener noreferrer">Today's Deals</a></li>
+            <li><a href="https://www.amazon.in/mobiles?ref_=nav_cs_mobiles" target="_blank"
+                    rel="noopener noreferrer">Mobiles</a></li>
+            <li><a href="https://www.amazon.in/gp/help/customer/display.html/ref=footer_cs" target="_blank"
+                    rel="noopener noreferrer">Customer Service</a></li>
+            <li><a href="https://www.amazon.in/gp/new-releases/?ref_=nav_cs_newreleases" target="_blank"
+                    rel="noopener noreferrer">New Releases</a></li>
+            <li><a href="https://www.amazon.in/gp/prime/?ref_=nav_cs_prime" target="_blank"
+                    rel="noopener noreferrer">Prime</a></li>
+            <li><a href="https://www.amazon.in/gp/amazon-pay/?ref_=nav_cs_amazon_pay" target="_blank"
+                    rel="noopener noreferrer">Amazon Pay</a></li>
+            <li><a href="https://www.amazon.in/electronics?ref_=nav_cs_electronics" target="_blank"
+                    rel="noopener noreferrer">Electronics</a></li>
+            <li><a href="https://www.amazon.in/fashion?ref_=nav_cs_fashion" target="_blank"
+                    rel="noopener noreferrer">Fashion</a></li>
+            <li><a href="https://www.amazon.in/home-kitchen?ref_=nav_cs_home_kitchen" target="_blank"
+                    rel="noopener noreferrer">Home &amp; Kitchen</a></li>
+        </ul>
+    </nav>
 
-        <li>
-            <a href="https://www.amazon.in/b/32702023031?node=32702023031&ld=AZINSOANavDesktop_T3&ref_=nav_cs_sell_T3" target="_blank">Sell</a>
-        </li>
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <h1>Great Deals on Amazon.in</h1>
+        <p>Flexbox &amp; Grid layout recreation of the Amazon India storefront header and category bar.</p>
+    </section>
 
-        <li>
-            <a href="https://www.amazon.in/gp/bestsellers/?ref_=nav_cs_bestsellers" target="_blank">Best Sellers</a>
-        </li>
+    <!-- Storefront Cards -->
+    <main class="page-container">
+        <div class="card-grid">
+            <article class="card">
+                <h2>Electronics &amp; Accessories</h2>
+                <div class="card-box">Laptops, audio gear, smartwatches &amp; cables</div>
+                <a class="see-more" href="https://www.amazon.in/electronics?ref_=nav_cs_electronics" target="_blank"
+                    rel="noopener noreferrer">See more in Electronics</a>
+            </article>
 
-        <li>
-            <a href="https://www.amazon.in/gp/goldbox/?ref_=nav_cs_gb" target="_blank">Today's Deals</a>
-        </li>
+            <article class="card">
+                <h2>Smartphones &amp; Offers</h2>
+                <div class="card-box">Latest 5G phones, exchange &amp; no-cost EMI</div>
+                <a class="see-more" href="https://www.amazon.in/mobiles?ref_=nav_cs_mobiles" target="_blank"
+                    rel="noopener noreferrer">Shop Mobiles</a>
+            </article>
 
-        <li>
-            <a href="https://www.amazon.in/mobiles?ref_=nav_cs_mobiles" target="_blank">Mobiles</a>
-        </li>
+            <article class="card">
+                <h2>Home &amp; Kitchen Upgrades</h2>
+                <div class="card-box">Cookware, storage, lighting &amp; decor</div>
+                <a class="see-more" href="https://www.amazon.in/home-kitchen?ref_=nav_cs_home_kitchen" target="_blank"
+                    rel="noopener noreferrer">Explore Home &amp; Kitchen</a>
+            </article>
 
-        <li>
-            <a href="https://www.amazon.in/gp/help/customer/display.html/ref=footer_cs" target="_blank">Customer Service</a>
-        </li>
+            <article class="card">
+                <h2>Today's Deals</h2>
+                <div class="card-box">Lightning deals &amp; limited-time discounts</div>
+                <a class="see-more" href="https://www.amazon.in/gp/goldbox/?ref_=nav_cs_gb" target="_blank"
+                    rel="noopener noreferrer">View all deals</a>
+            </article>
+        </div>
+    </main>
 
-        <li>
-            <a href="https://www.amazon.in/gp/new-releases/?ref_=nav_cs_newreleases" target="_blank">New Releases</a>
-        </li>
-
-        <li>
-            <a href="https://www.amazon.in/gp/prime/?ref_=nav_cs_prime" target="_blank">Prime</a>
-        </li>
-
-        <li>
-            <a href="https://www.amazon.in/gp/amazon-pay/?ref_=nav_cs_amazon_pay" target="_blank">Amazon Pay</a>
-        </li>
-
-        <li>
-            <a href="https://www.amazon.in/electronics?ref_=nav_cs_electronics" target="_blank">Electronics</a>
-        </li>
-
-        <li>
-            <a href="https://www.amazon.in/fashion?ref_=nav_cs_fashion" target="_blank">Fashion</a>
-        </li>
-
-        <li>
-            <a href="https://www.amazon.in/home-kitchen?ref_=nav_cs_home_kitchen" target="_blank">Home &amp; Kitchen</a>
-        </li>
-    </ul>
+    <footer>
+        <a class="back-to-top" href="#top">Back to top</a>
+        <div class="footer-bottom">
+            Sample frontend layout inspired by Amazon.in
+        </div>
+    </footer>
 
 </body>
 

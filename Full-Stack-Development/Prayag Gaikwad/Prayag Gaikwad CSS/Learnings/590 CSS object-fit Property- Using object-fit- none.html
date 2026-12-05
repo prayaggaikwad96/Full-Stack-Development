@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: bisque;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .image-container {
+            width: 200px;
+            height: 300px;
+            border: 1px solid black;
+            margin-bottom: 25px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Using object-fit: none</h2>
+
+    <p>The object-fit: none; value does not resize or scale the image:</p>
+
+    <div class="image-container">
+        <img src="https://www.tourmontparnasse56.com/wp-content/uploads/2024/03/paris-by-the-seine.jpg" alt="Paris" width="400" height="300">
+    </div>
+
+    <div class="image-container">
+        <img src="https://globerovers.com/wp-content/uploads/2023/02/Paris-France-at-night-Eiffel-Tower-2.jpg" alt="Paris" width="300" height="300">
+    </div>
+
+</body>
+
+</html>

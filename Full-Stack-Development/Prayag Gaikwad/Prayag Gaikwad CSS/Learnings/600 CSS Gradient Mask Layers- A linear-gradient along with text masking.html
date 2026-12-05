@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: rgb(211, 233, 252);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        p {
+            font-size: 20px;
+            padding: 20px;
+            color: white;
+        }
+
+        .mask1 {
+            max-width: 600px;
+            height: 400px;
+            background: url("https://scar2026.org/wp-content/uploads/2025/09/norway-1-768x768.jpg") no-repeat;
+            -webkit-mask-image: linear-gradient(black, transparent);
+            mask-image: linear-gradient (black, transparent);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>A linear-gradient along with text masking</h1>
+
+    <div class="mask1">
+        <p>Cinque Terre is a coastal area within Liguria, in the northwest of Italy. It lies in the west of La Spezia
+            Province, and comprises five villages: Monterosso al Mare, Vernazza, Corniglia, Manarola, and Riomaggiore.
+        </p>
+        <p>Cinque Terre is a coastal area within Liguria, in the northwest of Italy. It lies in the west of La Spezia
+            Province, and comprises five villages: Monterosso al Mare, Vernazza, Corniglia, Manarola, and Riomaggiore.
+        </p>
+    </div>
+
+</body>
+
+</html>

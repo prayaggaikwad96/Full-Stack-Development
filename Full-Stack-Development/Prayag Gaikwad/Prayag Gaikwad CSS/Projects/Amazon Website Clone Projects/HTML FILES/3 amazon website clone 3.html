@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shopping site in India: Shop Online for Mobiles, Books, Watches, Shoes and More - Amazon.in</title>
+    <style>
+        :root {
+            --nav-dark: #131921;
+            --nav-sub: #232f3e;
+            --accent-orange: #febd69;
+            --accent-orange-hover: #f3a847;
+            --btn-yellow: #ffd814;
+            --btn-yellow-hover: #f7ca00;
+            --bg-gray: #e3e6e6;
+            --text-dark: #0f1111;
+            --text-muted: #565959;
+            --link-blue: #007185;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            background-color: var(--nav-dark);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            gap: 14px;
+        }
+
+        .nav-item {
+            padding: 6px 8px;
+            border: 1px solid transparent;
+            border-radius: 2px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            border-color: #fff;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .logo span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .logo-underline {
+            color: var(--accent-orange);
+        }
+
+        .location-box .line-1 {
+            font-size: 11px;
+            color: #ccc;
+        }
+
+        .location-box .line-2 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            flex: 1;
+            display: flex;
+            height: 40px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 3px var(--accent-orange);
+        }
+
+        .search-select {
+            background-color: #f3f3f3;
+            border: none;
+            padding: 0 10px;
+            font-size: 12px;
+            color: #555;
+            border-right: 1px solid #cdcdcd;
+            cursor: pointer;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 0 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-btn {
+            background-color: var(--accent-orange);
+            border: none;
+            padding: 0 16px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .search-btn:hover {
+            background-color: var(--accent-orange-hover);
+        }
+
+        .nav-small {
+            font-size: 12px;
+        }
+
+        .nav-bold {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            position: relative;
+        }
+
+        .cart-count {
+            color: var(--accent-orange);
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        /* Sub Navbar */
+        .sub-nav {
+            background-color: var(--nav-sub);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 4px 16px;
+            gap: 6px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+
+        .sub-nav button {
+            background: none;
+            border: 1px solid transparent;
+            color: #fff;
+            padding: 5px 9px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            border-radius: 2px;
+        }
+
+        .sub-nav button:hover,
+        .sub-nav button.active {
+            border-color: #fff;
+        }
+
+        /* Hero Banner */
+        .main-container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            position: relative;
+            height: 320px;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, var(--bg-gray));
+        }
+
+        .hero-text {
+            z-index: 2;
+            max-width: 550px;
+            margin-top: -40px;
+        }
+
+        .hero-badge {
+            background: var(--btn-yellow);
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        /* Product Grid */
+        .products-section {
+            position: relative;
+            z-index: 5;
+            margin-top: -70px;
+            padding: 0 20px 40px;
+        }
+
+        .grid-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-img {
+            height: 180px;
+            background: #f8f8f8;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            margin-bottom: 14px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--link-blue);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            color: #ffa41c;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product-rating span {
+            color: var(--link-blue);
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .product-price sup {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .mrp {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .mrp del {
+            margin-right: 6px;
+        }
+
+        .delivery-info {
+            font-size: 12px;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .prime-badge {
+            color: #00a8e1;
+            font-weight: 800;
+            font-style: italic;
+        }
+
+        .add-cart-btn {
+            background-color: var(--btn-yellow);
+            border: 1px solid #fcd200;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .add-cart-btn:hover {
+            background-color: var(--btn-yellow-hover);
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 200;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            max-width: 92vw;
+            height: 100vh;
+            background: #fff;
+            z-index: 201;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.25s ease;
+            box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background: var(--nav-sub);
+            color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-icon {
+            font-size: 36px;
+            background: #f5f5f5;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-controls button {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #ccc;
+            background: #f0f2f2;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #ddd;
+            background: #f8f8f8;
+        }
+
+        .subtotal-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--btn-yellow);
+            border: 1px solid #fcd200;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: var(--btn-yellow-hover);
+        }
+
+        /* Footer */
+        .back-to-top {
+            background: #37475a;
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .back-to-top:hover {
+            background: #485769;
+        }
+
+        footer {
+            background: var(--nav-sub);
+            color: #ddd;
+            padding: 40px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            font-size: 13px;
+        }
+
+        .footer-grid h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer-grid p {
+            margin-bottom: 6px;
+            cursor: pointer;
+        }
+
+        .footer-grid p:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+
+            .location-box,
+            .orders-box {
+                display: none;
+            }
+
+            .hero {
+                padding: 0 24px;
+                height: 260px;
+            }
+
+            .hero-text h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="navbar">
+            <div class="nav-item logo" onclick="resetFilters()">
+                amazon<span class="logo-underline">.in</span>
+            </div>
+
+            <div class="nav-item location-box">
+                <div class="line-1">Delivering to Pimpri-Chinchwad 411018</div>
+                <div class="line-2">📍 Update location</div>
+            </div>
+
+            <div class="search-bar">
+                <select class="search-select" id="categorySelect" onchange="filterProducts()">
+                    <option value="All">All</option>
+                    <option value="Mobiles">Mobiles</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Books">Books</option>
+                </select>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search Amazon.in"
+                    oninput="filterProducts()" />
+                <button class="search-btn" onclick="filterProducts()">🔍</button>
+            </div>
+
+            <div class="nav-item">
+                <div class="nav-small">Hello, sign in</div>
+                <div class="nav-bold">Account & Lists</div>
+            </div>
+
+            <div class="nav-item orders-box">
+                <div class="nav-small">Returns</div>
+                <div class="nav-bold">& Orders</div>
+            </div>
+
+            <div class="nav-item cart-btn" onclick="toggleCart(true)">
+                <span>🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+                <span class="nav-bold">Cart</span>
+            </div>
+        </div>
+
+        <div class="sub-nav" id="subNav">
+            <button class="active" onclick="setCategory('All', this)">All</button>
+            <button onclick="setCategory('Mobiles', this)">Mobiles</button>
+            <button onclick="setCategory('Electronics', this)">Electronics</button>
+            <button onclick="setCategory('Home & Kitchen', this)">Home & Kitchen</button>
+            <button onclick="setCategory('Fashion', this)">Fashion</button>
+            <button onclick="setCategory('Books', this)">Books</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <section class="hero">
+            <div class="hero-text">
+                <div class="hero-badge">GREAT INDIAN DEALS</div>
+                <h1>Up to 60% off | Electronics & Everyday Essentials</h1>
+                <p>No-cost EMI available with leading banks & UPI cashback offers.</p>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="grid-header">
+                <span id="resultsLabel">Showing all products</span>
+                <select id="sortSelect" onchange="filterProducts()"
+                    style="padding: 6px; border-radius: 4px; border: 1px solid #ccc;">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="rating">Avg. Customer Review</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart(false)">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="subtotal-row">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Buy</button>
+        </div>
+    </aside>
+
+    <!-- Footer -->
+    <div class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        Back to top
+    </div>
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Get to Know Us</h4>
+                <p>About Amazon</p>
+                <p>Careers</p>
+                <p>Press Releases</p>
+            </div>
+            <div>
+                <h4>Connect with Us</h4>
+                <p>Facebook</p>
+                <p>X (Twitter)</p>
+                <p>Instagram</p>
+            </div>
+            <div>
+                <h4>Make Money with Us</h4>
+                <p>Sell on Amazon</p>
+                <p>Become an Affiliate</p>
+                <p>Advertise Your Products</p>
+            </div>
+            <div>
+                <h4>Let Us Help You</h4>
+                <p>Your Account</p>
+                <p>Returns Centre</p>
+                <p>100% Purchase Protection</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                title: "OnePlus 13R 5G (12GB RAM, 256GB Storage) | Snapdragon 8 Gen 3 | 50MP Triple Camera",
+                category: "Mobiles",
+                price: 42999,
+                mrp: 45999,
+                rating: 4.5,
+                reviews: "3,420",
+                icon: "📱",
+                prime: true
+            },
+            {
+                id: 2,
+                title: "Sony WH-1000XM5 Wireless Active Noise Cancelling Headphones with 30 Hours Battery",
+                category: "Electronics",
+                price: 26990,
+                mrp: 34990,
+                rating: 4.7,
+                reviews: "8,910",
+                icon: "🎧",
+                prime: true
+            },
+            {
+                id: 3,
+                title: "Prestige Iris Plus 750 W Mixer Grinder with 4 Jars (3 Stainless Steel + 1 Juicer Jar)",
+                category: "Home & Kitchen",
+                price: 3199,
+                mrp: 5495,
+                rating: 4.2,
+                reviews: "41,205",
+                icon: "🍹",
+                prime: true
+            },
+            {
+                id: 4,
+                title: "Atomic Habits by James Clear (Paperback) - Tiny Changes, Remarkable Results",
+                category: "Books",
+                price: 499,
+                mrp: 799,
+                rating: 4.8,
+                reviews: "94,112",
+                icon: "📘",
+                prime: true
+            },
+            {
+                id: 5,
+                title: "Allen Solly Men's Regular Fit Cotton Polo T-Shirt (Navy Blue)",
+                category: "Fashion",
+                price: 699,
+                mrp: 1299,
+                rating: 4.1,
+                reviews: "18,540",
+                icon: "👕",
+                prime: true
+            },
+            {
+                id: 6,
+                title: "Apple MacBook Air Laptop (M3 Chip, 13.6-inch Liquid Retina Display, 16GB RAM, 256GB SSD)",
+                category: "Electronics",
+                price: 104900,
+                mrp: 114900,
+                rating: 4.8,
+                reviews: "2,190",
+                icon: "💻",
+                prime: true
+            },
+            {
+                id: 7,
+                title: "Samsung Galaxy S24 Ultra 5G AI Smartphone (Titanium Gray, 12GB, 256GB Storage)",
+                category: "Mobiles",
+                price: 119999,
+                mrp: 134999,
+                rating: 4.6,
+                reviews: "5,670",
+                icon: "📲",
+                prime: true
+            },
+            {
+                id: 8,
+                title: "Philips Digital Air Fryer HD9252/90 with Touch Panel, 4.1L Capacity (Black)",
+                category: "Home & Kitchen",
+                price: 7499,
+                mrp: 11995,
+                rating: 4.4,
+                reviews: "14,880",
+                icon: "🍟",
+                prime: true
+            }
+        ];
+
+        let cart = [];
+
+        function formatINR(num) {
+            return "₹" + num.toLocaleString("en-IN");
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById("productGrid");
+            const label = document.getElementById("resultsLabel");
+            label.textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `<p style="background:#fff; padding:20px; border-radius:4px;">No products match your search.</p>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+                const stars = "★".repeat(Math.floor(p.rating)) + "☆".repeat(5 - Math.floor(p.rating));
+                return `
+          <div class="product-card">
+            <div>
+              <div class="product-img">${p.icon}</div>
+              <div class="product-category">${p.category}</div>
+              <div class="product-title">${p.title}</div>
+              <div class="product-rating">${stars} <span>(${p.reviews})</span></div>
+              <div class="product-price"><sup>₹</sup>${p.price.toLocaleString("en-IN")}</div>
+              <div class="mrp">M.R.P.: <del>${formatINR(p.mrp)}</del> (${discount}% off)</div>
+              <div class="delivery-info">
+                ${p.prime ? '<span class="prime-badge">✓prime</span> ' : ''}
+                FREE delivery <strong>Tomorrow</strong>
+              </div>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        `;
+            }).join("");
+        }
+
+        function filterProducts() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const category = document.getElementById("categorySelect").value;
+            const sort = document.getElementById("sortSelect").value;
+
+            let filtered = products.filter(p => {
+                const matchesCategory = category === "All" || p.category === category;
+                const matchesQuery = p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchesCategory && matchesQuery;
+            });
+
+            if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+            if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+            if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+            renderProducts(filtered);
+        }
+
+        function setCategory(cat, btn) {
+            document.getElementById("categorySelect").value = cat;
+            document.querySelectorAll("#subNav button").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            filterProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("categorySelect").value = "All";
+            document.getElementById("sortSelect").value = "featured";
+            document.querySelectorAll("#subNav button").forEach((b, i) => b.classList.toggle("active", i === 0));
+            renderProducts(products);
+        }
+
+        function addToCart(id) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                const product = products.find(p => p.id === id);
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById("cartCount");
+            const itemsEl = document.getElementById("cartItems");
+            const subtotalEl = document.getElementById("cartSubtotal");
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            countEl.textContent = totalQty;
+            subtotalEl.textContent = formatINR(totalAmount);
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<p style="color:#565959; text-align:center; margin-top:40px;">Your Amazon Cart is empty.</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div class="cart-item-details">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-price">${formatINR(item.price)}</div>
+            <div class="qty-controls">
+              <button onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+        }
+
+        function toggleCart(open) {
+            document.getElementById("cartOverlay").classList.toggle("open", open);
+            document.getElementById("cartDrawer").classList.toggle("open", open);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+            alert("Order placed successfully! Thank you for shopping on Amazon.in.");
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        // Initial render
+        renderProducts(products);
+        updateCartUI();
+    </script>
+</body>
+
+</html>

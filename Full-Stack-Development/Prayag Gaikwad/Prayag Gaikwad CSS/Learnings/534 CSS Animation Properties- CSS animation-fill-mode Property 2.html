@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: rgb(220, 228, 245);
+        }
+        div {
+            width: 100px;
+            height: 100px;
+            background: red;
+            position: relative;
+            animation-name: myAnimation;
+            animation-duration: 3s;
+            animation-delay: 2s;
+            animation-fill-mode: backwards;
+        }
+
+        @keyframes myAnimation {
+            from {
+                top: 0px;
+                background-color: yellow;
+            }
+
+            to {
+                top: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS animation-fill-mode Property</h1>
+
+    <p>Let the div element get the style values set by the first keyframe before the animation starts (during the
+        animation-delay period):</p>
+
+    <div></div>
+
+</body>
+
+</html>

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinetix Studio — Motion on the Web</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: #131a2a;
+            --surface-hover: #1a243b;
+            --input-bg: #0c1220;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --danger: #f87171;
+            --success: #34d399;
+            --border: rgba(148, 163, 184, 0.16);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg);
+            background-color: rgb(1, 12, 21);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: clip;
+            min-height: 180vh;
+        }
+
+        /* Scroll progress bar (progressive enhancement) */
+        .scroll-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 50;
+        }
+
+        @supports (animation-timeline: scroll()) {
+            .scroll-bar {
+                animation: grow-bar linear both;
+                animation-timeline: scroll(root);
+            }
+        }
+
+        @keyframes grow-bar {
+            from {
+                transform: scaleX(0);
+            }
+
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Ambient floating orb */
+        .orb {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.06) 65%, transparent 72%);
+            top: -120px;
+            right: -120px;
+            pointer-events: none;
+            z-index: 0;
+            animation: float-orb 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-orb {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate3d(-45px, 55px, 0) scale(1.08);
+            }
+        }
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            padding: 0.65rem 1.15rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: transform 220ms var(--ease-out), background-color 220ms ease, border-color 220ms ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: var(--surface-hover);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #06101d;
+            border: none;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+        }
+
+        .btn-sm {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.84rem;
+        }
+
+        /* Hero entrance */
+        .hero {
+            padding: 4.5rem 0 3rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: fade-up 650ms var(--ease-out) forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 90ms;
+        }
+
+        .delay-2 {
+            animation-delay: 180ms;
+        }
+
+        @keyframes fade-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.75rem);
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            max-width: 18ch;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 52ch;
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* Feature cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.15rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.4rem;
+            transition: transform 260ms var(--ease-out), border-color 260ms ease, background-color 260ms ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+            border-color: rgba(129, 140, 248, 0.45);
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        /* Animated Card Carousel */
+        .carousel-section {
+            margin-top: 4rem;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+            font-size: 1.45rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .carousel-viewport {
+            overflow: hidden;
+            border-radius: 1.15rem;
+            padding: 0.25rem 0 0.75rem;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 1.1rem;
+            transition: transform 520ms var(--ease-out);
+            will-change: transform;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            background: linear-gradient(155deg, rgba(19, 26, 42, 0.96), rgba(15, 21, 36, 0.96));
+            border: 1px solid var(--border);
+            border-radius: 1.15rem;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+            min-height: 220px;
+            transform: scale(0.985);
+            opacity: 0.75;
+            transition: transform 520ms var(--ease-out), opacity 420ms ease, border-color 300ms ease;
+        }
+
+        @media (min-width: 680px) {
+            .slide {
+                flex: 0 0 calc(50% - 0.55rem);
+            }
+        }
+
+        .slide.is-active {
+            transform: scale(1);
+            opacity: 1;
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        .slide-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .slide h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .slide p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.9rem;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(148, 163, 184, 0.3);
+            cursor: pointer;
+            transition: width 260ms var(--ease-out), background-color 220ms ease;
+        }
+
+        .dot[aria-selected="true"] {
+            width: 24px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        /* Smooth Modal Dialog */
+        dialog.modal {
+            margin: auto;
+            max-width: 500px;
+            width: calc(100% - 2rem);
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 1.15rem;
+            padding: 1.6rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
+            transition:
+                opacity 260ms var(--ease-out),
+                transform 280ms var(--ease-out),
+                overlay 260ms ease allow-discrete,
+                display 260ms ease allow-discrete;
+        }
+
+        dialog.modal[open],
+        dialog.modal.is-open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @starting-style {
+            dialog.modal[open] {
+                opacity: 0;
+                transform: translateY(14px) scale(0.96);
+            }
+        }
+
+        dialog.modal::backdrop {
+            background: rgba(4, 7, 15, 0);
+            backdrop-filter: blur(0px);
+            transition:
+                background-color 260ms ease,
+                backdrop-filter 260ms ease,
+                overlay 260ms ease allow-discrete,
+                display 260ms ease allow-discrete;
+        }
+
+        dialog.modal[open]::backdrop,
+        dialog.modal.is-open::backdrop {
+            background: rgba(4, 7, 15, 0.72);
+            backdrop-filter: blur(5px);
+        }
+
+        @starting-style {
+            dialog.modal[open]::backdrop {
+                background: rgba(4, 7, 15, 0);
+                backdrop-filter: blur(0px);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            line-height: 1.25;
+        }
+
+        .modal-subtitle {
+            font-size: 0.84rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            width: 2rem;
+            height: 2rem;
+            border-radius: 999px;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 180ms ease, background-color 180ms ease, transform 200ms var(--ease-out);
+        }
+
+        .close-btn:hover {
+            color: var(--text);
+            background: var(--surface-hover);
+            transform: rotate(90deg);
+        }
+
+        /* Animated Feedback Form */
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .field label,
+        .field-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .rating-pill {
+            flex: 1;
+            padding: 0.5rem 0.4rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 180ms var(--ease-out), border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+        }
+
+        .rating-pill:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            color: var(--text);
+            transform: translateY(-2px);
+        }
+
+        .rating-pill[aria-checked="true"] {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.03);
+        }
+
+        .input-control {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.8rem;
+            color: var(--text);
+            font: inherit;
+            font-size: 0.92rem;
+            transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+
+        textarea.input-control {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .field.is-invalid .input-control,
+        .field.is-invalid .rating-group {
+            border-color: var(--danger);
+            animation: shake 320ms var(--ease-out);
+        }
+
+        .field.is-invalid .rating-group {
+            padding: 0.25rem;
+            border: 1px solid var(--danger);
+            border-radius: 0.75rem;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            55% {
+                transform: translateX(5px);
+            }
+
+            80% {
+                transform: translateX(-3px);
+            }
+        }
+
+        .error-msg {
+            font-size: 0.8rem;
+            color: var(--danger);
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-4px);
+            transition: max-height 220ms var(--ease-out), opacity 200ms ease, transform 220ms var(--ease-out);
+        }
+
+        .field.is-invalid .error-msg {
+            max-height: 2.2rem;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            margin-top: 0.35rem;
+        }
+
+        /* Animated Success State */
+        .success-panel {
+            display: none;
+            text-align: center;
+            padding: 1.5rem 0.5rem 0.75rem;
+            opacity: 0;
+            transform: translateY(10px) scale(0.97);
+            transition: opacity 280ms var(--ease-out), transform 300ms var(--ease-out);
+        }
+
+        .success-panel.is-visible {
+            display: block;
+        }
+
+        .success-panel.is-animated {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .check-badge {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 0.9rem;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: var(--success);
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            animation: pop-in 420ms var(--ease-out);
+        }
+
+        @keyframes pop-in {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-panel h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .success-panel p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 2rem 1.5rem 3rem;
+            color: var(--muted);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Paused state via toggle */
+        body.paused .orb,
+        body.paused .reveal,
+        body.paused .scroll-bar {
+            animation-play-state: paused;
+        }
+
+        body.paused .carousel-track,
+        body.paused .slide {
+            transition-duration: 0ms;
+        }
+
+        /* Respect user motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+
+            .orb,
+            .check-badge {
+                animation: none;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                animation: none;
+            }
+
+            .btn,
+            .card,
+            .carousel-track,
+            .slide,
+            .dot,
+            dialog.modal,
+            dialog.modal::backdrop,
+            .close-btn,
+            .rating-pill,
+            .error-msg,
+            .success-panel {
+                transition: none;
+            }
+
+            .field.is-invalid .input-control,
+            .field.is-invalid .rating-group {
+                animation: none;
+            }
+
+            .slide {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-bar" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+
+    <header>
+        <nav>
+            <span class="brand">KINETIX</span>
+            <div class="actions">
+                <button type="button" class="btn btn-sm" id="open-quick-modal">Give Feedback</button>
+                <button type="button" class="btn btn-sm" id="toggle-motion" aria-pressed="false">
+                    Pause Motion
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 class="reveal">Smooth motion without heavy scripts.</h1>
+            <p class="reveal delay-1">
+                A lightweight starter page combining GPU-composited transitions, staggered entrances, scroll-linked
+                progress, an animated carousel, and a validated feedback modal.
+            </p>
+            <div class="actions reveal delay-2">
+                <a href="#showcase" class="btn btn-primary">Explore Carousel</a>
+                <button type="button" class="btn" id="replay-btn">Replay Entrance</button>
+            </div>
+        </section>
+
+        <section id="features" class="grid" aria-label="Key features">
+            <article class="card">
+                <h2>Compositor-First</h2>
+                <p>Uses <code>transform</code> and <code>opacity</code> so cards glide smoothly without forcing layout
+                    recalculations.</p>
+            </article>
+            <article class="card">
+                <h2>Scroll-Driven</h2>
+                <p>Tracks page scroll directly in CSS where supported, keeping the top indicator synced as you read.</p>
+            </article>
+            <article class="card">
+                <h2>Accessible by Default</h2>
+                <p>Honors system reduced-motion settings and gives visitors a quick control to pause ambient movement.
+                </p>
+            </article>
+        </section>
+
+        <section id="showcase" class="carousel-section" aria-label="Animated card showcase">
+            <div class="section-head">
+                <div>
+                    <h2>Motion Showcase</h2>
+                    <p>Slide through cards or send feedback on any motion pattern.</p>
+                </div>
+                <div class="carousel-controls">
+                    <button type="button" class="btn btn-sm" id="prev-slide" aria-label="Previous card">Prev</button>
+                    <button type="button" class="btn btn-sm" id="next-slide" aria-label="Next card">Next</button>
+                </div>
+            </div>
+
+            <div class="carousel-viewport">
+                <div class="carousel-track" id="carousel-track">
+                    <article class="slide is-active" data-title="Spring-Like Easing" data-tag="Timing Curves">
+                        <div>
+                            <span class="slide-tag">Timing Curves</span>
+                            <h3>Spring-Like Easing</h3>
+                            <p>Decelerating curves settle naturally into rest without feeling stiff or robotic.</p>
+                        </div>
+                        <div class="slide-footer">
+                            <button type="button" class="btn btn-sm btn-primary modal-trigger">Rate Pattern</button>
+                        </div>
+                    </article>
+
+                    <article class="slide" data-title="Track Translation" data-tag="Carousel Motion">
+                        <div>
+                            <span class="slide-tag">Carousel Motion</span>
+                            <h3>Track Translation</h3>
+                            <p>Shifting a flex track along the X-axis keeps DOM nodes intact while focusing the active
+                                card.</p>
+                        </div>
+                        <div class="slide-footer">
+                            <button type="button" class="btn btn-sm btn-primary modal-trigger">Rate Pattern</button>
+                        </div>
+                    </article>
+
+                    <article class="slide" data-title="Layered Modal Dialog" data-tag="Dialogs & Focus">
+                        <div>
+                            <span class="slide-tag">Dialogs & Focus</span>
+                            <h3>Layered Modal Dialog</h3>
+                            <p>Native dialog elements handle top-layer focus while CSS animates the backdrop and panel.
+                            </p>
+                        </div>
+                        <div class="slide-footer">
+                            <button type="button" class="btn btn-sm btn-primary modal-trigger">Rate Pattern</button>
+                        </div>
+                    </article>
+
+                    <article class="slide" data-title="Reduced Motion Guard" data-tag="Accessibility">
+                        <div>
+                            <span class="slide-tag">Accessibility</span>
+                            <h3>Reduced Motion Guard</h3>
+                            <p>Respecting system preferences keeps interfaces calm and readable for motion-sensitive
+                                users.</p>
+                        </div>
+                        <div class="slide-footer">
+                            <button type="button" class="btn btn-sm btn-primary modal-trigger">Rate Pattern</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Carousel slides"></div>
+        </section>
+    </main>
+
+    <dialog class="modal" id="feedback-modal" aria-labelledby="modal-title">
+        <div class="modal-header">
+            <div>
+                <div class="modal-subtitle" id="modal-topic">General Feedback</div>
+                <h2 id="modal-title">Share Your Thoughts</h2>
+            </div>
+            <button type="button" class="close-btn" id="close-modal" aria-label="Close modal">×</button>
+        </div>
+
+        <form class="feedback-form" id="feedback-form" novalidate>
+            <div class="field" id="field-rating">
+                <span class="field-label" id="rating-label">How smooth does the motion feel?</span>
+                <div class="rating-group" role="radiogroup" aria-labelledby="rating-label">
+                    <button type="button" class="rating-pill" role="radio" aria-checked="false"
+                        data-value="1">1</button>
+                    <button type="button" class="rating-pill" role="radio" aria-checked="false"
+                        data-value="2">2</button>
+                    <button type="button" class="rating-pill" role="radio" aria-checked="false"
+                        data-value="3">3</button>
+                    <button type="button" class="rating-pill" role="radio" aria-checked="false"
+                        data-value="4">4</button>
+                    <button type="button" class="rating-pill" role="radio" aria-checked="false"
+                        data-value="5">5</button>
+                </div>
+                <span class="error-msg" id="error-rating" aria-live="polite">Please pick a rating from 1 to 5.</span>
+            </div>
+
+            <div class="field" id="field-name">
+                <label for="fb-name">Name</label>
+                <input class="input-control" type="text" id="fb-name" name="name" placeholder="e.g. Aarav Sharma"
+                    autocomplete="name" required />
+                <span class="error-msg" id="error-name" aria-live="polite">Enter at least 2 characters for your
+                    name.</span>
+            </div>
+
+            <div class="field" id="field-email">
+                <label for="fb-email">Email</label>
+                <input class="input-control" type="email" id="fb-email" name="email" placeholder="you@example.com"
+                    autocomplete="email" required />
+                <span class="error-msg" id="error-email" aria-live="polite">Enter a valid email address.</span>
+            </div>
+
+            <div class="field" id="field-message">
+                <label for="fb-message">Feedback</label>
+                <textarea class="input-control" id="fb-message" name="message"
+                    placeholder="Tell us what stood out or what could be smoother..." required></textarea>
+                <span class="error-msg" id="error-message" aria-live="polite">Please write at least 10 characters of
+                    feedback.</span>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" id="cancel-modal">Cancel</button>
+                <button type="submit" class="btn btn-sm btn-primary">Send Feedback</button>
+            </div>
+        </form>
+
+        <div class="success-panel" id="success-panel" role="status" aria-live="polite">
+            <div class="check-badge" aria-hidden="true">✓</div>
+            <h3>Feedback Received</h3>
+            <p id="success-summary">Thank you for helping us refine the motion experience.</p>
+            <button type="button" class="btn btn-sm btn-primary" id="done-modal">Done</button>
+        </div>
+    </dialog>
+
+    <footer>
+        Built with semantic HTML and native CSS motion.
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById("toggle-motion");
+        const replayBtn = document.getElementById("replay-btn");
+        const reveals = document.querySelectorAll(".reveal");
+
+        toggleBtn.addEventListener("click", () => {
+            const isPaused = document.body.classList.toggle("paused");
+            toggleBtn.setAttribute("aria-pressed", String(isPaused));
+            toggleBtn.textContent = isPaused ? "Resume Motion" : "Pause Motion";
+        });
+
+        replayBtn.addEventListener("click", () => {
+            reveals.forEach((el) => {
+                el.style.animation = "none";
+                void el.offsetWidth;
+                el.style.animation = "";
+            });
+        });
+
+        /* Carousel logic */
+        const track = document.getElementById("carousel-track");
+        const slides = Array.from(track.querySelectorAll(".slide"));
+        const prevBtn = document.getElementById("prev-slide");
+        const nextBtn = document.getElementById("next-slide");
+        const dotsContainer = document.getElementById("carousel-dots");
+        let currentIndex = 0;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "dot";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+            dot.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+            dot.addEventListener("click", () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsContainer.querySelectorAll(".dot"));
+
+        function visibleCount() {
+            return window.matchMedia("(min-width: 680px)").matches ? 2 : 1;
+        }
+
+        function maxIndex() {
+            return Math.max(0, slides.length - visibleCount());
+        }
+
+        function updateCarousel() {
+            currentIndex = Math.min(Math.max(0, currentIndex), maxIndex());
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(track).gap) || 0;
+            const offset = currentIndex * (slideWidth + gap);
+            track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+            slides.forEach((slide, i) => {
+                const isVisible = i >= currentIndex && i < currentIndex + visibleCount();
+                slide.classList.toggle("is-active", isVisible);
+            });
+
+            dots.forEach((dot, i) => {
+                dot.setAttribute("aria-selected", i === currentIndex ? "true" : "false");
+            });
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= maxIndex();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+        window.addEventListener("resize", updateCarousel);
+        updateCarousel();
+
+        /* Smooth Modal Dialog + Animated Validation */
+        const modal = document.getElementById("feedback-modal");
+        const modalTopic = document.getElementById("modal-topic");
+        const modalTitle = document.getElementById("modal-title");
+        const openQuickBtn = document.getElementById("open-quick-modal");
+        const closeModalBtn = document.getElementById("close-modal");
+        const cancelModalBtn = document.getElementById("cancel-modal");
+        const doneModalBtn = document.getElementById("done-modal");
+
+        const form = document.getElementById("feedback-form");
+        const successPanel = document.getElementById("success-panel");
+        const successSummary = document.getElementById("success-summary");
+        const ratingButtons = Array.from(document.querySelectorAll(".rating-pill"));
+        const nameInput = document.getElementById("fb-name");
+        const emailInput = document.getElementById("fb-email");
+        const messageInput = document.getElementById("fb-message");
+
+        let selectedRating = 0;
+        let lastFocused = null;
+
+        function resetFormState() {
+            form.reset();
+            form.style.display = "flex";
+            successPanel.classList.remove("is-visible", "is-animated");
+            selectedRating = 0;
+            ratingButtons.forEach((btn) => btn.setAttribute("aria-checked", "false"));
+            document.querySelectorAll(".field").forEach((f) => f.classList.remove("is-invalid"));
+        }
+
+        function openModal({ topic = "General Feedback", title = "Share Your Thoughts" } = {}) {
+            lastFocused = document.activeElement;
+            resetFormState();
+            modalTopic.textContent = topic;
+            modalTitle.textContent = title;
+            modal.showModal();
+            requestAnimationFrame(() => modal.classList.add("is-open"));
+        }
+
+        function closeModal() {
+            modal.classList.remove("is-open");
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (prefersReduced) {
+                modal.close();
+                lastFocused?.focus();
+                return;
+            }
+            setTimeout(() => {
+                if (modal.open) modal.close();
+                lastFocused?.focus();
+            }, 240);
+        }
+
+        function setFieldValidity(fieldId, isValid) {
+            const field = document.getElementById(fieldId);
+            if (!isValid) {
+                field.classList.remove("is-invalid");
+                void field.offsetWidth; // restart shake if already invalid
+                field.classList.add("is-invalid");
+            } else {
+                field.classList.remove("is-invalid");
+            }
+            return isValid;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        function validateRating() {
+            return setFieldValidity("field-rating", selectedRating >= 1 && selectedRating <= 5);
+        }
+
+        function validateName() {
+            return setFieldValidity("field-name", nameInput.value.trim().length >= 2);
+        }
+
+        function validateEmail() {
+            return setFieldValidity("field-email", emailRegex.test(emailInput.value.trim()));
+        }
+
+        function validateMessage() {
+            return setFieldValidity("field-message", messageInput.value.trim().length >= 10);
+        }
+
+        ratingButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                selectedRating = Number(btn.dataset.value);
+                ratingButtons.forEach((b) =>
+                    b.setAttribute("aria-checked", b === btn ? "true" : "false")
+                );
+                validateRating();
+            });
+        });
+
+        nameInput.addEventListener("input", () => {
+            if (document.getElementById("field-name").classList.contains("is-invalid")) validateName();
+        });
+        emailInput.addEventListener("input", () => {
+            if (document.getElementById("field-email").classList.contains("is-invalid")) validateEmail();
+        });
+        messageInput.addEventListener("input", () => {
+            if (document.getElementById("field-message").classList.contains("is-invalid")) validateMessage();
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const v1 = validateRating();
+            const v2 = validateName();
+            const v3 = validateEmail();
+            const v4 = validateMessage();
+
+            if (!(v1 && v2 && v3 && v4)) {
+                const firstInvalid = form.querySelector(".field.is-invalid input, .field.is-invalid textarea, .field.is-invalid button");
+                firstInvalid?.focus();
+                return;
+            }
+
+            form.style.display = "none";
+            successSummary.textContent = `Thanks, ${nameInput.value.trim()}! We logged your ${selectedRating}/5 rating for ${modalTopic.textContent}.`;
+            successPanel.classList.add("is-visible");
+            requestAnimationFrame(() => successPanel.classList.add("is-animated"));
+            doneModalBtn.focus();
+        });
+
+        document.querySelectorAll(".modal-trigger").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                const slide = e.currentTarget.closest(".slide");
+                openModal({
+                    topic: `${slide.dataset.tag} — ${slide.dataset.title}`,
+                    title: "Rate This Motion Pattern"
+                });
+            });
+        });
+
+        openQuickBtn.addEventListener("click", () => openModal());
+        closeModalBtn.addEventListener("click", closeModal);
+        cancelModalBtn.addEventListener("click", closeModal);
+        doneModalBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        modal.addEventListener("cancel", (e) => {
+            e.preventDefault();
+            closeModal();
+        });
+    </script>
+</body>
+
+</html>

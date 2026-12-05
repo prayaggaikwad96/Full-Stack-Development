@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+        }
+        div {
+            width: 100px;
+            height: 100px;
+            background: red;
+            position: relative;
+            animation-name: myAnimation;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes myAnimation {
+            from {
+                top: 0px;
+            }
+
+            to {
+                top: 200px;
+                background-color: blue;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS animation-fill-mode Property</h1>
+
+    <p>Let the div element retain the style values set by the last keyframe when the animation ends:</p>
+
+    <div></div>
+
+</body>
+
+</html>

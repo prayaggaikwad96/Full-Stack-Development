@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Places Around the World</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #bed8f1;
+            color: #222;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 24px 16px 12px;
+        }
+
+        /* Controls bar: continent filters + search input */
+        .controls {
+            max-width: 1140px;
+            margin: 0 auto 20px;
+            padding: 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #1e293b;
+            border-radius: 999px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .filter-btn.active {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .search-input {
+            flex: 1 1 240px;
+            max-width: 320px;
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            padding: 0 15px 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            width: calc(25% - 20px);
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #e2e8f0;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.25s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Shimmer loading state while image downloads */
+        .gallery-item.is-loading {
+            opacity: 0.85;
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+        }
+
+        /* Clean fallback appearance when image fails to load */
+        .gallery-item.is-fallback {
+            opacity: 1;
+            animation: none;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .empty-state {
+            display: none;
+            width: 100%;
+            text-align: center;
+            padding: 36px 16px;
+            color: #475569;
+            font-size: 16px;
+        }
+
+        /* Modal background */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.88);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Modal card wrapper */
+        .modal-box {
+            position: relative;
+            background-color: #16181d;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 820px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            animation: zoomIn 0.3s ease;
+        }
+
+        /* Image wrapper for positioning Prev/Next buttons and touch swipes */
+        .modal-media {
+            position: relative;
+            touch-action: pan-y;
+            background-color: #1e2430;
+            min-height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modal image */
+        .modal-content {
+            display: block;
+            width: 100%;
+            max-height: 65vh;
+            object-fit: cover;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .modal-content.is-loading {
+            opacity: 0.6;
+        }
+
+        .modal-content.is-fallback {
+            object-fit: contain;
+            max-height: 320px;
+            padding: 24px;
+        }
+
+        /* Previous & Next navigation buttons */
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            user-select: none;
+        }
+
+        .modal-nav:hover {
+            background-color: rgba(37, 99, 235, 0.9);
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .modal-nav.prev {
+            left: 14px;
+        }
+
+        .modal-nav.next {
+            right: 14px;
+        }
+
+        /* Modal title, counter & description area */
+        .modal-info {
+            padding: 18px 22px;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .modal-header-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .modal-counter {
+            font-size: 13px;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+
+        .modal-desc {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #cfd6e0;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Close button */
+        .close {
+            position: fixed;
+            top: 16px;
+            right: 26px;
+            color: #ffffff;
+            background: transparent;
+            border: none;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 1010;
+        }
+
+        .close:hover {
+            color: #cccccc;
+        }
+
+        @media screen and (max-width: 768px) {
+            .gallery-item {
+                width: calc(50% - 20px);
+            }
+
+            .search-input {
+                max-width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .gallery-item {
+                width: calc(100% - 20px);
+            }
+
+            .modal-title {
+                font-size: 18px;
+            }
+
+            .modal-desc {
+                font-size: 14px;
+            }
+
+            .modal-nav {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Best Places in Different Countries</h1>
+
+    <!-- Continent Filter Buttons & Search Bar -->
+    <div class="controls">
+        <div class="filter-buttons" role="group" aria-label="Filter by continent">
+            <button type="button" class="filter-btn active" data-continent="all"
+                onclick="setContinent('all', this)">All</button>
+            <button type="button" class="filter-btn" data-continent="Asia"
+                onclick="setContinent('Asia', this)">Asia</button>
+            <button type="button" class="filter-btn" data-continent="North America"
+                onclick="setContinent('North America', this)">North America</button>
+            <button type="button" class="filter-btn" data-continent="Europe"
+                onclick="setContinent('Europe', this)">Europe</button>
+            <button type="button" class="filter-btn" data-continent="South America"
+                onclick="setContinent('South America', this)">South America</button>
+            <button type="button" class="filter-btn" data-continent="Africa"
+                onclick="setContinent('Africa', this)">Africa</button>
+        </div>
+
+        <input type="search" id="searchInput" class="search-input" placeholder="Search place, country, or keyword..."
+            aria-label="Search destinations" oninput="filterGallery()">
+    </div>
+
+    <div class="gallery">
+        <!-- 1. Japan -->
+        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRHXw7_kmZaYf_PRF-G789W6QgHF1Js3cTDPUOjHRR8rzvvU3RqpisIrIDGhEsbpqZAJgLZCwHyzqjX-UI"
+            alt="Kyoto, Japan" class="gallery-item" data-continent="Asia"
+            data-search="Arashiyama Bamboo Grove Kyoto Japan Asia bamboo forest"
+            data-title="Arashiyama Bamboo Grove — Kyoto, Japan"
+            data-desc="Towering stalks of moso bamboo line peaceful walking paths in western Kyoto, creating filtered green light and rustling wind sounds."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 2. Canada -->
+        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTQg7Irn-YCOomIHHjCyJ2QQ7sInfVdghUqWm87v7Odjyg-loowNwMWnBLnwf0BGdQq3e9M-UUDVs8hehU"
+            alt="Banff, Canada" class="gallery-item" data-continent="North America"
+            data-search="Lake Louise Banff Canada North America glacial lake mountains"
+            data-title="Lake Louise — Banff, Canada"
+            data-desc="Fed by glacial meltwater in the Canadian Rockies, this turquoise alpine lake is framed by steep peaks and pine forests."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 3. Greece -->
+        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRfQWGZzaojfXtKh_KQOsIxkrOHsobKAIaG1PQzNe-JlmswskVfZp7IRb_nq0SLpMQAmEitT00a18zJ1KQ"
+            alt="Santorini, Greece" class="gallery-item" data-continent="Europe"
+            data-search="Oia Cliffside Santorini Greece Europe caldera aegean sea"
+            data-title="Oia Cliffside — Santorini, Greece"
+            data-desc="Whitewashed Cycladic houses and blue-domed churches perch along volcanic caldera cliffs overlooking the Aegean Sea."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 4. India -->
+        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTh7oATf82sV1-_QfT-k92JAmE2aXixyT-2s0D_oX1AHfVKc2elQqSnivgUad8Q_hkeq_pkFdSe3PXYo90"
+            alt="Udaipur, India" class="gallery-item" data-continent="Asia"
+            data-search="Lake Pichola Udaipur India Asia rajasthan palaces lake"
+            data-title="Lake Pichola — Udaipur, India"
+            data-desc="Surrounded by the Aravalli hills, this historic lake in Rajasthan features marble island palaces and ornate lakeside ghats."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 5. Peru -->
+        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRM9-GKJldkDh3KySHAZi4k5_TqrJbbs6jZATFiH_AdXJvnZKLDXgC3p8fFB_7t4bzXlzAe01XVBcBM9sM"
+            alt="Machu Picchu, Peru" class="gallery-item" data-continent="South America"
+            data-search="Machu Picchu Cusco Peru South America inca andes citadel"
+            data-title="Machu Picchu — Cusco Region, Peru"
+            data-desc="Set high in the Andes Mountains, this 15th-century Inca citadel is famous for its dry-stone terraces and dramatic cloud-forest peaks."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 6. Switzerland -->
+        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRIFfxTiUud-Emq9xjfGEYkNRCMlssrN6pjZdO3LukS8RR-pG1r9AJBHPmOTdTsZz3I7H6nroPDOh-120g"
+            alt="Zermatt, Switzerland" class="gallery-item" data-continent="Europe"
+            data-search="Matterhorn Zermatt Switzerland Europe alps glacier mountain"
+            data-title="Matterhorn — Zermatt, Switzerland"
+            data-desc="One of the Alps’ most recognizable pyramid-shaped peaks rises above car-free Zermatt, offering year-round glaciers and scenic rail routes."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 7. Iceland -->
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcS28zLKv2Z1WKdyYEqT_9M5Vh5cr4IPYhE4hiYyjFtQZ9LRyrI-if7tmofXTmXGCaCeuLmUNdR19ETIiBc"
+            alt="Skógafoss, Iceland" class="gallery-item" data-continent="Europe"
+            data-search="Skogafoss Waterfall Iceland Europe cliffs rainbow cascade"
+            data-title="Skógafoss Waterfall — South Coast, Iceland"
+            data-desc="A 60-metre curtain of water thunders down ancient sea cliffs, frequently throwing up mist that forms bright rainbows on sunny days."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <!-- 8. Morocco -->
+        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQjx9xRrNBVJERX5FPD7mo-EHZpKYwY2CL3yG1SY-0ZVf5q_rdJt-U77ITD680pVLrB7O9Te70PI1AfP1Q"
+            alt="Chefchaouen, Morocco" class="gallery-item" data-continent="Africa"
+            data-search="Chefchaouen Medina Rif Mountains Morocco Africa blue pearl"
+            data-title="Chefchaouen Medina — Rif Mountains, Morocco"
+            data-desc="Known as the Blue Pearl, this mountain town is celebrated for its winding cobblestone alleys and hand-painted blue-washed walls."
+            onclick="openModalFromElement(this)" width="600" height="400">
+
+        <p id="emptyState" class="empty-state">No matching destinations found. Try another continent or search term.</p>
+    </div>
+
+    <!-- Single Reusable Modal with Prev/Next Controls & Swipe Support -->
+    <div id="placeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+        onclick="closeModal(event)">
+        <button type="button" class="close" aria-label="Close modal" onclick="closeModal(event, true)">×</button>
+        <div class="modal-box">
+            <div id="modalMedia" class="modal-media">
+                <button type="button" id="prevBtn" class="modal-nav prev" aria-label="Previous destination"
+                    onclick="navigateModal(-1)">‹</button>
+                <img id="modalImg" src="" alt="" class="modal-content">
+                <button type="button" id="nextBtn" class="modal-nav next" aria-label="Next destination"
+                    onclick="navigateModal(1)">›</button>
+            </div>
+            <div class="modal-info">
+                <div class="modal-header-row">
+                    <div id="modalTitle" class="modal-title"></div>
+                    <span id="modalCounter" class="modal-counter"></span>
+                </div>
+                <p id="modalDesc" class="modal-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedContinent = "all";
+        let currentVisibleIndex = -1;
+        let closeTimeoutId = null;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const SWIPE_THRESHOLD = 50;
+
+        // Inline SVG data URI so broken external links always fall back cleanly offline/online
+        const FALLBACK_IMAGE_SRC = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+                <rect width="600" height="400" fill="#e2e8f0"/>
+                <rect x="180" y="95" width="240" height="145" rx="12" fill="#cbd5e1"/>
+                <circle cx="242" cy="142" r="18" fill="#64748b"/>
+                <polygon points="200,220 278,155 330,198 365,170 400,220" fill="#64748b"/>
+                <text x="300" y="278" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#334155" text-anchor="middle">Image unavailable</text>
+                <text x="300" y="305" font-family="Arial, sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Preview could not be loaded</text>
+            </svg>
+        `);
+
+        function attachImageStateHandlers(imgElement, { isModal = false } = {}) {
+            imgElement.addEventListener("load", () => {
+                imgElement.classList.remove("is-loading");
+                if (imgElement.dataset.fallbackApplied === "true") {
+                    imgElement.classList.add("is-fallback");
+                } else {
+                    imgElement.classList.remove("is-fallback");
+                }
+            });
+
+            imgElement.addEventListener("error", () => {
+                imgElement.classList.remove("is-loading");
+                if (imgElement.dataset.fallbackApplied === "true") return;
+
+                imgElement.dataset.fallbackApplied = "true";
+                imgElement.classList.add("is-fallback");
+                imgElement.src = FALLBACK_IMAGE_SRC;
+
+                if (!isModal) {
+                    const placeTitle = imgElement.getAttribute("data-title") || imgElement.alt || "Destination";
+                    imgElement.alt = `${placeTitle} — image unavailable`;
+                }
+            });
+        }
+
+        function setImageSourceWithState(imgElement, src, { isFallback = false } = {}) {
+            imgElement.classList.remove("is-fallback");
+            imgElement.classList.add("is-loading");
+            imgElement.dataset.fallbackApplied = isFallback ? "true" : "false";
+
+            if (isFallback) {
+                imgElement.classList.add("is-fallback");
+            }
+
+            imgElement.src = src;
+
+            // If cached synchronously by the browser, clear loading state immediately
+            if (imgElement.complete && imgElement.naturalWidth > 0) {
+                imgElement.classList.remove("is-loading");
+            }
+        }
+
+        // Initialize loading and error handlers on all gallery images
+        document.querySelectorAll(".gallery-item").forEach((img) => {
+            if (!img.dataset.originalSrc) {
+                img.dataset.originalSrc = img.getAttribute("src");
+            }
+            attachImageStateHandlers(img, { isModal: false });
+            setImageSourceWithState(img, img.dataset.originalSrc, { isFallback: false });
+        });
+
+        // Initialize loading and error handlers on the modal image
+        const modalImgElement = document.getElementById("modalImg");
+        attachImageStateHandlers(modalImgElement, { isModal: true });
+
+        function getVisibleItems() {
+            return Array.from(document.querySelectorAll(".gallery-item")).filter(
+                (item) => item.style.display !== "none"
+            );
+        }
+
+        function setContinent(continent, clickedBtn) {
+            selectedContinent = continent;
+            document.querySelectorAll(".filter-btn").forEach((btn) => {
+                btn.classList.remove("active");
+            });
+            clickedBtn.classList.add("active");
+            filterGallery();
+        }
+
+        function filterGallery() {
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const items = document.querySelectorAll(".gallery-item");
+            let visibleCount = 0;
+
+            items.forEach((item) => {
+                const itemContinent = item.getAttribute("data-continent");
+                const searchText = item.getAttribute("data-search").toLowerCase();
+                const matchesContinent = selectedContinent === "all" || itemContinent === selectedContinent;
+                const matchesQuery = query === "" || searchText.includes(query);
+
+                if (matchesContinent && matchesQuery) {
+                    item.style.display = "";
+                    visibleCount++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            document.getElementById("emptyState").style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        function openModalFromElement(itemElement) {
+            const visibleItems = getVisibleItems();
+            currentVisibleIndex = visibleItems.indexOf(itemElement);
+            if (currentVisibleIndex < 0) return;
+
+            if (closeTimeoutId) {
+                clearTimeout(closeTimeoutId);
+                closeTimeoutId = null;
+            }
+
+            renderModalSlide();
+
+            const modal = document.getElementById("placeModal");
+            modal.style.display = "flex";
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => modal.classList.add("show"));
+            });
+        }
+
+        function renderModalSlide() {
+            const visibleItems = getVisibleItems();
+            if (visibleItems.length === 0 || currentVisibleIndex < 0) return;
+
+            const currentItem = visibleItems[currentVisibleIndex];
+            const itemFailed = currentItem.dataset.fallbackApplied === "true";
+            const imgSrc = itemFailed
+                ? FALLBACK_IMAGE_SRC
+                : (currentItem.dataset.originalSrc || currentItem.getAttribute("src"));
+            const titleText = currentItem.getAttribute("data-title");
+            const descText = currentItem.getAttribute("data-desc");
+
+            const modalImg = document.getElementById("modalImg");
+            modalImg.alt = itemFailed ? `${titleText} — image unavailable` : titleText;
+            setImageSourceWithState(modalImg, imgSrc, { isFallback: itemFailed });
+
+            document.getElementById("modalTitle").textContent = titleText;
+            document.getElementById("modalDesc").textContent = descText;
+            document.getElementById("modalCounter").textContent = `${currentVisibleIndex + 1} / ${visibleItems.length}`;
+
+            const showArrows = visibleItems.length > 1 ? "flex" : "none";
+            document.getElementById("prevBtn").style.display = showArrows;
+            document.getElementById("nextBtn").style.display = showArrows;
+        }
+
+        function navigateModal(direction) {
+            const visibleItems = getVisibleItems();
+            if (visibleItems.length <= 1) return;
+
+            currentVisibleIndex = (currentVisibleIndex + direction + visibleItems.length) % visibleItems.length;
+            renderModalSlide();
+        }
+
+        function closeModal(event, forceClose = false) {
+            const modal = document.getElementById("placeModal");
+            if (forceClose || event.target === modal) {
+                modal.classList.remove("show");
+                currentVisibleIndex = -1;
+                if (closeTimeoutId) clearTimeout(closeTimeoutId);
+                closeTimeoutId = setTimeout(() => {
+                    modal.style.display = "none";
+                    const modalImg = document.getElementById("modalImg");
+                    modalImg.classList.remove("is-loading", "is-fallback");
+                    delete modalImg.dataset.fallbackApplied;
+                    modalImg.src = "";
+                    document.getElementById("modalTitle").textContent = "";
+                    document.getElementById("modalDesc").textContent = "";
+                    document.getElementById("modalCounter").textContent = "";
+                    closeTimeoutId = null;
+                }, 300);
+            }
+        }
+
+        // Touch swipe support on the modal image container
+        const modalMedia = document.getElementById("modalMedia");
+        modalMedia.addEventListener("touchstart", function (event) {
+            if (event.touches.length !== 1) return;
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+        }, { passive: true });
+
+        modalMedia.addEventListener("touchend", function (event) {
+            if (event.changedTouches.length !== 1) return;
+            const deltaX = event.changedTouches[0].clientX - touchStartX;
+            const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+            // Trigger only when horizontal swipe clearly exceeds vertical movement
+            if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY)) {
+                if (deltaX < 0) {
+                    navigateModal(1); // Swipe left -> Next
+                } else {
+                    navigateModal(-1); // Swipe right -> Previous
+                }
+            }
+        }, { passive: true });
+
+        document.addEventListener("keydown", function (event) {
+            const modal = document.getElementById("placeModal");
+            if (!modal.classList.contains("show")) return;
+
+            if (event.key === "Escape") {
+                closeModal(event, true);
+            } else if (event.key === "ArrowLeft") {
+                navigateModal(-1);
+            } else if (event.key === "ArrowRight") {
+                navigateModal(1);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

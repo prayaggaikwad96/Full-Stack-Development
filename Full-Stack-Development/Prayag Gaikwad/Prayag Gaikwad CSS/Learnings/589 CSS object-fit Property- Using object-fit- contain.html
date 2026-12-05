@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: aliceblue;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .image-container {
+            width: 200px;
+            height: 300px;
+            border: 1px solid black;
+            margin-bottom: 25px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Using object-fit: contain</h2>
+
+    <p>The object-fit: contain; value preserves the aspect ratio, and fits the image inside the container, without
+        cutting - will leave empty space if needed:</p>
+
+    <div class="image-container">
+        <img src="https://myfrenchcountryhomemagazine.com/wp-content/uploads/2024/02/city-of-love-hero.jpg" alt="Paris" width="400" height="300">
+    </div>
+
+    <div class="image-container">
+        <img src="https://www.shutterstock.com/shutterstock/videos/1094816287/thumb/2.jpg?ip=x480" alt="Pineapple" width="300" height="300">
+    </div>
+
+</body>
+
+</html>
