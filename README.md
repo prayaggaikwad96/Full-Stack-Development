@@ -6,14 +6,13 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **README maintenance update:** 4 December 2026
-- **Last verified repository-state snapshot:** 4 December 2026
+- **Last live remote audit:** 5 December 2026
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Verified 4 December 2026 after PR #84 merged: `main` is `70798568de2ce0fe4986ce1d8c98fe7da338531e` and is 117 commits ahead of `Developer` (zero behind). This is remote graph compatibility only, not proof that either Windows worktree is synchronized or independently recoverable. `main` is unprotected and the live repository rulesets collection is empty. The current branch listing contains 38 refs (2 primary, 20 other non-primary, 16 safety snapshots); preserve non-primary refs until unique history and independent recovery are reviewed. `Developer` reports protected and exposes 10 required check contexts, but its full effective settings remain unverified. PR #35 is the only open PR found; it remains draft and affects 330 files (40,044 additions and 738 deletions). PRs #74, #75, #76, #79, #82, #83 and #84 are merged. The exact current `main` / PR #35 head returned 26/26 completed successful check-run records across 14 distinct names; duplicate names reflect separate push and pull-request events. The nested-tree job is report-only, not proof of content equality. Local recovery tests and complete security-alert inventories have not been verified remotely. See the [current live audit](docs/live-github-audit-2026-12-04-post-merge.md), [branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
+> Verified 5 December 2026: `main` is `18dcab8065a0e1662ddad82cb93e7a8705e8c899` and is 120 commits ahead of `Developer` (zero behind). This is remote graph compatibility only, not proof that either Windows worktree is synchronized or independently recoverable. `main` is unprotected and the live repository rulesets collection is empty. The current branch listing contains 38 refs (2 primary, 20 other non-primary, 16 safety snapshots); preserve non-primary refs until unique history and independent recovery are reviewed. `Developer` reports protected and exposes 10 known required check contexts, but its full effective settings remain unverified. PR #35 is the only open PR found; it remains draft and affects 350 files (40,933 additions and 738 deletions). The exact current `main` head returned 26/26 completed successful check-run records, including separate push and pull-request events. The nested-tree job is report-only, not proof of content equality. Local recovery tests and complete security-alert inventories have not been verified remotely. See the [5 December live audit](docs/live-github-audit-2026-12-05.md), [branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 
 ## Learning path
 
@@ -46,49 +45,36 @@ This repository contains learning materials, practical examples, and software pr
 - `.github/workflows/form-demo-safety.yml` — pull-request and push check for local-only form demo safety.
 - `docs/github-main-branch-ruleset.json` — importable protection ruleset for `main`; see [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
-The archived nested-tree audit report records a point-in-time comparison. Its counts are not a guarantee that the two trees remain identical today. Keep the legacy nested copy until local repository/submodule state, unique files, and independent backups have been checked.
-
 ## Branch workflow and synchronization
 
 - `main` is the default branch and the published source of truth.
-- `Developer` is the development branch. GitHub reports it protected and exposes 10 required status-check contexts; detailed classic rules (independent reviews, bypass actors, force-push and deletion controls) could not be read through the connected integration.
+- `Developer` is the development branch. GitHub reports it protected and the known baseline exposes 10 required status-check contexts; detailed classic settings (independent reviews, bypass actors, force-push and deletion controls) could not be read through the connected integration.
 - Preserve recovery and archive branches until their unique commits and content have been reviewed and independently backed up.
 - Before synchronizing from either Windows PC, capture local state and verify independent backups using the [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md). Keep generated backup folders private; they may contain ignored secrets.
 - Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
-### Live branch and protection snapshot — 4 December 2026
+### Main branch protection — owner action required
 
-The current remote snapshot is maintained in [the 4 December live GitHub audit](docs/live-github-audit-2026-12-04-corrections.md). `main` is currently unprotected (`protected: false`), and the repository rulesets collection is empty. `Developer` reports `protected: true` and exposes 10 required checks, but its detailed review, bypass, force-push, and deletion settings remain unverified.
-
-**Required owner action:** Import and verify the main-only ruleset described in [the branch protection guide](BRANCH_PROTECTION.md) and [the prepared JSON](docs/github-main-branch-ruleset.json). Do not claim protection until GitHub shows the ruleset as Active and the effective required checks are visible.
+The current rulesets endpoint returned an empty list and GitHub reports `main protected=false`. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), review the preview and exact required check names, activate it for exactly `refs/heads/main`, then verify it is active. Until verified, `main` must be described as unprotected.
 
 ### Pull requests and synchronization
 
-Always use the [live pull-request list](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) rather than a hard-coded README list. At the latest 4 December 2026 verification, PR #35 is the only open PR: a draft `main` → `Developer` synchronization proposal affecting 330 files (40,044 additions, 738 deletions). PRs #74, #75, #76, #79, #82, #83 and #84 have already merged; PRs #80 and #81 were closed unmerged. See [the current live audit](docs/live-github-audit-2026-12-04-post-merge.md) for exact heads and remaining gates. Do not infer approval from GitHub's `mergeable` flag or green CI alone.
+At the latest 5 December 2026 live audit, PR #35 is the only open PR: a draft `main` → `Developer` synchronization proposal affecting 350 files (40,933 additions, 738 deletions). The remote graph is 120 commits ahead / 0 behind, and exact-head check runs are green. Neither fact proves semantic correctness or local recovery safety. Keep #35 in draft until all gates in the [5 December live audit](docs/live-github-audit-2026-12-05.md) pass.
 
 ## CI, quality, and security
 
 - [CodeQL workflow](.github/workflows/codeql.yml) scans configured GitHub Actions, JavaScript/TypeScript, and Python code.
-- [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates the backend, browser JavaScript, integration behavior, and supported Python/Node combinations.
-- [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates. Review generated pull requests and test them before merging.
-- Use the [pull-request template](.github/pull_request_template.md) to document scope, tests, security hygiene, and compatibility.
-- Use the [issue forms](.github/ISSUE_TEMPLATE) for bug reports and feature requests. Do not include secrets or private data.
-- Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
+- [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
+- [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
+- [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
+- The exact `main` commit `18dcab8065a0e1662ddad82cb93e7a8705e8c899` returned 26/26 completed successful check-run records at the audit time. Re-fetch checks for the exact SHA being reviewed; results are commit-specific.
+- The nested-tree workflow reports differences; it is not an equality gate.
+- Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review repository Security settings and alert pages directly.
 
-A configured workflow is not proof that a particular commit passed. Check the latest workflow runs for the exact commit SHA being reviewed. Likewise, the existence of CodeQL or Dependabot configuration does not, by itself, prove that every alert, secret-scanning option, or account-level security control is enabled.
+## Two-PC recovery requirement
 
-### Remaining operational verification
-
-The following cannot be proven by a remote README update:
-
-- Local Windows worktree status, uncommitted/untracked files, local-only commits, and nested repository/submodule state.
-- Independently restorable backups and successful restore tests.
-- Whether every branch and recovery reference has a current external backup.
-- Exact-head CI success after each new commit.
-- All repository and account security settings, including alert inventories and push-protection configuration.
-
-Use the [4 December 2026 live GitHub audit](docs/live-github-audit-2026-12-04-corrections.md) for the current remote snapshot. The 1 December report is historical context only.
+The [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) and [backup helper](scripts/New-WindowsRepositoryBackup.ps1) are documented, but execution on both PCs has not been verified. Run the checklist separately on each machine, inspect nested repositories/submodules and local state, create private encrypted backups, copy each to independent storage, verify hashes, and restore-test from those independent copies. Do not upload backup archives to GitHub; ignored files may contain secrets or personal data.
 
 ## Adding examples
 
@@ -108,20 +94,9 @@ Before submitting a change:
 1. Read the affected project's instructions and existing conventions.
 2. Run the documented formatter, linter, and tests relevant to the change.
 3. Review `git diff --check` and the complete diff.
-4. Confirm no secrets, credentials, generated artifacts, or unrelated files were introduced.
+4. Confirm no secrets, generated artifacts, or unrelated files were introduced.
 5. Push a focused branch and open a pull request.
-6. Wait for the exact-head required checks and review feedback; resolve findings before merging.
+6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-The CodePilot test workflow and repository-specific workflows may cover different paths. Do not infer that a passing workflow validates unrelated projects or all files in this learning archive.
-
-## Contributing and community standards
-
-- [Contributing guide](CONTRIBUTING.md) — branch workflow, local validation, and review expectations.
-- [Code of Conduct](CODE_OF_CONDUCT.md) — community standards and reporting options.
-- [Security policy](SECURITY.md) — private vulnerability disclosure.
-- [Pull-request template](.github/pull_request_template.md) — review checklist.
-
-## License and third-party material
-
-Check the repository's current license and the license of each dependency or copied learning resource before redistribution. Do not infer that all files share one license merely from the presence of a license file in a subdirectory. Preserve required notices and attribution.
+See [the 5 December live audit](docs/live-github-audit-2026-12-05.md) for complete remote evidence and remaining owner-side tasks.
