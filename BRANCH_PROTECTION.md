@@ -1,4 +1,4 @@
-# Branch Protection Baseline — 4 December 2026
+# Branch Protection Baseline — 5 December 2026
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
@@ -7,28 +7,32 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Item | Result |
 | --- | --- |
 | Default branch | `main` |
-| Current `main` SHA | `70798568de2ce0fe4986ce1d8c98fe7da338531e` |
+| Current `main` SHA at audit capture | `18dcab8065a0e1662ddad82cb93e7a8705e8c899` |
 | Current `Developer` SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
-| Main ahead / Developer behind | 117 / 0 commits |
+| Main ahead / Developer behind | 120 / 0 commits |
 | Main protected flag | `false` |
 | Developer protected flag | `true` (full effective settings not verified) |
 | Repository rulesets | 0 returned |
-| Main → Developer PR #35 | Open, draft; 330 files (40,044 additions; 738 deletions) |
-| Exact main / PR-head checks | 26/26 check-run records completed successfully across 14 distinct names |
+| Main → Developer PR #35 | Open, draft; 350 files (40,933 additions; 738 deletions) |
+| Exact main check runs | 26/26 records completed successfully across push and pull-request events |
 | Branch inventory | 38 refs: 2 primary, 20 other non-primary, 16 safety snapshots |
-| Open PRs | PR #35 only in the latest open-PR search |
+| Open PRs | PR #35 only in the current open-PR search |
 
-The remote graph is fast-forward-compatible: `Developer` is the merge base and `main` is 117 commits ahead with no commits behind. This proves remote ancestry only, not local worktree synchronization, semantic equivalence, or restorable machine backups.
+Remote graph compatibility proves only commit ancestry, not local worktree synchronization, semantic equivalence, or restorable machine backups.
 
 ## Protection status
 
 The live rulesets endpoint returned an empty list and the branch API reports `main protected=false`. Do not describe `main` as protected until an active ruleset targeting exactly `refs/heads/main` is visible in GitHub.
 
-The prepared ruleset is [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) only after checking the import preview and exact current check names. The prepared template proposes pull requests, strict required checks, conversation resolution, no routine bypass actors, and restrictions on branch deletion and force pushes.
+The prepared ruleset is [docs/github-main-branch-ruleset.json](docs/github-main-branch-ruleset.json). It remains a template, even though its JSON declares enforcement active. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) only after checking the import preview and exact current check names. Confirm the target is exactly `refs/heads/main`, enforcement is Active, and bypass policy is intentional.
 
-The prepared template contains twelve proposed required contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and eight Python/Node matrix combinations. The current `main` head has successful runs for these contexts. Confirm all exact check names in GitHub's import preview before activation. The nested-tree comparison job is intentionally excluded: it generates a report but does not fail on substantive differences and must not be treated as a content-equality gate.
+The template proposes pull requests, resolved review conversations, strict required checks, blocking deletion and non-fast-forward updates, and no bypass actors. It lists twelve proposed contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and eight Python/Node matrix combinations. The nested-tree comparison report is excluded because it does not assert equality.
 
-The API reports `Developer protected=true` and exposes ten required-check contexts:
+The connected integration can read rulesets but cannot create/activate them. Classic protection reads return HTTP 403. Import and verify manually, then confirm the resulting effective settings in GitHub. Preserve and separately inspect Developer protection.
+
+## Developer protection
+
+The API reports `Developer protected=true`. The committed prior baseline lists ten required contexts:
 - `Verify repository invariants`
 - `CodeQL analysis`
 - `Python 3.12 / Node.js 22`
@@ -40,58 +44,50 @@ The API reports `Developer protected=true` and exposes ten required-check contex
 - `Python 3.15 / Node.js 22`
 - `Python 3.15 / Node.js 24`
 
-The detailed classic protection endpoint returned HTTP 403 through the connected integration. Its independent approval, stale-review dismissal, bypass, force-push, and deletion configuration therefore remains unverified.
+The detailed classic protection endpoint returned HTTP 403 through the integration. Independent approval, stale-review dismissal, bypass, force-push, branch deletion, and strict-up-to-date settings therefore remain unverified.
 
-## Current checks and security interpretation
+## Checks and security
 
-For exact `main` / PR #35 head `70798568de2ce0fe4986ce1d8c98fe7da338531e`, GitHub returned 26 check-run records, all completed successfully, representing 14 distinct names. Duplicate names arise from separate push and pull-request workflow events. The inventory includes CodeQL, eight Python/Node matrix combinations, local-only form-demo safety, ignore-rule validation, repository invariants, and nested-tree reporting.
+For exact main SHA `18dcab8065a0e1662ddad82cb93e7a8705e8c899`, the check-runs endpoint returned 26 records, all completed successfully. The records include separate push and pull-request events and repeated check names. This does not prove every branch's checks pass, nor does it certify browser behavior or local recovery.
 
-A successful nested-tree report does not prove that the canonical and legacy learning trees are equal. The root README identifies `Prayag Gaikwad/` as canonical and `Full-Stack-Development/Prayag Gaikwad/` as a legacy nested copy. Review the current artifact and substantive differences before copying or deleting content.
+The nested-tree report is not a required equality check. A successful report does not prove that canonical `Prayag Gaikwad/` and legacy nested `Full-Stack-Development/Prayag Gaikwad/` are identical.
 
-The connected integration did not provide complete code-scanning, Dependabot-alert, secret-scanning, or account-level security inventories. No zero-alert or complete-security claim is made. Review repository **Security** settings manually.
+Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not exposed through the integration. No zero-alert or complete-security claim is made.
 
-## PR #35 — synchronization
+## PR #35 — synchronization disposition
 
-[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and in draft from `main` into `Developer`. It changes 330 files (40,044 additions and 738 deletions). Its exact current head has successful check-run records, but passing checks and a mergeable flag do not approve the learning-content changes.
+[PR #35](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) remains open and draft from `main` into `Developer`. It affects 350 files (40,933 additions, 738 deletions). Its remote graph is 120 ahead / 0 behind and its exact main head has successful check-run records, but neither a mergeable flag nor green CI constitutes semantic approval.
 
-Keep it in draft until:
-- Every changed path, including learning content, renamed/removed files, workflows, scripts, assets and project files, has been reviewed.
-- Canonical ownership between `Prayag Gaikwad/` and `Full-Stack-Development/Prayag Gaikwad/` is respected and every substantive difference and unique path is accounted for.
-- Both Windows worktrees are inspected, including local-only commits, nested repositories/submodules, ignored, untracked, staged and unstaged files.
-- Independent encrypted backups from both PCs are copied to separate storage, hash-verified and restore-tested.
-- An independent human review is obtained where available. The recorded PR #35 reviews are owner-authored `COMMENTED` reviews, not independent `APPROVED` reviews.
-- The `main` ruleset is active and verified, and the final exact-head checks and full diff are rechecked immediately before synchronization.
+Keep it draft until:
+- Every changed path, including learning content, renamed/removed files, workflows, scripts and assets, is reviewed.
+- Canonical and nested legacy tree differences and unique paths are reviewed deliberately.
+- Both Windows worktrees and nested repositories are inspected.
+- Independent encrypted backups from both PCs are copied elsewhere, hash-verified, and restore-tested.
+- Main protection is active and verified.
+- Independent human review is obtained where available.
+- Exact final refs, diff, and CI are rechecked immediately before synchronization.
 
-Graph compatibility and a mergeable flag do not authorize synchronization. Do not merge, force-push, reset, or delete refs until all gates have evidence.
-
-## Focused remediation PRs already merged
-
-PRs #74 and #75 implemented local-only handling for educational registration and inquiry forms; PR #76 and #79 refreshed audit documentation; PRs #82 and #83 corrected the 4 December audit and README/governance status; PR #84 merged the subsequent post-audit README and branch-protection correction. These merges do not resolve PR #35's synchronization gates.
+Recorded #35 reviews are owner-authored `COMMENTED` reviews, not independent `APPROVED` reviews.
 
 ## Branch retention
 
-The current complete branch search returned 38 refs:
-- 2 primary refs: `main` and `Developer`.
-- 16 `safety/*` snapshots.
-- 20 other non-primary refs with history or purpose requiring review.
+The current listing contains 38 refs: 2 primary, 20 other non-primary, and 16 safety snapshots. Preserve all non-primary refs until unique commits, purpose, active PR/workflow references, and independent recovery have been reviewed. Do not delete branches based on age, name, or apparent reachability alone.
 
-Preserve all non-primary refs pending unique-history review, open-PR/workflow reference checks, and independent recovery verification. A remote branch tip does not include uncommitted, ignored, untracked, or local-only files. Do not delete branches based only on age, naming, or apparent reachability.
+GitHub safety refs preserve committed Git history only; they do not contain uncommitted, ignored, untracked, or local-only work from either PC.
 
-## Two-PC recovery verification
+## Two-PC recovery
 
-Neither Windows PC's local state, physical backup copy, nor restore test can be verified remotely. Follow [docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization.
+Neither Windows PC's local state, independent backup copy, nor restore test can be verified remotely. Follow [docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) on both machines before synchronization. Create private encrypted backups, include nested repositories as separate bundles, copy to independent storage, verify hashes, and restore-test from that copy. Do not upload backups to GitHub because ignored files may contain secrets or personal data.
 
-The helper at [scripts/New-WindowsRepositoryBackup.ps1](scripts/New-WindowsRepositoryBackup.ps1) captures Git refs and the working tree and verifies its generated bundle/archive. It has not been run on either PC according to the available audit record. Copy each encrypted backup to a second independent storage location, verify hashes, and restore-test from that second copy. Backup folders may include ignored secrets and personal data; do not commit or upload them to GitHub.
+## Owner actions
 
-## Integration limitations and owner actions
+1. Import and verify the prepared main ruleset through GitHub Settings.
+2. Review Developer's complete effective protection settings directly in GitHub.
+3. Complete local worktree inspection and independent restore tests on both PCs.
+4. Review all 350 paths in PR #35 and the canonical/nested tree differences.
+5. Obtain independent review where available.
+6. Re-fetch refs and exact-head checks before synchronization.
+7. Review branch deletion separately only after unique-history and recovery validation.
+8. Review full repository/account security-alert inventories directly in GitHub.
 
-The connected integration can read repository and check metadata and update repository files, but it cannot activate or edit rulesets/classic branch protection. It also cannot inspect either local Windows worktree or perform physical backup/restore tests.
-
-Owner actions before synchronization:
-1. Import [the prepared main ruleset](docs/github-main-branch-ruleset.json) through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules).
-2. Confirm enforcement is **Active**, its target is exactly `refs/heads/main`, its required contexts match the current workflows, and the bypass list is empty.
-3. Run the recovery checklist on both PCs and retain encrypted independent copies plus restore-test evidence.
-4. Review the complete PR #35 diff and obtain independent review where available.
-5. Re-fetch both branch refs and run final checks immediately before any synchronization.
-
-This is a live remote-state snapshot as of 4 December 2026. It does not claim that main is protected, that all security alerts are zero, that all learning examples have passed browser QA, or that local PCs are synchronized and recoverable.
+This is a remote-only snapshot at 5 December 2026. It does not certify local synchronization, physical recovery, branch protection, or zero security alerts.
