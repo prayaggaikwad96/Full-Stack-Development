@@ -12,7 +12,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Live audit captured 6 December 2026 at `main` SHA `05df184f77414f7045cce0fc094f7902754ed3d2`: `main` is 132 commits ahead of `Developer` and zero behind. Exact-head checks are 26/26 successful. `main` is unprotected and the active rulesets collection is empty; `Developer` reports protected with ten required status-check contexts. PR #35 remains open and draft (350 changed files; 40,896 additions; 739 deletions); GitHub reported its merge state as `blocked` during a ready-for-review gate check. The branch inventory has 39 refs: 20 non-safety secondary branches with unique commits and 17 retained safety snapshots. The nested-tree report compared 822 paths and found 32 content differences, 291 nested-only paths, and 5 canonical-only paths. Neither Windows worktree, independent backups, restore tests, nor complete security-alert inventories were verified. See the [6 December live audit](docs/live-github-audit-2026-12-06.md), [historical branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
+> Latest live audit rechecked 6 December 2026 at `main` SHA `4f274a451143bf27ee9142cc320934de8ebcb832`: `main` is 134 commits ahead of `Developer` and zero behind. At capture, 20/24 check-run records had completed successfully and 4 were still in progress, with no recorded failures. `main` remains unprotected and the active rulesets collection is empty; `Developer` reports protected with ten required status-check contexts. PR #35 remains open and draft (352 changed files; 41,067 additions; 740 deletions), and GitHub reports its merge state as `blocked`. The branch inventory has 39 refs: 20 secondary branches with unique commits and 17 retained safety snapshots. The nested-tree report compared 822 paths and found 32 content differences, 291 nested-only paths, and 5 canonical-only paths. The source branches for merged PRs #88 and #89 were automatically deleted. Neither Windows worktree, independent backups, restore tests, nor complete security-alert inventories were verified. See the [6 December live audit](docs/live-github-audit-2026-12-06.md), [historical branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 
 ## Learning path
 
@@ -56,11 +56,11 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Main branch protection — owner action required
 
-At the 5 December 2026 audit snapshot, `main` was unprotected and no repository rulesets were returned. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), review the preview and exact required check names, target exactly `refs/heads/main`, activate it, and verify the live ruleset. The proposed configuration uses zero mandatory approvals for a solo-maintainer setup; obtain independent review whenever a qualified reviewer is available. Verify `Developer` protection separately.
+Latest live checks on 6 December 2026 still show `main` as unprotected and the repository rulesets collection as empty. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), review the preview and exact required check names, target exactly `refs/heads/main`, activate it, and verify the live ruleset. The proposed configuration uses zero mandatory approvals for a solo-maintainer setup; obtain independent review whenever a qualified reviewer is available. Verify `Developer` protection separately.
 
 ### Pull requests and synchronization
 
-At the 6 December 2026 live audit, PR #35 is a draft `main` → `Developer` synchronization proposal: 350 changed files, 40,896 additions, 739 deletions. `main` is 132 commits ahead and zero behind. Its exact-head checks passed, but GitHub reported `mergeable_state=blocked` when it was temporarily marked ready for review; it was returned to draft. The nested-tree report found 32 content differences and 296 one-sided paths. Keep #35 in draft until GitHub's blocking rule, the content/path differences, main protection, both Windows backups, security status, and any independent review requirement are resolved. Re-fetch refs and checks before any synchronization.
+At the latest 6 December 2026 recheck, PR #35 is a draft `main` → `Developer` synchronization proposal: 352 changed files, 41,067 additions, 740 deletions. `main` is 134 commits ahead and zero behind. Its merge state is reported as `blocked` by GitHub. Keep #35 in draft until the blocking protection rule, full diff, canonical/nested tree differences, both Windows backups, main protection, security status, and any independent review requirement are resolved. Re-fetch refs and checks before any synchronization.
 
 ## CI, quality, and security
 
@@ -68,7 +68,7 @@ At the 6 December 2026 live audit, PR #35 is a draft `main` → `Developer` sync
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
-- At the 6 December 2026 audit, 26/26 check-run records for `main` SHA `05df184f77414f7045cce0fc094f7902754ed3d2` completed successfully. Results are commit-specific; always re-fetch checks for the exact SHA being reviewed.
+- At the latest 6 December recheck, `main` SHA `4f274a451143bf27ee9142cc320934de8ebcb832` had 20/24 check-run records completed successfully and 4 still in progress. Results are commit-specific; always re-fetch checks for the exact SHA being reviewed.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review repository Security settings and alert pages directly.
 
@@ -99,5 +99,5 @@ Before submitting a change:
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See [the 6 December live audit](docs/live-github-audit-2026-12-06.md) for current remote evidence and remaining owner-side tasks.
+See [the 6 December live audit](docs/live-github-audit-2026-12-06.md) for current remote evidence, branch-retention decisions, and remaining owner-side tasks.
 

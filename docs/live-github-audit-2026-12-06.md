@@ -163,3 +163,86 @@ At post-merge recheck:
 - Branch inventory remains 39 refs. Main remains unprotected and the repository rulesets collection is empty.
 
 This is a post-merge point-in-time check. Re-fetch exact refs and check runs before relying on these values in a future change.
+
+
+## Follow-up branch cleanup recheck — 6 December 2026
+
+This recheck was performed after PR #88 and PR #89 were merged.
+
+### Current remote state
+
+- Current `main`: `4f274a451143bf27ee9142cc320934de8ebcb832`.
+- Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
+- Graph comparison: `main` **134 commits ahead / 0 behind**.
+- Exact-main check-run snapshot: **20 of 24 completed successfully; 4 still in progress; 0 completed failures** at capture.
+- PR #35 remains open and draft; 352 changed files, 41,067 additions, 740 deletions. GitHub reports `mergeable_state=blocked`.
+- Branch inventory: **39 refs** — 2 primary, 20 non-safety secondary, and 17 safety snapshots.
+- Main remains `protected=false`; repository rulesets collection remains empty.
+- Developer remains `protected=true` with ten visible required contexts.
+
+### Branch deletion decision
+
+**No remaining branch was certified safe for deletion in this pass.** A fresh compare of every non-safety secondary ref found branch-only commits on every branch:
+
+| Secondary branch | Branch-only commits | Main-only commits |
+|---|---:|---:|
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 34 | 422 |
+| `audit/fix-stale-readme-status-2026-11-22` | 2 | 62 |
+| `audit-remediation-2026-11-30` | 1 | 46 |
+| `ci/nested-tree-audit-developer-2026-11-15` | 1 | 83 |
+| `docs/account-wide-github-audit-2026-11-22` | 7 | 56 |
+| `docs/github-recommendations-2026-10-29` | 3 | 491 |
+| `docs/live-github-audit-2026-12-03` | 19 | 22 |
+| `docs/live-state-review-2026-11-25` | 1 | 52 |
+| `docs/protect-default-branch-20261126` | 3 | 46 |
+| `docs/refresh-live-github-audit-2026-12-04` | 12 | 21 |
+| `docs/refresh-live-repository-status-2026-12-04` | 1 | 21 |
+| `docs/remote-audit-2026-10-30` | 7 | 424 |
+| `hardening/github-actions-security-2026-11-15` | 3 | 84 |
+| `prayaggaikwad96-complete-github-account-audit` | 1 | 139 |
+| `prayaggaikwad96-patch-1` | 1 | 134 |
+| `prayaggaikwad96-repository-synchronization-6a0` | 1 | 121 |
+| `security/bound-zip-manifest-decompression-2026-11-22` | 3 | 62 |
+| `sync/main-to-developer-2026-11-07` | 2 | 119 |
+| `sync/main-to-developer-2026-11-21-audit` | 2 | 62 |
+| `test/codepilot-public-github-import` | 1 | 128 |
+
+The unique diffs include archived CodePilot project history, learning exercises, governance and security documentation, workflow hardening, ZIP-import security changes, and a public GitHub import regression test. Some appear superseded or historical, but their unique content has not been fully reconciled file-by-file, so they are retained. In particular, `prayaggaikwad96-patch-1` contains a large deletion-only canonical learning-tree change and `prayaggaikwad96-repository-synchronization-6a0` contains a large set of canonical learning additions; neither is safe to remove based solely on age or name.
+
+The 17 `safety/*` refs each have zero branch-only commits relative to current main. They are behind current main by the following counts and remain retained as recovery snapshots pending independently verified external backups and restore tests:
+
+| Safety ref | Commits behind main |
+|---|---:|
+| `safety/backup-developer-2026-10-30` | 203 |
+| `safety/backup-developer-pre-sync-2026-12-01` | 134 |
+| `safety/backup-developer-pre-sync-2026-12-04` | 134 |
+| `safety/backup-main-2026-10-30` | 432 |
+| `safety/backup-main-2026-12-05-before-remediation` | 4 |
+| `safety/backup-main-current-2026-10-30` | 422 |
+| `safety/backup-main-pre-merge-candidate-2026-10-30` | 425 |
+| `safety/backup-main-pre-pr13-2026-10-30` | 424 |
+| `safety/backup-main-pre-reconcile-2026-10-30` | 427 |
+| `safety/backup-main-pre-sync-2026-12-01` | 28 |
+| `safety/backup-main-pre-sync-2026-12-04` | 20 |
+| `safety/recovery-snapshot-developer-2026-10-31` | 202 |
+| `safety/recovery-snapshot-main-2026-10-31` | 411 |
+| `safety/snapshot-developer-pre-sync-2026-12-03` | 134 |
+| `safety/snapshot-main-post-form-security-2026-12-03` | 23 |
+| `safety/snapshot-main-pre-sync-2026-12-03` | 25 |
+| `safety/snapshot-main-pre-sync-final-2026-12-03` | 22 |
+
+### Successfully cleaned up
+
+GitHub automatically removed the merged source branches for PR #88 (`docs/live-repository-audit-2026-12-06`) and PR #89 (`docs/post-merge-audit-reconciliation-2026-12-06`). Both refs were verified absent after merge. The repository now has one open PR, #35.
+
+No further branch refs, tags, learning files, workflow files, or backup artifacts were deleted. The connected GitHub integration exposes no branch-ref deletion or artifact-deletion action, and the repository branch-cleanup workflow is deliberately audit-only. Do not replace it with automatic deletion while branches contain unique commits and external recovery remains unverified.
+
+### What remains owner-side
+
+1. Activate and verify the main ruleset in GitHub Settings.
+2. Inspect the exact Developer rule that blocks PR #35 and obtain any required independent approval.
+3. Complete file-by-file semantic review before classifying unique branches as superseded.
+4. Run independent encrypted backup and restore tests on both Windows PCs before considering deletion of safety refs.
+5. Review the full repository and account security-alert inventories directly in GitHub.
+
+This cleanup recheck is remote-only. It does not certify either local Windows worktree or backup, and it does not claim that the two learning trees are synchronized.
