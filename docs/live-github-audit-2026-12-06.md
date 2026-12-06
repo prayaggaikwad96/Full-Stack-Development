@@ -125,7 +125,7 @@ Verified current-main workflow runs at SHA `05df184f77414f7045cce0fc094f7902754e
 
 The current workflows use read-only `contents` permissions where applicable and pin third-party actions to commit SHAs. The branch cleanup workflow is **audit-only**; it reports candidates and does not delete or rewrite refs. Dependabot currently monitors GitHub Actions weekly; add other ecosystems only when corresponding package manifests/lockfiles exist.
 
-A root `.gitignore` rule used double quotes around a directory path with spaces. A controlled `git check-ignore` test confirmed that the quoted pattern did not match the intended path; a backslash-escaped, root-anchored pattern does match. PR #88 corrects the rule to `/Prayag\\ Gaikwad\\ HTML/HTML/HTML\\ Videos/` and adds a regression assertion in `.github/workflows/gitignore-check.yml`. This correction is pending the PR's exact-head checks and merge; do not treat it as present on `main` until then.
+A root `.gitignore` rule used double quotes around a directory path with spaces. A controlled `git check-ignore` test confirmed that the quoted pattern did not match the intended path; a backslash-escaped, root-anchored pattern does match. PR #88 merged the correction to `/Prayag\\ Gaikwad\\ HTML/HTML/HTML\\ Videos/` and added a regression assertion in `.github/workflows/gitignore-check.yml`. The merged main commit is `2ab76eca7d954616dc9dc84f544c0c936817c7c9`.
 
 The repository has a `SECURITY.md`, a CODEOWNERS file, and a local-only form-demo safety workflow. However, complete repository security-alert inventories and account-wide security state were not available through this integration. No zero-alert or fully-secured claim is made. Review CodeQL, Dependabot, secret-scanning, push-protection, and account security pages directly.
 
@@ -147,3 +147,19 @@ The script has **not** been run on either Windows PC in this audit. Independent 
 8. After remote approval, synchronize each local worktree only after its own backup and status review.
 
 This report is a point-in-time remote audit, not a certification that the repository is completely synchronized, all learning content is semantically correct, either PC is backed up, or security alerts are absent.
+
+
+## Post-merge verification — 6 December 2026
+
+After this audit snapshot, PR [#88](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/88) was squash-merged into `main` as `2ab76eca7d954616dc9dc84f544c0c936817c7c9`. Its exact-head checks passed 14/14 before merge. The corrected ignore rule and regression assertion are present on `main`.
+
+At post-merge recheck:
+
+- Current `main`: `2ab76eca7d954616dc9dc84f544c0c936817c7c9`.
+- Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
+- Compare: `main` **133 ahead / 0 behind**.
+- Current-main check-runs: **25 completed successes, 1 CodeQL analysis still in progress**, with no completed failure records at capture.
+- PR #35 remains open and draft; its latest scope is 352 files (41,051 additions, 740 deletions). GitHub continues to report its merge state as `blocked` when evaluated.
+- Branch inventory remains 39 refs. Main remains unprotected and the repository rulesets collection is empty.
+
+This is a post-merge point-in-time check. Re-fetch exact refs and check runs before relying on these values in a future change.
