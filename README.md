@@ -60,7 +60,7 @@ Latest live checks on 6 December 2026 still show `main` as unprotected and the r
 
 ### Pull requests and synchronization
 
-At the latest 6 December 2026 recheck, PR #35 is a draft `main` → `Developer` synchronization proposal: 352 changed files, 41,067 additions, 740 deletions. `main` is 134 commits ahead and zero behind. Its merge state is reported as `blocked` by GitHub. Keep #35 in draft until the blocking protection rule, full diff, canonical/nested tree differences, both Windows backups, main protection, security status, and any independent review requirement are resolved. Re-fetch refs and checks before any synchronization.
+At the latest 6 December 2026 recheck, PR #35 is a draft `main` → `Developer` synchronization proposal: 352 changed files, 41,150 additions, 740 deletions. `main` is 135 commits ahead and zero behind. Its merge state is reported as `blocked` by GitHub. Keep #35 in draft until the blocking protection rule, full diff, canonical/nested tree differences, both Windows backups, main protection, security status, and any independent review requirement are resolved. Re-fetch refs and checks before any synchronization.
 
 ## CI, quality, and security
 
