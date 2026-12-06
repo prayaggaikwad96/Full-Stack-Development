@@ -125,6 +125,8 @@ Verified current-main workflow runs at SHA `05df184f77414f7045cce0fc094f7902754e
 
 The current workflows use read-only `contents` permissions where applicable and pin third-party actions to commit SHAs. The branch cleanup workflow is **audit-only**; it reports candidates and does not delete or rewrite refs. Dependabot currently monitors GitHub Actions weekly; add other ecosystems only when corresponding package manifests/lockfiles exist.
 
+A root `.gitignore` rule used double quotes around a directory path with spaces. A controlled `git check-ignore` test confirmed that the quoted pattern did not match the intended path; a backslash-escaped, root-anchored pattern does match. PR #88 corrects the rule to `/Prayag\\ Gaikwad\\ HTML/HTML/HTML\\ Videos/` and adds a regression assertion in `.github/workflows/gitignore-check.yml`. This correction is pending the PR's exact-head checks and merge; do not treat it as present on `main` until then.
+
 The repository has a `SECURITY.md`, a CODEOWNERS file, and a local-only form-demo safety workflow. However, complete repository security-alert inventories and account-wide security state were not available through this integration. No zero-alert or fully-secured claim is made. Review CodeQL, Dependabot, secret-scanning, push-protection, and account security pages directly.
 
 ## Windows recovery and local synchronization
