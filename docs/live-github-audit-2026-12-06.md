@@ -250,56 +250,24 @@ This cleanup recheck is remote-only. It does not certify either local Windows wo
 
 ## Final cleanup recheck — 6 December 2026
 
-### Current verified state
+### Current verified state after PR #91
 
-- Current `main`: `e59678daf47dec2d8484ad3a5c9d7fe7eda08968`.
+- Current `main`: `3fed3963188553ec3bbfe2333730c4cb20656c97`.
 - Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
-- Remote comparison: `main` **135 commits ahead / 0 behind**.
-- Exact current-main check-runs: **26/26 completed successfully**.
-- PR #35: open, draft, 352 changed files, 41,150 additions, 740 deletions. GitHub currently returns `mergeable=true` but `mergeable_state=blocked`.
-- PR #35 review history: six submissions from the repository owner, all `COMMENTED` (not `APPROVED`); zero inline review threads. Do not treat these comments as independent approval.
-- Main branch API: `protected=false`; active repository rulesets: zero.
-- Developer branch API: `protected=true` with ten visible required check contexts.
-- Branch inventory: **39 refs** — 2 primary, 20 non-safety secondary branches, 17 safety snapshots.
-- Open pull requests: PR #35 only.
-- Open tracking issues: #66, #64, #53, #37, #35 and #28. Issues #54 and #56 are closed as duplicates of #53; issue #65 is closed as superseded by #66/#64/#37. These closures preserve their histories and cross-reference active trackers.
-- Repository tags: zero. Releases: zero.
-- GitHub Actions artifacts endpoint reported 166 artifacts at capture. The connector does not expose an artifact-deletion action; no workflow artifact was deleted.
+- Remote comparison: `main` **136 commits ahead / 0 behind**.
+- Exact current-main check-runs: **26/26 completed successfully**, zero pending and zero failures.
+- PR #35: open and draft, 352 changed files, 41,255 additions, 740 deletions. GitHub reports `mergeable=true` and `mergeable_state=blocked`.
+- PR #35 review history: six submissions from the repository owner, all `COMMENTED` (not `APPROVED`); zero inline review threads.
+- Branch inventory: **39 refs** — 2 primary, 20 non-safety secondary branches and 17 safety snapshots.
+- Open pull requests: PR #35 only. Open tracking issues: #66, #64, #53, #37, #35 and #28.
+- Main branch API: `protected=false`; active repository rulesets: zero. Developer reports `protected=true` with ten visible required status-check contexts.
+- Repository setting `delete_branch_on_merge=true`. PR #91 merged documentation-only as `3fed3963188553ec3bbfe2333730c4cb20656c97`; GitHub automatically removed its source branch.
+- Repository tags and releases: zero. Actions artifact endpoint: 168 artifacts, zero expired at capture. No artifact deletion was performed.
+- Three duplicate safety-ref names share Developer's exact commit: `safety/backup-developer-pre-sync-2026-12-01`, `safety/snapshot-developer-pre-sync-2026-12-03`, and `safety/backup-developer-pre-sync-2026-12-04`. The December 1 and December 3 names are optional redundant labels; branch deletion is not exposed by the connected GitHub toolset.
+- Both Windows worktrees, independent backups, restore tests, full Security alert inventories and the complete effective Developer protection configuration remain unverified.
+- This is a remote-only repository audit. It does not certify local synchronization, semantic equivalence of the two learning trees, backup restorability or zero security alerts.
 
-### Duplicate recovery-ref pointer group
-
-The following three branch names all resolve to the exact same commit as the protected `Developer` branch:
-
-`50702be32d21c0216a45a2647cd6ebca100a9dda`
-
-- `safety/backup-developer-pre-sync-2026-12-01`
-- `safety/snapshot-developer-pre-sync-2026-12-03`
-- `safety/backup-developer-pre-sync-2026-12-04`
-
-All three refs are unprotected and none is the head of an open or closed pull request. The commit remains reachable through `Developer`; retaining the December 4 label preserves one named recovery pointer. The December 1 and December 3 labels are redundant as commit pointers, but deleting them would discard historical naming/provenance. They are identified as optional manual cleanup candidates, not deleted here, because the connected GitHub toolset has no branch-ref deletion action. The exact branch names can be removed through the GitHub Branches UI if the owner chooses to discard those labels.
-
-### Deletion disposition
-
-- Merged PR source branches for #88, #89 and #90 were automatically deleted by GitHub and verified absent.
-- No other non-safety secondary branch was deleted: all 20 still have branch-only commits relative to current main. Their unique commits include learning materials, archived CodePilot history, workflow hardening, security fixes/tests and historical audit evidence.
-- No safety branch was deleted. External independent backups and restore tests are still unverified, so timestamped recovery pointers remain valuable.
-- No releases or tags existed to remove.
-- No workflow artifact was deleted; the integration does not expose artifact deletion.
-- The branch-cleanup workflow remains audit-only. It is not safe to introduce automatic ref deletion while unique commits and recovery evidence remain unresolved.
-
-### Remaining blockers
-
-1. Activate and verify the main branch ruleset in GitHub Settings; the current main branch is still unprotected.
-2. Inspect Developer's complete effective protection configuration and the exact rule blocking PR #35.
-3. Obtain a genuine independent approval if required. The PR's six owner-authored `COMMENTED` reviews are not approvals.
-4. Review PR #35's 352-file content diff and the known canonical/nested learning-tree differences.
-5. Run independent encrypted backups, hash verification and restore tests on both Windows PCs.
-6. Verify complete repository/account security-alert inventories directly in GitHub.
-
-This is the latest remote-only state at the capture time. All current-main checks passing does not establish local working-tree synchronization, semantic equivalence, backup restorability, or zero security alerts.
-
-
-## Current comparison tables — latest main SHA e59678daf47dec2d8484ad3a5c9d7fe7eda08968
+## Current comparison tables — latest main SHA 3fed3963188553ec3bbfe2333730c4cb20656c97
 
 These branch comparisons were re-run against the current main commit on 6 December 2026. `ahead` is commits unique to the named branch; `behind` is commits unique to current main.
 
