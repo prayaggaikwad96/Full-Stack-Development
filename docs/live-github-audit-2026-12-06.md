@@ -307,47 +307,63 @@ These branch comparisons were re-run against the current main commit on 6 Decemb
 
 | Branch | Ahead | Behind |
 |---|---:|---:|
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 34 | 423 |
-| `audit/fix-stale-readme-status-2026-11-22` | 2 | 63 |
-| `audit-remediation-2026-11-30` | 1 | 47 |
-| `ci/nested-tree-audit-developer-2026-11-15` | 1 | 84 |
-| `docs/account-wide-github-audit-2026-11-22` | 7 | 57 |
-| `docs/github-recommendations-2026-10-29` | 3 | 492 |
-| `docs/live-github-audit-2026-12-03` | 19 | 23 |
-| `docs/live-state-review-2026-11-25` | 1 | 53 |
-| `docs/protect-default-branch-20261126` | 3 | 47 |
-| `docs/refresh-live-github-audit-2026-12-04` | 12 | 22 |
-| `docs/refresh-live-repository-status-2026-12-04` | 1 | 22 |
-| `docs/remote-audit-2026-10-30` | 7 | 425 |
-| `hardening/github-actions-security-2026-11-15` | 3 | 85 |
-| `prayaggaikwad96-complete-github-account-audit` | 1 | 140 |
-| `prayaggaikwad96-patch-1` | 1 | 135 |
-| `prayaggaikwad96-repository-synchronization-6a0` | 1 | 122 |
-| `security/bound-zip-manifest-decompression-2026-11-22` | 3 | 63 |
-| `sync/main-to-developer-2026-11-07` | 2 | 120 |
-| `sync/main-to-developer-2026-11-21-audit` | 2 | 63 |
-| `test/codepilot-public-github-import` | 1 | 129 |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 34 | 424 |
+| `audit/fix-stale-readme-status-2026-11-22` | 2 | 64 |
+| `audit-remediation-2026-11-30` | 1 | 48 |
+| `ci/nested-tree-audit-developer-2026-11-15` | 1 | 85 |
+| `docs/account-wide-github-audit-2026-11-22` | 7 | 58 |
+| `docs/github-recommendations-2026-10-29` | 3 | 493 |
+| `docs/live-github-audit-2026-12-03` | 19 | 24 |
+| `docs/live-state-review-2026-11-25` | 1 | 54 |
+| `docs/protect-default-branch-20261126` | 3 | 48 |
+| `docs/refresh-live-github-audit-2026-12-04` | 12 | 23 |
+| `docs/refresh-live-repository-status-2026-12-04` | 1 | 23 |
+| `docs/remote-audit-2026-10-30` | 7 | 426 |
+| `hardening/github-actions-security-2026-11-15` | 3 | 86 |
+| `prayaggaikwad96-complete-github-account-audit` | 1 | 141 |
+| `prayaggaikwad96-patch-1` | 1 | 136 |
+| `prayaggaikwad96-repository-synchronization-6a0` | 1 | 123 |
+| `security/bound-zip-manifest-decompression-2026-11-22` | 3 | 64 |
+| `sync/main-to-developer-2026-11-07` | 2 | 121 |
+| `sync/main-to-developer-2026-11-21-audit` | 2 | 64 |
+| `test/codepilot-public-github-import` | 1 | 130 |
 
 ### Safety snapshots
 
 | Safety ref | Ahead | Behind |
 |---|---:|---:|
-| `safety/backup-developer-2026-10-30` | 0 | 204 |
-| `safety/backup-developer-pre-sync-2026-12-01` | 0 | 135 |
-| `safety/backup-developer-pre-sync-2026-12-04` | 0 | 135 |
-| `safety/backup-main-2026-10-30` | 0 | 433 |
-| `safety/backup-main-2026-12-05-before-remediation` | 0 | 5 |
-| `safety/backup-main-current-2026-10-30` | 0 | 423 |
-| `safety/backup-main-pre-merge-candidate-2026-10-30` | 0 | 426 |
-| `safety/backup-main-pre-pr13-2026-10-30` | 0 | 425 |
-| `safety/backup-main-pre-reconcile-2026-10-30` | 0 | 428 |
-| `safety/backup-main-pre-sync-2026-12-01` | 0 | 29 |
-| `safety/backup-main-pre-sync-2026-12-04` | 0 | 21 |
-| `safety/recovery-snapshot-developer-2026-10-31` | 0 | 203 |
-| `safety/recovery-snapshot-main-2026-10-31` | 0 | 412 |
-| `safety/snapshot-developer-pre-sync-2026-12-03` | 0 | 135 |
-| `safety/snapshot-main-post-form-security-2026-12-03` | 0 | 24 |
-| `safety/snapshot-main-pre-sync-2026-12-03` | 0 | 26 |
-| `safety/snapshot-main-pre-sync-final-2026-12-03` | 0 | 23 |
+| `safety/backup-developer-2026-10-30` | 0 | 205 |
+| `safety/backup-developer-pre-sync-2026-12-01` | 0 | 136 |
+| `safety/backup-developer-pre-sync-2026-12-04` | 0 | 136 |
+| `safety/backup-main-2026-10-30` | 0 | 434 |
+| `safety/backup-main-2026-12-05-before-remediation` | 0 | 6 |
+| `safety/backup-main-current-2026-10-30` | 0 | 424 |
+| `safety/backup-main-pre-merge-candidate-2026-10-30` | 0 | 427 |
+| `safety/backup-main-pre-pr13-2026-10-30` | 0 | 426 |
+| `safety/backup-main-pre-reconcile-2026-10-30` | 0 | 429 |
+| `safety/backup-main-pre-sync-2026-12-01` | 0 | 30 |
+| `safety/backup-main-pre-sync-2026-12-04` | 0 | 22 |
+| `safety/recovery-snapshot-developer-2026-10-31` | 0 | 204 |
+| `safety/recovery-snapshot-main-2026-10-31` | 0 | 413 |
+| `safety/snapshot-developer-pre-sync-2026-12-03` | 0 | 136 |
+| `safety/snapshot-main-post-form-security-2026-12-03` | 0 | 25 |
+| `safety/snapshot-main-pre-sync-2026-12-03` | 0 | 27 |
+| `safety/snapshot-main-pre-sync-final-2026-12-03` | 0 | 24 |
 
 All branch-only commit counts above were re-queried against the same current main SHA. The three recovery refs sharing Developer's exact head remain duplicate names, not additional commit content. No other branch-tip duplicates were found by the complete branch-head scan.
+
+
+## Post-PR #91 latest verification — 6 December 2026
+
+- Current `main`: `3fed3963188553ec3bbfe2333730c4cb20656c97` (PR #91 squash merge).
+- Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
+- Graph comparison: `main` **136 commits ahead / 0 behind**.
+- Exact-main check-runs: **26/26 completed successfully**, zero pending and zero failures.
+- PR #35: open, draft, merge state `blocked`; 352 changed files, 41,255 additions, 740 deletions. Its six submitted reviews remain owner-authored `COMMENTED` reviews, not formal approvals; there are no inline review threads.
+- Branch inventory remains 39 refs: 2 primary, 20 non-safety secondary, 17 safety refs. All 20 secondary branches still have branch-only commits; all 17 safety refs have zero branch-only commits. The comparison tables above are refreshed to this current main head.
+- The three duplicate safety-ref names remain exactly the same commit as Developer: `safety/backup-developer-pre-sync-2026-12-01`, `safety/snapshot-developer-pre-sync-2026-12-03`, `safety/backup-developer-pre-sync-2026-12-04`. The two earlier names can be manually removed if their historical labels are no longer needed; the integration cannot delete refs.
+- PR #91 merged as documentation-only. The repository has `delete_branch_on_merge=true`; its source branch is absent from the current 39-branch inventory.
+- No active rulesets, tags, releases or expired Actions artifacts were found. Actions artifact endpoint reported 168 artifacts; keep them until normal retention expiry because no delete operation is exposed.
+- Main remains unprotected. Developer reports protected with ten visible required check contexts. Complete effective settings and security-alert inventories remain owner-side verification tasks.
+- Both Windows worktrees, external independent backups and restore tests remain unverified. This is a remote-only audit and does not certify local synchronization.
+
