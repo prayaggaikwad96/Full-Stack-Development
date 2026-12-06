@@ -2,6 +2,8 @@
 
 **Prepared: 3 December 2026**
 
+**Latest verification: 6 December 2026.** The current live audit still reports `main` as unprotected and the repository rulesets collection as empty. This file and `docs/github-main-branch-ruleset.json` remain setup guidance/template only until a ruleset is imported, activated, and verified in GitHub. See the [6 December live audit](live-github-audit-2026-12-06.md).
+
 The live repository audit found that `main` is unprotected, the repository rulesets collection is empty, and detailed classic branch-protection settings are not readable through the connected GitHub integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`.
 
 ## What this ruleset enforces

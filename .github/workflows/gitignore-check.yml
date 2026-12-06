@@ -50,3 +50,4 @@ jobs:
           git check-ignore -q node_modules/example/index.js
           git check-ignore -q __pycache__/example.pyc
           git check-ignore -q .env.local
+          git check-ignore -q "Prayag Gaikwad HTML/HTML/HTML Videos/example.mp4"

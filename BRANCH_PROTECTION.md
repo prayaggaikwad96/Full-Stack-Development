@@ -2,6 +2,8 @@
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
+> Historical 5 December baseline. The latest remote state is documented in [the 6 December 2026 live audit](docs/live-github-audit-2026-12-06.md). As of that later audit, `main` is still unprotected and the active rulesets collection is empty; use the newer report for current refs, checks, branch counts, and tree-comparison evidence.
+
 This is a point-in-time remote audit. Re-fetch GitHub state before making policy or synchronization decisions.
 
 ## Verified baseline
