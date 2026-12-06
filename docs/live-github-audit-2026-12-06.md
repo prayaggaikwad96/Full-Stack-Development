@@ -297,3 +297,57 @@ All three refs are unprotected and none is the head of an open or closed pull re
 6. Verify complete repository/account security-alert inventories directly in GitHub.
 
 This is the latest remote-only state at the capture time. All current-main checks passing does not establish local working-tree synchronization, semantic equivalence, backup restorability, or zero security alerts.
+
+
+## Current comparison tables — latest main SHA e59678daf47dec2d8484ad3a5c9d7fe7eda08968
+
+These branch comparisons were re-run against the current main commit on 6 December 2026. `ahead` is commits unique to the named branch; `behind` is commits unique to current main.
+
+### Non-safety secondary refs
+
+| Branch | Ahead | Behind |
+|---|---:|---:|
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 34 | 423 |
+| `audit/fix-stale-readme-status-2026-11-22` | 2 | 63 |
+| `audit-remediation-2026-11-30` | 1 | 47 |
+| `ci/nested-tree-audit-developer-2026-11-15` | 1 | 84 |
+| `docs/account-wide-github-audit-2026-11-22` | 7 | 57 |
+| `docs/github-recommendations-2026-10-29` | 3 | 492 |
+| `docs/live-github-audit-2026-12-03` | 19 | 23 |
+| `docs/live-state-review-2026-11-25` | 1 | 53 |
+| `docs/protect-default-branch-20261126` | 3 | 47 |
+| `docs/refresh-live-github-audit-2026-12-04` | 12 | 22 |
+| `docs/refresh-live-repository-status-2026-12-04` | 1 | 22 |
+| `docs/remote-audit-2026-10-30` | 7 | 425 |
+| `hardening/github-actions-security-2026-11-15` | 3 | 85 |
+| `prayaggaikwad96-complete-github-account-audit` | 1 | 140 |
+| `prayaggaikwad96-patch-1` | 1 | 135 |
+| `prayaggaikwad96-repository-synchronization-6a0` | 1 | 122 |
+| `security/bound-zip-manifest-decompression-2026-11-22` | 3 | 63 |
+| `sync/main-to-developer-2026-11-07` | 2 | 120 |
+| `sync/main-to-developer-2026-11-21-audit` | 2 | 63 |
+| `test/codepilot-public-github-import` | 1 | 129 |
+
+### Safety snapshots
+
+| Safety ref | Ahead | Behind |
+|---|---:|---:|
+| `safety/backup-developer-2026-10-30` | 0 | 204 |
+| `safety/backup-developer-pre-sync-2026-12-01` | 0 | 135 |
+| `safety/backup-developer-pre-sync-2026-12-04` | 0 | 135 |
+| `safety/backup-main-2026-10-30` | 0 | 433 |
+| `safety/backup-main-2026-12-05-before-remediation` | 0 | 5 |
+| `safety/backup-main-current-2026-10-30` | 0 | 423 |
+| `safety/backup-main-pre-merge-candidate-2026-10-30` | 0 | 426 |
+| `safety/backup-main-pre-pr13-2026-10-30` | 0 | 425 |
+| `safety/backup-main-pre-reconcile-2026-10-30` | 0 | 428 |
+| `safety/backup-main-pre-sync-2026-12-01` | 0 | 29 |
+| `safety/backup-main-pre-sync-2026-12-04` | 0 | 21 |
+| `safety/recovery-snapshot-developer-2026-10-31` | 0 | 203 |
+| `safety/recovery-snapshot-main-2026-10-31` | 0 | 412 |
+| `safety/snapshot-developer-pre-sync-2026-12-03` | 0 | 135 |
+| `safety/snapshot-main-post-form-security-2026-12-03` | 0 | 24 |
+| `safety/snapshot-main-pre-sync-2026-12-03` | 0 | 26 |
+| `safety/snapshot-main-pre-sync-final-2026-12-03` | 0 | 23 |
+
+All branch-only commit counts above were re-queried against the same current main SHA. The three recovery refs sharing Developer's exact head remain duplicate names, not additional commit content. No other branch-tip duplicates were found by the complete branch-head scan.
