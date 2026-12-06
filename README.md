@@ -12,7 +12,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Verified 5 December 2026: `main` is `18dcab8065a0e1662ddad82cb93e7a8705e8c899` and is 120 commits ahead of `Developer` (zero behind). This is remote graph compatibility only, not proof that either Windows worktree is synchronized or independently recoverable. `main` is unprotected and the live repository rulesets collection is empty. The current branch listing contains 38 refs (2 primary, 20 other non-primary, 16 safety snapshots); preserve non-primary refs until unique history and independent recovery are reviewed. `Developer` reports protected and exposes 10 known required check contexts, but its full effective settings remain unverified. PR #35 is the only open PR found; it remains draft and affects 350 files (40,933 additions and 738 deletions). The exact current `main` head returned 26/26 completed successful check-run records, including separate push and pull-request events. The nested-tree job is report-only, not proof of content equality. Local recovery tests and complete security-alert inventories have not been verified remotely. See the [5 December live audit](docs/live-github-audit-2026-12-05.md), [branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
+> Audit snapshot captured 5 December 2026 at `main` SHA `8d8f0b8da4866ace0adeb90ce769d410c141de03`: `main` is 130 commits ahead of `Developer` and zero behind. This is remote commit-graph evidence only; neither Windows worktree nor its uncommitted/local-only files are verified. At capture, PR #35 was open and draft with 351 changed files (41,007 additions and 739 deletions), and 25/25 check-run records on that exact `main` SHA had completed successfully. `main` was unprotected and the repository rulesets collection was empty. The branch inventory contained 38 refs (2 primary, 20 other non-primary, 16 safety snapshots). `Developer` reported protected, but its full effective settings were not verified. Local backup/restore tests and full security-alert inventories remain unverified. See the [5 December live audit](docs/live-github-audit-2026-12-05.md), [branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 
 ## Learning path
 
@@ -56,11 +56,11 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Main branch protection — owner action required
 
-The current rulesets endpoint returned an empty list and GitHub reports `main protected=false`. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), review the preview and exact required check names, activate it for exactly `refs/heads/main`, then verify it is active. Until verified, `main` must be described as unprotected.
+At the 5 December 2026 audit snapshot, `main` was unprotected and no repository rulesets were returned. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), review the preview and exact required check names, target exactly `refs/heads/main`, activate it, and verify the live ruleset. The proposed configuration uses zero mandatory approvals for a solo-maintainer setup; obtain independent review whenever a qualified reviewer is available. Verify `Developer` protection separately.
 
 ### Pull requests and synchronization
 
-At the latest 5 December 2026 live audit, PR #35 is the only open PR: a draft `main` → `Developer` synchronization proposal affecting 350 files (40,933 additions, 738 deletions). The remote graph is 120 commits ahead / 0 behind, and exact-head check runs are green. Neither fact proves semantic correctness or local recovery safety. Keep #35 in draft until all gates in the [5 December live audit](docs/live-github-audit-2026-12-05.md) pass.
+At the audit snapshot, PR #35 was a draft `main` → `Developer` synchronization proposal: 351 changed files, 41,007 additions, 739 deletions. `main` was 130 commits ahead and zero behind. The 25/25 successful check-run records applied to the exact `main` SHA captured in the audit. These facts do not prove content equivalence or local recovery safety. Keep #35 in draft until its entire diff, canonical/nested tree differences, both Windows backups, main protection, security status, and independent review are verified. Re-fetch refs and checks before any synchronization.
 
 ## CI, quality, and security
 
@@ -68,7 +68,7 @@ At the latest 5 December 2026 live audit, PR #35 is the only open PR: a draft `m
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
-- The exact `main` commit `18dcab8065a0e1662ddad82cb93e7a8705e8c899` returned 26/26 completed successful check-run records at the audit time. Re-fetch checks for the exact SHA being reviewed; results are commit-specific.
+- At the audit snapshot, 25/25 check-run records for `main` SHA `8d8f0b8da4866ace0adeb90ce769d410c141de03` completed successfully. Results are commit-specific; always re-fetch checks for the exact SHA being reviewed.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review repository Security settings and alert pages directly.
 
@@ -101,12 +101,3 @@ Before submitting a change:
 
 See [the 5 December live audit](docs/live-github-audit-2026-12-05.md) for complete remote evidence and remaining owner-side tasks.
 
-
-### Documentation update after the audit capture — 5 December 2026
-
-The audit documentation commits advanced `main` to `279d7cecd16b568b9bb408ced10c7cd13a45ba72`; the graph is now 124 commits ahead of `Developer` and zero behind. PR #35 consequently reports 351 files (40,975 additions, 740 deletions). Exact-head checks for this new SHA were still running at the post-write verification. The earlier 26/26 CI result applies to the previous commit only. Keep #35 in draft and follow the remaining gates in the live audit.
-
-
-### Final post-documentation verification — 5 December 2026
-
-The latest remote `main` captured after the audit-documentation commits is `0f52f3d32aa71e9d3d8b24fe3f9b86de66bc826f`. `Developer` remains `50702be32d21c0216a45a2647cd6ebca100a9dda`; the current comparison is **127 commits ahead / 0 behind**. PR #35 is still open and draft, and its updated scope is **351 files, 40,992 additions, 739 deletions**. The check-run inventory for this latest SHA contains 23 records: **0 completed successes, 0 completed failures, and 23 queued/in progress** at capture. Earlier green results for prior main commits are stale for this head. Branch inventory remains 38; only `Developer` reports protected; rulesets collection remains empty. Do not merge PR #35 or claim current-head CI is green.
