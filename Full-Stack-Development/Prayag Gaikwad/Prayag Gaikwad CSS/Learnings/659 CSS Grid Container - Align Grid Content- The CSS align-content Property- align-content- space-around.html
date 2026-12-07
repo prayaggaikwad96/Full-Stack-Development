@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .container {
+            display: grid;
+            height: 300px;
+            grid-template-columns: auto auto auto;
+            background-color: dodgerblue;
+            padding: 5px;
+            gap: 5px;
+            align-content: space-around;
+        }
+
+        .container div {
+            background-color: #f1f1f1;
+            color: #000;
+            padding: 10px;
+            font-size: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>align-content: space-around</h1>
+
+    <p>With <strong>align-content: space-around</strong> the space between the grid lines are equal, but the space
+        before the first grid item and after the last grid item is set to half of the space between the grid lines:</p>
+
+    <div class="container">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+    </div>
+
+</body>
+
+</html>
