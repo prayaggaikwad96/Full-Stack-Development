@@ -20,7 +20,7 @@ This is a point-in-time remote audit of `prayaggaikwad96/Full-Stack-Development`
 | [#35 — main to Developer synchronization](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; GitHub merge state `blocked` | 422 files; +45,029 / -287; main is 145 commits ahead of Developer | Keep draft. Do not bypass protection or merge before semantic review, branch-policy verification, and local recovery gates |
 | [#93 — setup-node pin update](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/93) | **Merged** | One workflow file; pinned `actions/setup-node` to the verified v7.2.0 commit; 14/14 exact PR-head checks passed before merge | Squash-merged; post-merge main checks subsequently completed 26/26 successfully; source branch was automatically removed |
 | [#94 — 7 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/94) | Closed, not merged | Stale README and 7 December audit; dirty against current main | Closed as superseded by PR #95. Its source branch is retained for historical review |
-| [#95 — 8 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/95) | Open, draft | 2 documentation files; current head `b85ff5af406a2b93a6af0f56d970eb51078fe86c`; 12/13 checks passing, one CodeQL analysis in progress | New audit and README repair; wait for all exact-head checks before merge |
+| [#95 — 8 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/95) | Open, draft | 2 documentation files; latest README/audit commit caused a fresh exact-head CI run | New audit and README repair; merge only after all required checks on the final head complete successfully |
 
 ### PR #93 merge verification
 
@@ -39,7 +39,7 @@ The branch API returned five refs after opening PR #95:
 | `Developer` | `50702be32d21c0216a45a2647cd6ebca100a9dda` | Protected flag true; effective policy not readable through this integration |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | **Retain**; comparison shows 36 commits ahead / 433 behind main, so it has 36 commits not reachable from main |
 | `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | Retained; source branch of closed/superseded PR #94 |
-| `docs/live-github-audit-2026-12-08` | `b85ff5af406a2b93a6af0f56d970eb51078fe86c` | Documentation repair branch for open PR #95 |
+| `docs/live-github-audit-2026-12-08` | See live PR #95 head | Documentation repair branch for open PR #95; its head advances with audit/README corrections |
 
 The Dependabot branch for PR #93 is no longer in the branch inventory after its merge, consistent with the repository's delete-branch-on-merge setting. No primary or archive ref was force-updated or deleted in this audit.
 
