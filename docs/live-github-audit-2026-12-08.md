@@ -7,9 +7,9 @@ This is a point-in-time remote audit of `prayaggaikwad96/Full-Stack-Development`
 ## Repository and primary branches
 
 - Default branch: `main`.
-- Current `main`: `198b9449bb4ce85142c051b887f0ae5ec163782d`.
+- Current `main`: `b499d3dadcd62bb0806512f609640a7fd22a8670`.
 - Current `Developer`: `50702be32d21c0216a45a2647cd6ebca100a9dda`.
-- Compare (`Developer` base, `main` head): **145 commits ahead / 0 behind**. This is commit-graph ancestry, not proof that the contents or local worktrees are semantically synchronized.
+- Compare (`Developer` base, `main` head): **147 commits ahead / 0 behind**. This is commit-graph ancestry, not proof that the contents or local worktrees are semantically synchronized.
 - Branch API reports `main` as **unprotected** and `Developer` as **protected**.
 - The repository rulesets endpoint returned **0 active rulesets**. Classic branch-protection detail endpoints returned HTTP 403 to the connected integration, so the effective Developer requirements, bypass actors, force-push restrictions, and deletion restrictions cannot be fully verified here.
 
@@ -17,31 +17,32 @@ This is a point-in-time remote audit of `prayaggaikwad96/Full-Stack-Development`
 
 | PR | Current state | Scope / evidence | Decision |
 |---|---|---|---|
-| [#35 — main to Developer synchronization](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; GitHub merge state `blocked` | 422 files; +45,029 / -287; main is 145 commits ahead of Developer | Keep draft. Do not bypass protection or merge before semantic review, branch-policy verification, and local recovery gates |
+| [#35 — main to Developer synchronization](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; GitHub merge state `blocked` | 423 files; +45,155 / -287; main is 147 commits ahead of Developer | Only open synchronization/code PR. Keep draft; do not bypass protection or merge before semantic review, branch-policy verification, and local recovery gates |
+| [#97 — pull-request lifecycle audit](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/97) | Documentation-only audit | 3 documentation files; preserves the 85-PR pre-#97 snapshot and separately records the live 86-PR inventory | Final exact-head CI completed 14/14 checks successfully before integration; no application code, learning content, or primary refs changed |
 | [#93 — setup-node pin update](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/93) | **Merged** | One workflow file; pinned `actions/setup-node` to the verified v7.2.0 commit; 14/14 exact PR-head checks passed before merge | Squash-merged; post-merge main checks subsequently completed 26/26 successfully; source branch was automatically removed |
-| [#94 — 7 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/94) | Closed, not merged | Stale README and 7 December audit; dirty against current main | Closed as superseded by PR #95. Its source branch is retained for historical review |
-| [#95 — 8 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/95) | Open, draft | 2 documentation files; latest README/audit commit caused a fresh exact-head CI run | New audit and README repair; merge only after all required checks on the final head complete successfully |
+| [#94 — 7 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/94) | Closed, not merged | Stale README and 7 December audit; dirty against current main | Closed as superseded by merged PR #95. Its source branch is retained for historical review |
+| [#95 — 8 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/95) | **Merged** | 2 documentation files; refreshed README and published the 8 December audit | Merged at `d029595e4880df87d68eb849e972a897ca2906d6` |
+| [#96 — restore public GitHub import success test](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/96) | **Merged** | One test file; restores the successful-path regression test missing from closed PR #30; 14/14 exact-head checks passed | Merged at `b499d3dadcd62bb0806512f609640a7fd22a8670`; original #30 remains closed |
 
 ### PR #93 merge verification
 
-- Squash merge commit: `198b9449bb4ce85142c051b887f0ae5ec163782d`.
-- `main` now points to that merge commit.
-- `.github/workflows/codepilot-tests.yml` on `main` now pins `actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`, which matches the upstream `v7.2.0` tag commit.
-- Post-merge check-run inventory on the merge commit subsequently completed: **26/26 successful, 0 failures, 0 pending**.
+- PR #93 squash merge commit: `198b9449bb4ce85142c051b887f0ae5ec163782d`. The workflow pins `actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`, matching the upstream `v7.2.0` tag commit; its post-merge checks completed 26/26 successfully.
+- PR #95 documentation merge commit: `d029595e4880df87d68eb849e972a897ca2906d6`.
+- PR #96 test-recovery merge commit: `b499d3dadcd62bb0806512f609640a7fd22a8670`. The successful-path test mocks GitHub metadata and codeload responses, checks default-branch selection and extracted text files, and rejects binary/traversal entries.
 
 ## Branch inventory and recovery
 
-The branch API returned five refs after opening PR #95:
+The branch API returned five refs while documentation PR #97 is open:
 
 | Branch | Commit | Decision |
 |---|---|---|
-| `main` | `198b9449bb4ce85142c051b887f0ae5ec163782d` | Default branch; currently unprotected |
+| `main` | `b499d3dadcd62bb0806512f609640a7fd22a8670` | Default branch; currently unprotected |
 | `Developer` | `50702be32d21c0216a45a2647cd6ebca100a9dda` | Protected flag true; effective policy not readable through this integration |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | **Retain**; comparison shows 36 commits ahead / 433 behind main, so it has 36 commits not reachable from main |
-| `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | Retained; source branch of closed/superseded PR #94 |
-| `docs/live-github-audit-2026-12-08` | See live PR #95 head | Documentation repair branch for open PR #95; its head advances with audit/README corrections |
+| `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | Retained source branch of closed/superseded PR #94 |
+| `docs/pr-lifecycle-audit-2026-12-08` | Mutable draft head; see live PR #97 | Source branch for current draft documentation PR #97; SHA changes with review updates |
 
-The Dependabot branch for PR #93 is no longer in the branch inventory after its merge, consistent with the repository's delete-branch-on-merge setting. No primary or archive ref was force-updated or deleted in this audit.
+PR #95 and #96 source branches were removed after their merges, consistent with repository settings. No primary or archive ref was force-updated or deleted in this audit.
 
 ## Learning-tree preservation
 
@@ -61,8 +62,8 @@ PR #93 changed only a pinned GitHub Action reference, not either learning tree, 
 
 ## CI and security posture
 
-- The post-merge commit `198b9449bb4ce85142c051b887f0ae5ec163782d` completed **26/26 check runs successfully**, with zero failures and zero pending.
-- PR #95 is the replacement documentation PR. Its checks are commit-specific and can restart whenever the audit/README branch changes. Verify the latest head and live required checks on PR #95 immediately before merge; this report intentionally does not freeze a transient check count.
+- PR #93's post-merge commit `198b9449bb4ce85142c051b887f0ae5ec163782d` completed **26/26 check runs successfully**.
+- PR #96 passed **14/14 exact-head PR checks** before merge. Revalidation of the resulting main commit `b499d3dadcd62bb0806512f609640a7fd22a8670` now shows **25/25 check runs completed successfully**, with 0 failures and 0 pending checks.
 - Check results are SHA-specific. Re-fetch the exact current head and wait for all required checks to complete before merging any PR.
 - The connected integration could not provide the complete Dependabot alert, code-scanning alert, secret-scanning alert, push-protection, or account-wide security inventories. No zero-alert claim is made. Review the repository Security tab and account security settings directly.
 
@@ -79,10 +80,24 @@ The owner is the author of PR #35. Owner-authored `COMMENTED` reviews are not fo
 
 The committed `docs/github-main-branch-ruleset.json` is a **template only**. It is not an active ruleset. The connected integration has no write operation for repository rulesets or classic branch protection; activate and verify the policy directly in GitHub Settings. Inspect existing `Developer` classic protection before changing it to avoid conflicting policies.
 
+## Closed-unmerged PR review
+
+The lifecycle report below records the **pre-PR #97 snapshot**: **85 pull requests** — **60 merged**, **24 closed without merge**, and **one open (#35)**. At the current live recheck, the repository has **86 pull requests** — **60 merged**, **24 closed without merge**, and **2 open (#35 and #97)**. The closed-unmerged proposals remain closed; no old branch was reopened as a shortcut. Their heads are historical and most are no longer in the active branch inventory.
+
+Notable checks and corrections:
+- PRs #4, #5, and #9 were early alternatives; later CodePilot, root-gitignore, and profile-README changes merged through #8, #6, and #10 respectively.
+- PR #13 was a reverse-direction Developer-to-main reconciliation candidate. It remains closed; the current main-to-Developer proposal is separate PR #35 and is still blocked.
+- PR #23's Developer PR trigger is present in the current repository-consistency workflow. PRs #46/#47's main/Developer nested-tree triggers and comparison-root validation are present in the current nested-tree workflow; related audit work also merged through #62.
+- PR #30's successful public GitHub import test was the one identified missing positive-path regression test. It was restored in PR #96; PR #30 itself remains closed.
+- PRs #31, #32, #51, #55, #58, #60, #63, #68, #71, #77, #80, #81, and #94 remain closed as obsolete, duplicate, superseded, or dated candidates. For #58/#60, the later ZIP security implementation merged through #59/#61; #94 was superseded by #95.
+- PR #44's workflow hardening proposal was not reopened: the current CodePilot workflow has immutable action pins, limited permissions, explicit job timeouts, and credential persistence disabled. Keep the historical PR closed.
+
+Do not reopen a closed PR solely to make the historical list appear active. Reopen or replace only when a concrete current gap is verified; #30's missing test has already been restored through #96.
+
 ## Required recovery gates before PR #35 can synchronize Developer
 
 1. Activate and verify appropriate protection for `main` and inspect the effective `Developer` protection settings directly in GitHub.
-2. Review the full 422-file PR #35 changeset, including learning examples, images/assets, project code, workflows, renames, and deletions.
+2. Review the full 423-file PR #35 changeset, including learning examples, images/assets, project code, workflows, renames, and deletions.
 3. Reconcile the 32 learning-tree content differences and 367 one-sided paths deliberately; do not bulk-copy either tree.
 4. On **each** Windows PC, inspect repository status, staged/unstaged/untracked/ignored files, nested repositories/submodules, local-only commits, remotes, and worktrees.
 5. Create private encrypted Git/ref and full-working-tree backups on each PC, copy them to independent storage, verify SHA-256 hashes, and restore-test from those independent copies.
@@ -93,9 +108,8 @@ Remote Git refs do not contain uncommitted, untracked, ignored, or local-only wo
 
 ## Recommended next steps
 
-- PR #93's post-merge check-run inventory is complete: 26/26 successful, zero failures, zero pending.
-- Finish exact-head CI on PR #95, then merge the focused documentation update only after all required checks pass.
-- PR #94 has been closed as superseded; retain its source branch until any unique content is reviewed.
+- PR #95 and PR #96 are merged. The current main commit `b499d3dadcd62bb0806512f609640a7fd22a8670` has **25/25 successful check runs**.
+- PR #94 remains closed as superseded; retain its source branch until any unique content is reviewed.
 - Keep PR #35 open and draft until every synchronization and recovery gate above is completed.
 
 This report is a remote-only point-in-time audit, not certification of local backup safety, semantic equivalence, or complete security clearance.
