@@ -2,9 +2,9 @@
 
 **Prepared: 3 December 2026**
 
-**Latest verification: 6 December 2026.** The current live audit still reports `main` as unprotected and the repository rulesets collection as empty. This file and `docs/github-main-branch-ruleset.json` remain setup guidance/template only until a ruleset is imported, activated, and verified in GitHub. See the [6 December live audit](live-github-audit-2026-12-06.md).
+**Latest verification: 7 December 2026.** Live branch metadata still reports `main` as unprotected and `Developer` as protected. The last readable repository-rulesets query returned no active rulesets. Detailed classic protection settings were not readable through the connected integration (HTTP 403). This file and `docs/github-main-branch-ruleset.json` remain setup guidance/template only until a ruleset is imported, activated, and verified in GitHub. See the [PR #35 live audit](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35).
 
-The live repository audit found that `main` is unprotected, the repository rulesets collection is empty, and detailed classic branch-protection settings are not readable through the connected GitHub integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`.
+The 7 December repository audit found that `main` is unprotected and no active ruleset was returned by the last readable rulesets query. Detailed classic branch-protection settings could not be read through the connected integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`; it is not active until imported, reviewed, and enabled in GitHub.
 
 ## What this ruleset enforces
 
@@ -16,7 +16,7 @@ The live repository audit found that `main` is unprotected, the repository rules
 - Merge, squash, and rebase are allowed to match the repository's current settings.
 - Required approval count is zero because CODEOWNERS currently identifies only the repository owner. Do not make one approval mandatory until an independent reviewer is available; self-approval is not independent review.
 
-The proposed ruleset contains twelve required contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and the eight supported Python/Node matrix combinations. GitHub Actions integration ID `15368` is the expected source. The nested-tree report is intentionally excluded from required checks because it reports differences but does not fail on substantive mismatches. Reconfirm exact check names on the candidate PR head before import.
+The proposed ruleset contains twelve required contexts: CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and the eight supported Python/Node matrix combinations. GitHub Actions integration ID `15368` is the expected source. The nested-tree report is intentionally excluded from required checks because it reports differences but does not fail on substantive mismatches. Reconfirm exact check names on the latest candidate PR head before import. Require all eight Python/Node matrix contexts as well as CodeQL, local-only form safety, ignore-rule validation, and repository-invariant checks. Do not make a required check optional merely to get a merge through.
 
 ## Import the ruleset
 
@@ -30,7 +30,7 @@ GitHub documents repository ruleset import and management in [Creating rulesets 
 
 ## Verify after import
 
-- The rulesets page shows this ruleset as Active and targeting only `main`.
+- The rulesets page shows this ruleset as Active and targeting only `main` (`refs/heads/main`).
 - Branch protections show pull requests, required checks, conversation resolution, deletion restriction, and force-push restriction enabled.
 - Open a harmless test PR into `main` and confirm every required check appears and passes before merging.
 - Confirm direct pushes, force pushes, and branch deletion are blocked by the rule.
