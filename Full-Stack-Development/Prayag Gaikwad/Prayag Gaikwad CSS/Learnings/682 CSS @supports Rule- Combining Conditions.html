@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS @supports Combining Conditions Demo</title>
+    <style>
+        /* Base fallback styles */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #d9e7fd;
+            color: #1e293b;
+        }
+
+        .card-grid {
+            display: block;
+            /* Fallback when grid isn't used */
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid #c1d8f5;
+        }
+
+        .status-banner {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* 1. AND: Requires BOTH CSS Grid AND CSS subgrid support */
+        @supports (display: grid) and (grid-template-rows: subgrid) {
+            .card-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1.25rem;
+                background-color:lightblue;
+            }
+
+            .card {
+                display: grid;
+                grid-template-rows: subgrid;
+                grid-row: span 3;
+                margin-bottom: 0;
+                background-color: #c1f7fc;
+            }
+        }
+
+        /* 2. OR: Applies if standard OR WebKit backdrop-filter is supported */
+        @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+            .glass-badge {
+                display: inline-block;
+                padding: 0.35rem 0.75rem;
+                border-radius: 999px;
+                background: rgba(37, 99, 235, 0.15);
+                -webkit-backdrop-filter: blur(12px);
+                backdrop-filter: blur(12px);
+                color: #1d4ed8;
+                font-size: 0.875rem;
+            }
+        }
+
+        /* 3. NOT: Fallback notice when container queries are NOT supported */
+        @supports not (container-type: inline-size) {
+            .status-banner {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+        }
+
+        /* 4. COMBINED (AND + OR + selector()): Grouped logic */
+        @supports ((display: flex) and (gap: 0.75rem)) or (selector(:has(*))) {
+            .card-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                margin-top: 1rem;
+                padding-top: 0.75rem;
+                border-top: 1px solid #e2e8f0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="status-banner">
+        Feature check active — inspect styles in DevTools to see matched @supports blocks.
+    </div>
+
+    <main class="card-grid">
+        <article class="card">
+            <h3>Modern Layout</h3>
+            <p>Uses <code>and</code> to require both Grid and Subgrid before activating subgrid rows.</p>
+            <div class="card-footer">
+                <span class="glass-badge">Blur Ready</span>
+                <span>v1.0</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <h3>Prefix Fallback</h3>
+            <p>Uses <code>or</code> so either standard or prefixed properties trigger the enhancement.</p>
+            <div class="card-footer">
+                <span class="glass-badge">Adaptive</span>
+                <span>v1.0</span>
+            </div>
+        </article>
+    </main>
+</body>
+
+</html>

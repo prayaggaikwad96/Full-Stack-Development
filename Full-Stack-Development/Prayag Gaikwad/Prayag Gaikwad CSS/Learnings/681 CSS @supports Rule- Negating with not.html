@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS @supports not Example</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #f8fafc;
+        }
+
+        .panel {
+            max-width: 540px;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .status::before {
+            content: "Default state (no @supports match)";
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #facc15;
+        }
+
+        /* Runs when the browser does NOT support the given declaration */
+        @supports not (backdrop-filter: blur(12px)) {
+            .panel {
+                background: #1e293b;
+            }
+
+            .status::before {
+                content: "Fallback active: backdrop-filter is not supported";
+                color: #fb7185;
+            }
+        }
+
+        /* Runs when the browser DOES support backdrop-filter */
+        @supports (backdrop-filter: blur(12px)) {
+            .panel {
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+
+            .status::before {
+                content: "Modern feature active: backdrop-filter is supported";
+                color: #4ade80;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="panel">
+        <p class="status"></p>
+        <p>
+            <code>@supports not (...)</code> lets you isolate fallback styling cleanly
+            without relying on browser user-agent sniffing.
+        </p>
+    </div>
+</body>
+
+</html>

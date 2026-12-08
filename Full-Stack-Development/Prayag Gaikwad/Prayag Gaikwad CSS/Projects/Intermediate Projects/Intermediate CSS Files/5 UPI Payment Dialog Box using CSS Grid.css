@@ -1,0 +1,55 @@
+.dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    /* Centers horizontally and vertically */
+    padding: 1rem;
+    background: rgb(0 0 0 / 0.5);
+}
+
+.dialog {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    /* Header | Scrollable body | Footer */
+    width: min(100%, 28rem);
+    max-height: min(90dvh, 40rem);
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
+    overflow: hidden;
+}
+
+.dialog__header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: rgb(127, 229, 255);
+}
+
+.dialog__header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    background-color: rgb(210, 244, 199);
+}
+
+.dialog__body {
+    padding: 1.25rem;
+    overflow-y: auto;
+    background-color: rgb(215, 242, 250);
+    /* Scrolls only when content exceeds max-height */
+}
+
+.dialog__footer {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: end;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    border-top: 1px solid #bac6e0;
+    background-color: lightskyblue;
+}
