@@ -40,7 +40,7 @@ The branch API returned five refs while documentation PR #97 is open:
 | `Developer` | `50702be32d21c0216a45a2647cd6ebca100a9dda` | Protected flag true; effective policy not readable through this integration |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | **Retain**; comparison shows 36 commits ahead / 433 behind main, so it has 36 commits not reachable from main |
 | `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | Retained source branch of closed/superseded PR #94 |
-| `docs/pr-lifecycle-audit-2026-12-08` | `9b98314bad08ce339d50dbc9f5aec8a2244e5318` | Source branch for current draft documentation PR #97 |
+| `docs/pr-lifecycle-audit-2026-12-08` | Mutable draft head; see live PR #97 | Source branch for current draft documentation PR #97; SHA changes with review updates |
 
 PR #95 and #96 source branches were removed after their merges, consistent with repository settings. No primary or archive ref was force-updated or deleted in this audit.
 
