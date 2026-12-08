@@ -6,14 +6,13 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Last live remote audit:** 6 December 2026
+- **Last live remote audit:** 8 December 2026
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Latest remote revalidation on 7 December 2026: compare the live `main` and `Developer` refs through PR #35 before any synchronization; the latest comparison showed `main` ahead and zero commits behind. PR #35 remains open and draft, with 399 changed files. Do not rely on SHA or ahead/behind counts copied into static documentation. GitHub reports the PR as mergeable but its merge state is blocked; do not bypass that state. The current branch inventory is 41 refs: 2 primary, 22 non-safety secondary, and 17 recovery snapshots. The latest retention review found branch-only commits on the 21 previously reviewed secondary branches; the additional `docs/live-github-audit-2026-12-07` branch has two unique commits. Keep all secondary and safety refs pending review and independent backup/restore verification. The recorded nested-tree audit compared 822 paths and found 145 identical, 349 line-ending-only differences, 32 content differences, 291 nested-only paths, and 5 canonical-only paths. The 10,551-character CSS Shapes Animation example has been preserved unchanged in the canonical `Prayag Gaikwad/...` learning tree. The latest commit triggered new CI runs; inspect exact-head results before any synchronization. Both Windows worktrees, independent backups, restore tests, and complete security-alert inventories remain unverified. See the [PR #35 live audit](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35), [historical branch-protection baseline](BRANCH_PROTECTION.md), and [operational recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
-
+> Latest live remote audit: [8 December 2026](docs/live-github-audit-2026-12-08.md). Current `main` is `198b9449bb4ce85142c051b887f0ae5ec163782d`; `Developer` is `50702be32d21c0216a45a2647cd6ebca100a9dda` (145 commits ahead / 0 behind by graph comparison only). PR #93 was squash-merged as `198b9449bb4ce85142c051b887f0ae5ec163782d`; post-merge CI was 25/26 completed successfully with one CodeQL analysis still running at audit time. PR #35 remains open, draft, and blocked; do not bypass the block or synchronize until full content review, branch policy verification, and both-PC recovery tests are complete. PR #94's 7 December audit is stale and is being superseded by the 8 December audit update. The archive branch `archive/codepilot-feature-history-before-sync-2026-10-27` contains 36 commits not reachable from `main` and must be retained. The nested-learning-tree report found 32 content differences and 367 one-sided paths; it is report-only, not proof of equivalence. `main` remains unprotected, and no active repository rulesets were returned. Local worktrees, independent backups/restore tests, and complete security-alert inventories remain unverified.
 ## Learning path
 
 1. HTML and CSS fundamentals
@@ -56,12 +55,14 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Main branch protection — owner action required
 
-Latest branch metadata on 7 December 2026 still shows `main` as unprotected and `Developer` as protected. The last readable rulesets query returned no active rulesets; verify the live policy directly in GitHub. The live audit confirms that no active ruleset was created during this cleanup pass. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules), review the preview and exact required check names, target exactly `refs/heads/main`, activate it, and verify the live ruleset. The proposed configuration uses zero mandatory approvals for a solo-maintainer setup; obtain independent review whenever a qualified reviewer is available. Verify `Developer` protection separately.
-
+At the 8 December 2026 audit, branch metadata reports `main` as unprotected and `Developer` as protected; the repository rulesets endpoint returned zero active rulesets. The connected integration cannot write rulesets or read the complete classic branch-protection settings (HTTP 403). The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. For solo maintenance, configure zero required approving reviews while retaining required pull requests, strict exact status checks, conversation resolution, deletion protection, non-fast-forward protection, and an empty bypass list. Review the import preview and target exactly `refs/heads/main`; inspect existing `Developer` protection before changing it to avoid conflicting policies. Activate and verify policies directly in [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules).
 ### Pull requests and synchronization
 
-At the latest 7 December 2026 recheck, PR #35 is a draft `main` → `Developer` synchronization proposal with 399 changed files. GitHub reports the PR as mergeable but its merge state is `blocked`; do not bypass the block. Re-fetch the live diff, branch heads, and check results immediately before any synchronization decision. Keep #35 in draft until the blocking protection rule, full diff, canonical/nested tree differences, both Windows backups, main protection, security status, and any independent review requirement are resolved. Re-fetch refs and checks before any synchronization.
-
+- PR #35 is a draft `main` → `Developer` synchronization proposal with 422 changed files (+45,029 / -287). GitHub reports its merge state as `blocked`; do not bypass the block. The last remote comparison shows `main` 145 commits ahead and 0 behind `Developer`, which proves ancestry only—not safe local synchronization or semantic equivalence.
+- PR #93 was squash-merged on 8 December 2026. The CodePilot workflow now pins the verified `actions/setup-node` v7.2.0 commit.
+- PR #94 contains stale 7 December audit documentation and merge conflicts. The replacement audit is [live-github-audit-2026-12-08.md](docs/live-github-audit-2026-12-08.md).
+- Preserve the archive branch: it has 36 commits not reachable from `main`.
+- Re-fetch branch heads, diffs, and exact-head CI immediately before any merge. Never force-push, reset, or delete primary/recovery refs as a shortcut.
 ## CI, quality, and security
 
 - [CodeQL workflow](.github/workflows/codeql.yml) scans configured GitHub Actions, JavaScript/TypeScript, and Python code.
@@ -99,5 +100,5 @@ Before submitting a change:
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See the [PR #35 live audit](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) for current remote evidence, branch-retention decisions, and remaining owner-side tasks.
+See the [8 December 2026 live repository audit](docs/live-github-audit-2026-12-08.md) for current remote evidence, pull-request disposition, branch-retention decisions, and remaining owner-side tasks.
 
