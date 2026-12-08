@@ -62,7 +62,7 @@ PR #93 changed only a pinned GitHub Action reference, not either learning tree, 
 ## CI and security posture
 
 - The post-merge commit `198b9449bb4ce85142c051b887f0ae5ec163782d` completed **26/26 check runs successfully**, with zero failures and zero pending.
-- PR #95's current documentation head `b85ff5af406a2b93a6af0f56d970eb51078fe86c` has **12/13 check runs successful**, with only CodeQL analysis still in progress at the time of this update.
+- PR #95 is the replacement documentation PR. Its checks are commit-specific and can restart whenever the audit/README branch changes. Verify the latest head and live required checks on PR #95 immediately before merge; this report intentionally does not freeze a transient check count.
 - Check results are SHA-specific. Re-fetch the exact current head and wait for all required checks to complete before merging any PR.
 - The connected integration could not provide the complete Dependabot alert, code-scanning alert, secret-scanning alert, push-protection, or account-wide security inventories. No zero-alert claim is made. Review the repository Security tab and account security settings directly.
 
@@ -93,7 +93,7 @@ Remote Git refs do not contain uncommitted, untracked, ignored, or local-only wo
 
 ## Recommended next steps
 
-- Finish and verify the remaining post-merge CodeQL run for PR #93's squash commit.
+- PR #93's post-merge check-run inventory is complete: 26/26 successful, zero failures, zero pending.
 - Finish exact-head CI on PR #95, then merge the focused documentation update only after all required checks pass.
 - PR #94 has been closed as superseded; retain its source branch until any unique content is reviewed.
 - Keep PR #35 open and draft until every synchronization and recovery gate above is completed.
