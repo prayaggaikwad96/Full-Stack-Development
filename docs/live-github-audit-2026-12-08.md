@@ -17,7 +17,8 @@ This is a point-in-time remote audit of `prayaggaikwad96/Full-Stack-Development`
 
 | PR | Current state | Scope / evidence | Decision |
 |---|---|---|---|
-| [#35 — main to Developer synchronization](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; GitHub merge state `blocked` | 423 files; +45,155 / -287; main is 147 commits ahead of Developer | Only open PR. Keep draft; do not bypass protection or merge before semantic review, branch-policy verification, and local recovery gates |
+| [#35 — main to Developer synchronization](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35) | Open, draft; GitHub merge state `blocked` | 423 files; +45,155 / -287; main is 147 commits ahead of Developer | Only open synchronization/code PR. Keep draft; do not bypass protection or merge before semantic review, branch-policy verification, and local recovery gates |
+| [#97 — pull-request lifecycle audit](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/97) | Open, draft | 3 documentation files; updates README and records the lifecycle snapshot immediately before #97 was created | Keep draft until its final exact-head checks complete and documentation is reviewed |
 | [#93 — setup-node pin update](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/93) | **Merged** | One workflow file; pinned `actions/setup-node` to the verified v7.2.0 commit; 14/14 exact PR-head checks passed before merge | Squash-merged; post-merge main checks subsequently completed 26/26 successfully; source branch was automatically removed |
 | [#94 — 7 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/94) | Closed, not merged | Stale README and 7 December audit; dirty against current main | Closed as superseded by merged PR #95. Its source branch is retained for historical review |
 | [#95 — 8 December audit documentation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/95) | **Merged** | 2 documentation files; refreshed README and published the 8 December audit | Merged at `d029595e4880df87d68eb849e972a897ca2906d6` |
@@ -31,7 +32,7 @@ This is a point-in-time remote audit of `prayaggaikwad96/Full-Stack-Development`
 
 ## Branch inventory and recovery
 
-The branch API returned four refs after PRs #95 and #96 were merged:
+The branch API returned five refs while documentation PR #97 is open:
 
 | Branch | Commit | Decision |
 |---|---|---|
@@ -39,6 +40,7 @@ The branch API returned four refs after PRs #95 and #96 were merged:
 | `Developer` | `50702be32d21c0216a45a2647cd6ebca100a9dda` | Protected flag true; effective policy not readable through this integration |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | **Retain**; comparison shows 36 commits ahead / 433 behind main, so it has 36 commits not reachable from main |
 | `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | Retained source branch of closed/superseded PR #94 |
+| `docs/pr-lifecycle-audit-2026-12-08` | `9b98314bad08ce339d50dbc9f5aec8a2244e5318` | Source branch for current draft documentation PR #97 |
 
 PR #95 and #96 source branches were removed after their merges, consistent with repository settings. No primary or archive ref was force-updated or deleted in this audit.
 
@@ -80,7 +82,7 @@ The committed `docs/github-main-branch-ruleset.json` is a **template only**. It 
 
 ## Closed-unmerged PR review
 
-The repository contained **85 pull requests** at this lifecycle snapshot: **60 merged**, **24 closed without merge**, and **one open (#35)**. The closed-unmerged proposals remain closed; no old branch was reopened as a shortcut. Their heads are historical and most are no longer in the active branch inventory.
+The lifecycle report below records the **pre-PR #97 snapshot**: **85 pull requests** — **60 merged**, **24 closed without merge**, and **one open (#35)**. At the current live recheck, the repository has **86 pull requests** — **60 merged**, **24 closed without merge**, and **2 open (#35 and #97)**. The closed-unmerged proposals remain closed; no old branch was reopened as a shortcut. Their heads are historical and most are no longer in the active branch inventory.
 
 Notable checks and corrections:
 - PRs #4, #5, and #9 were early alternatives; later CodePilot, root-gitignore, and profile-README changes merged through #8, #6, and #10 respectively.
