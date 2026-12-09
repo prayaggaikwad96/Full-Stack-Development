@@ -1,8 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
     <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            /* Works: directional angle */
+            /* background: linear-gradient(140deg, rgb(245, 191, 191), rgb(243, 243, 173)); */
+
+            /* Also works: circular spread from centre */
+            background: radial-gradient(circle, rgb(245, 191, 191), rgb(243, 243, 173));
+        }
+
         .container {
             display: inline-grid;
             grid-template-columns: auto auto auto;
