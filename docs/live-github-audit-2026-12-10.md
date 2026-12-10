@@ -130,3 +130,35 @@ This repository-specific refresh does not re-audit the other repositories covere
 - PR inventory after PR #102: 0 open and 91 closed (65 merged, 26 closed without merging). The five repository tracking issues remain open.
 - Both primary branches still report `protected=true`. Detailed effective branch-rule settings remain unverified through the connected API; use the saved owner UI evidence and verify the live settings in GitHub before changing policy.
 - Local two-PC backups and restore tests, full security-alert inventory, and semantic learning-tree reconciliation remain outstanding.
+
+
+## Final remote snapshot following PR #103 — 10 December 2026
+
+This section supersedes earlier point-in-time counts and branch-distance figures above where they differ. It records the final remote recheck after PR #103 merged and before this documentation correction is merged.
+
+### Primary branches and validation
+
+- PR #103 merged through the normal pull-request path at `d16d38e3a7e04328c6a59246090c7b9f3dfded7e`.
+- `main` and `Developer` both point to `d16d38e3a7e04328c6a59246090c7b9f3dfded7e`; compare status is **identical, 0 ahead / 0 behind**. No force update was used.
+- The exact current-main SHA returned **13/13 completed successful check runs**, including CodeQL, and **6/6 successful push-triggered workflow runs**.
+- Both primary refs report `protected=true` and `protection.enabled=true`. However, the branch summary reports required-status-check enforcement as `off` with empty contexts, detailed classic protection reads return HTTP 403, and the repository rulesets endpoint returns an empty list. Therefore the effective rules are **not independently API-verified**. The owner's earlier UI/terminal evidence is recorded above; manually inspect the live Rulesets and Branches settings before relying on specific enforcement.
+
+### Current pull-request and branch inventory
+
+- Pull requests: **0 open; 92 closed** (**66 merged**, **26 closed without merging**). PR #102 and PR #103 are merged. PR #101 and PR #94 remain closed without merge; their history is retained.
+- Remote refs: **5 branches** — `main`, `Developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `docs/live-github-audit-2026-12-07`, and `docs/repository-status-2026-12-10`.
+- `archive/codepilot-feature-history-before-sync-2026-10-27`: **36 commits ahead / 441 behind** current `main`; it contains unique CodePilot application, workflow, license, and test history. Retain.
+- `docs/live-github-audit-2026-12-07`: **2 commits ahead / 15 behind** current `main`; it changes the README and contains the unique 7 December audit report. The report is not present on `main`; PR #94 is its closed-unmerged historical record. Retain.
+- `docs/repository-status-2026-12-10`: **6 commits ahead / 3 behind** current `main`; its only changed paths are `README.md`, `docs/BRANCH_PROTECTION_SETUP.md`, and `docs/live-github-audit-2026-12-10.md`. Their useful content is superseded by the merged PR #102 versions. It is the only current remote branch identified as a cleanup candidate, but verify it is not checked out and has no local-only work before deleting it manually. The connected integration has no branch-ref deletion action, so it remains present.
+- PR #102 and PR #103 source branches were automatically removed after their merges. Closed PR records are retained as project history.
+- Five actionable tracking issues remain open: #28, #37, #53, #64, and #66. They are not cleanup targets.
+
+### Remaining owner-side verification
+
+- Confirm the `docs/repository-status-2026-12-10` branch is not in use on either PC before removing it from GitHub's Branches page.
+- Re-check the effective `main` and `Developer` settings in GitHub UI; the API's `protected` flag alone does not prove required-check enforcement.
+- Verify both Windows worktrees, independent encrypted backups, SHA-256 hashes, and restore tests. Remote branch equality does not verify local repositories.
+- Review all 32 content-different and 367 one-sided paths in the nested learning-tree report before changing either tree.
+- Complete the full Dependabot, code-scanning, secret-scanning, push-protection, and account security inventories in GitHub. The connected integration did not expose these alert collections, so no zero-alert claim is made.
+
+This is a remote-only verification snapshot. It does not certify local PC state, backup restorability, complete security clearance, or semantic equality of the canonical and legacy learning trees.

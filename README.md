@@ -7,7 +7,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Last live remote audit:** 10 December 2026
-- **Current synchronized primary-branch commit:** `2c29e346a1f983cd587865b928d8c1ab8aff0425`
+- **Primary-branch synchronization:** `main` and `Developer` were revalidated as identical after the 10 December documentation merges; see the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current SHAs.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
@@ -58,7 +58,7 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-At the latest comparison, `main` and `Developer` are identical at `2c29e346a1f983cd587865b928d8c1ab8aff0425`. This proves remote branch equality at audit time; it does not prove that both local Windows worktrees are current, backed up, or restore-tested.
+A remote comparison after the 10 December documentation merges confirmed that `main` and `Developer` were identical (0 commits ahead / 0 behind). See the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current commit SHAs. Remote equality does not prove that both local Windows worktrees are current, backed up, or restore-tested.
 
 ### Branch retention
 
