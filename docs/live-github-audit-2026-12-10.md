@@ -199,3 +199,28 @@ This addendum supersedes earlier current-state counts and SHAs above.
 - Remote branch equality does not establish local equality, clean working trees, or recoverable backups.
 
 This remains a remote-only repository audit. Local backup/restore, effective branch policy readback, complete security-alert inventory, learning-tree semantic reconciliation, and the final deletion decision for the documentation branch remain outstanding.
+
+
+## Final post-PR #106 remote snapshot — 10 December 2026
+
+This is a point-in-time addendum following PR #106 and before the subsequent README-maintenance PR.
+
+### Synchronization and inventory
+- PR #106 merged successfully by squash at `d9bbbcd6bf08370017b7eceb55deb9c37d2cf931`.
+- `Developer` was advanced from `b3363098b104488b9283092b4f0c794a3fd0bf47` with a non-forced, expected-SHA-guarded fast-forward.
+- `main` and `Developer` both point to `d9bbbcd6bf08370017b7eceb55deb9c37d2cf931`; compare is **identical, 0 ahead / 0 behind**.
+- At the time of this snapshot, the PR inventory was **0 open and 95 closed** (69 merged, 26 closed without merging). Five actionable repository issues remained open.
+- Five remote branches remained: `main`, `Developer`, the CodePilot archive, the 7 December audit branch, and `docs/repository-status-2026-12-10`. The PR #106 source branch was automatically removed after merge.
+
+### Validation and protection
+- The latest main commit's check inventory contained 13 checks: 12 successful and CodeQL analysis still in progress at capture; no failed checks were returned. The Developer form-safety push check also completed successfully.
+- Both primary branch objects reported `protected=true` and `protection.enabled=true`, but both summaries continued to report required-status-check enforcement `off` with empty contexts/checks. No active rulesets were returned, and detailed classic rule reads remained inaccessible (HTTP 403). Effective required-check enforcement therefore remained unverified.
+- PR #106 passed 14/14 exact-head checks before merging. The four-file diff was documentation-only.
+- The current security inventory remains inaccessible through this integration. Verify dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning directly in GitHub Settings. No zero-alert claim is made.
+
+### Remaining local and cleanup work
+- `docs/repository-status-2026-12-10` is still the only cleanup candidate, but its six unique commits and both local worktrees must be checked first. The connected integration does not expose branch-ref deletion.
+- Both local Windows worktrees, independent encrypted backups, SHA-256 verification, and physical restore tests remain unverified.
+- The nested learning-tree report still identifies 32 content differences and 367 one-sided paths; do not automatically overwrite or delete either tree.
+
+This snapshot does not close the five outstanding tracking issues and does not claim local recovery, effective ruleset enforcement, or complete security clearance.
