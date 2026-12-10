@@ -1,10 +1,13 @@
 # Protecting the main branch
 
-**Prepared: 3 December 2026**
+**Prepared: 3 December 2026**  
+**Latest remote verification: 10 December 2026.**
 
-**Latest verification: 7 December 2026.** Live branch metadata still reports `main` as unprotected and `Developer` as protected. The last readable repository-rulesets query returned no active rulesets. Detailed classic protection settings were not readable through the connected integration (HTTP 403). This file and `docs/github-main-branch-ruleset.json` remain setup guidance/template only until a ruleset is imported, activated, and verified in GitHub. See the [PR #35 live audit](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/35).
+Current branch metadata reports both `main` and `Developer` as `protected=true`, with `protection.enabled=true`. However, the branch-summary response reports required-status-check enforcement as `off` with empty `contexts/checks`; detailed classic protection reads returned HTTP 403 to the connected integration. The repository rulesets collection returned no active rulesets. A VS Code direct-push attempt to `main` was rejected with GH006 and told to use a pull request; this is evidence for that attempt, not a complete readout of every effective rule or proof that direct pushes to `Developer` are enabled.
 
-The 7 December repository audit found that `main` is unprotected and no active ruleset was returned by the last readable rulesets query. Detailed classic branch-protection settings could not be read through the connected integration. The JSON in [github-main-branch-ruleset.json](github-main-branch-ruleset.json) is a prepared, importable repository ruleset for `main`; it is not active until imported, reviewed, and enabled in GitHub.
+This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure `Developer` separately according to the intended development workflow. For `main`, verify the active policy requires pull requests, strict current checks, resolved review conversations, blocks deletion and non-fast-forward updates, and has a minimal bypass policy. For `Developer`, explicitly decide whether owner direct pushes are allowed; if the branch requires pull requests, VS Code direct pushes will be rejected by design.
+
+The latest exact-commit check-run query for `2c29e346a1f983cd587865b928d8c1ab8aff0425` returned 28/28 successful records. The proposed ruleset's 12 stable contexts correspond to CodeQL analysis, local-only form demo safety, ignore-rule validation, repository invariants, and the eight Python/Node matrix combinations. Reconfirm the required contexts in GitHub's current ruleset preview before activation.
 
 ## What this ruleset enforces
 
