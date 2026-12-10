@@ -224,3 +224,49 @@ This is a point-in-time addendum following PR #106 and before the subsequent REA
 - The nested learning-tree report still identifies 32 content differences and 367 one-sided paths; do not automatically overwrite or delete either tree.
 
 This snapshot does not close the five outstanding tracking issues and does not claim local recovery, effective ruleset enforcement, or complete security clearance.
+
+
+## Final live revalidation after PR #107 — 10 December 2026
+
+This addendum is the latest repository-specific remote snapshot and supersedes earlier point-in-time branch/check/inventory figures above where they differ.
+
+### Primary branches and CI
+
+- Default branch: `main`.
+- `main` and `Developer` both point to `31fc18a632b8592e9d6edb6386bead232ad729ff`.
+- A fresh compare (`Developer` base, `main` head) reports **identical, 0 ahead / 0 behind**.
+- Both primary branch objects report `protected=true` and `protection.enabled=true`.
+- Both branch summaries still report `required_status_checks.enforcement_level=off` with empty required `contexts/checks`; the rulesets endpoint returned an empty collection. Detailed classic branch-protection reads returned HTTP 403 through the connected integration. Therefore, effective required-check enforcement is **not verified**, notwithstanding the protected flags.
+- The current primary commit has **13/13 successful check runs** and **6/6 successful push-triggered workflow runs**, including CodeQL. These are exact-SHA results; they do not establish that the check contexts are configured as required branch rules.
+- PR #107 merged successfully at `31fc18a632b8592e9d6edb6386bead232ad729ff`. The current open-PR inventory is **zero**. Closed PR records remain historical records and were not modified.
+
+### Branch inventory and retention
+
+Five remote refs are present:
+
+| Branch | Current comparison to `main` | Disposition |
+|---|---:|---|
+| `main` | Primary | Retain |
+| `Developer` | Identical (0/0) | Retain |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 36 ahead / 445 behind | Retain; contains unique CodePilot project, tests, license and workflow files |
+| `docs/live-github-audit-2026-12-07` | 2 ahead / 19 behind | Retain; contains the dated 7 December report and two branch-only commits |
+| `docs/repository-status-2026-12-10` | Diverged: 6 ahead / 7 behind | Cleanup candidate only; comparison changes README, branch setup guide and dated audit. Do not delete until both local worktrees are checked and an independent backup is verified |
+
+The integration exposes no branch-ref deletion operation. The documentation branch was therefore not deleted. The archive and 7 December audit refs contain unique history and must not be removed merely because they are behind `main`.
+
+### Governance, security and recovery
+
+- The proposed `docs/github-main-branch-ruleset.json` targets only `refs/heads/main`, has an empty bypass list, blocks deletion/non-fast-forward updates, requires PRs with resolved review threads, and defines ten strict CI contexts. It is a **template**, not an active ruleset. The current live API evidence still shows no active ruleset and no required-check enforcement in branch summaries. Import/activate only after checking the GitHub preview and exact status context names.
+- The intended `Developer` workflow is direct owner pushes, while force-pushes and branch deletions remain blocked; this policy must be checked in the live settings UI.
+- `.github/dependabot.yml` configures weekly GitHub Actions updates. Seven reviewed workflows use full 40-character action SHA pins, workflow-level read-only `contents: read` permissions, and no `pull_request_target` or `persist-credentials: true`.
+- The exact commit's CodeQL check passed. However, complete Dependabot, code-scanning, secret-scanning and repository security-setting inventories remain inaccessible through this integration. Do not claim zero alerts.
+- The remote compare cannot establish whether either Windows PC has uncommitted work, current local refs, independent Git bundles, encrypted off-device backups, SHA-256 verification or a tested restore. These remain open requirements.
+- The canonical and nested learning trees still require deliberate review of 32 content-different paths and 367 one-sided paths. Do not bulk-copy, overwrite or delete either tree.
+
+### Tracker updates
+
+The latest remote evidence was appended as comments to issues #28 (two-PC recovery), #37 (account-wide health), #53 (branch-rule governance), #64 (security remediation), and #66 (account-wide audit). These issues remain open because their remaining acceptance criteria cannot be completed by this remote-only integration.
+
+### Final disposition
+
+Remote branch synchronization and exact-SHA CI are verified. PR housekeeping is clear. Active required-check enforcement, live security-alert review, local two-PC backup/restore, and the final documentation-branch deletion decision remain unverified. Do not report the repository as fully complete until those gates are independently verified.
