@@ -3,18 +3,28 @@
 
 <head>
     <style>
+        /* Styling the <style> tag itself is valid CSS, though unusual */
+        style {
+            display: block;
+            background-color: #d7e6fd;
+        }
+
         .container {
             display: grid;
-            height: 300px;
+            height: 250px;
             grid-template-columns: auto auto auto;
             background-color: dodgerblue;
+            background-image: url("../Images/Tour4KWallpaperwp4782898.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             padding: 5px;
             gap: 5px;
             align-content: end;
         }
 
         .container div {
-            background-color: #f1f1f1;
+            background-color: rgba(250, 228, 228, 0.9);
             color: #000;
             padding: 10px;
             font-size: 30px;
@@ -27,7 +37,8 @@
 
     <h1>align-content: end</h1>
 
-    <p><strong>align-content: end</strong> positions the grid items at the end of the container:</p>
+    <p><strong>align-content: end</strong> positions the grid rows at the end of the container when extra vertical space
+        is available:</p>
 
     <div class="container">
         <div>1</div>
