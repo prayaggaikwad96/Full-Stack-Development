@@ -33,7 +33,7 @@ The prepared ruleset sets the required approval count to zero for a solo-maintai
 
 PR #35 has since been closed without merging and is superseded by the completed PR #99/#100 synchronization. Do not reopen or merge it. The review and recovery safeguards below remain applicable to any future large-scale synchronization. A mergeable state or successful CI is not semantic approval.
 
-Before reconsidering it:
+Before any future large-scale synchronization:
 
 1. Review every changed path, including learning examples, images/assets, renamed and removed files, project code, scripts, workflows, and documentation.
 2. Review the canonical `Prayag Gaikwad/` tree against the legacy nested `Full-Stack-Development/Prayag Gaikwad/` tree. Do not overwrite either tree automatically.
