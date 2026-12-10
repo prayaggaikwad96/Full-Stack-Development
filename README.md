@@ -6,13 +6,17 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Last live remote audit:** 8 December 2026
+- **Last live remote audit:** 10 December 2026
+- **Current synchronized primary-branch commit:** `5553599ffbcf76d0ebd499be5107c8505dc9f86a`
+- **Open pull requests:** 0 at the 10 December 2026 audit
+- **Open issues:** 5; these track remaining local recovery, governance, and security work
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Latest live remote audit: [8 December 2026](docs/live-github-audit-2026-12-08.md). Current `main` is `61841989a23ca045199042415fec9c3bb01797d9`; `Developer` is `50702be32d21c0216a45a2647cd6ebca100a9dda` (148 commits ahead / 0 behind by graph comparison only). PRs #93, #95, #96, and #97 are merged. PR #94 remains closed as superseded, and PR #30 remains closed; its missing successful GitHub-import test was restored by PR #96. PR #35 is the only open PR in this repository: it remains draft and GitHub reports its merge state as blocked. Its current proposed synchronization spans 424 files (+45,251 / -292). PR #97 is the merged documentation-only lifecycle audit; its report keeps the 85-PR pre-#97 snapshot distinct from the current 86-PR inventory. Do not bypass the block or synchronize until full content review, branch-policy verification, and both-PC recovery tests are complete. The archive branch `archive/codepilot-feature-history-before-sync-2026-10-27` contains 36 commits not reachable from `main` and must be retained. The nested-learning-tree report found 32 content differences and 367 one-sided paths; it is report-only, not proof of equivalence. `main` remains unprotected, and no active repository rulesets were returned. Local worktrees, independent backups/restore tests, and complete security-alert inventories remain unverified.
+> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the current remote state. `main` and `Developer` both point to `5553599ffbcf76d0ebd499be5107c8505dc9f86a` (0 commits ahead / 0 behind). Synchronization PR [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99), which proposed `main` → `Developer`, was merged on 10 December 2026. The most recent search returned no open PRs. The historical PR record is retained; closed PRs are not cleanup targets.
+
 ## Learning path
 
 1. HTML and CSS fundamentals
@@ -42,43 +46,55 @@ This repository contains learning materials, practical examples, and software pr
 - `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 - `scripts/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
 - `.github/workflows/form-demo-safety.yml` — pull-request and push check for local-only form demo safety.
-- `docs/github-main-branch-ruleset.json` — importable protection ruleset for `main`; see [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
+- `docs/github-main-branch-ruleset.json` — importable protection-ruleset template for `main`; a template is not itself proof that a ruleset is active. See [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 ## Branch workflow and synchronization
 
-- `main` is the default branch and the published source of truth.
-- `Developer` is the development branch. GitHub reports it protected and the known baseline exposes 10 required status-check contexts; detailed classic settings (independent reviews, bypass actors, force-push and deletion controls) could not be read through the connected integration.
-- Preserve recovery and archive branches until their unique commits and content have been reviewed and independently backed up.
-- Before synchronizing from either Windows PC, capture local state and verify independent backups using the [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md). Keep generated backup folders private; they may contain ignored secrets.
-- Never force-push, reset, delete, or overwrite a primary or recovery ref as a shortcut to synchronization.
+- `main` is the default branch and published source of truth. Direct-push protection was observed: GitHub rejected a direct push with GH006 and reported that changes must be made through a pull request, with 10 required check contexts expected.
+- `Developer` is the daily development branch. The owner-configured rule now permits direct pushes; a 150-commit push from the local `Developer` branch to `origin/Developer` succeeded on 10 December 2026.
+- The `Developer` rule screenshot showed force pushes and branch deletions disabled. The direct-push workflow does not make failed CI a pre-push gate; review the push-triggered checks and fix failures promptly.
+- Use `Developer` for daily work from both PCs. Fetch and pull before starting on either PC; commit and push after finishing. Do not work on the same branch concurrently from both PCs without first synchronizing.
+- Promote stable work through a pull request from `Developer` to `main`. After a merge to `main`, merge `origin/main` into `Developer` and push the result.
+- Keep force pushes disabled. Never reset, rewrite history, or delete primary or recovery refs as a synchronization shortcut.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
-### Main branch protection — owner action required
+### Current remote synchronization
 
-At the 8 December 2026 audit, branch metadata reports `main` as unprotected and `Developer` as protected; the repository rulesets endpoint returned zero active rulesets. The connected integration cannot write rulesets or read the complete classic branch-protection settings (HTTP 403). The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is a template, not an active policy. For solo maintenance, configure zero required approving reviews while retaining required pull requests, strict exact status checks, conversation resolution, deletion protection, non-fast-forward protection, and an empty bypass list. Review the import preview and target exactly `refs/heads/main`; inspect existing `Developer` protection before changing it to avoid conflicting policies. Activate and verify policies directly in [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules).
-### Pull requests and synchronization
+At the latest comparison, `main` and `Developer` are identical at `5553599ffbcf76d0ebd499be5107c8505dc9f86a`. This proves remote branch equality at audit time; it does not prove that both local Windows worktrees are current, backed up, or restore-tested.
 
-- PR #35 is the only open synchronization/code PR. It is a draft `main` → `Developer` synchronization proposal with 424 changed files (+45,251 / -292). GitHub reports its merge state as `blocked`; do not bypass the block. The latest graph comparison shows `main` 148 commits ahead and 0 behind `Developer`, which proves ancestry only—not safe local synchronization or semantic equivalence.
-- PR #93 was squash-merged with the verified `actions/setup-node` v7.2.0 pin.
-- PR #95 was merged, publishing the 8 December audit and corrected repository status.
-- PR #96 was merged, restoring the successful public GitHub repository import regression test that was missing from the closed PR #30.
-- PR #97 was merged as a documentation-only pull-request lifecycle audit. The current inventory is 86 PRs: 61 merged, 24 closed without merge, and only #35 open.
-- PR #94 was closed as stale/superseded by #95. PR #30 remains closed as historical work; its missing test is now covered by #96.
-- Preserve the archive branch: it has 36 commits not reachable from `main`.
-- Re-fetch branch heads, diffs, and exact-head CI immediately before any merge. Never force-push, reset, or delete primary/recovery refs as a shortcut.
+### Branch retention
+
+- Retain `main` and `Developer` as the primary branches.
+- Retain `archive/codepilot-feature-history-before-sync-2026-10-27`: it has 36 commits not reachable from `main`.
+- Retain `docs/live-github-audit-2026-12-07` for now: it is the source branch of closed/superseded PR #94 and contains two branch-only commits. Review its historical report before considering removal.
+- The branch-reachability workflow is audit-only and never deletes refs. Do not delete branches solely because they are old, behind, or associated with a closed PR.
+
+### Protection evidence and limits
+
+The `main` settings and the direct-push rejection were observed through the owner's GitHub UI/terminal screenshots. The Developer settings and successful direct push were also observed through screenshots. The connected integration cannot independently read the complete classic branch-protection rule details or write rulesets. Re-check the effective rules in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches) after policy edits. Keep `main` PR-required with its required checks; keep Developer direct-push enabled while force pushes and deletions remain disabled.
+
 ## CI, quality, and security
 
 - [CodeQL workflow](.github/workflows/codeql.yml) scans configured GitHub Actions, JavaScript/TypeScript, and Python code.
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
-- CI results are commit-specific. Always verify that all required checks have completed successfully for the exact current `main` SHA before synchronization.
+- The PR validation records associated with synchronized commit `5553599` show 13 successful jobs: eight Python/Node matrix jobs, CodeQL, repository invariants, nested-tree audit, ignore-rule validation, and local-only form safety.
+- CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
-- Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review repository Security settings and alert pages directly.
+- Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
+
+## Learning-tree reconciliation status
+
+The latest path-level audit for the synchronized commit compared 893 paths between canonical `Prayag Gaikwad/` and legacy nested `Full-Stack-Development/Prayag Gaikwad/`: 145 identical, 349 line-ending-only, 32 content-different, 6 canonical-only, and 361 nested-only. These results are not permission to overwrite or delete either tree. Keep the legacy copy intact until the content differences and one-sided files have been reviewed individually.
 
 ## Two-PC recovery requirement
 
-The [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) and [backup helper](scripts/New-WindowsRepositoryBackup.ps1) are documented, but execution on both PCs has not been verified. Run the checklist separately on each machine, inspect nested repositories/submodules and local state, create private encrypted backups, copy each to independent storage, verify hashes, and restore-test from those independent copies. Do not upload backup archives to GitHub; ignored files may contain secrets or personal data.
+The [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md) and [backup helper](scripts/New-WindowsRepositoryBackup.ps1) are documented, but execution, independent storage, hash verification, and restore tests on both PCs have not been evidenced in this audit. Run the checklist separately on each machine, inspect nested repositories/submodules and local state, create private encrypted backups, copy each to independent storage, verify hashes, and restore-test from those independent copies. Do not upload backup archives to GitHub; ignored files may contain secrets or personal data.
+
+## Remaining issue trackers
+
+Five repository issues remain open and should stay open until their acceptance criteria are evidenced: [#28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) (two-PC backups), [#37](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/37) (account-wide health remediation), [#53](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/53) (branch protection coverage), [#64](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/64) (security remediation), and [#66](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/66) (account-wide audit snapshot).
 
 ## Adding examples
 
@@ -99,9 +115,8 @@ Before submitting a change:
 2. Run the documented formatter, linter, and tests relevant to the change.
 3. Review `git diff --check` and the complete diff.
 4. Confirm no secrets, generated artifacts, or unrelated files were introduced.
-5. Push a focused branch and open a pull request.
+5. Push a focused change and open a pull request to `main`.
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See the [8 December 2026 live repository audit](docs/live-github-audit-2026-12-08.md) for current remote evidence, pull-request disposition, branch-retention decisions, and remaining owner-side tasks.
-
+See the [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, and remaining owner-side tasks.
