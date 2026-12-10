@@ -18,11 +18,12 @@ This is a point-in-time remote audit of `prayaggaikwad96/Full-Stack-Development`
 ## Pull-request inventory and disposition
 
 - Fresh search before the documentation refresh returned **0 open PRs**.
+- After PR #102 was consolidated as the single active documentation review, the current inventory is **1 open PR** and **90 closed PRs** (**64 merged**, **26 closed without merging**); PR #101 is the closed duplicate.
 - PR #99: merged; `main` → `Developer`; 424 changed files, 45,337 additions, 292 deletions, and 150 commits.
 - PR #100: merged; `main` → `Developer`; 22 changed HTML learning files, 146 additions and 38 deletions; head/merge SHA `2c29e346a1f983cd587865b928d8c1ab8aff0425`.
 - Older synchronization PRs #35 and #31 remain closed without merge. Do not reopen or merge them; they are superseded historical attempts.
 - PR [#101](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/101) was the first documentation-only candidate. The owner closed it unmerged in favor of PR [#102](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/102); its source branch `docs/repository-status-2026-12-10` is retained for historical comparison.
-- PR #102 is the single current documentation-only candidate. It targets `main` from `docs/live-github-audit-2026-12-10` and contains the README refresh, updated branch-protection setup guide, and this audit report. Its head was created from the current `main` SHA `2c29e346a1f983cd587865b928d8c1ab8aff0425`; re-check exact-head required checks and review the complete diff before merging.
+- PR #102 is the single current documentation-only candidate. It targets `main` from `docs/live-github-audit-2026-12-10` and contains the README refresh, updated branch-protection setup guide, ruleset template refresh, and this audit report. Its head was created from the current `main` SHA `2c29e346a1f983cd587865b928d8c1ab8aff0425`; re-check exact-head required checks and review the complete diff before merging.
 - No code or synchronization PR is open. Do not reopen old sync PRs #35 or #31.
 - Closed PR records are historical project history, not cleanup targets. Reconsider a closed-unmerged PR only if a still-needed unique contribution is independently identified and reviewed.
 
