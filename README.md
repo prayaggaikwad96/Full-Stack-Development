@@ -7,15 +7,13 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Last live remote audit:** 10 December 2026
-- **Current synchronized primary-branch commit:** `5553599ffbcf76d0ebd499be5107c8505dc9f86a`
-- **Open pull requests:** 0 at the 10 December 2026 audit
-- **Open issues:** 5; these track remaining local recovery, governance, and security work
+- **Current synchronized primary-branch commit:** `2c29e346a1f983cd587865b928d8c1ab8aff0425`
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the current remote state. `main` and `Developer` both point to `5553599ffbcf76d0ebd499be5107c8505dc9f86a` (0 commits ahead / 0 behind). Synchronization PR [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99), which proposed `main` → `Developer`, was merged on 10 December 2026. The most recent search returned no open PRs. The historical PR record is retained; closed PRs are not cleanup targets.
+> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the latest remote state. `main` and `Developer` both point to `2c29e346a1f983cd587865b928d8c1ab8aff0425` (0 commits ahead / 0 behind). Synchronization PR [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99) brought the 150-commit `main` history into `Developer`; PR [#100](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/100) then brought the latest 22 CSS Grid learning-file changes into `Developer`. Both were merged on 10 December 2026. No feature or synchronization PR remained open at the initial audit. Closed PR records are historical project history, not cleanup targets.
 
 ## Learning path
 
@@ -51,8 +49,8 @@ This repository contains learning materials, practical examples, and software pr
 ## Branch workflow and synchronization
 
 - `main` is the default branch and published source of truth. Direct-push protection was observed: GitHub rejected a direct push with GH006 and reported that changes must be made through a pull request, with 10 required check contexts expected.
-- `Developer` is the daily development branch. The owner-configured rule now permits direct pushes; a 150-commit push from the local `Developer` branch to `origin/Developer` succeeded on 10 December 2026.
-- The `Developer` rule screenshot showed force pushes and branch deletions disabled. The direct-push workflow does not make failed CI a pre-push gate; review the push-triggered checks and fix failures promptly.
+- `Developer` is the daily development branch. The owner-configured rule now permits direct pushes; the owner’s direct-push test succeeded on 10 December 2026.
+- The `Developer` rule screenshot showed force pushes and branch deletions disabled. The direct-push workflow does not make failed CI a pre-push gate; review push-triggered checks and fix failures promptly.
 - Use `Developer` for daily work from both PCs. Fetch and pull before starting on either PC; commit and push after finishing. Do not work on the same branch concurrently from both PCs without first synchronizing.
 - Promote stable work through a pull request from `Developer` to `main`. After a merge to `main`, merge `origin/main` into `Developer` and push the result.
 - Keep force pushes disabled. Never reset, rewrite history, or delete primary or recovery refs as a synchronization shortcut.
@@ -60,7 +58,7 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-At the latest comparison, `main` and `Developer` are identical at `5553599ffbcf76d0ebd499be5107c8505dc9f86a`. This proves remote branch equality at audit time; it does not prove that both local Windows worktrees are current, backed up, or restore-tested.
+At the latest comparison, `main` and `Developer` are identical at `2c29e346a1f983cd587865b928d8c1ab8aff0425`. This proves remote branch equality at audit time; it does not prove that both local Windows worktrees are current, backed up, or restore-tested.
 
 ### Branch retention
 
@@ -71,7 +69,7 @@ At the latest comparison, `main` and `Developer` are identical at `5553599ffbcf7
 
 ### Protection evidence and limits
 
-The `main` settings and the direct-push rejection were observed through the owner's GitHub UI/terminal screenshots. The Developer settings and successful direct push were also observed through screenshots. The connected integration cannot independently read the complete classic branch-protection rule details or write rulesets. Re-check the effective rules in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches) after policy edits. Keep `main` PR-required with its required checks; keep Developer direct-push enabled while force pushes and deletions remain disabled.
+The `main` settings and direct-push rejection were observed through the owner's GitHub UI/terminal screenshots. The Developer settings and successful direct push were also observed through screenshots. The connected integration cannot independently read the complete classic branch-protection rule details or write rulesets. Re-check the effective rules in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches) after policy edits. Keep `main` PR-required with its required checks; keep Developer direct-push enabled while force pushes and deletions remain disabled.
 
 ## CI, quality, and security
 
@@ -79,14 +77,15 @@ The `main` settings and the direct-push rejection were observed through the owne
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
-- The PR validation records associated with synchronized commit `5553599` show 13 successful jobs: eight Python/Node matrix jobs, CodeQL, repository invariants, nested-tree audit, ignore-rule validation, and local-only form safety.
+- The PR validation records for synchronized commit `2c29e` show 13 successful jobs: eight Python/Node matrix jobs, CodeQL, repository invariants, nested-tree audit, ignore-rule validation, and local-only form safety.
+- Seven push-event workflow runs for the same commit also completed successfully.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
 
 ## Learning-tree reconciliation status
 
-The latest path-level audit for the synchronized commit compared 893 paths between canonical `Prayag Gaikwad/` and legacy nested `Full-Stack-Development/Prayag Gaikwad/`: 145 identical, 349 line-ending-only, 32 content-different, 6 canonical-only, and 361 nested-only. These results are not permission to overwrite or delete either tree. Keep the legacy copy intact until the content differences and one-sided files have been reviewed individually.
+The latest path-level audit for synchronized commit `2c29e` compared 893 paths between canonical `Prayag Gaikwad/` and legacy nested `Full-Stack-Development/Prayag Gaikwad/`: 145 identical, 349 line-ending-only, 32 content-different, 6 canonical-only, and 361 nested-only. These results are not permission to overwrite or delete either tree. Keep the legacy copy intact until the content differences and one-sided files have been reviewed individually.
 
 ## Two-PC recovery requirement
 
