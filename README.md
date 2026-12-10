@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the latest remote state. `main` and `Developer` both point to `2c29e346a1f983cd587865b928d8c1ab8aff0425` (0 commits ahead / 0 behind). Synchronization PR [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99) brought the 150-commit `main` history into `Developer`; PR [#100](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/100) then brought the latest 22 CSS Grid learning-file changes into `Developer`. Both were merged on 10 December 2026. No code or synchronization PR remained open at the baseline audit. The current documentation refresh is consolidated in PR [#102](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/102); its predecessor [#101](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/101) was closed unmerged as a duplicate in favor of #102, with its source branch retained for historical comparison. Closed PR records are historical project history, not cleanup targets.
+> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the latest remote state. `main` and `Developer` both point to `2c29e346a1f983cd587865b928d8c1ab8aff0425` (0 commits ahead / 0 behind). Synchronization PR [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99) brought the 150-commit `main` history into `Developer`; PR [#100](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/100) then brought the latest 22 CSS Grid learning-file changes into `Developer`. Both were merged on 10 December 2026. No code or synchronization PR remained open at the baseline audit. The current documentation refresh is consolidated in PR [#102](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/102), the only open PR. Its predecessor [#101](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/101) was closed unmerged as a duplicate, with its source branch retained for historical comparison. The current closed-PR inventory is 90 records (64 merged, 26 closed without merging); five repository tracking issues remain open. Six remote branches remain, including the archive, the 7 December historical audit, and the source branches for #101 and #102. Closed PR records are historical project history, not cleanup targets.
 
 ## Learning path
 
@@ -65,6 +65,8 @@ At the latest comparison, `main` and `Developer` are identical at `2c29e346a1f98
 - Retain `main` and `Developer` as the primary branches.
 - Retain `archive/codepilot-feature-history-before-sync-2026-10-27`: it has 36 commits not reachable from `main`.
 - Retain `docs/live-github-audit-2026-12-07` for now: it is the source branch of closed/superseded PR #94 and contains two branch-only commits. Review its historical report before considering removal.
+- Retain `docs/repository-status-2026-12-10` as the historical source branch for closed duplicate PR #101.
+- Retain `docs/live-github-audit-2026-12-10` while PR #102 is under review.
 - The branch-reachability workflow is audit-only and never deletes refs. Do not delete branches solely because they are old, behind, or associated with a closed PR.
 
 ### Protection evidence and limits
