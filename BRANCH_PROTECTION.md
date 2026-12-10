@@ -2,7 +2,7 @@
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
-> Historical 5 December baseline. The latest remote state is documented in [the 6 December 2026 live audit](docs/live-github-audit-2026-12-06.md). As of that later audit, `main` is still unprotected and the active rulesets collection is empty; use the newer report for current refs, checks, branch counts, and tree-comparison evidence.
+> **Historical 5 December baseline — not the current configuration.** The latest remote evidence is recorded in the [10 December 2026 live audit](docs/live-github-audit-2026-12-10.md) and [current setup guide](docs/BRANCH_PROTECTION_SETUP.md). After PR #104 and the non-forced Developer fast-forward on 10 December, `main` and `Developer` both point to `04f4571a2f5f619436c4ae52410bdf492847636d` (0 ahead / 0 behind); both branch metadata records report `protected=true`. However, the branch-summary API reports required-status-check enforcement `off` with empty contexts, the repository rulesets endpoint returns no active rulesets, and detailed classic-protection reads are unavailable to the integration (HTTP 403). Earlier owner-provided screenshots and the `GH006` direct-push rejection are useful UI/behavior evidence, but they do not independently verify every current rule. Re-check the live Branches and Rulesets settings before relying on required-check enforcement or bypass/deletion/force-push restrictions.
 
 This is a point-in-time remote audit. Re-fetch GitHub state before making policy or synchronization decisions.
 
