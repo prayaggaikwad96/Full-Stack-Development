@@ -2,7 +2,7 @@
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
-> **Historical 5 December baseline — not the current configuration.** The latest remote evidence is recorded in the [10 December 2026 live audit](docs/live-github-audit-2026-12-10.md) and [current setup guide](docs/BRANCH_PROTECTION_SETUP.md). After PR #104 and the non-forced Developer fast-forward on 10 December, `main` and `Developer` both point to `04f4571a2f5f619436c4ae52410bdf492847636d` (0 ahead / 0 behind); both branch metadata records report `protected=true`. However, the branch-summary API reports required-status-check enforcement `off` with empty contexts, the repository rulesets endpoint returns no active rulesets, and detailed classic-protection reads are unavailable to the integration (HTTP 403). Earlier owner-provided screenshots and the `GH006` direct-push rejection are useful UI/behavior evidence, but they do not independently verify every current rule. Re-check the live Branches and Rulesets settings before relying on required-check enforcement or bypass/deletion/force-push restrictions.
+> **Historical 5 December baseline — not the current configuration.** The 10 December audit and [current setup guide](docs/BRANCH_PROTECTION_SETUP.md) supersede this baseline. Before PR #105, both primary branches were at `04f4571a2f5f619436c4ae52410bdf492847636d`; PR #105 then merged a documentation-only correction, and `Developer` was advanced by a non-forced fast-forward. The latest verified `main` and `Developer` SHA is now `b3363098b104488b9283092b4f0c794a3fd0bf47` (0 ahead / 0 behind). Both branch objects report `protected=true`, but their summaries still report required-status-check enforcement `off` with empty contexts, and no active rulesets were returned. Detailed classic-protection reads remain unavailable to the integration (HTTP 403). Verify the effective live settings in GitHub before relying on required-check enforcement, bypass, deletion, or force-push restrictions.
 
 This is a point-in-time remote audit. Re-fetch GitHub state before making policy or synchronization decisions.
 
@@ -29,11 +29,11 @@ At capture, `main` is unprotected and the repository rulesets collection is empt
 
 The prepared ruleset sets the required approval count to zero for a solo-maintainer workflow. This avoids a self-approval deadlock; seek independent human review whenever available. Confirm the ruleset is Active in GitHub before describing `main` as protected. The connected integration could not read classic branch-protection details (HTTP 403), so the full effective `Developer` rules remain unverified.
 
-## PR #35 synchronization gate
+## Historical PR #35 synchronization gate (closed without merge)
 
-**Keep PR #35 open and draft. Do not merge it or move `Developer` yet.** The PR is large and mergeability or successful CI is not semantic approval.
+PR #35 has since been closed without merging and is superseded by the completed PR #99/#100 synchronization. Do not reopen or merge it. The review and recovery safeguards below remain applicable to any future large-scale synchronization. A mergeable state or successful CI is not semantic approval.
 
-Before reconsidering it:
+Before any future large-scale synchronization:
 
 1. Review every changed path, including learning examples, images/assets, renamed and removed files, project code, scripts, workflows, and documentation.
 2. Review the canonical `Prayag Gaikwad/` tree against the legacy nested `Full-Stack-Development/Prayag Gaikwad/` tree. Do not overwrite either tree automatically.

@@ -13,7 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the remote synchronization and governance review. PRs [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99) and [#100](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/100) synchronized `Developer` with `main`; PR [#102](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/102) then consolidated the README, branch-protection guide, ruleset template, and audit. After PR #102 merged, `Developer` was fast-forwarded without force to the new `main` commit, and the final remote comparison returned identical (0 ahead / 0 behind). The PR #102 source branch was automatically removed after merge. PR #101 remains closed unmerged; its `docs/repository-status-2026-12-10` branch now contains only superseded documentation and is a cleanup candidate after confirming no local worktree needs it. The archive branch and 7 December historical audit branch are retained because they contain unique history. Five repository tracking issues remain open. Closed PR records are historical project history, not cleanup targets.
+> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) records the repository history and verification limits. PRs [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99) and [#100](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/100) synchronized `Developer` with `main`; PRs [#102](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/102), [#103](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/103), [#104](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/104), and [#105](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/105) completed subsequent documentation and governance corrections. After PR #105, `main` and `Developer` were verified identical at `b3363098b104488b9283092b4f0c794a3fd0bf47` (0 ahead / 0 behind); the exact primary commit has 12/12 successful check-run records, and PR #105's exact head passed 14/14 checks. The current remote inventory is 0 open PRs and 94 closed PRs (68 merged, 26 closed without merging); five actionable repository issues remain open. Both primary branch objects report `protected=true`, but required-status-check enforcement is reported off with no contexts and the rulesets endpoint returns no active rulesets. Read the [branch protection setup guide](docs/BRANCH_PROTECTION_SETUP.md) and verify effective settings in GitHub before relying on the protection flags. Retain the CodePilot archive and 7 December audit branch because they contain unique history. The `docs/repository-status-2026-12-10` branch has six branch-only commits and is only a cleanup candidate after confirming neither local worktree uses it and preserving a verified backup. Closed PR records are historical project history, not cleanup targets.
 
 ## Learning path
 
@@ -58,7 +58,7 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-A remote comparison after the 10 December documentation merges confirmed that `main` and `Developer` were identical (0 commits ahead / 0 behind). See the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current commit SHAs. Remote equality does not prove that both local Windows worktrees are current, backed up, or restore-tested.
+After PR #105 merged, a fresh remote comparison confirmed that `main` and `Developer` are identical at `b3363098b104488b9283092b4f0c794a3fd0bf47` (0 commits ahead / 0 behind). See the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for current SHAs. Remote equality does not prove that both local Windows worktrees are current, backed up, or restore-tested.
 
 ### Branch retention
 
@@ -79,8 +79,8 @@ The `main` settings and direct-push rejection were observed through the owner's 
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
-- The PR validation records for synchronized commit `2c29e` show 13 successful jobs: eight Python/Node matrix jobs, CodeQL, repository invariants, nested-tree audit, ignore-rule validation, and local-only form safety.
-- Seven push-event workflow runs for the same commit also completed successfully.
+- The post-PR #105 primary commit `b3363098b104488b9283092b4f0c794a3fd0bf47` has 12/12 successful check-run records, including CodeQL, the eight Python/Node matrix combinations, CodePilot tests, ignore validation, and local-only form safety.
+- PR #105's exact head passed 14/14 pull-request checks before merging. Check results are commit-specific; verify the exact candidate SHA for future changes.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
