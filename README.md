@@ -6,14 +6,14 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Last live remote audit:** 10 December 2026
+- **Last live remote audit:** 11 December 2026
 - **Primary-branch synchronization:** `main` and `Developer` were revalidated as identical after the 10 December documentation merges; see the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current SHAs.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) is the dated record of repository synchronization, pull-request history, CI, and remaining verification. PRs [#99](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/99) and [#100](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/100) synchronized `Developer` with `main`; PRs [#102](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/102), [#103](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/103), [#104](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/104), [#105](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/105), and [#106](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/106) completed synchronization-related documentation and governance corrections. After PR #106, a fresh remote comparison again confirmed `main` and `Developer` identical (0 ahead / 0 behind); use the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current SHAs rather than relying on a hard-coded hash in this README. Both primary branch objects report `protected=true`, but the API summaries still report required-status-check enforcement off with empty contexts and no active rulesets were returned. Verify the effective policy in [Branch and Ruleset settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) before relying on protection flags. Retain the CodePilot archive and 7 December audit branch because they contain unique history. The `docs/repository-status-2026-12-10` branch remains a cleanup candidate only after confirming neither local worktree uses it and preserving a verified backup. Use the live [Pull Requests page](https://github.com/prayaggaikwad96/Full-Stack-Development/pulls) for changing PR inventory; closed PR records are historical project history, not cleanup targets. Five distinct tracking issues remain open until their acceptance criteria are evidenced.
+> The [11 December 2026 live repository audit](docs/live-github-audit-2026-12-11.md) records the latest remote state. `main` and `Developer` are identical at `74d32e8496d04942b45616525100b46aa0385b23` (0 ahead / 0 behind), and all seven push-triggered workflow runs for that exact commit completed successfully, including CodeQL. There are currently zero open pull requests and five remote branches. PR [#108](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/108) is the latest merged repository-governance documentation update. Both primary branch objects report protected flags, but required-check enforcement and the complete effective policy are not independently verified by the connected API; see the live audit and [Branch and Ruleset settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Preserve the CodePilot archive and historical audit branches. The `docs/repository-status-2026-12-10` branch is a cleanup candidate only after both local worktrees are checked and an independent backup is verified. Closed PR records and actionable issues are retained as project history.
 
 ## Learning path
 
@@ -80,7 +80,7 @@ The `main` settings and direct-push rejection were observed through the owner's 
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
 - PR #105 and PR #106 each passed their exact-head pull-request validation before merging (14/14 checks each).
-- The post-PR #106 push validation and exact primary commit results are recorded in the dated [live audit](docs/live-github-audit-2026-12-10.md). Check results are commit-specific; verify the exact candidate SHA for future changes.
+- The post-PR #106 push validation and exact primary commit results are recorded in the dated [live audit](docs/live-github-audit-2026-12-11.md). Check results are commit-specific; verify the exact candidate SHA for future changes.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
@@ -120,4 +120,4 @@ Before submitting a change:
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See the [10 December 2026 live repository audit](docs/live-github-audit-2026-12-10.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, and remaining owner-side tasks.
+See the [11 December 2026 live repository audit](docs/live-github-audit-2026-12-11.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, and remaining owner-side tasks.
