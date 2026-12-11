@@ -11,7 +11,7 @@ This is a remote-only audit of `prayaggaikwad96/Full-Stack-Development`, using t
 - Commit message: `Add named CSS grid example and update learning notes`.
 - `main` and `Developer` both point to that exact commit. GitHub compare reports `identical`, **0 ahead / 0 behind**.
 - Both primary branch objects report `protected=true`.
-- At the audit baseline, before this refresh branch was created, there were **0 pre-existing open pull requests**. This documentation update is now proposed as [PR #109](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/109); the latest previously merged governance/documentation PR was [#108](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/108).
+- At the baseline snapshot before this refresh branch was created, there were **0 pre-existing open pull requests** and five long-lived branch refs. During review, **PR #109** is the sole open pull request and its temporary head branch brings the live branch count to six. The latest previously merged governance/documentation PR was [#108](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/108).
 
 ## Remote branch inventory and retention
 
@@ -21,6 +21,7 @@ The baseline inventory, captured before the audit PR branch was created, contain
 |---|---:|---|
 | `main` | Primary | Retain |
 | `Developer` | Identical (0/0) | Retain |
+| `docs/live-github-audit-2026-12-11` | 2 ahead / 0 behind | Temporary PR #109 review branch; repository `delete_branch_on_merge` is enabled. |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | 36 ahead / 447 behind | Retain; contains unique CodePilot application, workflow, license, and test history |
 | `docs/live-github-audit-2026-12-07` | 2 ahead / 21 behind | Retain; contains a unique dated audit and two branch-only commits; associated with closed-unmerged PR #94 |
 | `docs/repository-status-2026-12-10` | 6 ahead / 9 behind | Cleanup candidate only; associated with closed-unmerged PR #101 |
@@ -55,7 +56,7 @@ Dependabot is configured for weekly GitHub Actions updates. A recursive scan of 
 
 ## Branch protection and security limitations
 
-Both `main` and `Developer` report protected flags, but the connected API's branch-summary data reports required-status-check enforcement as `off` with empty required `contexts/checks`. The repository rulesets endpoint returned an empty collection. Detailed classic branch-protection reads returned HTTP 403 through this integration.
+Both `main` and `Developer` branch entries report `protected=true`. The connected integration cannot retrieve detailed classic branch-protection configuration (HTTP 403); no active repository ruleset was returned at capture. Therefore, the integration cannot independently verify the effective required-check list, strict-up-to-date behavior, bypass policy, force-push/deletion restrictions, or conversation-resolution requirements. Confirm the effective policy in GitHub's Rules / Branches settings.
 
 Therefore, the connector cannot independently verify the effective pull-request requirement, strict check enforcement, bypass policy, force-push/deletion restrictions, or conversation-resolution requirements. The file `docs/github-main-branch-ruleset.json` is an importable **template**, not an active ruleset. Passing workflow runs do not prove that their check names are enforced as merge gates.
 
@@ -81,7 +82,7 @@ The root `SECURITY.md`, `CONTRIBUTING.md`, and `CODE_OF_CONDUCT.md` are present.
 
 ## Final disposition
 
-- **Verified:** remote `main` and `Developer` are identical; seven latest push-triggered workflows pass; no open PRs; five branches inventoried; current workflow and Dependabot configuration reviewed.
+- **Verified:** remote `main` and `Developer` are identical; seven latest push-triggered workflows pass on that primary SHA; PR #109 is the sole open review PR at capture; six refs are inventoried, including its temporary branch; workflow and Dependabot configuration reviewed.
 - **Preserve:** `main`, `Developer`, CodePilot archive, 7 December audit branch, closed PR history, and five open tracking issues.
 - **Cleanup candidate:** `docs/repository-status-2026-12-10`, only after local-worktree and independent-backup checks. It was not deleted because the connected integration has no branch-delete action.
 - **Owner-side actions still required:** verify effective branch rules and security settings in GitHub; inspect and restore-test both Windows backups; review learning-tree differences; decide on a root repository license.
