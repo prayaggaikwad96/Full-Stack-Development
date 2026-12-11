@@ -58,7 +58,7 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-After PR #107 merged, a fresh remote comparison confirmed that `main` and `Developer` are identical (0 commits ahead / 0 behind). See the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for current SHAs and the dated live audit for exact-SHA CI and governance evidence. Remote equality does not prove that both local Windows worktrees are current, backed up, or restore-tested.
+After PR #108 merged, a fresh remote comparison confirmed that `main` and `Developer` are identical (0 commits ahead / 0 behind). See the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for current SHAs and the dated live audit for exact-SHA CI and governance evidence. Remote equality does not prove that both local Windows worktrees are current, backed up, or restore-tested.
 
 ### Branch retention
 
@@ -80,7 +80,7 @@ The `main` settings and direct-push rejection were observed through the owner's 
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
 - PR #105 and PR #106 each passed their exact-head pull-request validation before merging (14/14 checks each).
-- The post-PR #106 push validation and exact primary commit results are recorded in the dated [live audit](docs/live-github-audit-2026-12-11.md). Check results are commit-specific; verify the exact candidate SHA for future changes.
+- The latest primary-branch push validation and exact-commit results are recorded in the dated [11 December live audit](docs/live-github-audit-2026-12-11.md). Check results are commit-specific; verify the exact candidate SHA for future changes.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
