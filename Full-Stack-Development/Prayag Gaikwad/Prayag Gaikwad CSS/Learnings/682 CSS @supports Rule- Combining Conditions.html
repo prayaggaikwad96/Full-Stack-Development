@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSS @supports Combining Conditions Demo</title>
+    <title>CSS @supports & @container Demo — Vietnam Edition</title>
     <style>
         /* Base fallback styles */
         * {
@@ -15,9 +15,101 @@
             font-family: system-ui, -apple-system, sans-serif;
             margin: 0;
             padding: 2rem;
-            background: linear-gradient(140deg,rgb(19, 74, 132),rgb(184, 214, 247)) ;
+
+            /* Ha Long Bay scenic background with gradient overlay */
+            background:
+                /* linear-gradient(140deg, rgba(15, 23, 42, 0.72), rgba(19, 74, 132, 0.62)),*/
+                url("https://www.agoda.com/wp-content/uploads/2024/08/Featured-image-Halong-Bay-Vietnam-1244x700.jpg") center / cover fixed no-repeat;
             color: #1e293b;
-            height: 100vh;
+            min-height: 100vh;
+        }
+
+        .status-banner {
+            max-width: 960px;
+            margin: 0 auto 1.5rem;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            background: rgba(254, 243, 199, 0.95);
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .banner-thumb {
+            width: 100%;
+            height: 88px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .banner-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-banner h2 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .toggle-btn {
+            border: 1px solid #0f766e;
+            background: #0d9488;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .toggle-btn:hover {
+            background: #0f766e;
+        }
+
+        .supports-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+        }
+
+        .supports-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .supports-badge {
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .supports-badge.is-true {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .supports-badge.is-false {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         .card-grid {
@@ -33,15 +125,57 @@
             padding: 1.25rem;
             margin-bottom: 1rem;
             border: 1px solid #c1d8f5;
+            overflow: hidden;
         }
 
-        .status-banner {
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
+        .card-media {
+            position: relative;
+            margin: -1.25rem -1.25rem 0.9rem;
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .location-tag {
+            position: absolute;
+            bottom: 0.65rem;
+            left: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
             font-weight: 600;
-            background: #fef3c7;
-            color: #92400e;
+            color: #ffffff;
+            background: rgba(15, 23, 42, 0.68);
+        }
+
+        .card h3 {
+            margin: 0 0 0.4rem;
+        }
+
+        .card p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .container-state-pill {
+            display: inline-block;
+            margin-top: 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .container-state-pill::after {
+            content: "Compact container (< 340px)";
         }
 
         /* 1. AND: Requires BOTH CSS Grid AND CSS subgrid support */
@@ -50,15 +184,14 @@
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
                 gap: 1.25rem;
-                background-color:lightblue;
             }
 
             .card {
                 display: grid;
                 grid-template-rows: subgrid;
-                grid-row: span 3;
+                grid-row: span 4;
                 margin-bottom: 0;
-                background-color: #c1f7fc;
+                background-color: #ecfeff;
             }
         }
 
@@ -72,15 +205,23 @@
                 -webkit-backdrop-filter: blur(12px);
                 backdrop-filter: blur(12px);
                 color: #1d4ed8;
-                font-size: 0.875rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+
+            .location-tag {
+                background: rgba(15, 23, 42, 0.45);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
             }
         }
 
         /* 3. NOT: Fallback notice when container queries are NOT supported */
         @supports not (container-type: inline-size) {
             .status-banner {
-                background: #fee2e2;
+                background: rgba(254, 226, 226, 0.95);
                 color: #991b1b;
+                border-color: #f87171;
             }
         }
 
@@ -93,36 +234,200 @@
                 gap: 0.75rem;
                 margin-top: 1rem;
                 padding-top: 0.75rem;
-                border-top: 1px solid #e2e8f0;
+                border-top: 1px solid #cbd5e1;
+            }
+        }
+
+        /* 5. CONTAINER QUERY: Enables inline-size queries on the Ninh Binh card */
+        @supports (container-type: inline-size) {
+            .card--container {
+                container-type: inline-size;
+                container-name: ninh-binh-card;
+                border: 2px solid #0d9488;
+            }
+
+            .card--container.is-wide {
+                grid-column: 1 / -1;
+                grid-row: auto;
+                display: block;
+                padding: 0;
+            }
+
+            .card-inner {
+                display: contents;
+            }
+
+            .card--container.is-wide .card-inner {
+                display: block;
+            }
+
+            @container ninh-binh-card (min-width: 340px) {
+                .card-inner {
+                    display: grid;
+                    grid-template-columns: 240px 1fr;
+                    gap: 1.5rem;
+                    padding: 1.5rem;
+                    align-items: center;
+                    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+                }
+
+                .card-media {
+                    margin: 0;
+                    height: 100%;
+                    min-height: 200px;
+                    border-radius: 10px;
+                }
+
+                .card-body {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.45rem;
+                }
+
+                .container-state-pill {
+                    align-self: flex-start;
+                    background: #0d9488;
+                    color: #ffffff;
+                }
+
+                .container-state-pill::after {
+                    content: "Wide container active (≥ 340px)";
+                }
+            }
+        }
+
+        @media (max-width: 600px) {
+            .status-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .banner-thumb {
+                height: 130px;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="status-banner">
-        Feature check active — inspect styles in DevTools to see matched @supports blocks.
-    </div>
+    <section class="status-banner" aria-live="polite">
+        <img class="banner-thumb"
+            src="https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/86/2023/08/30021548/Kh%C3%A1nh-Phan.jpg"
+            alt="Golden Bridge held by giant stone hands at Ba Na Hills, Da Nang, Vietnam" />
+        <div>
+            <div class="banner-header">
+                <h2>Live @supports & @container Evaluation</h2>
+                <button type="button" id="toggle-width-btn" class="toggle-btn">
+                    Toggle Wide Ninh Binh Card
+                </button>
+            </div>
+            <ul id="supports-status-list" class="supports-list"></ul>
+        </div>
+    </section>
 
     <main class="card-grid">
         <article class="card">
+            <div class="card-media">
+                <img src="https://static.toiimg.com/thumb/100795721/Rice-terraces-in-Sapa-Vietnam.jpg?width=1200&height=900"
+                    alt="Lush green terraced rice fields in Sa Pa, Vietnam" />
+                <span class="location-tag">Sa Pa, Lao Cai</span>
+            </div>
             <h3>Modern Layout</h3>
-            <p>Uses <code>and</code> to require both Grid and Subgrid before activating subgrid rows.</p>
+            <p>Uses <code>and</code> to require both Grid and Subgrid so card media, titles, text, and footers align
+                across columns.</p>
             <div class="card-footer">
                 <span class="glass-badge">Blur Ready</span>
-                <span>v1.0</span>
+                <span>Northern Highlands</span>
             </div>
         </article>
 
         <article class="card">
+            <div class="card-media">
+                <img src="https://hoiandaytrip.com/wp-content/uploads/2024/11/hoi-an-lantern-boat-ride-hoi-an-vietnam-8.jpg"
+                    alt="Colorful lanterns glowing along the river at night in Hoi An Ancient Town, Vietnam" />
+                <span class="location-tag">Hoi An, Quang Nam</span>
+            </div>
             <h3>Prefix Fallback</h3>
-            <p>Uses <code>or</code> so either standard or prefixed properties trigger the enhancement.</p>
+            <p>Uses <code>or</code> so either standard or <code>-webkit-</code> backdrop filters frost the glass tags
+                over scenic photos.</p>
             <div class="card-footer">
                 <span class="glass-badge">Adaptive</span>
-                <span>v1.0</span>
+                <span>Central Coast</span>
+            </div>
+        </article>
+
+        <article id="ninh-binh-card" class="card card--container">
+            <div class="card-inner">
+                <div class="card-media">
+                    <img src="https://tonkinboutiquehotel.com/UploadFile/Travel-Guide/Attractions/Ninh%20Binh/Trang%20An/trang-an-landscape-complex%20(11).jpg"
+                        alt="Limestone karsts and calm river waters in Trang An and Ninh Binh, Vietnam" />
+                    <span class="location-tag">Ninh Binh</span>
+                </div>
+                <div class="card-body">
+                    <h3>Container Query Layout</h3>
+                    <p>Uses <code>@container ninh-binh-card (min-width: 340px)</code> to switch from stacked to
+                        side-by-side layout and increase padding when widened.</p>
+                    <span class="container-state-pill"></span>
+                    <div class="card-footer">
+                        <span class="glass-badge">Karst River</span>
+                        <span>Red River Delta</span>
+                    </div>
+                </div>
             </div>
         </article>
     </main>
+
+    <script>
+        const checks = [
+            {
+                label: "1. AND — Grid + Subgrid",
+                condition: "(display: grid) and (grid-template-rows: subgrid)"
+            },
+            {
+                label: "2. OR — backdrop-filter (standard or -webkit)",
+                condition: "(backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))"
+            },
+            {
+                label: "3. NOT — Lacks container-type: inline-size",
+                condition: "not (container-type: inline-size)"
+            },
+            {
+                label: "4. COMBINED — (flex + gap) or selector(:has(*))",
+                condition: "((display: flex) and (gap: 0.75rem)) or (selector(:has(*)))"
+            },
+            {
+                label: "5. CONTAINER — Inline container support",
+                condition: "(container-type: inline-size)"
+            }
+        ];
+
+        const listEl = document.getElementById("supports-status-list");
+
+        checks.forEach(({ label, condition }) => {
+            const supported = typeof CSS !== "undefined" && typeof CSS.supports === "function"
+                ? CSS.supports(condition)
+                : false;
+
+            const li = document.createElement("li");
+            li.className = "supports-item";
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = `${label} — ${condition}`;
+
+            const badge = document.createElement("span");
+            badge.className = `supports-badge ${supported ? "is-true" : "is-false"}`;
+            badge.textContent = supported ? "TRUE" : "FALSE";
+
+            li.append(textSpan, badge);
+            listEl.appendChild(li);
+        });
+
+        const toggleBtn = document.getElementById("toggle-width-btn");
+        const ninhBinhCard = document.getElementById("ninh-binh-card");
+
+        toggleBtn.addEventListener("click", () => {
+            ninhBinhCard.classList.toggle("is-wide");
+        });
+    </script>
 </body>
 
 </html>

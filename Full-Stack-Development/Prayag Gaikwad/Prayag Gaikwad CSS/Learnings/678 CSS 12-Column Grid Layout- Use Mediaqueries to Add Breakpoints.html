@@ -1,34 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <title>Page Title</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-        body{
-            background-color: aliceblue;
-        }
         * {
             box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: url("https://4kwallpapers.com/images/wallpapers/mount-fuji-volcano-japan-river-reflection-boat-couple-5k-1920x1200-5440.jpg") center / cover no-repeat fixed;
         }
 
         .container {
             display: grid;
             grid-template-columns: repeat(12, [col-start] 1fr);
             gap: 20px;
+            padding: 20px;
+        }
+
+        .container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .head img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
         }
 
         nav ul {
             list-style: none;
             margin: 0;
             padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav li a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav img {
+            width: 24px;
+            height: 24px;
+            object-fit: cover;
+        }
+
+        .content-banner {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .sidebar img,
+        .ads img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            margin-top: 8px;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .footer img {
+            width: 64px;
+            height: 36px;
+            object-fit: cover;
         }
 
         /* Mobile first */
         .container>* {
             border: 1px solid green;
-            background-color: beige;
+            background-color: rgba(245, 245, 220, 0.92);
             padding: 10px;
             grid-column: col-start / span 12;
         }
@@ -41,6 +106,7 @@
 
             .ads {
                 grid-column: col-start / span 3;
+                grid-row: 4;
             }
 
             .content,
@@ -49,7 +115,6 @@
             }
 
             nav ul {
-                display: flex;
                 justify-content: space-between;
             }
         }
@@ -67,18 +132,22 @@
 
             .sidebar {
                 grid-column: col-start 11 / span 2;
+                grid-row: 2;
             }
 
             .ads {
                 grid-column: col-start 11 / span 2;
+                grid-row: 3;
             }
 
             .footer {
                 grid-column: col-start / span 12;
+                grid-row: 4;
             }
 
             nav ul {
                 flex-direction: column;
+                gap: 8px;
             }
         }
     </style>
@@ -87,24 +156,56 @@
 <body>
 
     <div class="container">
-        <header class="head">Header/Company Logo</header>
+        <header class="head">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200" alt="Company logo"
+                loading="eager"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22><rect width=%2248%22 height=%2248%22 fill=%22%23d8e2dc%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2211%22 fill=%22%232f4f4f%22>Logo</text></svg>';">
+            <span>Header/Company Logo</span>
+        </header>
         <nav class="nav">
             <ul>
-                <li><a href="#">Link 1</a></li>
-                <li><a href="#">Link 2</a></li>
-                <li><a href="#">Link 3</a></li>
+                <li><a href="#"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=120"
+                            alt="Link 1 thumbnail" loading="lazy"
+                            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><rect width=%2224%22 height=%2224%22 fill=%22%23cdeac0%22/></svg>';">Link
+                        1</a></li>
+                <li><a href="#"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=120"
+                            alt="Link 2 thumbnail" loading="lazy"
+                            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><rect width=%2224%22 height=%2224%22 fill=%22%23cdeac0%22/></svg>';">Link
+                        2</a></li>
+                <li><a href="#"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=120"
+                            alt="Link 3 thumbnail" loading="lazy"
+                            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><rect width=%2224%22 height=%2224%22 fill=%22%23cdeac0%22/></svg>';">Link
+                        3</a></li>
             </ul>
         </nav>
         <div class="content">
             <h1>Content area</h1>
+            <img class="content-banner" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800"
+                alt="Mountain landscape banner" loading="eager"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22220%22><rect width=%22800%22 height=%22220%22 fill=%22%23e9ecef%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22%23495057%22>Banner Unavailable</text></svg>';">
             <p>Here we display the sections in source order for screens less than 576 pixels wide.</p>
             <p>Then, we go to a two column layout for screens between 576 and 767 pixels wide.</p>
             <p>Then, we go to a three column layout for screens over 767 pixels wide.</p>
             <p>Resize the browser window to see the responsive effect.</p>
         </div>
-        <div class="sidebar">Sidebar</div>
-        <div class="ads">Ads</div>
-        <footer class="footer">The footer</footer>
+        <div class="sidebar">
+            <span>Sidebar</span>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400" alt="Forest sidebar photo"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22120%22><rect width=%22400%22 height=%22120%22 fill=%22%23dee2e6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23495057%22>Sidebar Image</text></svg>';">
+        </div>
+        <div class="ads">
+            <span>Ads</span>
+            <img src="https://images.unsplash.com/photo-1526779259212-939e64788e3c?w=400" alt="Promotional banner"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22120%22><rect width=%22400%22 height=%22120%22 fill=%22%23fff3cd%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2214%22 fill=%22%23664d03%22>Ad Placeholder</text></svg>';">
+        </div>
+        <footer class="footer">
+            <span>The footer</span>
+            <img src="https://images.unsplash.com/photo-1493246507139-91e1fad9978e?w=200" alt="Footer badge image"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2236%22><rect width=%2264%22 height=%2236%22 fill=%22%23ced4da%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2210%22 fill=%22%23343a40%22>Footer</text></svg>';">
+        </footer>
     </div>
 
 </body>

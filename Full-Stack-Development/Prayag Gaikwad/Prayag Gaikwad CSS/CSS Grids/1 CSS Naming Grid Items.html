@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0%;
+            height: 200vh;
+        }
+        .container{
+            background-image:url("https://wanderon-images.gumlet.io/programmatic/sub-landing/2026/10/05/1791187572165-things-to-do-vietnam.jpg?auto=format&q=80&w=1440") ;
+            padding: 10px;
+            display: grid;
+            /* grid-template-columns: repeat(3,1fr); */
+        
+            grid-template-areas: 
+            'item1 item1 item2'
+            'item3 item4 item4';
+            gap: 10px;
+        }
+
+        .container div{
+            font-size: 32px;
+            text-align: center;
+            padding: 10px;
+            background-color: #ddd;
+        }   
+
+        .item1 {
+            grid-area: item1;
+        }
+
+        .item2 {
+            grid-area: item2;
+        }
+
+        .item3 {
+            grid-area: item3;
+        }
+
+        .item4 {
+            grid-area: item4;
+        }
+        
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item1">1</div>
+        <div class="item2">2</div>
+        <div class="item3">3</div>
+        <div class="item4">4</div>
+    </div>
+</body>
+</html>

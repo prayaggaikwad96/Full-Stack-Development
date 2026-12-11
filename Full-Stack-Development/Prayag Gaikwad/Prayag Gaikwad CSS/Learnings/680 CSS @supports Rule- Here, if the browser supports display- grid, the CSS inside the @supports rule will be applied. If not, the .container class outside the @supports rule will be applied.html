@@ -1,53 +1,415 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Sections with Background Images</title>
     <style>
-        body{
-            background-color: aliceblue;
-            display: flex;
-        }
-        .container {
-            display: table;
-            width: 90%;
-            background-color: #2196F3;
-            padding: 10px;
+        :root {
+            --section-pad: clamp(2.25rem, 5vw, 4.75rem);
+            --grid-gap: clamp(0.85rem, 2vw, 1.5rem);
+            --radius: 14px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-hover: rgba(255, 255, 255, 0.22);
+            --border: rgba(255, 255, 255, 0.24);
+            --accent: #38bdf8;
         }
 
-        @supports (display: grid) {
-            .container {
-                display: grid;
-                grid: auto;
-                grid-gap: 10px;
-                background-color: #2196F3;
-                padding: 10px;
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #f8fafc;
+            background: #0f172a;
+            line-height: 1.6;
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin-inline: auto;
+            padding: 0.85rem clamp(1rem, 4vw, 3rem);
+        }
+
+        .brand {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: rgba(248, 250, 252, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: var(--glass);
+            color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.45rem 0.75rem;
+            font: 600 0.9rem inherit;
+            cursor: pointer;
+        }
+
+        :is(a, button):focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .page-section {
+            position: relative;
+            padding: var(--section-pad) clamp(1rem, 4vw, 3rem);
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            scroll-margin-top: 4rem;
+        }
+
+        .page-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.52), rgba(15, 23, 42, 0.68));
+            pointer-events: none;
+        }
+
+        .page-section>* {
+            position: relative;
+            max-width: 1100px;
+            margin-inline: auto;
+        }
+
+        .section-hero {
+            padding-block: clamp(3.5rem, 8vw, 6.5rem);
+            background-color: #1e3a8a;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(96, 165, 250, 0.35), transparent 45%),
+                url("https://images.pexels.com/photos/32381943/pexels-photo-32381943/free-photo-of-abstract-blue-geometric-pattern-background.jpeg?auto=compress&w=1260&h=750&dpr=1");
+        }
+
+        .section-grid {
+            background-color: #0f766e;
+            background-image: linear-gradient(135deg, rgba(15, 118, 110, 0.85), rgba(17, 94, 89, 0.9));
+        }
+
+        .section-footer {
+            background: #1e293b;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1,
+        h2 {
+            margin: 0 0 0.5rem;
+            line-height: 1.2;
+            text-wrap: balance;
+        }
+
+        h1 {
+            font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+        }
+
+        h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+        }
+
+        p {
+            margin: 0;
+            max-width: 65ch;
+            color: rgba(248, 250, 252, 0.9);
+            font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.35rem;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #082f49;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .grid-toolbar,
+        .toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.75rem;
+        }
+
+        .grid-toolbar {
+            justify-content: space-between;
+            margin-top: 1.15rem;
+        }
+
+        .status-badge {
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.92rem;
+        }
+
+        .status-badge strong {
+            color: #7dd3fc;
+        }
+
+        .btn-tool {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.4rem 0.85rem;
+            font: 600 0.88rem inherit;
+            cursor: pointer;
+        }
+
+        .btn-tool:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .btn-tool:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: var(--grid-gap);
+            margin-top: 1.25rem;
+        }
+
+        .card {
+            width: 100%;
+            font: 600 clamp(1.25rem, 2.2vw, 1.8rem) inherit;
+            color: #fff;
+            cursor: pointer;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: clamp(1.35rem, 2.5vw, 2.1rem);
+            transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), border-color 0.28s var(--ease);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: var(--glass-hover);
+        }
+
+        .card.is-selected {
+            background: rgba(56, 189, 248, 0.24);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+            transform: translateY(-3px);
+        }
+
+        code {
+            padding: 0.15em 0.4em;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 640px) {
+            .nav-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                inset-inline: 0;
+                flex-direction: column;
+                gap: 0;
+                background: rgba(15, 23, 42, 0.96);
+            }
+
+            .nav-links.is-open {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.85rem clamp(1rem, 4vw, 3rem);
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
             }
         }
 
-        .container>div {
-            background-color: rgba(255, 255, 255, 0.8);
-            text-align: center;
-            padding: 20px 0;
-            font-size: 30px;
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+
+            .card:hover,
+            .card.is-selected,
+            .btn-primary:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>The @supports Rule</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-inner">
+            <a href="#top" class="brand">LayoutDemo</a>
+            <button type="button" class="nav-toggle" aria-expanded="false"
+                aria-controls="primary-nav-links">Menu</button>
+            <ul id="primary-nav-links" class="nav-links">
+                <li><a href="#top">Home</a></li>
+                <li><a href="#grid-section">Grid</a></li>
+                <li><a href="#footer-section">Footer</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <p>If the browser supports display: grid, the CSS inside the @supports rule will be applied. If not, the .container
-        class outside the @supports rule will be applied:</p>
+    <section id="top" class="page-section section-hero">
+        <header>
+            <h1>Responsive Sections & Smooth Grid</h1>
+            <p>Each section has its own layered background, solid fallback color, and fluid spacing.</p>
+            <a href="#grid-section" class="btn-primary">Explore the Grid</a>
+        </header>
+    </section>
 
-    <div class="container">
-        <div class="item1">1</div>
-        <div class="item2">2</div>
-        <div class="item3">3</div>
-        <div class="item4">4</div>
-        <div class="item5">5</div>
-        <div class="item6">6</div>
-    </div>
+    <section id="grid-section" class="page-section section-grid" aria-labelledby="grid-heading">
+        <div>
+            <h2 id="grid-heading">Interactive Grid</h2>
+            <p>Automatically adapts from 1 column on phones to 3+ columns on wide screens. Click cards to toggle
+                selection.</p>
+            <div class="grid-toolbar">
+                <div id="grid-status" class="status-badge" role="status" aria-live="polite">Selected
+                    (<strong>0</strong>): <strong>None</strong></div>
+                <div class="toolbar-actions">
+                    <button type="button" id="toggle-select-all" class="btn-tool">Select all</button>
+                    <button type="button" id="clear-selection" class="btn-tool" disabled>Clear selection</button>
+                </div>
+            </div>
+            <div class="container" role="group" aria-label="Selectable cards">
+                <button type="button" class="card" aria-pressed="false" data-card-label="Card 1">1</button>
+                <button type="button" class="card" aria-pressed="false" data-card-label="Card 2">2</button>
+                <button type="button" class="card" aria-pressed="false" data-card-label="Card 3">3</button>
+                <button type="button" class="card" aria-pressed="false" data-card-label="Card 4">4</button>
+                <button type="button" class="card" aria-pressed="false" data-card-label="Card 5">5</button>
+                <button type="button" class="card" aria-pressed="false" data-card-label="Card 6">6</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer-section" class="page-section section-footer">
+        <p>Smooth hover and focus transitions respect <code>prefers-reduced-motion</code> for accessibility.</p>
+    </footer>
+
+    <script>
+        const navToggle = document.querySelector(".nav-toggle");
+        const navLinks = document.querySelector("#primary-nav-links");
+        const cards = [...document.querySelectorAll(".container .card")];
+        const statusEl = document.querySelector("#grid-status");
+        const toggleAllBtn = document.querySelector("#toggle-select-all");
+        const clearBtn = document.querySelector("#clear-selection");
+
+        navToggle?.addEventListener("click", () => {
+            const open = !navLinks.classList.contains("is-open");
+            navLinks.classList.toggle("is-open", open);
+            navToggle.setAttribute("aria-expanded", String(open));
+        });
+
+        navLinks?.addEventListener("click", (e) => {
+            if (!e.target.closest("a")) return;
+            navLinks.classList.remove("is-open");
+            navToggle?.setAttribute("aria-expanded", "false");
+        });
+
+        function renderSelection() {
+            const selected = cards.filter((c) => c.classList.contains("is-selected"));
+            const allSelected = cards.length > 0 && selected.length === cards.length;
+            const labels = selected.map((c) => c.dataset.cardLabel || `Card ${c.textContent.trim()}`).join(", ");
+
+            statusEl.innerHTML = selected.length
+                ? `Selected (<strong>${selected.length}</strong>): <strong>${labels}</strong>`
+                : `Selected (<strong>0</strong>): <strong>None</strong>`;
+
+            clearBtn.disabled = selected.length === 0;
+            toggleAllBtn.textContent = allSelected ? "Deselect all" : "Select all";
+            toggleAllBtn.setAttribute("aria-pressed", String(allSelected));
+        }
+
+        function setAllSelected(state) {
+            cards.forEach((c) => {
+                c.classList.toggle("is-selected", state);
+                c.setAttribute("aria-pressed", String(state));
+            });
+            renderSelection();
+        }
+
+        cards.forEach((card) => {
+            card.addEventListener("click", () => {
+                const active = card.classList.toggle("is-selected");
+                card.setAttribute("aria-pressed", String(active));
+                renderSelection();
+            });
+        });
+
+        toggleAllBtn?.addEventListener("click", () => {
+            const allSelected = cards.every((c) => c.classList.contains("is-selected"));
+            setAllSelected(!allSelected);
+        });
+
+        clearBtn?.addEventListener("click", () => setAllSelected(false));
+    </script>
 
 </body>
 
