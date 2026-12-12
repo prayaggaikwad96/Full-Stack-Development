@@ -12,7 +12,7 @@ import re
 import sys
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 REGISTRATION_PAGES = (
     "Full-Stack-Development/Prayag Gaikwad/Prayag Gaikwad CSS/Practice/12 Login Page 2- Creating Moments, Creating Memories.html",
