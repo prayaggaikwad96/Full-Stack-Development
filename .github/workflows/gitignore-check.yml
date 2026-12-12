@@ -2,9 +2,9 @@ name: Validate root gitignore
 
 on:
   push:
-    branches: [main]
+    branches: [main, developer]
   pull_request:
-    branches: [main, Developer]
+    branches: [main, developer]
   workflow_dispatch:
 
 permissions:
