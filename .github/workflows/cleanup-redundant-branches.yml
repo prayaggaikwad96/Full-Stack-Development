@@ -40,12 +40,8 @@ jobs:
             [[ "$branch" == "HEAD" ]] && continue
 
             case "$branch" in
-              main|Developer)
+              main|developer)
                 echo "PRIMARY — retain: $branch"
-                continue
-                ;;
-              developer)
-                echo "CASE-SENSITIVE RECOVERY REF — retain pending two-PC worktree and remote review: $branch"
                 continue
                 ;;
             esac
