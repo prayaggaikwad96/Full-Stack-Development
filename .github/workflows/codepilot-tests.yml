@@ -2,9 +2,9 @@ name: CodePilot tests
 
 on:
   pull_request:
-    branches: [main, Developer]
+    branches: [main, developer]
   push:
-    branches: [main]
+    branches: [main, developer]
   workflow_dispatch:
 
 permissions:
