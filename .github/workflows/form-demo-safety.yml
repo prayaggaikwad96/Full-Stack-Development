@@ -30,5 +30,8 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Compile Python scripts
+        run: python -m py_compile scripts/Dheeraj/check_local_only_form_demos.py scripts/Dheeraj/dheeraj.py
+
       - name: Validate local-only form demonstrations
         run: python scripts/Dheeraj/check_local_only_form_demos.py
