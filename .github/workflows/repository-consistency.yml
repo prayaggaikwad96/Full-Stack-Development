@@ -38,25 +38,47 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Report main and Developer synchronization state
+      - name: Report main and case-distinct development branch synchronization
         shell: bash
         run: |
           set -euo pipefail
+
+          report_pair() {
+            local primary_name="$1"
+            local secondary_name="$2"
+            local primary_ref="$3"
+            local secondary_ref="$4"
+            local primary_sha secondary_sha merge_base
+
+            primary_sha="$(git rev-parse "$primary_ref")"
+            secondary_sha="$(git rev-parse "$secondary_ref")"
+            echo "$primary_name=$primary_sha"
+            echo "$secondary_name=$secondary_sha"
+
+            if [[ "$primary_sha" == "$secondary_sha" ]]; then
+              echo "$primary_name and $secondary_name point to the exact same commit."
+            elif merge_base="$(git merge-base "$primary_ref" "$secondary_ref")"; then
+              echo "Shared merge base for $primary_name and $secondary_name: $merge_base"
+              echo "::warning::$primary_name and $secondary_name are not synchronized. This read-only workflow records divergence; it does not rewrite refs."
+              git rev-list --left-right --count "$primary_ref...$secondary_ref"
+              git log --oneline --left-right "$primary_ref...$secondary_ref"
+            else
+              echo "::error::$primary_name and $secondary_name have no common ancestor. Preserve both histories and review locally before reconciliation."
+              return 1
+            fi
+          }
+
           git fetch --no-tags origin main Developer
-          main_sha="$(git rev-parse refs/remotes/origin/main)"
-          developer_sha="$(git rev-parse refs/remotes/origin/Developer)"
-          echo "main=$main_sha"
-          echo "Developer=$developer_sha"
-          if [[ "$main_sha" == "$developer_sha" ]]; then
-            echo "Both branches point to the exact same commit."
-          elif merge_base="$(git merge-base refs/remotes/origin/main refs/remotes/origin/Developer)"; then
-            echo "Shared merge base: $merge_base"
-            echo "::warning::main and Developer are not synchronized. This read-only workflow records divergence; it does not rewrite refs."
-            git rev-list --left-right --count refs/remotes/origin/main...refs/remotes/origin/Developer
-            git log --oneline --left-right refs/remotes/origin/main...refs/remotes/origin/Developer
+          report_pair main Developer refs/remotes/origin/main refs/remotes/origin/Developer
+
+          # Lowercase developer is a separate, case-sensitive ref. It is optional,
+          # but when present it must be audited independently rather than conflated
+          # with uppercase Developer.
+          if git ls-remote --exit-code --heads origin refs/heads/developer >/dev/null 2>&1; then
+            git fetch --no-tags origin developer
+            report_pair main developer refs/remotes/origin/main refs/remotes/origin/developer
           else
-            echo "::warning::main and Developer have no common ancestor. Preserve both histories and review locally before reconciliation."
-            exit 1
+            echo "::notice::No lowercase developer ref exists on origin; skipping its comparison."
           fi
 
       - name: Check required repository hygiene files
