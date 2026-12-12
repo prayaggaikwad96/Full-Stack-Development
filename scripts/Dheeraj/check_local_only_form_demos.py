@@ -12,7 +12,9 @@ import re
 import sys
 
 
-ROOT = Path(__file__).resolve().parents[1]
+# File layout: <repo>/scripts/Dheeraj/check_local_only_form_demos.py
+# The audited demo pages live below the repository root, not scripts/.
+ROOT = Path(__file__).resolve().parents[2]
 
 REGISTRATION_PAGES = (
     "Full-Stack-Development/Prayag Gaikwad/Prayag Gaikwad CSS/Practice/12 Login Page 2- Creating Moments, Creating Memories.html",
