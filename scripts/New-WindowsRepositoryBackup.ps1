@@ -199,7 +199,7 @@ try {
     # Query both case-distinct development ref names; either may exist remotely.
     $remoteHeads = Save-GitReport -WorkingDirectory $repoRoot `
         -GitArguments @("ls-remote", "--heads", "origin", "main", "Developer", "developer") `
-        -Destination (Join-Path $outputDirectory "origin-main-developer-remote-refs.txt") `
+        -Destination (Join-Path $outputDirectory "origin-branch-refs.txt") `
         -AllowFailure `
         -SanitizeUrls
 
