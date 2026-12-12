@@ -4,8 +4,7 @@ on:
   push:
     branches: [main, Developer]
     paths:
-      - "scripts/*.ps1"
-      - "scripts/**/*.ps1"
+      - "**/*.ps1"
       - ".github/workflows/validate-powershell-syntax.yml"
   pull_request:
     branches: [main, Developer]
