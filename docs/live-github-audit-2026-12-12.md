@@ -50,7 +50,7 @@ The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly re
 ## Pull requests
 
 - **PR #111** — merged by squash on 12 December 2026. Merge commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`.
-- PR #111's exact head `786aa03bfd9054331b842f934523e01fce84b4af` passed all 13 reported check runs, including CodeQL, all eight Python/Node combinations, local-only form-demo safety, ignore validation, repository invariants, and nested-tree comparison.
+- PR #111's exact head `786aa03bfd9054331b842f934523e01fce84b4af` passed all 14 reported check runs, including CodeQL, all eight Python/Node combinations, local-only form-demo safety, ignore validation, repository invariants, and nested-tree comparison.
 - **PR #112** — closed unmerged as superseded by #111. Its branch remains pending local and history review.
 - No open PRs remained immediately after those two PR dispositions.
 
@@ -73,7 +73,7 @@ The form-demo regression was corrected in PR #111:
 2. The nested validator still calculated the repository root one directory too shallow.
 3. The newsletter test relied on a transient parser flag that was reset by the closing `</style>` tag; it now counts style blocks and verifies that every block is inside `<head>`.
 
-The exact PR head passed 13/13 reported checks. The post-merge push result also passed all five workflows. The nested-tree audit is a report, not an equality gate; its success does not mean the canonical and legacy learning trees are identical.
+The exact PR head passed 14/14 reported checks. The post-merge push result also passed all five workflows. The nested-tree audit is a report, not an equality gate; its success does not mean the canonical and legacy learning trees are identical.
 
 ## Branch protection and repository settings
 
