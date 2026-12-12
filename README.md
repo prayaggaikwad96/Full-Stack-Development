@@ -43,7 +43,8 @@ This repository contains learning materials, practical examples, and software pr
 - `docs/` — maintenance, audit, and operational documentation.
 - `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; its remote-head snapshot records `main`, uppercase `Developer`, and lowercase `developer` separately; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 - `scripts/Dheeraj/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
-- `.github/workflows/form-demo-safety.yml` — pull-request and push check for local-only form demo safety.
+- `.github/workflows/form-demo-safety.yml` — compiles the `scripts/Dheeraj` Python files and checks local-only form demo safety on pull requests and pushes.
+- `.github/workflows/validate-powershell-syntax.yml` — parses tracked PowerShell scripts on Windows without executing them.
 - `docs/github-main-branch-ruleset.json` — importable protection-ruleset template for `main`; a template is not itself proof that a ruleset is active. See [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 ## Branch workflow and synchronization
@@ -80,7 +81,8 @@ The `main` settings and direct-push rejection were observed through the owner's 
 - [CodeQL workflow](.github/workflows/codeql.yml) scans configured GitHub Actions, JavaScript/TypeScript, and Python code.
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
-- [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
+- [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles both Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
+- [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - PR #105 and PR #106 each passed their exact-head pull-request validation before merging (14/14 checks each).
 - PR #111 merged the correction for the workflow's old validator path, the validator's stale repository-root calculation, and the newsletter style-block parser false negative. Its exact PR head passed 14/14 reported checks. All five push-triggered workflows on the resulting `main` commit `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` subsequently passed, including CodeQL.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
