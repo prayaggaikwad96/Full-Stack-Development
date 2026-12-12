@@ -1,13 +1,15 @@
-# Protecting the main branch
+# Protecting main and developer
 
 **Prepared: 3 December 2026**  
 **Latest remote verification: 12 December 2026 (post-PR #111 merge).**
 
-The latest branch inventory reports `main` as protected, uppercase `Developer` as unprotected, and lowercase `developer` as protected. Their current heads are `main=e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`, `Developer=3a05a8a1193da4e2441c758fb522bc6fda9037b2`, and `developer=3a92bad28e966fb72609b68e2fec593d20003bd4`. The compare endpoint reports `main` 3 commits ahead of `Developer`; lowercase `developer` is one commit behind `main`. The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads for all three refs returned HTTP 403 (resource not accessible by integration). Therefore the effective required-review/check, bypass, force-push, and deletion rules remain **unverified**; a branch's `protected` summary flag is not enough to certify them. `Developer` and `developer` are case-distinct refs, not aliases; retain and inspect them separately until both Windows worktrees, their remotes, and independent backups have been verified.
+The latest live branch inventory contains the two primary refs `main` and lowercase `developer`. Their observed heads are `main=e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` and `developer=3a92bad28e966fb72609b68e2fec593d20003bd4`. A comparison by exact commit SHA reports `main` one commit ahead / 0 behind `developer`; the one-commit change affects the README, local-only form-safety workflow, and form-safety validator. The separate uppercase `developer` ref is not present in the latest branch inventory and its direct ref lookup returned no commit. Do not recreate it.
+
+The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads remain unavailable to the connected integration (HTTP 403). Therefore, the effective required-review/check, bypass, force-push, and deletion rules for `main` and `developer` remain **unverified**; a branch's protected summary flag is not enough to certify them. Configure and verify the two intended branches by their exact lowercase names in GitHub Settings.
 
 PR #111 merged to `main` on 12 December 2026. Its exact head passed all 14 reported pull-request checks, including CodeQL and the eight Python/Node combinations. The resulting `main` push checks passed for form-demo safety, CodePilot tests, repository consistency, and ignore validation; CodeQL subsequently completed successfully on the merged `main` commit; all five push-triggered workflows passed. This successful PR merge does not establish that all branch policies are configured as intended.
 
-This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure `Developer` separately according to the intended development workflow. For `main`, verify the active policy requires pull requests, strict current checks, resolved review conversations, blocks deletion and non-fast-forward updates, and has a minimal bypass policy. For `Developer`, the intended Option A configuration is direct owner pushes with force pushes and deletions disabled. Re-check the saved rule in GitHub Settings after future policy changes; do not infer the complete rule from the branch `protected` flag alone.
+This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure `developer` separately according to the intended development workflow. For `main`, verify the active policy requires pull requests, strict current checks, resolved review conversations, blocks deletion and non-fast-forward updates, and has a minimal bypass policy. For `developer`, the intended Option A configuration is direct owner pushes with force pushes and deletions disabled. Re-check the saved rule in GitHub Settings after future policy changes; do not infer the complete rule from the branch `protected` flag alone.
 
 ## What this ruleset enforces
 
@@ -37,11 +39,11 @@ GitHub documents repository ruleset import and management in [Creating rulesets 
 - Branch protections show pull requests, required checks, conversation resolution, deletion restriction, and force-push restriction enabled.
 - Open a harmless test PR into `main` and confirm every required check appears and passes before merging.
 - Confirm direct pushes, force pushes, and branch deletion are blocked by the rule.
-- Preserve `Developer` protection and inspect its effective configuration separately.
+- Protect `developer` against deletion and non-fast-forward updates; configure its pull-request/direct-push policy to match your intended workflow and verify the result.
 
 ## Required-check behavior
 
-The root gitignore validation and nested-tree report workflows have been configured to run on every pull request targeting `main` or `Developer`. This avoids a path-filtered workflow being skipped on a documentation-only PR while its check is marked required. Push triggers retain their path filters where appropriate.
+The root gitignore validation and nested-tree report workflows have been configured to run on every pull request targeting `main` or `developer`. This avoids a path-filtered workflow being skipped on a documentation-only PR while its check is marked required. Push triggers retain their path filters where appropriate.
 
 The nested-tree workflow produces a comparison report; it does not assert that the canonical and nested trees are identical. It is not included as a required check. Review its artifact when learning-tree changes are proposed.
 
