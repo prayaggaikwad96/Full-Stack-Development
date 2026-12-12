@@ -48,7 +48,7 @@ Each run creates a timestamped folder, for example:
         branches-and-upstreams.txt
         refs-and-object-ids.txt
         remote-names-and-urls.txt
-        origin-main-developer-remote-refs.txt
+        origin-branch-refs.txt
         submodule-status.txt
         ...
 
@@ -73,6 +73,6 @@ The script verifies that the Git bundle can be cloned and that the working-tree 
 
 ## After both machines pass
 
-Compare the origin-main-developer-remote-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
+Compare the origin-branch-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
 
 Only after both PC backups have been independently copied and restore-tested should any branch synchronization be considered. As of 12 December 2026, remote `main` is 3 commits ahead of uppercase `Developer` (0 behind), while lowercase `developer` is one commit behind `main`. First verify each PC's local status, upstream tracking, local-only commits, and exact branch casing against the captured remote refs. If and only if both worktrees contain no unique local commits or uncommitted changes that need preservation, fast-forward uppercase `Developer` to `origin/main` using a normal fast-forward-only operation; do not force-push or move `main`. Preserve lowercase `developer` as a separate ref until both machines' configured remotes and local branch use have been checked. If either worktree diverges or has uncommitted/untracked work, stop and reconcile it separately before pushing.
