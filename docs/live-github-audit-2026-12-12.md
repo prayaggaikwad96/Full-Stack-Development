@@ -49,7 +49,7 @@ The uppercase `Developer` ref was re-created at its last verified SHA after a li
 
 The historical refs contain branch-only commits. The closed #112 branch is superseded by the more complete merged #111 change, but its ref still has branch-only commits and changed paths. It should not be deleted solely because its PR is closed. The connector used for this audit does not expose a branch-ref deletion action.
 
-The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly read-only: it reports reachability candidates and never deletes, rewrites, or force-updates refs.
+The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly read-only: it reports reachability candidates and never deletes, rewrites, or force-updates refs. It retains `main`, `Developer`, and the case-distinct lowercase `developer` ref pending two-PC worktree and remote verification, instead of classifying lowercase `developer` as a cleanup candidate.
 
 ## Pull requests
 
