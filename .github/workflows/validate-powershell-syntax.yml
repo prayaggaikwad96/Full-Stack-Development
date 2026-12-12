@@ -28,6 +28,12 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
+      # The learning archive contains legacy filenames longer than 260 characters.
+      # Configure Git before checkout so Windows can materialize those tracked paths.
+      - name: Enable long paths for Git checkout
+        shell: pwsh
+        run: git config --global core.longpaths true
+
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
