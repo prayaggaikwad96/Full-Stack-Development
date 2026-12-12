@@ -11,7 +11,6 @@
 - Repository archived: No
 - Open Full-Stack-Development pull requests after consolidation: PR #114 (this documentation review); PR #113 was closed unmerged as a duplicate and its branch remains retained.
 - Open tracking issues: #28, #37, #53, #64, and #66
-- A live read briefly found uppercase `Developer` missing; it was restored at its last verified SHA `3a05a8a1193da4e2441c758fb522bc6fda9037b2` without changing `main` or rewriting history.
 - Branch comparison: `main` is 3 commits ahead / 0 behind uppercase `Developer`
 - Lowercase `developer` is a distinct ref, one commit behind `main`
 
@@ -35,8 +34,6 @@ The remote branch listing returned the following refs at the audit capture:
 
 The branch `fix/form-demo-safety-path` used by merged PR #111 was automatically removed after merge because the repository has `delete_branch_on_merge=true`.
 
-The uppercase `Developer` ref was re-created at its last verified SHA after a live read found it absent. This restores the exact previous branch tip; it does not move `main`, merge commits, or rewrite history. Its branch summary remains unprotected and effective rules require owner-side verification.
-
 ### Commit comparisons and retention
 
 | Secondary ref | Commits unique to branch vs current main | Observed tree differences | Decision |
@@ -45,7 +42,8 @@ The uppercase `Developer` ref was re-created at its last verified SHA after a li
 | `docs/live-github-audit-2026-12-07` | 2 | README and historical audit report | Preserve |
 | `docs/repository-status-2026-12-10` | 6 | README, protection guide and historical audit report | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` (closed PR #112) | 3 | Workflow and validator | Retain pending local and branch-history review |
-| `developer` | 0 | One commit behind main; no tree difference in comparison | Preserve until both PCs and remotes are checked |
+| `developer` | 0 | One commit behind `main`; GitHub compare lists 3 changed paths (`README.md`, `.github/workflows/form-demo-safety.yml`, and `scripts/Dheeraj/check_local_only_form_demos.py`) | Preserve until both PCs and remotes are checked |
+| `docs/live-github-audit-2026-12-12` (closed PR #113) | 2 | Two branch-only commits and 2 changed files | Preserve as the closed audit PR's historical source until local/history review |
 
 The historical refs contain branch-only commits. The closed #112 branch is superseded by the more complete merged #111 change, but its ref still has branch-only commits and changed paths. It should not be deleted solely because its PR is closed. The connector used for this audit does not expose a branch-ref deletion action.
 
