@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid align-self with Layered Gradient Background</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 16px;
+            min-height: 100vh;
+            /* Outer page gradient behind the container */
+            background: linear-gradient(135deg, #b5cafc 10%, #89d6ee 50%, #f6b7b7 100%);
+            text-align: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-auto-rows: 220px;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 12px;
+            /* Gradient layered with the Golden Bridge background image */
+            background:
+                linear-gradient(135deg, rgba(185, 229, 247, 0.35), rgba(40, 57, 96, 0.55)),
+                url("https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/86/2023/08/30021548/Kh%C3%A1nh-Phan.jpg") center / cover no-repeat;
+        }
+
+        .container>div {
+            position: relative;
+            height: 140px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .container>div::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            transition: background 0.3s ease;
+        }
+
+        .container>div span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container>div:hover {
+            transform: scale(1.03);
+            border-color: #fff;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .container>div:hover::before {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Distinct Vietnam images per item */
+        .item1 {
+            align-self: start;
+            background-image: url("https://upload.wikimedia.org/wikipedia/commons/b/b9/Golden_Bridge_Da-Nang.jpg");
+        }
+
+        .item2 {
+            background-image: url("https://upload.wikimedia.org/wikipedia/commons/f/fd/Terraced_fields_Sa_Pa_Vietnam.JPG");
+        }
+
+        .item3 {
+            background-image: url("https://www.pullman-danang.com/wp-content/uploads/sites/86/2023/08/Thumbnail-image-from-Prawat-Thananithaporn-under-the-Shutterstock-Terms-of-Use.jpg");
+        }
+
+        .item4 {
+            background-image: url("https://images.unsplash.com/photo-1514282401047-d79a71a590e8");
+        }
+
+        .item5 {
+            background-image: url("https://images.unsplash.com/photo-1525825848744-8ae7d0c65bd1");
+        }
+
+        .item6 {
+            align-self: center;
+            background-image: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-auto-rows: 190px;
+            }
+
+            .container>div {
+                height: 125px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 style="color: #fff;">The align-self property</h2>
+    <p style="color: #e2e8f0;">Aligns individual grid items along the block (vertical) axis inside their cell.</p>
+
+    <div class="container">
+        <div class="item1"><span>Item 1</span></div>
+        <div class="item2"><span>Item 2</span></div>
+        <div class="item3"><span>Item 3</span></div>
+        <div class="item4"><span>Item 4</span></div>
+        <div class="item5"><span>Item 5</span></div>
+        <div class="item6"><span>Item 6</span></div>
+    </div>
+
+</body>
+
+</html>

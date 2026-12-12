@@ -1,11 +1,888 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Prayag Gaikwad — Personal Portfolio</title>
+    <style>
+        /* 1. CSS Variables & Reset */
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --tag-bg: #eff6ff;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --shadow: rgba(15, 23, 42, 0.06);
+            --backdrop: rgba(15, 23, 42, 0.55);
+            --radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1120;
+            --surface: #111827;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --tag-bg: rgba(59, 130, 246, 0.14);
+            --border: #1e293b;
+            --border-strong: #334155;
+            --shadow: rgba(0, 0, 0, 0.35);
+            --backdrop: rgba(2, 6, 23, 0.72);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* 2. Navigation Bar */
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background-color: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 0.45rem 0.8rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* 3. Layout Container & Sections */
+        main {
+            max-width: 980px;
+            margin: 2.25rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .section-heading {
+            font-size: 1.35rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Hero */
+        .hero {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.25rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background-color: var(--tag-bg);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.35rem);
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 62ch;
+            margin-bottom: 1.5rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid var(--accent);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-box {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+        }
+
+        .skill-box h3 {
+            font-size: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pill {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.85rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        /* Project Filters & Search */
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background-color: var(--surface);
+            color: var(--muted);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 0.4rem 0.9rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .filter-btn.is-active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .search-box {
+            flex: 1 1 220px;
+            max-width: 280px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.45rem 0.8rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: var(--surface);
+            color: var(--text);
+        }
+
+        .search-input:focus {
+            outline: 2px solid var(--accent);
+            border-color: var(--accent);
+        }
+
+        .empty-state {
+            background-color: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card[hidden] {
+            display: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px var(--shadow);
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        .stack {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .project-trigger {
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .project-trigger:hover {
+            text-decoration: underline;
+        }
+
+        /* Project Detail Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: var(--backdrop);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 50;
+        }
+
+        .modal-backdrop.is-open {
+            display: flex;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 560px;
+            background-color: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: 0 20px 45px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            line-height: 1.3;
+        }
+
+        .modal-close {
+            background-color: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            width: 2.1rem;
+            height: 2.1rem;
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .modal-summary {
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .modal-highlights {
+            list-style: disc;
+            padding-left: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.93rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Contact Form */
+        .contact-box {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 2rem 1rem;
+        }
+
+        @media (max-width: 600px) {
+
+            nav,
+            .nav-right {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 1.5rem;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+    <header>
+        <nav>
+            <a href="#" class="brand">Prayag Gaikwad<span>.</span></a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">
+                    Dark Mode
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="eyebrow">Frontend Developer &bull; Maharashtra, India</span>
+            <h1>Building fast, accessible interfaces with clean HTML &amp; CSS.</h1>
+            <p>
+                I focus on responsive layouts, clear visual hierarchy, and thoughtful UI details.
+                Swap in your own bio, projects, and skill pills to customize the page further.
+            </p>
+            <div class="actions">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-heading">Skills</h2>
+            <p class="section-sub">Core tools and habits grouped by how they show up in daily work.</p>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Markup &amp; Styling</h3>
+                    <div class="pills">
+                        <span class="pill">Semantic HTML5</span>
+                        <span class="pill">CSS Grid</span>
+                        <span class="pill">Flexbox</span>
+                        <span class="pill">Custom Properties</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Responsive &amp; UI</h3>
+                    <div class="pills">
+                        <span class="pill">Mobile-First CSS</span>
+                        <span class="pill">Fluid Typography</span>
+                        <span class="pill">Focus States</span>
+                        <span class="pill">Transitions</span>
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <h3>Workflow</h3>
+                    <div class="pills">
+                        <span class="pill">Git &amp; GitHub</span>
+                        <span class="pill">Browser DevTools</span>
+                        <span class="pill">Figma Handoff</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-heading">Selected Projects</h2>
+            <p class="section-sub">Filter by category, search by keyword, or open a case study modal.</p>
+
+            <div class="filter-controls">
+                <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn is-active" data-filter="all"
+                        aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="layout" aria-pressed="false">Layout</button>
+                    <button type="button" class="filter-btn" data-filter="components"
+                        aria-pressed="false">Components</button>
+                    <button type="button" class="filter-btn" data-filter="responsive" aria-pressed="false">Responsive
+                        UI</button>
+                </div>
+
+                <div class="search-box">
+                    <label for="projectSearch" class="pill"
+                        style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search
+                        projects</label>
+                    <input type="search" id="projectSearch" class="search-input"
+                        placeholder="Search projects or stack..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card" data-category="layout" data-title="SplitBill UPI Tracker"
+                    data-role="UI &amp; Frontend Layout" data-stack="HTML5, CSS Grid, Custom Properties"
+                    data-summary="Clean expense-splitting summary layout for group trips and flatmates with clear balance badges and settlement rows."
+                    data-highlights="Used CSS Grid for dense balance rows without horizontal overflow on mobile|High-contrast positive/negative settlement pills for fast scanning|Keyboard-friendly action buttons and clear visual hierarchy">
+                    <div>
+                        <h3>SplitBill UPI Tracker</h3>
+                        <p>Clean expense-splitting summary layout for group trips and flatmates with clear balance
+                            badges.</p>
+                    </div>
+                    <div class="project-meta">
+                        <span class="stack">HTML &bull; CSS Grid</span>
+                        <button type="button" class="project-trigger"
+                            aria-label="View details for SplitBill UPI Tracker">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="components" data-title="Monsoon Book Shelf"
+                    data-role="Responsive Component Design" data-stack="Semantic HTML, Flexbox, CSS Variables"
+                    data-summary="Reading tracker with category filter chips, progress indicators, and a compact two-column mobile view."
+                    data-highlights="Flexbox chip bar that wraps gracefully across narrow viewports|Progress bars styled with CSS custom properties for light and dark themes|Consistent card rhythm across varying book title and note lengths">
+                    <div>
+                        <h3>Monsoon Book Shelf</h3>
+                        <p>Reading tracker with category filter chips, progress indicators, and a compact two-column
+                            mobile view.</p>
+                    </div>
+                    <div class="project-meta">
+                        <span class="stack">Flexbox &bull; Variables</span>
+                        <button type="button" class="project-trigger" aria-label="View details for Monsoon Book Shelf">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="responsive" data-title="Studio Pricing Table"
+                    data-role="Responsive Marketing UI" data-stack="CSS Grid, Media Queries, Transitions"
+                    data-summary="Responsive comparison layout for freelance packages that highlights recommended plans without visual clutter."
+                    data-highlights="Equal-height tier cards using grid alignment so CTAs line up cleanly|Subtle accent border on the recommended tier rather than heavy drop shadows|Single-column stack on small screens with clear feature grouping">
+                    <div>
+                        <h3>Studio Pricing Table</h3>
+                        <p>Responsive comparison layout for freelance packages that highlights recommended plans without
+                            visual clutter.</p>
+                    </div>
+                    <div class="project-meta">
+                        <span class="stack">Responsive CSS</span>
+                        <button type="button" class="project-trigger"
+                            aria-label="View details for Studio Pricing Table">
+                            Case Study &rarr;
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <p id="noMatchesMsg" class="empty-state" hidden>No matching projects found. Try another keyword or reset the
+                category filter.</p>
+        </section>
+
+        <section id="contact" class="contact-box">
+            <h2 class="section-heading">Contact</h2>
+            <p class="section-sub">Send a note about a role, freelance project, or collaboration.</p>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Ananya Deshmukh" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="ananya@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4"
+                        placeholder="Tell me a bit about what you are building..."></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <span id="modalRole" class="eyebrow"></span>
+                    <h2 id="modalTitle" class="modal-title"></h2>
+                </div>
+                <button type="button" id="modalClose" class="modal-close"
+                    aria-label="Close project details">&times;</button>
+            </div>
+            <p id="modalSummary" class="modal-summary"></p>
+            <ul id="modalHighlights" class="modal-highlights"></ul>
+            <div class="modal-footer">
+                <span id="modalStack" class="stack"></span>
+                <a href="#contact" id="modalContactLink" class="btn">Ask About Project</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Prayag Gaikwad. Built with semantic HTML &amp; CSS.
+    </footer>
+
+    <script>
+        /* Theme Toggle */
+        const toggleBtn = document.getElementById("themeToggle");
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        function applyTheme(theme) {
+            const isDark = theme === "dark";
+            if (isDark) {
+                root.setAttribute("data-theme", "dark");
+            } else {
+                root.removeAttribute("data-theme");
+            }
+            toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+            toggleBtn.setAttribute("aria-pressed", String(isDark));
+            localStorage.setItem("portfolio-theme", theme);
+        }
+
+        applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+        toggleBtn.addEventListener("click", () => {
+            const currentTheme = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            applyTheme(currentTheme === "dark" ? "light" : "dark");
+        });
+
+        /* Project Category Filter + Live Keyword Search */
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
+        const searchInput = document.getElementById("projectSearch");
+        const noMatchesMsg = document.getElementById("noMatchesMsg");
+        let activeCategory = "all";
+
+        function filterProjects() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            projectCards.forEach((card) => {
+                const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+                const searchableText = [
+                    card.dataset.title || "",
+                    card.dataset.stack || "",
+                    card.dataset.role || "",
+                    card.textContent || ""
+                ].join(" ").toLowerCase();
+
+                const matchesQuery = !query || searchableText.includes(query);
+                const isVisible = matchesCategory && matchesQuery;
+
+                card.hidden = !isVisible;
+                if (isVisible) visibleCount += 1;
+            });
+
+            noMatchesMsg.hidden = visibleCount > 0;
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                activeCategory = button.dataset.filter;
+
+                filterButtons.forEach((btn) => {
+                    const isSelected = btn === button;
+                    btn.classList.toggle("is-active", isSelected);
+                    btn.setAttribute("aria-pressed", String(isSelected));
+                });
+
+                filterProjects();
+            });
+        });
+
+        searchInput.addEventListener("input", filterProjects);
+
+        /* Project Detail Modal */
+        const modal = document.getElementById("projectModal");
+        const modalClose = document.getElementById("modalClose");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalRole = document.getElementById("modalRole");
+        const modalSummary = document.getElementById("modalSummary");
+        const modalHighlights = document.getElementById("modalHighlights");
+        const modalStack = document.getElementById("modalStack");
+        const modalContactLink = document.getElementById("modalContactLink");
+        const messageField = document.getElementById("message");
+
+        let lastFocusedTrigger = null;
+
+        function openProjectModal(card, triggerEl) {
+            lastFocusedTrigger = triggerEl;
+            modalTitle.textContent = card.dataset.title || "";
+            modalRole.textContent = card.dataset.role || "";
+            modalSummary.textContent = card.dataset.summary || "";
+            modalStack.textContent = card.dataset.stack || "";
+
+            modalHighlights.innerHTML = "";
+            const points = (card.dataset.highlights || "").split("|").filter(Boolean);
+            points.forEach((point) => {
+                const li = document.createElement("li");
+                li.textContent = point;
+                modalHighlights.appendChild(li);
+            });
+
+            modal.hidden = false;
+            modal.classList.add("is-open");
+            document.body.style.overflow = "hidden";
+            modalClose.focus();
+        }
+
+        function closeProjectModal() {
+            modal.classList.remove("is-open");
+            modal.hidden = true;
+            document.body.style.overflow = "";
+            if (lastFocusedTrigger) {
+                lastFocusedTrigger.focus();
+                lastFocusedTrigger = null;
+            }
+        }
+
+        document.querySelectorAll(".project-trigger").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                const card = e.currentTarget.closest(".project-card");
+                if (card) openProjectModal(card, e.currentTarget);
+            });
+        });
+
+        modalClose.addEventListener("click", closeProjectModal);
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        modalContactLink.addEventListener("click", () => {
+            if (messageField && !messageField.value.trim()) {
+                messageField.value = `Hi Prayag, I'd love to hear more about ${modalTitle.textContent}.`;
+            }
+            closeProjectModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modal.hidden) {
+                closeProjectModal();
+            }
+        });
+    </script>
 </body>
+
 </html>

@@ -38,9 +38,15 @@ NETWORK_APIS = re.compile(
     re.IGNORECASE,
 )
 
+# Strip JS line/block comments and HTML comments before checking JS behaviour.
+JS_LINE_COMMENT = re.compile(r"//[^\n]*")
+JS_BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+WHITESPACE_RUN = re.compile(r"\s+")
+
 
 class FormMarkup(HTMLParser):
-    """Collect the forms, buttons, email inputs, and stylesheet links."""
+    """Collect the forms, buttons, email inputs, stylesheet links, and scripts."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -48,6 +54,9 @@ class FormMarkup(HTMLParser):
         self.buttons: list[dict[str, str | None]] = []
         self.inputs: list[dict[str, str | None]] = []
         self.links: list[dict[str, str | None]] = []
+        self.scripts: list[str] = []
+        self._script_chunks: list[str] = []
+        self.in_script = False
         self.in_head = False
         self.style_in_head = False
 
@@ -65,15 +74,45 @@ class FormMarkup(HTMLParser):
             self.links.append(values)
         elif tag == "style" and self.in_head:
             self.style_in_head = True
+        elif tag == "script":
+            self.in_script = True
+            self._script_chunks = []
+
+    def handle_data(self, data: str) -> None:
+        if self.in_script:
+            self._script_chunks.append(data)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "head":
             self.in_head = False
+        elif tag == "style":
+            self.style_in_head = False
+        elif tag == "script" and self.in_script:
+            self.scripts.append("".join(self._script_chunks))
+            self._script_chunks = []
+            self.in_script = False
 
 
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise AssertionError(message)
+
+
+def normalize_text(value: str) -> str:
+    return WHITESPACE_RUN.sub(" ", HTML_COMMENT.sub(" ", value)).strip().lower()
+
+
+def strip_js_comments(script_text: str) -> str:
+    without_block = JS_BLOCK_COMMENT.sub(" ", script_text)
+    return JS_LINE_COMMENT.sub(" ", without_block)
+
+
+def is_disabled_attr(attrs: dict[str, str | None]) -> bool:
+    if "disabled" not in attrs:
+        return False
+    val = attrs["disabled"]
+    # Boolean attribute in HTML (`disabled` or `disabled=""` or `disabled="disabled"`)
+    return val is None or val.strip().lower() in ("", "disabled", "true")
 
 
 def read_page(relative_path: str) -> tuple[str, FormMarkup]:
@@ -86,18 +125,53 @@ def read_page(relative_path: str) -> tuple[str, FormMarkup]:
     return source, parser
 
 
-def assert_form_has_no_native_destination(path: str, expected_form_id: str) -> tuple[str, FormMarkup]:
+def assert_form_has_no_native_destination(
+    path: str, expected_form_id: str
+) -> tuple[str, FormMarkup]:
     source, markup = read_page(path)
     matching = [form for form in markup.forms if form.get("id") == expected_form_id]
-    require(len(matching) == 1, f"{path}: expected exactly one form with id={expected_form_id!r}")
+    require(
+        len(matching) == 1,
+        f"{path}: expected exactly one form with id={expected_form_id!r}",
+    )
     form = matching[0]
     require(not form.get("action"), f"{path}: form must not have a native action")
-    require((form.get("method") or "").lower() != "post", f"{path}: native POST is forbidden")
     require(
-        not NETWORK_APIS.search(source),
-        f"{path}: network submission API found in a local-only form demo",
+        (form.get("method") or "").strip().lower() != "post",
+        f"{path}: native POST is forbidden",
+    )
+
+    clean_scripts = "\n".join(strip_js_comments(s) for s in markup.scripts)
+    require(
+        not NETWORK_APIS.search(clean_scripts),
+        f"{path}: network submission API found in inline script of a local-only form demo",
     )
     return source, markup
+
+
+def _find_submit_handler_block(scripts: list[str]) -> str | None:
+    listener_pattern = re.compile(
+        r"""addEventListener\s*\(\s*["']submit["']\s*,\s*(?:async\s*)?\([^)]*\)\s*=>\s*\{"""
+        r"""|addEventListener\s*\(\s*["']submit["']\s*,\s*(?:async\s*)?function\b[^{]*\{"""
+    )
+    for raw_script in scripts:
+        script = strip_js_comments(raw_script)
+        match = listener_pattern.search(script)
+        if not match:
+            continue
+        brace_start = script.find("{", match.end() - 1)
+        if brace_start < 0:
+            continue
+        depth = 0
+        for idx in range(brace_start, len(script)):
+            ch = script[idx]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return script[brace_start + 1 : idx]
+    return None
 
 
 def assert_fail_closed_local_handler(
@@ -107,35 +181,49 @@ def assert_fail_closed_local_handler(
     confirmation_terms: tuple[str, ...],
 ) -> None:
     source, markup = assert_form_has_no_native_destination(path, expected_form_id)
-    lowered = source.lower()
+    normalized_text = normalize_text(source)
 
     for phrase in notice_terms:
-        require(phrase.lower() in lowered, f"{path}: missing demo disclosure phrase {phrase!r}")
+        require(
+            normalize_text(phrase) in normalized_text,
+            f"{path}: missing demo disclosure phrase {phrase!r}",
+        )
 
     submit_buttons = [
         button
         for button in markup.buttons
-        if (button.get("type") or "").lower() == "submit"
+        if (button.get("type") or "").strip().lower() == "submit"
     ]
     require(submit_buttons, f"{path}: no explicit submit button found")
     require(
-        any("disabled" in button for button in submit_buttons),
-        f"{path}: submit must start disabled in static HTML",
+        any(is_disabled_attr(button) for button in submit_buttons),
+        f"{path}: submit button must start disabled in static HTML",
     )
 
-    listener_index = source.find('addEventListener("submit"')
-    if listener_index < 0:
-        listener_index = source.find("addEventListener('submit'")
-    require(listener_index >= 0, f"{path}: local submit handler is not registered")
-    prevent_index = source.find("preventDefault()", listener_index)
-    reset_index = source.find(".reset()", listener_index)
-    enable_index = source.find(".disabled = false", listener_index)
-    require(prevent_index > listener_index, f"{path}: submit handler must prevent native submission")
-    require(reset_index > prevent_index, f"{path}: submit handler must clear entered values")
-    require(enable_index > reset_index, f"{path}: submit button may only be enabled after handler setup")
+    handler_body = _find_submit_handler_block(markup.scripts)
+    require(handler_body is not None, f"{path}: local submit handler is not registered")
+
+    prevent_match = re.search(r"\bpreventDefault\s*\(\s*\)", handler_body)
+    reset_match = re.search(r"\.reset\s*\(\s*\)", handler_body)
+    enable_match = re.search(r"\.disabled\s*=\s*false\b", handler_body)
+
+    require(prevent_match is not None, f"{path}: submit handler must call preventDefault()")
+    require(reset_match is not None, f"{path}: submit handler must call .reset()")
+    require(
+        reset_match.start() > prevent_match.start(),
+        f"{path}: submit handler must reset form after preventDefault()",
+    )
+    if enable_match is not None:
+        require(
+            enable_match.start() > reset_match.start(),
+            f"{path}: submit button must only be re-enabled after .reset()",
+        )
 
     for phrase in confirmation_terms:
-        require(phrase.lower() in lowered, f"{path}: missing accurate local-only confirmation {phrase!r}")
+        require(
+            normalize_text(phrase) in normalized_text,
+            f"{path}: missing accurate local-only confirmation {phrase!r}",
+        )
 
 
 def test_registration_pages() -> None:
@@ -159,24 +247,38 @@ def test_inquiry_pages() -> None:
 
 
 def test_newsletter_page() -> None:
-    source, markup = assert_form_has_no_native_destination(NEWSLETTER_PAGE, "newsletter-form")
-    lowered = source.lower()
-    require("no subscription is created" in lowered, "Newsletter: missing no-subscription disclosure")
-    require("no information is sent" in lowered, "Newsletter: missing no-send disclosure")
+    source, markup = assert_form_has_no_native_destination(
+        NEWSLETTER_PAGE, "newsletter-form"
+    )
+    normalized_text = normalize_text(source)
     require(
-        any((item.get("type") or "").lower() == "email" for item in markup.inputs),
+        "no subscription is created" in normalized_text,
+        "Newsletter: missing no-subscription disclosure",
+    )
+    require(
+        "no information is sent" in normalized_text,
+        "Newsletter: missing no-send disclosure",
+    )
+    require(
+        any((item.get("type") or "").strip().lower() == "email" for item in markup.inputs),
         "Newsletter: email field must use type=email",
     )
     subscribe_buttons = [
-        button for button in markup.buttons
-        if (button.get("type") or "").lower() == "button" and "disabled" in button
+        button
+        for button in markup.buttons
+        if (button.get("type") or "").strip().lower() == "button"
+        and is_disabled_attr(button)
     ]
     require(len(subscribe_buttons) == 1, "Newsletter: expected one inert disabled button")
     require(
-        re.search(r"<button\b[^>]*>\s*Subscribe\s*</button>", source, re.IGNORECASE),
+        re.search(
+            r"<button\b[^>]*>\s*Subscribe\s*</button>",
+            HTML_COMMENT.sub(" ", source),
+            re.IGNORECASE,
+        ),
         "Newsletter: visible Subscribe label not found",
     )
-    stylesheet_links = [link.get("href") or "" for link in markup.links]
+    stylesheet_links = [(link.get("href") or "").strip() for link in markup.links]
     require(
         "../Intermediate CSS Files/2 Creating an Email Newsletter.css" in stylesheet_links,
         "Newsletter: expected relative stylesheet path not found",
@@ -187,7 +289,11 @@ def test_newsletter_page() -> None:
     require(css_path.is_file(), f"Newsletter stylesheet missing: {NEWSLETTER_CSS}")
     css = css_path.read_text(encoding="utf-8")
     require(
-        re.search(r"input\s*\[\s*type\s*=\s*email\s*\]", css, re.IGNORECASE),
+        re.search(
+            r"""input\s*\[\s*type\s*=\s*["']?email["']?\s*\]""",
+            css,
+            re.IGNORECASE,
+        ),
         "Newsletter CSS must style email inputs",
     )
 

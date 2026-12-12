@@ -15,10 +15,11 @@
 
         :root {
             --box-width: 500px;
-            --side-width: 120px;
-            --shape-size: 64px;
-            --box-height: 400px;
+            --side-width: clamp(64px, 14vw, 120px);
+            --shape-size: clamp(44px, 8vw, 64px);
+            --box-height: clamp(300px, 50vh, 420px);
             --anim-duration: 3s;
+            --anim-ease: cubic-bezier(0.45, 0, 0.2, 1);
             --travel-y: calc(var(--box-height) * 0.1);
 
             /* Default: Light Pastel */
@@ -36,8 +37,8 @@
             --hexagon-color: #34d399;
             --octagon-color: #fb7185;
 
-            /* Distance from shape center in side column to center of .outer-box */
-            --travel-x: calc(var(--side-width) / 2 + var(--box-width) / 2 - var(--shape-size) / 2);
+            /* Distance from shape horizontal center in side column to center of .outer-box */
+            --travel-x: calc(var(--side-width) / 2 + var(--box-width) / 2 - var(--shape-width, var(--shape-size)) / 2);
         }
 
         /* Dark Neon Theme */
@@ -76,12 +77,12 @@
 
         body {
             margin: 0;
-            min-height: 100vh;
+            min-height: 100dvh;
             background-color: var(--page-bg);
             color: var(--box-border);
-            font-family: system-ui, -apple-system, Arial, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-x: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            transition: background-color 0.3s var(--anim-ease), color 0.3s var(--anim-ease);
         }
 
         body.is-paused .shape {
@@ -90,16 +91,18 @@
 
         .header {
             text-align: center;
-            margin: 25px 0 36px;
+            margin: clamp(18px, 3vw, 28px) 0 clamp(24px, 4vw, 38px);
             padding: 0 16px;
         }
 
         h1 {
             margin: 0 0 14px;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            line-height: 1.2;
         }
 
         .controls {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
@@ -113,10 +116,16 @@
             border: 2px solid var(--btn-border);
             border-radius: 999px;
             padding: 8px 16px;
-            font-size: 14px;
+            font-size: 0.875rem;
             font-weight: 600;
+            line-height: 1.2;
             cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.25s ease, border-color 0.25s ease;
+            transition:
+                transform 0.2s var(--anim-ease),
+                background-color 0.3s var(--anim-ease),
+                border-color 0.3s var(--anim-ease),
+                color 0.3s var(--anim-ease),
+                opacity 0.2s ease;
         }
 
         .control-btn:hover:not(:disabled) {
@@ -124,7 +133,7 @@
         }
 
         .control-btn:active:not(:disabled) {
-            transform: translateY(0);
+            transform: translateY(0) scale(0.98);
         }
 
         .control-btn:focus-visible {
@@ -133,20 +142,23 @@
         }
 
         .control-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.55;
             cursor: not-allowed;
         }
 
         .palette-label {
-            font-size: 14px;
-            opacity: 0.88;
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0.9;
+            padding: 4px 6px;
         }
 
         .container {
-            width: min(740px, calc(100% - 20px));
+            width: min(820px, calc(100% - 24px));
             margin: 0 auto 40px;
             display: grid;
             grid-template-columns: var(--side-width) minmax(0, 1fr) var(--side-width);
+            gap: clamp(6px, 2vw, 16px);
             align-items: center;
         }
 
@@ -154,36 +166,41 @@
             width: 100%;
             height: var(--box-height);
             border: 3px solid var(--box-border);
-            border-radius: 12px;
+            border-radius: 14px;
             background-color: var(--box-bg);
             box-shadow: var(--box-shadow);
-            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            transition:
+                background-color 0.3s var(--anim-ease),
+                border-color 0.3s var(--anim-ease),
+                box-shadow 0.3s var(--anim-ease);
         }
 
         .side {
-            width: var(--side-width);
+            width: 100%;
             height: var(--box-height);
             display: flex;
             flex-direction: column;
-            justify-content: space-around;
+            justify-content: space-evenly;
             align-items: center;
             position: relative;
             z-index: 2;
         }
 
         .shape {
-            width: var(--shape-size);
+            --shape-width: var(--shape-size);
+            width: var(--shape-width);
             height: var(--shape-size);
             flex-shrink: 0;
             translate: 0 0;
             rotate: 0deg;
+            will-change: translate, rotate;
             animation-duration: var(--anim-duration);
-            animation-delay: 0.6s;
+            animation-delay: 0.3s;
             animation-iteration-count: infinite;
             animation-fill-mode: both;
-            animation-timing-function: ease-in-out;
+            animation-timing-function: var(--anim-ease);
             animation-play-state: running;
-            transition: background-color 0.25s ease;
+            transition: background-color 0.3s var(--anim-ease);
         }
 
         /* Left Side Shapes */
@@ -201,13 +218,13 @@
 
         .square {
             background-color: var(--square-color);
-            border-radius: 6px;
+            border-radius: 8px;
             animation-name: squareAnimation;
         }
 
         /* Right Side Shapes */
         .kite {
-            width: calc(var(--shape-size) * 0.9);
+            --shape-width: calc(var(--shape-size) * 0.9);
             height: calc(var(--shape-size) * 1.15);
             background-color: var(--kite-color);
             clip-path: polygon(50% 0%, 100% 35%, 50% 100%, 0% 35%);
@@ -215,7 +232,7 @@
         }
 
         .hexagon {
-            width: calc(var(--shape-size) * 1.05);
+            --shape-width: calc(var(--shape-size) * 1.05);
             height: calc(var(--shape-size) * 0.9);
             background-color: var(--hexagon-color);
             clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
@@ -251,10 +268,12 @@
             0%,
             100% {
                 translate: 0 0;
+                rotate: 0deg;
             }
 
             50% {
                 translate: var(--travel-x) 0;
+                rotate: 90deg;
             }
         }
 
@@ -315,34 +334,13 @@
             }
         }
 
-        /* Tablet / Mobile */
-        @media screen and (max-width: 760px) {
-            :root {
-                --side-width: 80px;
-                --shape-size: 56px;
-                --box-height: 350px;
-            }
-        }
-
-        /* Small Mobile Screens */
-        @media screen and (max-width: 480px) {
-            :root {
-                --side-width: 65px;
-                --shape-size: 46px;
-                --box-height: 300px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-        }
-
-        /* Accessibility */
+        /* Reduced Motion Accessibility */
         @media (prefers-reduced-motion: reduce) {
             .shape {
                 animation: none;
                 translate: 0 0;
                 rotate: 0deg;
+                will-change: auto;
             }
 
             .control-btn,
@@ -361,8 +359,8 @@
         <h1>CSS Shapes Animation</h1>
         <div class="controls">
             <button type="button" class="control-btn" id="togglePlayBtn" aria-pressed="false">Pause</button>
-            <button type="button" class="control-btn" id="speedBtn" aria-label="Change animation speed">Speed:
-                1x</button>
+            <button type="button" class="control-btn" id="speedBtn"
+                aria-label="Animation speed: 1x. Click to change speed">Speed: 1x</button>
             <button type="button" class="control-btn" id="paletteBtn">Switch Palette</button>
             <span class="palette-label" id="paletteLabel" aria-live="polite">Palette: Light Pastel</span>
         </div>
@@ -395,13 +393,16 @@
         const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         let isPaused = false;
+
         const syncReducedMotion = () => {
             if (reducedMotionQuery.matches) {
                 togglePlayBtn.disabled = true;
                 togglePlayBtn.textContent = 'Motion Off';
+                togglePlayBtn.setAttribute('aria-pressed', 'false');
             } else {
                 togglePlayBtn.disabled = false;
                 togglePlayBtn.textContent = isPaused ? 'Play' : 'Pause';
+                togglePlayBtn.setAttribute('aria-pressed', String(isPaused));
             }
         };
 
@@ -425,6 +426,7 @@
             const current = speeds[speedIndex];
             root.style.setProperty('--anim-duration', current.duration);
             speedBtn.textContent = `Speed: ${current.label}`;
+            speedBtn.setAttribute('aria-label', `Animation speed: ${current.label}. Click to change speed`);
         });
 
         const palettes = [
@@ -449,19 +451,32 @@
             applyPalette(paletteIndex);
         });
 
-        const syncBoxWidth = () => {
+        let rafId = null;
+        let lastWidth = -1;
+
+        const updateBoxWidth = () => {
+            rafId = null;
             const width = Math.round(outerBox.getBoundingClientRect().width);
-            root.style.setProperty('--box-width', `${width}px`);
+            if (width > 0 && width !== lastWidth) {
+                lastWidth = width;
+                root.style.setProperty('--box-width', `${width}px`);
+            }
         };
 
-        syncBoxWidth();
+        const scheduleBoxWidthSync = () => {
+            if (rafId === null) {
+                rafId = window.requestAnimationFrame(updateBoxWidth);
+            }
+        };
+
+        updateBoxWidth();
         syncReducedMotion();
 
         if ('ResizeObserver' in window) {
-            const observer = new ResizeObserver(syncBoxWidth);
+            const observer = new ResizeObserver(scheduleBoxWidthSync);
             observer.observe(outerBox);
         } else {
-            window.addEventListener('resize', syncBoxWidth, { passive: true });
+            window.addEventListener('resize', scheduleBoxWidthSync, { passive: true });
         }
 
         if (typeof reducedMotionQuery.addEventListener === 'function') {

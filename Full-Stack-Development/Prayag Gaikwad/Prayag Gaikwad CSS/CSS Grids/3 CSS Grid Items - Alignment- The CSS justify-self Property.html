@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Live justify-self Grid (Clear Images Everywhere)</title>
+    <style>
+        :root {
+            --panel: rgba(100, 108, 127, 0.78);
+            --text: #ffffff;
+            --muted: #f1f5f9;
+            --accent: #facc15;
+            --scope-all: #38bdf8;
+            --gap: clamp(8px, 1.5vw, 16px);
+            --radius: clamp(8px, 1.5vw, 14px);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --page-bg-photo: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85");
+            --page-bg-fallback: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%231e3a8a'/%3E%3Cpath d='M0 80h160M80 0v160' stroke='%2360a5fa' stroke-opacity='0.35'/%3E%3C/svg%3E");
+            --grid-bg-photo: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85");
+            --grid-bg-fallback: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23bae6fd' stroke-opacity='0.4' stroke-width='1'%3E%3Cpath d='M0 60h120M60 0v120'/%3E%3Ccircle cx='60' cy='60' r='26'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            padding: clamp(12px, 3vw, 32px);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.45;
+            background-color: #1e3a8a;
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.35)),
+                var(--page-bg-photo),
+                var(--page-bg-fallback);
+            background-size: cover, cover, 160px 160px;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .app {
+            max-width: min(1100px, 100%);
+            margin-inline: auto;
+            padding: clamp(12px, 2vw, 24px);
+            border-radius: calc(var(--radius) + 4px);
+            background: rgba(88, 93, 104, 0.52);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        h2 {
+            margin: 0 0 6px;
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        p {
+            margin: 0 0 clamp(10px, 2vw, 18px);
+            color: var(--muted);
+            font-size: clamp(0.875rem, 1.4vw, 1rem);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(6px, 1vw, 10px);
+            margin-bottom: clamp(12px, 2vw, 20px);
+        }
+
+        .controls button {
+            padding: clamp(8px, 1.2vw, 11px) clamp(12px, 1.8vw, 18px);
+            font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+            font-weight: 600;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: var(--panel);
+            color: var(--text);
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.2s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+        }
+
+        .controls button:hover {
+            transform: translateY(-1px);
+        }
+
+        .controls button:active {
+            transform: scale(0.97);
+        }
+
+        .controls button.selected-align {
+            background: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+        }
+
+        .controls button.scope-on {
+            background: var(--scope-all);
+            color: #0f172a;
+            border-color: var(--scope-all);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--gap);
+            padding: clamp(10px, 2vw, 20px);
+            border-radius: var(--radius);
+            background-color: #1d4ed8;
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.22), rgba(15, 23, 42, 0.32)),
+                var(--grid-bg-photo),
+                var(--grid-bg-fallback);
+            background-size: cover, cover, 120px 120px;
+            background-position: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .grid button {
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1vw, 12px);
+            width: fit-content;
+            max-width: 100%;
+            padding: clamp(6px, 1vw, 10px) clamp(10px, 1.4vw, 14px);
+            border-radius: calc(var(--radius) - 4px);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.96);
+            color: #0f172a;
+            font-size: clamp(1rem, 2.2vw, 1.65rem);
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+        }
+
+        .grid button img {
+            width: clamp(36px, 5.5vw, 60px);
+            height: clamp(36px, 5.5vw, 60px);
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            opacity: 1;
+            filter: none;
+        }
+
+        .grid button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .grid button.active {
+            background: var(--accent);
+            border-color: #0f172a;
+            box-shadow: 0 10px 24px rgba(250, 204, 21, 0.4);
+        }
+
+        .item1 {
+            justify-self: right;
+        }
+
+        .item6 {
+            justify-self: center;
+        }
+
+        #status {
+            margin-top: clamp(12px, 2vw, 18px);
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--panel);
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        pre.css-preview {
+            margin: clamp(10px, 1.8vw, 16px) 0 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f8fafc;
+            font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+            overflow-x: auto;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .grid button {
+                flex-direction: column;
+                text-align: center;
+                gap: 4px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <h2>Live justify-self Controls</h2>
+        <p>Keys <strong>1–6</strong> select an item; <strong>S</strong>, <strong>C</strong>, <strong>R</strong>,
+            <strong>T</strong> align; <strong>A</strong> toggles Apply to All; <strong>Y</strong> copies CSS;
+            <strong>0</strong> resets.</p>
+
+        <div class="controls" id="controls">
+            <button type="button" data-align="start">start (S)</button>
+            <button type="button" data-align="center">center (C)</button>
+            <button type="button" data-align="right">right (R)</button>
+            <button type="button" data-align="stretch">stretch (T)</button>
+            <button type="button" id="allToggle" aria-pressed="false">Apply to All: OFF (A)</button>
+            <button type="button" id="copyCssBtn">Copy CSS (Y)</button>
+            <button type="button" id="resetBtn">Reset (0)</button>
+        </div>
+
+        <div class="grid" id="grid"></div>
+        <p id="status">Selected item 1 (justify-self: right) · Target: Selected item 1</p>
+        <pre class="css-preview" id="cssPreview"></pre>
+    </main>
+
+    <script>
+        const svgFallback = (bg, label) =>
+            `data:image/svg+xml,${encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" rx="14" fill="${bg}"/><text x="40" y="48" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#fff">${label}</text></svg>`
+            )}`;
+
+        const probeImage = (url, cssVar) => {
+            const img = new Image();
+            img.src = url;
+            img.onerror = () => document.documentElement.style.setProperty(cssVar, "none");
+        };
+
+        probeImage("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85", "--page-bg-photo");
+        probeImage("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85", "--grid-bg-photo");
+
+        const cardData = [
+            { n: 1, cls: "item1 active", src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=240&q=85", fallback: svgFallback("#ef4444", "1") },
+            { n: 2, cls: "", src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=240&q=85", fallback: svgFallback("#10b981", "2") },
+            { n: 3, cls: "", src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=240&q=85", fallback: svgFallback("#8b5cf6", "3") },
+            { n: 4, cls: "", src: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=240&q=85", fallback: svgFallback("#f97316", "4") },
+            { n: 5, cls: "", src: "https://images.unsplash.com/photo-1466781783364-36c955e42a7f?auto=format&fit=crop&w=240&q=85", fallback: svgFallback("#06b6d4", "5") },
+            { n: 6, cls: "item6", src: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=240&q=85", fallback: svgFallback("#ec4899", "6") }
+        ];
+
+        const grid = document.getElementById("grid");
+        grid.innerHTML = cardData
+            .map((d) => `<button type="button" class="${d.cls}" data-index="${d.n}"><img src="${d.src}" data-fallback="${d.fallback}" alt="Item ${d.n}"><span>${d.n}</span></button>`)
+            .join("");
+
+        grid.querySelectorAll("img").forEach((img) => {
+            img.addEventListener("error", () => {
+                if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+                    img.src = img.dataset.fallback;
+                }
+            }, { once: true });
+        });
+
+        const items = [...grid.querySelectorAll("button")];
+        const alignButtons = [...document.querySelectorAll("#controls button[data-align]")];
+        const allToggle = document.getElementById("allToggle");
+        const copyCssBtn = document.getElementById("copyCssBtn");
+        const status = document.getElementById("status");
+        const cssPreview = document.getElementById("cssPreview");
+        const keyMap = { s: "start", c: "center", r: "right", t: "stretch" };
+        let selected = items[0];
+        let applyToAll = false;
+
+        const buildCssRules = () =>
+            items
+                .map((btn) => {
+                    const idx = btn.dataset.index;
+                    const val = btn.style.justifySelf || getComputedStyle(btn).justifySelf;
+                    return `.item${idx} { justify-self: ${val}; }`;
+                })
+                .join("\n");
+
+        const syncAlignHighlight = (align) => {
+            alignButtons.forEach((btn) => btn.classList.toggle("selected-align", btn.dataset.align === align));
+        };
+
+        const syncScopeButton = () => {
+            allToggle.setAttribute("aria-pressed", String(applyToAll));
+            allToggle.classList.toggle("scope-on", applyToAll);
+            allToggle.textContent = `Apply to All: ${applyToAll ? "ON" : "OFF"} (A)`;
+        };
+
+        const updateStatus = (extraNote = "") => {
+            const align = getComputedStyle(selected).justifySelf;
+            const num = selected.dataset.index;
+            const scopeLabel = applyToAll ? "All 6 items" : `Selected item ${num}`;
+            status.textContent = `Selected item ${num} (justify-self: ${align}) · Target: ${scopeLabel}${extraNote ? ` · ${extraNote}` : ""}`;
+            cssPreview.textContent = buildCssRules();
+            syncAlignHighlight(align);
+            syncScopeButton();
+        };
+
+        const copyCssRules = async () => {
+            const cssText = buildCssRules();
+            try {
+                await navigator.clipboard.writeText(cssText);
+            } catch {
+                const ta = document.createElement("textarea");
+                ta.value = cssText;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                ta.remove();
+            }
+            copyCssBtn.textContent = "Copied!";
+            updateStatus("CSS rules copied to clipboard");
+            setTimeout(() => {
+                copyCssBtn.textContent = "Copy CSS (Y)";
+            }, 1500);
+        };
+
+        const applyAlign = (align) => {
+            const targets = applyToAll ? items : [selected];
+            targets.forEach((btn) => { btn.style.justifySelf = align; });
+            updateStatus();
+        };
+
+        const selectItem = (btn) => {
+            selected.classList.remove("active");
+            selected = btn;
+            selected.classList.add("active");
+            updateStatus();
+        };
+
+        const toggleApplyAll = () => {
+            applyToAll = !applyToAll;
+            updateStatus();
+        };
+
+        const resetAll = () => {
+            applyToAll = false;
+            items.forEach((btn) => btn.style.removeProperty("justify-self"));
+            selectItem(items[0]);
+        };
+
+        items.forEach((btn) => btn.addEventListener("click", () => selectItem(btn)));
+        document.getElementById("controls").addEventListener("click", (e) => {
+            if (e.target.dataset.align) applyAlign(e.target.dataset.align);
+        });
+        allToggle.addEventListener("click", toggleApplyAll);
+        copyCssBtn.addEventListener("click", copyCssRules);
+        document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+        document.addEventListener("keydown", (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const key = e.key.toLowerCase();
+            const index = Number(e.key) - 1;
+            if (index >= 0 && index < items.length) return selectItem(items[index]);
+            if (e.key === "0") return resetAll();
+            if (key === "a") return toggleApplyAll();
+            if (key === "y") return copyCssRules();
+            if (keyMap[key]) applyAlign(keyMap[key]);
+        });
+
+        updateStatus();
+    </script>
+</body>
+
+</html>

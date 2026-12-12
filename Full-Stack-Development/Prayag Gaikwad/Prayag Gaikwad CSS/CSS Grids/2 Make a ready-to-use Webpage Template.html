@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Clickable Responsive CSS Grid</title>
+    <style>
+        :root {
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --dur: 240ms;
+            --gap: clamp(8px, 1.2vw, 16px);
+            --r: clamp(8px, 1vw, 14px);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: clamp(12px, 3vw, 28px);
+            font-family: system-ui, sans-serif;
+            color: #0f172a;
+            background: url("https://images.unsplash.com/photo-1784570269737-21da4658a609?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D") center / cover fixed;
+            overflow-x: clip;
+        }
+
+        body.drawer-open {
+            overflow: hidden;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            border: 1px solid #cbd5e1;
+            background: rgb(255 255 255 / 0.92);
+            color: #0f172a;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font: 600 0.9rem/1 inherit;
+            cursor: pointer;
+            transition: background var(--dur) var(--ease), color var(--dur) var(--ease), transform 140ms var(--ease);
+        }
+
+        .btn[aria-expanded="true"] {
+            background: #0f172a;
+            color: #fff;
+            border-color: #0f172a;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .shell {
+            position: relative;
+            container: layout / inline-size;
+            max-width: 1800px;
+            margin-inline: auto;
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: rgb(15 23 42 / 0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--dur) var(--ease);
+        }
+
+        .backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas: "header" "main" "right" "footer";
+            gap: var(--gap);
+            padding: var(--gap);
+            min-height: min(72dvh, 900px);
+            background: rgb(15 23 42 / 0.2);
+            border-radius: var(--r);
+        }
+
+        .tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 0;
+            padding: clamp(10px, 1.8vw, 20px);
+            background: rgb(255 255 255 / 0.78);
+            border: 2px solid transparent;
+            border-radius: var(--r);
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform var(--dur) var(--ease), background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+        }
+
+        .tile img {
+            width: min(100%, 150px);
+            height: clamp(54px, 9dvh, 92px);
+            object-fit: cover;
+            border-radius: calc(var(--r) - 3px);
+            pointer-events: none;
+        }
+
+        .tile.active {
+            background: rgb(255 255 255 / 0.95);
+            border-color: #0f172a;
+        }
+
+        .tile:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .tile:hover {
+                transform: translateY(-2px);
+                background: rgb(255 255 255 / 0.9);
+            }
+        }
+
+        .header {
+            grid-area: header;
+            view-transition-name: t-header;
+        }
+
+        .menu {
+            grid-area: menu;
+            view-transition-name: t-menu;
+        }
+
+        .main {
+            grid-area: main;
+            view-transition-name: t-main;
+        }
+
+        .right {
+            grid-area: right;
+            view-transition-name: t-right;
+        }
+
+        .footer {
+            grid-area: footer;
+            view-transition-name: t-footer;
+        }
+
+        .close-btn {
+            display: none;
+        }
+
+        @container layout (max-width: 539px) {
+            .grid>.menu {
+                position: fixed;
+                top: 12px;
+                bottom: 12px;
+                left: 12px;
+                z-index: 50;
+                width: min(80vw, 300px);
+                background: rgb(255 255 255 / 0.97);
+                box-shadow: 0 20px 40px rgb(15 23 42 / 0.3);
+                transform: translateX(calc(-100% - 24px));
+                visibility: hidden;
+                transition: transform var(--dur) var(--ease), visibility 0s linear var(--dur);
+            }
+
+            .grid.drawer-open>.menu {
+                transform: translateX(0);
+                visibility: visible;
+                transition: transform var(--dur) var(--ease), visibility 0s;
+            }
+
+            .grid>.menu .close-btn {
+                display: inline-flex;
+                align-self: flex-end;
+            }
+
+            .grid.right-collapsed .right {
+                display: none;
+            }
+        }
+
+        @container layout (min-width: 540px) {
+
+            .backdrop,
+            .close-btn {
+                display: none !important;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas: "header header" "main main" "menu right" "footer footer";
+            }
+
+            .grid.menu-collapsed .menu,
+            .grid.right-collapsed .right {
+                display: none;
+            }
+
+            .grid.right-collapsed:not(.menu-collapsed) {
+                grid-template-areas: "header header" "main main" "menu menu" "footer footer";
+            }
+
+            .grid.menu-collapsed:not(.right-collapsed) {
+                grid-template-areas: "header header" "main main" "right right" "footer footer";
+            }
+        }
+
+        @container layout (min-width: 820px) {
+            .grid {
+                grid-template-columns: minmax(140px, 1fr) repeat(2, minmax(0, 1.5fr)) minmax(130px, 1fr);
+                grid-template-rows: auto minmax(220px, 1fr) auto;
+                grid-template-areas: "header header header header" "menu main main right" "menu footer footer footer";
+            }
+
+            .grid.menu-collapsed {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-areas: "header header header" "main main right" "footer footer footer";
+            }
+
+            .grid.right-collapsed {
+                grid-template-columns: minmax(140px, 1fr) repeat(2, minmax(0, 1.5fr));
+                grid-template-areas: "header header header" "menu main main" "menu footer footer";
+            }
+
+            .grid.menu-collapsed.right-collapsed {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "header" "main" "footer";
+            }
+        }
+
+        @container layout (min-width: 1120px) {
+            .controls {
+                display: none;
+            }
+
+            .grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                grid-template-rows: auto minmax(260px, 1fr) auto;
+                grid-template-areas: "header header header header header header" "menu main main main main right" "menu footer footer footer footer footer";
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <div class="controls">
+            <button type="button" class="btn" data-panel="menu" aria-expanded="false">Menu</button>
+            <button type="button" class="btn" data-panel="right" aria-expanded="true">Right</button>
+        </div>
+        <div class="backdrop" id="backdrop"></div>
+        <div class="grid menu-collapsed" id="grid">
+            <div class="tile header" role="button" tabindex="0"><img
+                    src="https://img.magnific.com/premium-photo/abstract-architectural-geometry-with-shadows_1179146-32017.jpg?semt=ais_hybrid&w=740&q=80"
+                    alt="Header" /><span>Header</span></div>
+            <div class="tile menu" role="button" tabindex="0">
+                <button type="button" class="btn close-btn" id="closeBtn">Close (Esc)</button>
+                <img src="https://static.vecteezy.com/system/resources/previews/074/375/106/non_2x/minimalist-simple-menu-hamburger-navigation-icon-symbol-design-element-vector.jpg"
+                    alt="Menu" />
+                <span>Menu</span>
+            </div>
+            <div class="tile main active" role="button" tabindex="0"><img
+                    src="https://images.unsplash.com/photo-1786513426338-f9de21c2315e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="Main" /><span>Main</span></div>
+            <div class="tile right" role="button" tabindex="0"><img
+                    src="https://www.setproduct.com/blog/covers/sidebar-navigation-ui-design.webp"
+                    alt="Right" /><span>Right</span></div>
+            <div class="tile footer" role="button" tabindex="0"><img
+                    src="https://images.photowall.com/products/66301/horizon-view.jpg?w=1000&h=525&q=80"
+                    alt="Footer" /><span>Footer</span></div>
+        </div>
+    </div>
+
+    <script>
+        const grid = document.getElementById("grid"), backdrop = document.getElementById("backdrop"), closeBtn = document.getElementById("closeBtn");
+        const menuBtn = document.querySelector('[data-panel="menu"]'), rightBtn = document.querySelector('[data-panel="right"]');
+        const tiles = [...document.querySelectorAll(".tile")];
+        const isMobile = () => matchMedia("(max-width: 539px)").matches;
+        const smooth = (fn) => (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.startViewTransition) ? document.startViewTransition(fn) : fn();
+
+        function syncDrawer(open, focusBack = false) {
+            const show = isMobile() && open;
+            grid.classList.toggle("drawer-open", show);
+            backdrop.classList.toggle("open", show);
+            document.body.classList.toggle("drawer-open", show);
+            if (show) closeBtn.focus();
+            else if (focusBack && isMobile()) menuBtn.focus();
+        }
+
+        tiles.forEach((tile) => {
+            const select = () => {
+                tiles.forEach((t) => t.classList.toggle("active", t === tile));
+                if (tile.classList.contains("menu") && isMobile()) closeDrawer();
+            };
+            tile.onclick = select;
+            tile.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } };
+        });
+
+        menuBtn.onclick = () => smooth(() => {
+            const open = menuBtn.getAttribute("aria-expanded") !== "true";
+            menuBtn.setAttribute("aria-expanded", open);
+            grid.classList.toggle("menu-collapsed", !open);
+            syncDrawer(open);
+        });
+
+        rightBtn.onclick = () => smooth(() => {
+            const open = rightBtn.getAttribute("aria-expanded") !== "true";
+            rightBtn.setAttribute("aria-expanded", open);
+            grid.classList.toggle("right-collapsed", !open);
+        });
+
+        function closeDrawer() {
+            smooth(() => {
+                menuBtn.setAttribute("aria-expanded", "false");
+                grid.classList.add("menu-collapsed");
+                syncDrawer(false, true);
+            });
+        }
+
+        closeBtn.onclick = (e) => { e.stopPropagation(); closeDrawer(); };
+        backdrop.onclick = closeDrawer;
+        onkeydown = (e) => { if (e.key === "Escape" && grid.classList.contains("drawer-open")) closeDrawer(); };
+        matchMedia("(max-width: 539px)").onchange = () => syncDrawer(menuBtn.getAttribute("aria-expanded") === "true");
+    </script>
+</body>
+
+</html>

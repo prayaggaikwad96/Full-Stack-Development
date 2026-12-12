@@ -7,34 +7,56 @@
     <title>Kinetix Studio — Motion on the Web</title>
     <style>
         :root {
-            --bg: #0b0f19;
-            --surface: #131a2a;
-            --surface-hover: #1a243b;
-            --input-bg: #0c1220;
+            --bg: #070c15;
+            --surface: rgba(19, 26, 42, 0.84);
+            --surface-hover: rgba(28, 39, 62, 0.94);
+            --input-bg: rgba(12, 18, 32, 0.9);
             --text: #f1f5f9;
             --muted: #94a3b8;
             --accent: #38bdf8;
             --accent-2: #818cf8;
             --danger: #f87171;
             --success: #34d399;
-            --border: rgba(148, 163, 184, 0.16);
+            --border: rgba(148, 163, 184, 0.18);
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.14' stroke-width='1'%3E%3Ccircle cx='240' cy='240' r='80'/%3E%3Ccircle cx='240' cy='240' r='155' stroke='%23818cf8' stroke-opacity='0.12'/%3E%3Ccircle cx='240' cy='240' r='225' stroke-dasharray='4 8'/%3E%3Cpath d='M0 120h480M0 240h480M0 360h480M120 0v480M240 0v480M360 0v480' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background-color: var(--bg);
-            background-color: rgb(1, 12, 21);
             color: var(--text);
             line-height: 1.6;
             overflow-x: clip;
-            min-height: 180vh;
+            min-height: 100vh;
+        }
+
+        /* Clear, visible layered background image with dark contrast scrim */
+        .bg-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(180deg, rgba(7, 12, 21, 0.58) 0%, rgba(7, 12, 21, 0.78) 55%, rgba(7, 12, 21, 0.92) 100%),
+                radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.18), transparent 45%),
+                radial-gradient(circle at 82% 25%, rgba(129, 140, 248, 0.16), transparent 48%),
+                var(--bg-image);
+            background-size: cover, cover, cover, 480px 480px;
+            background-position: center, center, center, center;
+            transition: transform 600ms var(--ease-out), opacity 400ms ease;
         }
 
         /* Scroll progress bar (progressive enhancement) */
@@ -70,12 +92,12 @@
         /* Ambient floating orb */
         .orb {
             position: fixed;
-            width: 420px;
-            height: 420px;
+            width: clamp(240px, 36vw, 420px);
+            height: clamp(240px, 36vw, 420px);
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.06) 65%, transparent 72%);
-            top: -120px;
-            right: -120px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.08) 65%, transparent 72%);
+            top: -110px;
+            right: -110px;
             pointer-events: none;
             z-index: 0;
             animation: float-orb 9s ease-in-out infinite alternate;
@@ -98,20 +120,28 @@
             z-index: 1;
             max-width: 980px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 clamp(1rem, 3vw, 1.5rem);
         }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 0;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 1.35rem 0;
         }
 
         .brand {
             font-weight: 700;
             letter-spacing: -0.02em;
             font-size: 1.1rem;
+            transition: color 200ms ease, transform 220ms var(--ease-out);
+        }
+
+        .brand:hover {
+            color: var(--accent);
+            transform: translateX(2px);
         }
 
         .btn {
@@ -129,13 +159,34 @@
             align-items: center;
             justify-content: center;
             gap: 0.4rem;
-            transition: transform 220ms var(--ease-out), background-color 220ms ease, border-color 220ms ease;
+            backdrop-filter: blur(10px);
+            transition:
+                transform 240ms var(--ease-out),
+                background-color 220ms ease,
+                border-color 220ms ease,
+                box-shadow 240ms var(--ease-out);
         }
 
-        .btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            background: var(--surface-hover);
-            border-color: rgba(56, 189, 248, 0.45);
+        @media (hover: hover) {
+            .btn:hover:not(:disabled) {
+                transform: translateY(-2px);
+                background: var(--surface-hover);
+                border-color: rgba(56, 189, 248, 0.5);
+                box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
+            }
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn:focus-visible,
+        .dot:focus-visible,
+        .close-btn:focus-visible,
+        .rating-pill:focus-visible,
+        .input-control:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         .btn:disabled {
@@ -149,8 +200,11 @@
             border: none;
         }
 
-        .btn-primary:hover:not(:disabled) {
-            background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+        @media (hover: hover) {
+            .btn-primary:hover:not(:disabled) {
+                background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+                box-shadow: 0 12px 26px rgba(56, 189, 248, 0.28);
+            }
         }
 
         .btn-sm {
@@ -160,7 +214,7 @@
 
         /* Hero entrance */
         .hero {
-            padding: 4.5rem 0 3rem;
+            padding: clamp(3rem, 7vw, 4.75rem) 0 clamp(2rem, 4vw, 3rem);
         }
 
         .reveal {
@@ -185,7 +239,7 @@
         }
 
         h1 {
-            font-size: clamp(2.2rem, 5vw, 3.75rem);
+            font-size: clamp(2.1rem, 5vw, 3.75rem);
             line-height: 1.12;
             letter-spacing: -0.03em;
             max-width: 18ch;
@@ -195,7 +249,7 @@
         .hero p {
             color: var(--muted);
             max-width: 52ch;
-            font-size: 1.05rem;
+            font-size: clamp(0.98rem, 1.5vw, 1.08rem);
             margin-bottom: 1.75rem;
         }
 
@@ -208,7 +262,7 @@
         /* Feature cards */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.15rem;
             margin-top: 1.5rem;
         }
@@ -218,13 +272,21 @@
             border: 1px solid var(--border);
             border-radius: 1rem;
             padding: 1.4rem;
-            transition: transform 260ms var(--ease-out), border-color 260ms ease, background-color 260ms ease;
+            backdrop-filter: blur(12px);
+            transition:
+                transform 280ms var(--ease-out),
+                border-color 240ms ease,
+                background-color 240ms ease,
+                box-shadow 280ms var(--ease-out);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            background: var(--surface-hover);
-            border-color: rgba(129, 140, 248, 0.45);
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-6px);
+                background: var(--surface-hover);
+                border-color: rgba(129, 140, 248, 0.52);
+                box-shadow: 0 18px 36px rgba(2, 6, 23, 0.5);
+            }
         }
 
         .card h2 {
@@ -239,7 +301,7 @@
 
         /* Animated Card Carousel */
         .carousel-section {
-            margin-top: 4rem;
+            margin-top: clamp(3rem, 6vw, 4.25rem);
         }
 
         .section-head {
@@ -252,7 +314,7 @@
         }
 
         .section-head h2 {
-            font-size: 1.45rem;
+            font-size: clamp(1.3rem, 2.5vw, 1.5rem);
             letter-spacing: -0.02em;
         }
 
@@ -269,7 +331,7 @@
         .carousel-viewport {
             overflow: hidden;
             border-radius: 1.15rem;
-            padding: 0.25rem 0 0.75rem;
+            padding: 0.35rem 0 0.85rem;
         }
 
         .carousel-track {
@@ -281,18 +343,23 @@
 
         .slide {
             flex: 0 0 100%;
-            background: linear-gradient(155deg, rgba(19, 26, 42, 0.96), rgba(15, 21, 36, 0.96));
+            background: linear-gradient(155deg, rgba(19, 26, 42, 0.9), rgba(13, 19, 33, 0.92));
             border: 1px solid var(--border);
             border-radius: 1.15rem;
-            padding: 1.75rem;
+            padding: clamp(1.3rem, 3vw, 1.75rem);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 1.25rem;
             min-height: 220px;
+            backdrop-filter: blur(12px);
             transform: scale(0.985);
-            opacity: 0.75;
-            transition: transform 520ms var(--ease-out), opacity 420ms ease, border-color 300ms ease;
+            opacity: 0.78;
+            transition:
+                transform 420ms var(--ease-out),
+                opacity 380ms ease,
+                border-color 260ms ease,
+                box-shadow 300ms var(--ease-out);
         }
 
         @media (min-width: 680px) {
@@ -305,6 +372,14 @@
             transform: scale(1);
             opacity: 1;
             border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        @media (hover: hover) {
+            .slide.is-active:hover {
+                transform: translateY(-4px) scale(1.01);
+                border-color: rgba(56, 189, 248, 0.6);
+                box-shadow: 0 16px 32px rgba(2, 6, 23, 0.48);
+            }
         }
 
         .slide-tag {
@@ -346,9 +421,16 @@
             height: 9px;
             border-radius: 999px;
             border: none;
-            background: rgba(148, 163, 184, 0.3);
+            background: rgba(148, 163, 184, 0.32);
             cursor: pointer;
-            transition: width 260ms var(--ease-out), background-color 220ms ease;
+            transition: width 260ms var(--ease-out), background-color 220ms ease, transform 200ms var(--ease-out);
+        }
+
+        @media (hover: hover) {
+            .dot:hover {
+                background: rgba(148, 163, 184, 0.65);
+                transform: scale(1.15);
+            }
         }
 
         .dot[aria-selected="true"] {
@@ -361,12 +443,12 @@
             margin: auto;
             max-width: 500px;
             width: calc(100% - 2rem);
-            background: var(--surface);
+            background: #111827;
             color: var(--text);
             border: 1px solid rgba(148, 163, 184, 0.24);
             border-radius: 1.15rem;
-            padding: 1.6rem;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            padding: clamp(1.2rem, 3.5vw, 1.6rem);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
             opacity: 0;
             transform: translateY(14px) scale(0.96);
             transition:
@@ -401,8 +483,8 @@
 
         dialog.modal[open]::backdrop,
         dialog.modal.is-open::backdrop {
-            background: rgba(4, 7, 15, 0.72);
-            backdrop-filter: blur(5px);
+            background: rgba(4, 7, 15, 0.74);
+            backdrop-filter: blur(6px);
         }
 
         @starting-style {
@@ -443,13 +525,15 @@
             line-height: 1;
             cursor: pointer;
             flex-shrink: 0;
-            transition: color 180ms ease, background-color 180ms ease, transform 200ms var(--ease-out);
+            transition: color 180ms ease, background-color 180ms ease, transform 220ms var(--ease-out);
         }
 
-        .close-btn:hover {
-            color: var(--text);
-            background: var(--surface-hover);
-            transform: rotate(90deg);
+        @media (hover: hover) {
+            .close-btn:hover {
+                color: var(--text);
+                background: var(--surface-hover);
+                transform: rotate(90deg);
+            }
         }
 
         /* Animated Feedback Form */
@@ -475,10 +559,11 @@
         .rating-group {
             display: flex;
             gap: 0.45rem;
+            flex-wrap: wrap;
         }
 
         .rating-pill {
-            flex: 1;
+            flex: 1 1 2.4rem;
             padding: 0.5rem 0.4rem;
             border-radius: 0.65rem;
             border: 1px solid var(--border);
@@ -490,14 +575,16 @@
             transition: transform 180ms var(--ease-out), border-color 200ms ease, background-color 200ms ease, color 200ms ease;
         }
 
-        .rating-pill:hover {
-            border-color: rgba(56, 189, 248, 0.45);
-            color: var(--text);
-            transform: translateY(-2px);
+        @media (hover: hover) {
+            .rating-pill:hover {
+                border-color: rgba(56, 189, 248, 0.5);
+                color: var(--text);
+                transform: translateY(-2px);
+            }
         }
 
         .rating-pill[aria-checked="true"] {
-            background: rgba(56, 189, 248, 0.16);
+            background: rgba(56, 189, 248, 0.18);
             border-color: var(--accent);
             color: var(--accent);
             transform: scale(1.03);
@@ -513,6 +600,12 @@
             font: inherit;
             font-size: 0.92rem;
             transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+        }
+
+        @media (hover: hover) {
+            .input-control:hover {
+                border-color: rgba(148, 163, 184, 0.35);
+            }
         }
 
         .input-control:focus {
@@ -644,8 +737,8 @@
         }
 
         footer {
-            margin-top: 5rem;
-            padding: 2rem 1.5rem 3rem;
+            margin-top: clamp(3.5rem, 7vw, 5rem);
+            padding: 2rem 0 3rem;
             color: var(--muted);
             font-size: 0.88rem;
             border-top: 1px solid var(--border);
@@ -659,12 +752,18 @@
         }
 
         body.paused .carousel-track,
-        body.paused .slide {
+        body.paused .slide,
+        body.paused .card,
+        body.paused .btn,
+        body.paused .bg-backdrop {
             transition-duration: 0ms;
         }
 
         /* Respect user motion preferences */
         @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
 
             .orb,
             .check-badge {
@@ -687,7 +786,8 @@
             .close-btn,
             .rating-pill,
             .error-msg,
-            .success-panel {
+            .success-panel,
+            .bg-backdrop {
                 transition: none;
             }
 
@@ -705,12 +805,13 @@
 </head>
 
 <body>
+    <div class="bg-backdrop" aria-hidden="true"></div>
     <div class="scroll-bar" aria-hidden="true"></div>
     <div class="orb" aria-hidden="true"></div>
 
     <header>
         <nav>
-            <span class="brand">KINETIX</span>
+            <a href="#" class="brand" style="text-decoration: none; color: inherit;">KINETIX</a>
             <div class="actions">
                 <button type="button" class="btn btn-sm" id="open-quick-modal">Give Feedback</button>
                 <button type="button" class="btn btn-sm" id="toggle-motion" aria-pressed="false">
@@ -971,6 +1072,7 @@
         const closeModalBtn = document.getElementById("close-modal");
         const cancelModalBtn = document.getElementById("cancel-modal");
         const doneModalBtn = document.getElementById("done-modal");
+        const modalTriggers = Array.from(document.querySelectorAll(".modal-trigger"));
 
         const form = document.getElementById("feedback-form");
         const successPanel = document.getElementById("success-panel");
@@ -981,132 +1083,106 @@
         const messageInput = document.getElementById("fb-message");
 
         let selectedRating = 0;
-        let lastFocused = null;
 
         function resetFormState() {
-            form.reset();
-            form.style.display = "flex";
-            successPanel.classList.remove("is-visible", "is-animated");
             selectedRating = 0;
             ratingButtons.forEach((btn) => btn.setAttribute("aria-checked", "false"));
-            document.querySelectorAll(".field").forEach((f) => f.classList.remove("is-invalid"));
+            form.reset();
+            form.style.display = "";
+            successPanel.classList.remove("is-visible", "is-animated");
+            document.querySelectorAll(".field.is-invalid").forEach((field) => {
+                field.classList.remove("is-invalid");
+            });
         }
 
-        function openModal({ topic = "General Feedback", title = "Share Your Thoughts" } = {}) {
-            lastFocused = document.activeElement;
+        function openModal(topic = "General Feedback", title = "Share Your Thoughts") {
             resetFormState();
             modalTopic.textContent = topic;
             modalTitle.textContent = title;
-            modal.showModal();
+            if (!modal.open) {
+                modal.showModal();
+            }
             requestAnimationFrame(() => modal.classList.add("is-open"));
         }
 
         function closeModal() {
             modal.classList.remove("is-open");
-            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (prefersReduced) {
+            if (modal.open) {
                 modal.close();
-                lastFocused?.focus();
-                return;
             }
-            setTimeout(() => {
-                if (modal.open) modal.close();
-                lastFocused?.focus();
-            }, 240);
         }
-
-        function setFieldValidity(fieldId, isValid) {
-            const field = document.getElementById(fieldId);
-            if (!isValid) {
-                field.classList.remove("is-invalid");
-                void field.offsetWidth; // restart shake if already invalid
-                field.classList.add("is-invalid");
-            } else {
-                field.classList.remove("is-invalid");
-            }
-            return isValid;
-        }
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-        function validateRating() {
-            return setFieldValidity("field-rating", selectedRating >= 1 && selectedRating <= 5);
-        }
-
-        function validateName() {
-            return setFieldValidity("field-name", nameInput.value.trim().length >= 2);
-        }
-
-        function validateEmail() {
-            return setFieldValidity("field-email", emailRegex.test(emailInput.value.trim()));
-        }
-
-        function validateMessage() {
-            return setFieldValidity("field-message", messageInput.value.trim().length >= 10);
-        }
-
-        ratingButtons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                selectedRating = Number(btn.dataset.value);
-                ratingButtons.forEach((b) =>
-                    b.setAttribute("aria-checked", b === btn ? "true" : "false")
-                );
-                validateRating();
-            });
-        });
-
-        nameInput.addEventListener("input", () => {
-            if (document.getElementById("field-name").classList.contains("is-invalid")) validateName();
-        });
-        emailInput.addEventListener("input", () => {
-            if (document.getElementById("field-email").classList.contains("is-invalid")) validateEmail();
-        });
-        messageInput.addEventListener("input", () => {
-            if (document.getElementById("field-message").classList.contains("is-invalid")) validateMessage();
-        });
-
-        form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const v1 = validateRating();
-            const v2 = validateName();
-            const v3 = validateEmail();
-            const v4 = validateMessage();
-
-            if (!(v1 && v2 && v3 && v4)) {
-                const firstInvalid = form.querySelector(".field.is-invalid input, .field.is-invalid textarea, .field.is-invalid button");
-                firstInvalid?.focus();
-                return;
-            }
-
-            form.style.display = "none";
-            successSummary.textContent = `Thanks, ${nameInput.value.trim()}! We logged your ${selectedRating}/5 rating for ${modalTopic.textContent}.`;
-            successPanel.classList.add("is-visible");
-            requestAnimationFrame(() => successPanel.classList.add("is-animated"));
-            doneModalBtn.focus();
-        });
-
-        document.querySelectorAll(".modal-trigger").forEach((btn) => {
-            btn.addEventListener("click", (e) => {
-                const slide = e.currentTarget.closest(".slide");
-                openModal({
-                    topic: `${slide.dataset.tag} — ${slide.dataset.title}`,
-                    title: "Rate This Motion Pattern"
-                });
-            });
-        });
 
         openQuickBtn.addEventListener("click", () => openModal());
+
+        modalTriggers.forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                const slide = e.target.closest(".slide");
+                const title = slide?.dataset.title || "Motion Pattern";
+                const tag = slide?.dataset.tag || "Showcase";
+                openModal(tag, `Rate: ${title}`);
+            });
+        });
+
         closeModalBtn.addEventListener("click", closeModal);
         cancelModalBtn.addEventListener("click", closeModal);
         doneModalBtn.addEventListener("click", closeModal);
 
         modal.addEventListener("click", (e) => {
-            if (e.target === modal) closeModal();
+            if (e.target === modal) {
+                closeModal();
+            }
         });
 
-        modal.addEventListener("cancel", (e) => {
+        ratingButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                selectedRating = Number(btn.dataset.value);
+                ratingButtons.forEach((pill) => {
+                    pill.setAttribute("aria-checked", String(pill === btn));
+                });
+                document.getElementById("field-rating").classList.remove("is-invalid");
+            });
+        });
+
+        function setFieldValidity(fieldId, isValid) {
+            const field = document.getElementById(fieldId);
+            field.classList.toggle("is-invalid", !isValid);
+            return isValid;
+        }
+
+        nameInput.addEventListener("input", () => {
+            if (nameInput.value.trim().length >= 2) {
+                setFieldValidity("field-name", true);
+            }
+        });
+
+        emailInput.addEventListener("input", () => {
+            if (emailInput.validity.valid && emailInput.value.trim().length > 0) {
+                setFieldValidity("field-email", true);
+            }
+        });
+
+        messageInput.addEventListener("input", () => {
+            if (messageInput.value.trim().length >= 10) {
+                setFieldValidity("field-message", true);
+            }
+        });
+
+        form.addEventListener("submit", (e) => {
             e.preventDefault();
-            closeModal();
+
+            const ratingOk = setFieldValidity("field-rating", selectedRating >= 1 && selectedRating <= 5);
+            const nameOk = setFieldValidity("field-name", nameInput.value.trim().length >= 2);
+            const emailOk = setFieldValidity("field-email", emailInput.validity.valid && emailInput.value.trim().length > 0);
+            const messageOk = setFieldValidity("field-message", messageInput.value.trim().length >= 10);
+
+            if (!ratingOk || !nameOk || !emailOk || !messageOk) {
+                return;
+            }
+
+            successSummary.textContent = `Thanks, ${nameInput.value.trim()} — your ${selectedRating}/5 rating for "${modalTitle.textContent}" is noted.`;
+            form.style.display = "none";
+            successPanel.classList.add("is-visible");
+            requestAnimationFrame(() => successPanel.classList.add("is-animated"));
         });
     </script>
 </body>

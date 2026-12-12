@@ -3,30 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Vietnam Grid Gallery</title>
     <style>
-        body{
-            margin: 0%;
-            height: 200vh;
-        }
-        .container{
-            background-image:url("https://wanderon-images.gumlet.io/programmatic/sub-landing/2026/10/05/1791187572165-things-to-do-vietnam.jpg?auto=format&q=80&w=1440") ;
-            padding: 10px;
-            display: grid;
-            /* grid-template-columns: repeat(3,1fr); */
-        
-            grid-template-areas: 
-            'item1 item1 item2'
-            'item3 item4 item4';
-            gap: 10px;
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
         }
 
-        .container div{
-            font-size: 32px;
-            text-align: center;
-            padding: 10px;
-            background-color: #ddd;
-        }   
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            min-height: 120vh;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyXv9tsNgKoFOfRpbiVm-mSnXi5uEDzWcdU-9EQ_VkLQ&s=10");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: minmax(220px, 1fr) minmax(220px, 1fr);
+            grid-template-areas:
+                "item1 item1 item2"
+                "item3 item4 item4";
+            gap: 12px;
+        }
+
+        .container>div {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px;
+            color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Subtle bottom gradient so captions stay easy to read */
+        .container>div::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 0.72) 0%,
+                    rgba(0, 0, 0, 0.15) 50%,
+                    rgba(0, 0, 0, 0.1) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container>div img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.88;
+            transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.35s ease;
+        }
+
+        .container>div:hover img {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+
+        .badge {
+            position: relative;
+            z-index: 2;
+            align-self: flex-start;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .caption {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.35s ease;
+        }
+
+        .container>div:hover .caption {
+            transform: translateY(-3px);
+        }
+
+        .caption h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .caption p {
+            margin: 0;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.88);
+        }
 
         .item1 {
             grid-area: item1;
@@ -43,16 +127,201 @@
         .item4 {
             grid-area: item4;
         }
-        
-    
+
+        /* Lightbox Modal */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            background: #141414;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-img {
+            display: block;
+            width: 100%;
+            max-height: 75vh;
+            object-fit: cover;
+        }
+
+        .lightbox-caption {
+            padding: 16px 20px;
+            color: #ffffff;
+        }
+
+        .lightbox-caption h3 {
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+
+        .lightbox-caption p {
+            margin: 0;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                grid-template-areas:
+                    "item1"
+                    "item2"
+                    "item3"
+                    "item4";
+                background-attachment: scroll;
+            }
+
+            .container>div {
+                min-height: 200px;
+            }
+        }
     </style>
 </head>
+
 <body>
     <div class="container">
-        <div class="item1">1</div>
-        <div class="item2">2</div>
-        <div class="item3">3</div>
-        <div class="item4">4</div>
+        <div class="item1" role="button" tabindex="0">
+            <img src="https://www.agoda.com/wp-content/uploads/2024/08/Featured-image-Halong-Bay-Vietnam.jpg"
+                alt="Ha Long Bay limestone islands and boats">
+            <span class="badge">01</span>
+            <div class="caption">
+                <h3>Ha Long Bay</h3>
+                <p>Emerald waters and towering limestone karsts</p>
+            </div>
+        </div>
+        <div class="item2" role="button" tabindex="0">
+            <img src="https://statics.vinpearl.com/hoi-an-lantern-2_1676896170.jpg"
+                alt="Hoi An glowing lanterns at night">
+            <span class="badge">02</span>
+            <div class="caption">
+                <h3>Hoi An</h3>
+                <p>Lantern-lit riverside streets at dusk</p>
+            </div>
+        </div>
+        <div class="item3" role="button" tabindex="0">
+            <img src="https://vietnamembassydelhi.in/wp-content/uploads/2023/06/Sapa-4-Easia_Travel-no-credit-needed.jpg"
+                alt="Sapa green rice terraces in the mountains">
+            <span class="badge">03</span>
+            <div class="caption">
+                <h3>Sapa</h3>
+                <p>Misty mountain peaks and tiered rice terraces</p>
+            </div>
+        </div>
+        <div class="item4" role="button" tabindex="0">
+            <img src="https://images.onthegotours.com/Saigon-to-Bangkok-Main-Image--Mekong-Delta-Vietnam--Vietnam-Tours-666111539344708.jpg"
+                alt="Wooden boat on calm Mekong Delta waters">
+            <span class="badge">04</span>
+            <div class="caption">
+                <h3>Mekong Delta</h3>
+                <p>Quiet canals, floating markets, and palm groves</p>
+            </div>
+        </div>
     </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close modal">×</button>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <div class="lightbox-caption">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tiles = document.querySelectorAll(".container > div");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxTitle = document.getElementById("lightboxTitle");
+        const lightboxDesc = document.getElementById("lightboxDesc");
+        const lightboxClose = document.getElementById("lightboxClose");
+
+        function openLightbox(tile) {
+            const img = tile.querySelector("img");
+            const title = tile.querySelector(".caption h3")?.textContent || "";
+            const desc = tile.querySelector(".caption p")?.textContent || "";
+
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = desc;
+
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+            lightboxImg.src = "";
+        }
+
+        tiles.forEach((tile) => {
+            tile.addEventListener("click", () => openLightbox(tile));
+            tile.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openLightbox(tile);
+                }
+            });
+        });
+
+        lightboxClose.addEventListener("click", closeLightbox);
+
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightbox.classList.contains("open")) {
+                closeLightbox();
+            }
+        });
+    </script>
 </body>
+
 </html>
