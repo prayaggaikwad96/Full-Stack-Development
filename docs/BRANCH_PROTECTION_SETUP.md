@@ -3,13 +3,13 @@
 **Prepared: 3 December 2026**  
 **Latest remote verification: 12 December 2026 (post-PR #111 merge).**
 
-The latest live branch inventory contains the two primary refs `main` and lowercase `developer`. Their observed heads are `main=e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` and `developer=3a92bad28e966fb72609b68e2fec593d20003bd4`. A comparison by exact commit SHA reports `main` one commit ahead / 0 behind `developer`; the one-commit change affects the README, local-only form-safety workflow, and form-safety validator. The separate uppercase `Developer` ref is not present in the latest branch inventory and its direct ref lookup returned no commit. Do not recreate it.
+The live Git ref endpoints now show `main` and lowercase `developer` both at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`; an exact-SHA comparison reports 0 ahead / 0 behind. The former uppercase `Developer` ref returns 404 and is absent. Both surviving branches report `protected=true`, but both also report required-status-check enforcement `off` with empty contexts/checks.
 
-The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads remain unavailable to the connected integration (HTTP 403). Therefore, the effective required-review/check, bypass, force-push, and deletion rules for `main` and `developer` remain **unverified**; a branch's protected summary flag is not enough to certify them. Configure and verify the two intended branches by their exact lowercase names in GitHub Settings.
+The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads remain unavailable to the connected integration (HTTP 403). Therefore, the effective required-review/check, bypass, force-push, and deletion rules for `main` and `developer` remain **unverified**; a protected summary flag is not enough to certify them. Configure and verify the two intended branches by their exact lowercase names in GitHub Settings.
 
 PR #111 merged to `main` on 12 December 2026. Its exact head passed all 14 reported pull-request checks, including CodeQL and the eight Python/Node combinations. The resulting `main` push checks passed for form-demo safety, CodePilot tests, repository consistency, and ignore validation; CodeQL subsequently completed successfully on the merged `main` commit; all five push-triggered workflows passed. This successful PR merge does not establish that all branch policies are configured as intended.
 
-This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure `developer` separately according to the intended development workflow. For `main`, verify the active policy requires pull requests, strict current checks, resolved review conversations, blocks deletion and non-fast-forward updates, and has a minimal bypass policy. For `developer`, the intended Option A configuration is direct owner pushes with force pushes and deletions disabled. Re-check the saved rule in GitHub Settings after future policy changes; do not infer the complete rule from the branch `protected` flag alone.
+This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure lowercase `developer` separately according to the intended development workflow. For `main`, verify that the active policy requires pull requests, strict current checks, resolved review conversations, and blocks deletion and non-fast-forward updates. For `developer`, explicitly choose and verify the intended development-branch policy. Re-check both saved rules in GitHub Settings after policy changes; do not infer complete rules from the protected flag alone.
 
 ## What this ruleset enforces
 
@@ -39,7 +39,7 @@ GitHub documents repository ruleset import and management in [Creating rulesets 
 - Branch protections show pull requests, required checks, conversation resolution, deletion restriction, and force-push restriction enabled.
 - Open a harmless test PR into `main` and confirm every required check appears and passes before merging.
 - Confirm direct pushes, force pushes, and branch deletion are blocked by the rule.
-- Protect `developer` against deletion and non-fast-forward updates; configure its pull-request/direct-push policy to match your intended workflow and verify the result.
+- Protect `developer` against deletion and non-fast-forward updates; configure its pull-request/direct-push policy to match the intended workflow and verify the result.
 
 ## Required-check behavior
 
