@@ -31,4 +31,4 @@ jobs:
           python-version: "3.12"
 
       - name: Validate local-only form demonstrations
-        run: python scripts/check_local_only_form_demos.py
+        run: python scripts/Dheeraj/check_local_only_form_demos.py
