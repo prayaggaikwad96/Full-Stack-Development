@@ -44,6 +44,10 @@ jobs:
                 echo "PRIMARY — retain: $branch"
                 continue
                 ;;
+              developer)
+                echo "CASE-SENSITIVE RECOVERY REF — retain pending two-PC worktree and remote review: $branch"
+                continue
+                ;;
             esac
 
             counts="$(git rev-list --left-right --count "refs/remotes/origin/main...$remote_ref")"
