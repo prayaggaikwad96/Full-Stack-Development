@@ -9,8 +9,9 @@
 - Current `main` commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`
 - Repository visibility: Public
 - Repository archived: No
-- Open pull requests after PR #111 merged and PR #112 closed: 0, before this audit-document PR was opened
+- Open Full-Stack-Development pull requests after consolidation: PR #114 (this documentation review); PR #113 was closed unmerged as a duplicate and its branch remains retained.
 - Open tracking issues: #28, #37, #53, #64, and #66
+- A live read briefly found uppercase `Developer` missing; it was restored at its last verified SHA `3a05a8a1193da4e2441c758fb522bc6fda9037b2` without changing `main` or rewriting history.
 - Branch comparison: `main` is 3 commits ahead / 0 behind uppercase `Developer`
 - Lowercase `developer` is a distinct ref, one commit behind `main`
 
@@ -29,9 +30,12 @@ The remote branch listing returned the following refs at the audit capture:
 | `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | false |
 | `docs/repository-status-2026-12-10` | `fad1061f65ce65d0be728f1d57ebfbc2ab550057` | false |
 | `fix/form-demo-safety-script-path-2026-12-12` | `5ffc5945834a2cc02502208da4a1de7ccd291493` | false |
-| `docs/post-merge-audit-2026-12-12` | Temporary documentation review branch | false |
+| `docs/live-github-audit-2026-12-12` | `32b24c1c1faead9cd734056cf4f59863b200ee1f` | false |
+| `docs/post-merge-audit-2026-12-12` | Current PR #114 documentation review branch | false |
 
 The branch `fix/form-demo-safety-path` used by merged PR #111 was automatically removed after merge because the repository has `delete_branch_on_merge=true`.
+
+The uppercase `Developer` ref was re-created at its last verified SHA after a live read found it absent. This restores the exact previous branch tip; it does not move `main`, merge commits, or rewrite history. Its branch summary remains unprotected and effective rules require owner-side verification.
 
 ### Commit comparisons and retention
 
@@ -52,7 +56,8 @@ The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly re
 - **PR #111** — merged by squash on 12 December 2026. Merge commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`.
 - PR #111's exact head `786aa03bfd9054331b842f934523e01fce84b4af` passed all 14 reported check runs, including CodeQL, all eight Python/Node combinations, local-only form-demo safety, ignore validation, repository invariants, and nested-tree comparison.
 - **PR #112** — closed unmerged as superseded by #111. Its branch remains pending local and history review.
-- No open PRs remained immediately after those two PR dispositions.
+- **PR #113** — closed unmerged as an overlapping audit-document PR in favor of the more comprehensive PR #114. Its branch remains in the remote inventory because this integration has no branch-delete operation.
+- **PR #114** — the consolidated documentation PR updating the README, branch-protection guide, Windows recovery checklist, and this audit. It is the single open PR in this repository and remains draft pending exact-head checks and review.
 
 No historical merged or closed-unmerged PR record was deleted, rewritten, or reopened.
 
@@ -136,3 +141,28 @@ Keep these issues open until their separate acceptance criteria are evidenced:
 - Did not force-push, delete branches, rewrite history, change secrets, or claim local backup/security completion.
 
 **Completion status:** CI fix merged and verified on remote main. Full repository governance, security inventory, branch synchronization, and two-PC recovery remain open because their owner-side evidence or elevated GitHub settings access is still required.
+
+
+## Account-wide snapshot — 12 December 2026
+
+This supplemental inventory covers the seven connected public repositories. Branch and PR totals include temporary documentation-review refs created during this audit.
+
+| Repository | Default branch | Branch refs | Default SHA | Protected summary |
+|---|---|---:|---|---|
+| Full-Stack-Development | `main` | 9 | `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` | true |
+| Computer-Classes | `main` | 1 | `93650959172266083b4a59ff17abae1d07593f5e` | true |
+| virtual | `main` | 37 | `ab10476c79debe7cdaa9941027022bfaa3ad40e0` | true |
+| rea | `main` | 34 | `8a00cd631a46d0520efe336cc6b5cb06848fc302` | true |
+| altair | `master` | 11 | `d31731cd540121c4630ffbc607fb3bee34243e61` | true |
+| git | `master` | 12 | `5a9679ab38c0c0baacc02ae8d2c7c26b554686a7` | true |
+| prayaggaikwad96 | `main` | 4 | `c3db0aa297eb8d9b35e1355e8dc39e3796353466` | true |
+| **Total** |  | **108** |  |  |
+
+- Pull requests: **204 total** — 6 open and 198 closed (125 merged; 73 closed unmerged).
+- The six open PRs are Full-Stack-Development #114; virtual #29, #30, #31 and #34; and git #11.
+- Six issues remain open: Full-Stack-Development #28, #37, #53, #64 and #66; Computer-Classes #18.
+- Default-branch push runs: Full-Stack-Development all five returned workflows passed; Computer-Classes CodeQL passed; virtual CodeQL and GitHub Actions Security Analysis passed while Release/autofix were skipped by conditions. No push runs were returned for rea, altair, git, or the profile repository; missing runs are not green CI evidence.
+- The public rulesets endpoint returned zero rulesets for all seven repositories. Detailed classic branch-protection reads are unavailable to this integration. Protected summary flags do not prove effective required reviews, contexts, bypass, force-push, or deletion policy.
+- Account-wide dependency, code-scanning, secret-scanning, and push-protection alert inventories remain unverified. Do not claim a clean security inventory.
+
+The account-wide open PR disposition remains: virtual #29/#31 need independent dependency/compatibility review; virtual #30 is non-mergeable with 109 changed files and needs conflict/provenance review; virtual #34 fails the configured Scorecard threshold for agent-base and proxy-from-env; git #11 has no exact-head workflow runs returned. Keep each unmerged until its evidence gates are met.
