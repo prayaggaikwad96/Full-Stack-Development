@@ -12,7 +12,7 @@ import re
 import sys
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 REGISTRATION_PAGES = (
     "Full-Stack-Development/Prayag Gaikwad/Prayag Gaikwad CSS/Practice/12 Login Page 2- Creating Moments, Creating Memories.html",
@@ -59,6 +59,8 @@ class FormMarkup(HTMLParser):
         self.in_script = False
         self.in_head = False
         self.style_in_head = False
+        self.style_tags_total = 0
+        self.style_tags_in_head = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -72,8 +74,11 @@ class FormMarkup(HTMLParser):
             self.inputs.append(values)
         elif tag == "link":
             self.links.append(values)
-        elif tag == "style" and self.in_head:
-            self.style_in_head = True
+        elif tag == "style":
+            self.style_tags_total += 1
+            if self.in_head:
+                self.style_tags_in_head += 1
+                self.style_in_head = True
         elif tag == "script":
             self.in_script = True
             self._script_chunks = []
@@ -283,7 +288,11 @@ def test_newsletter_page() -> None:
         "../Intermediate CSS Files/2 Creating an Email Newsletter.css" in stylesheet_links,
         "Newsletter: expected relative stylesheet path not found",
     )
-    require(markup.style_in_head, "Newsletter: inline style block must be inside head")
+    require(markup.style_tags_total > 0, "Newsletter: inline style block not found")
+    require(
+        markup.style_tags_total == markup.style_tags_in_head,
+        "Newsletter: every inline style block must be inside head",
+    )
 
     css_path = ROOT / NEWSLETTER_CSS
     require(css_path.is_file(), f"Newsletter stylesheet missing: {NEWSLETTER_CSS}")

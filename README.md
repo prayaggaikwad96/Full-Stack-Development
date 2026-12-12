@@ -6,14 +6,14 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Last live remote audit:** 11 December 2026
-- **Primary-branch synchronization:** `main` and `Developer` were revalidated as identical after the 11 December audit merge; see the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current SHAs.
+- **Last live remote audit:** 12 December 2026
+- **Primary-branch synchronization:** The 12 December live audit found `main` at `3a92bad28e966fb72609b68e2fec593d20003bd4` and `Developer` at `3a05a8a1193da4e2441c758fb522bc6fda9037b2`; `main` is 2 commits ahead. Lowercase `developer` is a separate ref identical to `main`.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The [11 December 2026 live repository audit](docs/live-github-audit-2026-12-11.md) records the latest remote review and post-merge verification. PR [#109](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/109) merged successfully as a squash commit, and GitHub automatically removed its temporary review branch. `main` and `Developer` were fast-forwarded to the same resulting commit (0 ahead / 0 behind); use the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for the current SHA. PR #109 delivered the audit update; the linked audit records its post-merge result. Both primary branch entries report protected flags, but the connected API cannot retrieve detailed branch-rule configuration; verify effective required checks and bypass policy in [Branch and Rules settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Preserve the CodePilot archive and historical audit branches. The `docs/repository-status-2026-12-10` branch remains a cleanup candidate only after both local worktrees are checked and an independent backup is verified. Closed PR records and actionable issues are retained as project history.
+> The [11 December 2026 live repository audit](docs/live-github-audit-2026-12-11.md) remains the previous dated audit. The 12 December live check found `main` and `Developer` are not identical: `main` is 2 commits ahead, while lowercase `developer` is a separate ref identical to `main`. Do not move or delete branch refs until issue [#28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) has independent backups and successful restore tests from both PCs. The current `main` push run has four successful workflow runs and one failed local-only form-demo safety run; this remediation fixes the workflow path, validator root calculation, and style-block tracking bug found by the PR check. Branch metadata reports `main` protected and uppercase `Developer` unprotected; detailed effective rules remain unverified because the connected API is denied access. Preserve the CodePilot archive and historical audit branches. Closed PR records and actionable issues are retained as project history.
 
 ## Learning path
 
@@ -42,15 +42,15 @@ This repository contains learning materials, practical examples, and software pr
 - `.gitignore` — excludes common generated files, local environments, and secrets.
 - `docs/` — maintenance, audit, and operational documentation.
 - `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
-- `scripts/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
+- `scripts/Dheeraj/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
 - `.github/workflows/form-demo-safety.yml` — pull-request and push check for local-only form demo safety.
 - `docs/github-main-branch-ruleset.json` — importable protection-ruleset template for `main`; a template is not itself proof that a ruleset is active. See [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 ## Branch workflow and synchronization
 
 - `main` is the default branch and published source of truth. Direct-push protection was observed: GitHub rejected a direct push with GH006 and reported that changes must be made through a pull request, with 10 required check contexts expected.
-- `Developer` is the daily development branch. The owner-configured rule now permits direct pushes; the owner’s direct-push test succeeded on 10 December 2026.
-- The `Developer` rule screenshot showed force pushes and branch deletions disabled. The direct-push workflow does not make failed CI a pre-push gate; review push-triggered checks and fix failures promptly.
+- `Developer` is the intended daily development branch. Current branch metadata reports it as unprotected; the effective direct-push, force-push, and deletion rules must be re-checked directly in GitHub Settings before relying on them.
+- A previous `Developer` settings screenshot showed force pushes and branch deletions disabled, but current branch metadata reports it unprotected. Verify the live rule in GitHub Settings before relying on those restrictions. The direct-push workflow does not make failed CI a pre-push gate; review push-triggered checks and fix failures promptly.
 - Use `Developer` for daily work from both PCs. Fetch and pull before starting on either PC; commit and push after finishing. Do not work on the same branch concurrently from both PCs without first synchronizing.
 - Promote stable work through a pull request from `Developer` to `main`. After a merge to `main`, merge `origin/main` into `Developer` and push the result.
 - Keep force pushes disabled. Never reset, rewrite history, or delete primary or recovery refs as a synchronization shortcut.
@@ -58,11 +58,12 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-After PR #109 merged, a fresh remote comparison confirmed that `main` and `Developer` are identical (0 commits ahead / 0 behind). See the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for current SHAs and the dated live audit for exact-SHA CI and governance evidence. Remote equality does not prove that both local Windows worktrees are current, backed up, or restore-tested.
+As of 12 December 2026, `main` is at `3a92bad28e966fb72609b68e2fec593d20003bd4` and uppercase `Developer` is at `3a05a8a1193da4e2441c758fb522bc6fda9037b2`; `main` is 2 commits ahead. Lowercase `developer` is identical to `main` and is a separate ref. The two-PC recovery issue #28 requires independent backups and restore tests before branch synchronization. Remote commit comparisons do not prove either local Windows worktree is current, backed up, or restore-tested.
 
 ### Branch retention
 
 - Retain `main` and `Developer` as the primary branches.
+- The lowercase `developer` branch currently points to the same commit as `main`; preserve it until both local worktrees, configured remotes, and backup evidence are reviewed. Do not delete it solely because it duplicates `main` today.
 - Retain `archive/codepilot-feature-history-before-sync-2026-10-27`: it has 36 commits not reachable from `main`.
 - Retain `docs/live-github-audit-2026-12-07` for now: it is the source branch of closed/superseded PR #94 and contains two branch-only commits. Review its historical report before considering removal.
 - `docs/repository-status-2026-12-10` is the source branch of closed duplicate PR #101. Its README, branch-guide, and audit edits have been superseded by merged PR #102; it is a cleanup candidate after confirming no local worktree needs it. The connected GitHub integration cannot delete branch refs.
@@ -81,7 +82,7 @@ The `main` settings and direct-push rejection were observed through the owner's 
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
 - PR #105 and PR #106 each passed their exact-head pull-request validation before merging (14/14 checks each).
-- The latest primary-branch push validation and exact-commit results are recorded in the dated [11 December live audit](docs/live-github-audit-2026-12-11.md). Check results are commit-specific; verify the exact candidate SHA for future changes.
+- The 12 December push checks for `main` recorded four successful workflow runs and one failed local-only form-demo safety run because the workflow still referenced the validator's previous path. This PR corrects the workflow path, the validator's repository-root calculation, and the false-negative style-block assertion; check the exact PR head before merging.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
