@@ -1,67 +1,59 @@
-# Live GitHub Repository Audit — 12 December 2026
+# Live GitHub Repository Audit — 12 December 2026 (corrected branch-case refresh)
 
 **Repository:** `prayaggaikwad96/Full-Stack-Development`  
-**Scope:** Remote GitHub state only. This report does not inspect either Windows PC, local Git worktrees, or independent backup media.
+**Scope:** Remote GitHub state only. This report does not inspect either Windows PC, local Git worktrees, or independent backup media. It does not claim an account-wide re-audit of the other six repositories.
 
 ## Executive status
 
-- Default branch: `main`
-- Current `main` commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`
-- Repository visibility: Public
-- Repository archived: No
-- Open Full-Stack-Development pull requests after consolidation: PR #114 (this documentation review); PR #113 was closed unmerged as a duplicate and its branch remains retained.
-- Open tracking issues: #28, #37, #53, #64, and #66
-- Branch comparison: `main` is 3 commits ahead / 0 behind uppercase `Developer`
-- Lowercase `developer` is a distinct ref, one commit behind `main`
+- Default branch: `main`; repository is public and not archived.
+- Current `main` commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`.
+- Current lowercase `developer` commit: `3a92bad28e966fb72609b68e2fec593d20003bd4`.
+- Exact-SHA comparison: `main` is 1 commit ahead / 0 behind `developer`; the one-commit delta changes `README.md`, `.github/workflows/form-demo-safety.yml`, and `scripts/Dheeraj/check_local_only_form_demos.py`.
+- The current branch inventory contains 8 refs. The two primary refs are `main` and lowercase `developer`. Uppercase `Developer` is absent from the live branch listing; a direct lookup of that exact ref returned no commit.
+- Open PRs in this repository: PR #114 only (draft, unmerged). Open tracking issues: #28, #37, #53, #64 and #66.
+- All five push-triggered workflows on the current `main` commit completed successfully.
+- PR #114's head before this correction (`f3136791469aff2abaa89dacaaa08a5a2b0ff379`) passed 7/7 returned pull-request workflow runs. This is a point-in-time result; any further PR update creates a new exact head and must be rechecked.
 
-The repository is **not fully synchronized**. The two-PC backup and restore gate in issue #28 remains unsatisfied and must be completed before moving primary or duplicate refs.
+The repository is **not fully synchronized**. Issue #28's two-PC backup, hash-verification, and independent restore-test gate remains open. Do not move `developer` until both local copies are inspected and backed up.
 
-## Branch inventory
+## Live branch inventory
 
-The remote branch listing returned the following refs at the audit capture:
+The branch-search endpoint returned these 8 refs:
 
-| Branch | Head SHA | Protected summary |
-|---|---|---|
-| `main` | `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` | true |
-| `Developer` | `3a05a8a1193da4e2441c758fb522bc6fda9037b2` | false |
-| `developer` | `3a92bad28e966fb72609b68e2fec593d20003bd4` | true |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | false |
-| `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | false |
-| `docs/repository-status-2026-12-10` | `fad1061f65ce65d0be728f1d57ebfbc2ab550057` | false |
-| `fix/form-demo-safety-script-path-2026-12-12` | `5ffc5945834a2cc02502208da4a1de7ccd291493` | false |
-| `docs/live-github-audit-2026-12-12` | `32b24c1c1faead9cd734056cf4f59863b200ee1f` | false |
-| `docs/post-merge-audit-2026-12-12` | Current PR #114 documentation review branch | false |
+| Branch | Head SHA | Comparison to `main` | Decision |
+|---|---|---:|---|
+| `main` | `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` | Default | Retain |
+| `developer` | `3a92bad28e966fb72609b68e2fec593d20003bd4` | 0 ahead / 1 behind | Retain; primary development ref |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | 36 ahead / 452 behind | Preserve; unique CodePilot application and test history |
+| `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | 2 ahead / 26 behind | Preserve; unique dated audit commits |
+| `docs/live-github-audit-2026-12-12` | `32b24c1c1faead9cd734056cf4f59863b200ee1f` | 2 ahead / 0 behind | Preserve; source branch for closed PR #113 |
+| `docs/post-merge-audit-2026-12-12` | Current PR #114 head | Active PR branch | Keep while PR #114 is open |
+| `docs/repository-status-2026-12-10` | `fad1061f65ce65d0be728f1d57ebfbc2ab550057` | 6 ahead / 14 behind | Preserve; contains unique report/documentation history |
+| `fix/form-demo-safety-script-path-2026-12-12` | `5ffc5945834a2cc02502208da4a1de7ccd291493` | 3 ahead / 1 behind | Preserve pending review; closed PR #112 source with branch-only commits |
 
-The branch `fix/form-demo-safety-path` used by merged PR #111 was automatically removed after merge because the repository has `delete_branch_on_merge=true`.
+The previous draft inventory included a separate uppercase `Developer` ref at `3a05a8a1193da4e2441c758fb522bc6fda9037b2`. That name is not present in the latest branch listing, and the exact ref lookup now returns no commit. Therefore it is not a current primary branch and must not be recreated. Keep only `main` and lowercase `developer` as the intended primary branches.
 
-### Commit comparisons and retention
+### Branch cleanup decision
 
-| Secondary ref | Commits unique to branch vs current main | Observed tree differences | Decision |
-|---|---:|---|---|
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 36 | CodePilot project, workflow, tests and supporting files | Preserve |
-| `docs/live-github-audit-2026-12-07` | 2 | README and historical audit report | Preserve |
-| `docs/repository-status-2026-12-10` | 6 | README, protection guide and historical audit report | Preserve |
-| `fix/form-demo-safety-script-path-2026-12-12` (closed PR #112) | 3 | Workflow and validator | Retain pending local and branch-history review |
-| `developer` | 0 | One commit behind `main`; GitHub compare lists 3 changed paths (`README.md`, `.github/workflows/form-demo-safety.yml`, and `scripts/Dheeraj/check_local_only_form_demos.py`) | Preserve until both PCs and remotes are checked |
-| `docs/live-github-audit-2026-12-12` (closed PR #113) | 2 | Two branch-only commits and 2 changed files | Preserve as the closed audit PR's historical source until local/history review |
+No secondary branch is proven safe to delete merely from age or a closed PR:
 
-The historical refs contain branch-only commits. The closed #112 branch is superseded by the more complete merged #111 change, but its ref still has branch-only commits and changed paths. It should not be deleted solely because its PR is closed. The connector used for this audit does not expose a branch-ref deletion action.
+- The CodePilot archive has 36 unique commits.
+- The 7 December audit, 10 December repository-status, 12 December audit and closed-PR #112 source branches all contain branch-only commits.
+- PR #114's head is an active review branch and must remain while the PR is open.
+- The lowercase `developer` ref contains no commits unique to itself relative to `main`, but its local worktree use and both independent backups have not been checked; do not move or delete it yet.
 
-The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly read-only: it reports reachability candidates and never deletes, rewrites, or force-updates refs. It retains `main`, `Developer`, and the case-distinct lowercase `developer` ref pending two-PC worktree and remote verification, instead of classifying lowercase `developer` as a cleanup candidate. The Windows backup helper now records all three exact remote ref names separately.
+The cleanup workflow is audit-only and does not delete refs. The connected GitHub toolset available in this session exposes branch search and guarded ref updates but no branch-ref deletion operation. No branch was deleted or rewritten in this audit.
 
-## Pull requests
+## Pull-request and CI status
 
-- **PR #111** — merged by squash on 12 December 2026. Merge commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`.
-- PR #111's exact head `786aa03bfd9054331b842f934523e01fce84b4af` passed all 14 reported check runs, including CodeQL, all eight Python/Node combinations, local-only form-demo safety, ignore validation, repository invariants, and nested-tree comparison.
-- **PR #112** — closed unmerged as superseded by #111. Its branch remains pending local and history review.
-- **PR #113** — closed unmerged as an overlapping audit-document PR in favor of the more comprehensive PR #114. Its branch remains in the remote inventory because this integration has no branch-delete operation.
-- **PR #114** — the consolidated documentation PR updating the README, branch-protection guide, Windows recovery checklist, and this audit. It is the single open PR in this repository and remains draft pending exact-head checks and review.
+- **PR #111** merged to `main` at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`. Its exact PR head passed 14/14 reported checks.
+- **PR #112** closed unmerged as superseded by #111. Its source ref still has three branch-only commits and is retained pending local/history review.
+- **PR #113** closed unmerged as overlapping audit documentation. Its source ref remains present with two branch-only commits.
+- **PR #114** is the only open PR. It remains draft; do not merge until its updated exact-head checks complete and a human review is recorded.
 
-No historical merged or closed-unmerged PR record was deleted, rewritten, or reopened.
+### Main push workflows
 
-## CI and quality checks
-
-For the merged `main` commit `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`, all five returned push-triggered workflows completed successfully:
+The following five push-triggered workflows on `main` commit `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` all completed successfully:
 
 | Workflow | Result |
 |---|---|
@@ -71,96 +63,71 @@ For the merged `main` commit `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`, all fiv
 | Local-only form demo safety | Success |
 | Root gitignore validation | Success |
 
-The form-demo regression was corrected in PR #111:
-1. The workflow invoked the validator at its old path after the file had moved under `scripts/Dheeraj/`.
-2. The nested validator still calculated the repository root one directory too shallow.
-3. The newsletter test relied on a transient parser flag that was reset by the closing `</style>` tag; it now counts style blocks and verifies that every block is inside `<head>`.
+The CI issue at `3a92bad28e966fb72609b68e2fec593d20003bd4` was caused by a workflow invoking the validator at its old path. PR #111 corrected that path, fixed the nested validator's repository-root calculation, and fixed a false-negative style-in-head assertion. The nested-tree workflow remains a report, not an equality gate.
 
-The exact PR head passed 14/14 reported checks. The post-merge push result also passed all five workflows. The nested-tree audit is a report, not an equality gate; its success does not mean the canonical and legacy learning trees are identical.
+### PR #114 exact-head evidence at pre-refresh head
 
-## Branch protection and repository settings
+At `f3136791469aff2abaa89dacaaa08a5a2b0ff379`, the seven returned workflows completed successfully: CodeQL, CodePilot tests, repository consistency, nested-tree audit, root gitignore validation, local-only form safety, and PowerShell syntax parsing. No formal reviews or inline review threads were returned. These checks are no longer evidence for any commit created after this audit refresh; re-fetch all checks for the updated PR head.
 
-The latest branch inventory reports:
-- `main`: protected summary true
-- `Developer`: protected summary false
-- `developer`: protected summary true
+## Workflows and branch-name consistency
 
-The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads for `main`, `Developer`, and `developer` returned HTTP 403 (resource not accessible by integration). Therefore the effective required reviews, required status-check contexts, strict-up-to-date setting, bypass actors, force-push restrictions, and deletion restrictions remain **unverified**.
+The active workflows previously targeted uppercase `Developer` in their push/pull-request branch filters, while the live remote inventory contains lowercase `developer`. That mismatch meant the intended lowercase branch would not receive the same push/PR CI coverage.
 
-The repository settings metadata returned:
-- Default branch: `main`
-- Auto-merge: enabled
-- Merge, squash, and rebase methods: enabled
-- Delete head branches on merge: enabled
-- Automatic update-branch option: disabled
+This PR changes the active workflow triggers to target `main` and lowercase `developer`, and updates the repository-consistency audit to fetch and compare those exact refs. The cleanup audit classifies both as primary and never deletes them. The backup helper records the exact current refs and probes the old uppercase spelling so any unexpected stale alias can be identified.
 
-`.github/CODEOWNERS` assigns all files to the repository owner only. The proposed ruleset template specifies zero required approvals; its presence in the repository is not proof that a ruleset is active. Verify the live settings in GitHub's Rules/Branches settings and check every exact required context before relying on the policy.
+## Branch protection, rulesets and repository settings
 
-## Security and dependencies
+- The latest branch-name search returns `main` and `developer`; it does not return a protected-status field.
+- The repository rulesets endpoint returned an empty list in the prior audit. Detailed classic branch-protection reads returned HTTP 403 to the connected integration.
+- Effective required pull requests, required check contexts, strict-up-to-date behavior, conversation resolution, bypass actors, force-push restrictions, and deletion restrictions for either `main` or `developer` remain **unverified**.
+- The repository allows auto-merge and merge, squash, and rebase methods; delete-head-branch-on-merge is enabled; automatic branch update is disabled.
+- `.github/CODEOWNERS` assigns all paths to the owner only. The proposed ruleset JSON is a template, not an active ruleset. It specifies zero required approvals because self-review is not independent review.
 
-- `SECURITY.md` provides a private vulnerability-reporting route through GitHub's Security tab where private vulnerability reporting is available.
-- CodeQL is configured for GitHub Actions, JavaScript/TypeScript, and Python; the latest merged-main push workflow passed.
+Verify the effective settings directly in [Rules / Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules). Do not claim the repository is fully protected solely from a protected summary flag.
+
+## Security, dependencies and learning-tree integrity
+
+- CodeQL is configured for GitHub Actions, JavaScript/TypeScript and Python; the current `main` push run passed.
 - Dependabot is configured for weekly GitHub Actions updates.
-- No full Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection, or account-security inventory could be verified through the connected integration. An inaccessible endpoint is not evidence of zero alerts.
-- The tracked-tree scan and repository metadata available here do not certify that all dependencies, secrets, or security settings are clear.
+- Complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection and account-security inventories were not available through the integration. An inaccessible alert endpoint is not evidence of zero alerts.
+- No new dependency ecosystem was added because the tracked tree contained no corresponding package manifests/lockfiles.
+- The nested-tree comparison is report-only. The historical path-level report found content differences and one-sided files between the canonical and legacy learning trees. Do not bulk-copy, overwrite or delete either tree without path-by-path review.
 
-Review the repository Security and analysis settings directly. If any credential is exposed, revoke and rotate it; deleting it from a Git branch is not sufficient.
+Review [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis) directly. Revoke and rotate any exposed credential; deleting it from a branch is insufficient.
 
-## Two-PC recovery and synchronization gate
+## Two-PC backup and synchronization gate
 
-Issue #28 remains open. Neither local Windows worktree can be inspected through the remote GitHub connector. No independent backup, SHA-256 verification, or restore test from backup media was evidenced for either PC.
+Issue #28 remains open. Neither Windows worktree, local-only commits, dirty/untracked/ignored files, nested repositories or external backup locations can be inspected through this remote connector. No evidence of independent backup copies, SHA-256 verification or restore tests from both PCs was supplied.
 
-Before synchronizing:
-1. Run the documented backup helper separately on both PCs before pulling or changing refs.
-2. Inspect staged, unstaged, untracked, ignored, nested-repository, and local-only commit state.
-3. Create an all-refs Git bundle and a full working-tree archive for each PC.
+Before synchronizing `developer`:
+
+1. On each PC, run `scripts/New-WindowsRepositoryBackup.ps1` before pulling or changing refs.
+2. Inspect staged, unstaged, untracked, ignored, nested-repository, submodule and local-only commit state.
+3. Create a Git bundle of all refs and a full working-tree ZIP, including ignored/untracked files.
 4. Copy each backup to independent storage, verify SHA-256 hashes, and restore-test from that independent copy.
-5. Compare local `origin/main` and `origin/Developer` refs and inspect any local-only commits before changing either local branch.
-6. Only if the local worktrees are clean or their unique work is safely preserved, fast-forward uppercase `Developer` to `origin/main` without force. Do not move `main` as a synchronization shortcut.
-7. Preserve lowercase `developer` until both PCs and their configured remotes have been checked; do not delete it merely because its name differs by case.
+5. Confirm both PCs use the intended repository URL and exact remote names `origin/main` and `origin/developer`.
+6. Confirm no local-only commits or uncommitted work would be lost.
+7. Only then, if the graph remains fast-forwardable and policy permits, fast-forward lowercase `developer` to `origin/main` without force; do not move `main`.
+
+Never upload private backup archives to GitHub. They can contain ignored .env files, credentials, personal data and local-only work.
 
 ## Open tracking issues
 
-Keep these issues open until their separate acceptance criteria are evidenced:
+Retain the five actionable issues until their acceptance criteria are evidenced:
 
-- #28 — two-PC backup, local worktree inspection, and restore tests.
+- #28 — two-PC backups, hashes and independent restore tests.
 - #37 — account-wide GitHub health remediation.
-- #53 — verified branch protection and required checks.
-- #64 — security settings and alert remediation.
-- #66 — account-wide audit snapshot.
+- #53 — effective branch protection and required-check verification.
+- #64 — repository/account security settings and alert remediation.
+- #66 — account-wide audit snapshot and per-repository status.
 
-## Actions completed in this pass
+Only Full-Stack-Development was freshly revalidated in this update. The other six connected repositories, their branch inventories, PRs, checks and security settings are not claimed as freshly audited.
 
-- Merged the reviewed CI correction through PR #111 after its exact-head checks passed.
-- Closed PR #112 as superseded and retained its branch history.
-- Refreshed README branch/CI status, branch-protection evidence, and Windows backup/synchronization guidance.
-- Added this dated remote audit report.
-- Preserved all primary, archive, and historical refs.
-- Did not force-push, delete branches, rewrite history, change secrets, or claim local backup/security completion.
+## Final disposition
 
-**Completion status:** CI fix merged and verified on remote main. Full repository governance, security inventory, branch synchronization, and two-PC recovery remain open because their owner-side evidence or elevated GitHub settings access is still required.
+- **Verified:** current remote primary refs are `main` and lowercase `developer`; main is one commit ahead; the five current main push workflows passed; PR #114 pre-refresh head had 7/7 checks.
+- **Preserve:** `main`, `developer`, all six non-primary branches listed above, closed PR history, and five open tracking issues.
+- **Not performed:** no branch movement/deletion, force-push, reset, history rewrite, security-setting change, secret change or local PC operation.
+- **Still owner-side:** verify branch rules/security settings, complete both PC backup/restore runs, review local worktrees, then authorize a normal fast-forward if safe.
 
-
-## Account-wide snapshot — 12 December 2026
-
-This supplemental inventory covers the seven connected public repositories. Branch and PR totals include temporary documentation-review refs created during this audit.
-
-| Repository | Default branch | Branch refs | Default SHA | Protected summary |
-|---|---|---:|---|---|
-| Full-Stack-Development | `main` | 9 | `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` | true |
-| Computer-Classes | `main` | 1 | `93650959172266083b4a59ff17abae1d07593f5e` | true |
-| virtual | `main` | 37 | `ab10476c79debe7cdaa9941027022bfaa3ad40e0` | true |
-| rea | `main` | 34 | `8a00cd631a46d0520efe336cc6b5cb06848fc302` | true |
-| altair | `master` | 11 | `d31731cd540121c4630ffbc607fb3bee34243e61` | true |
-| git | `master` | 12 | `5a9679ab38c0c0baacc02ae8d2c7c26b554686a7` | true |
-| prayaggaikwad96 | `main` | 4 | `c3db0aa297eb8d9b35e1355e8dc39e3796353466` | true |
-| **Total** |  | **108** |  |  |
-
-- Pull requests: **204 total** — 6 open and 198 closed (125 merged; 73 closed unmerged).
-- The six open PRs at the account-wide audit capture were Full-Stack-Development #114; virtual #29, #30, #31 and #34; and git #11.
-- Six issues remain open: Full-Stack-Development #28, #37, #53, #64 and #66; Computer-Classes #18.
-- Default-branch push runs: Full-Stack-Development all five returned workflows passed; Computer-Classes CodeQL passed; virtual CodeQL and GitHub Actions Security Analysis passed while Release/autofix were skipped by conditions. No push runs were returned for rea, altair, git, or the profile repository; missing runs are not green CI evidence.
-- The public rulesets endpoint returned zero rulesets for all seven repositories. Detailed classic branch-protection reads are unavailable to this integration. Protected summary flags do not prove effective required reviews, contexts, bypass, force-push, or deletion policy.
-- Account-wide dependency, code-scanning, secret-scanning, and push-protection alert inventories remain unverified. Do not claim a clean security inventory.
-
-The account-wide open PR disposition remains: virtual #29/#31 need independent dependency/compatibility review; virtual #30 is non-mergeable with 109 changed files and needs conflict/provenance review; virtual #34 fails the configured Scorecard threshold for agent-base and proxy-from-env; git #11 has no exact-head workflow runs returned. Keep each unmerged until its evidence gates are met.
+**Completion status:** remote CI repair on `main` is verified. Repository branch synchronization, detailed governance/security verification and two-PC recovery are not complete until their owner-side evidence is available.
