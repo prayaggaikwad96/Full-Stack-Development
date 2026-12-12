@@ -7,13 +7,13 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Last live remote audit:** 12 December 2026
-- **Primary-branch synchronization:** The live 12 December branch inventory lists `main` at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` and lowercase `developer` at `3a92bad28e966fb72609b68e2fec593d20003bd4`. `main` is one commit ahead of `developer`; the three changed paths are the README, form-safety workflow, and validator. The separate uppercase `Developer` ref is not present in the current branch inventory and its ref lookup returns no commit.
+- **Primary-branch synchronization:** Live GitHub refs show `main` and lowercase `developer` synchronized at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind). The former uppercase `Developer` ref is absent.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> PR #111 merged the form-safety CI correction to `main` at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`; all five push-triggered workflows on that commit passed. The live remote branch inventory now contains `main` and lowercase `developer` as the two primary branches; uppercase `Developer` is absent. `main` is one commit ahead of `developer` (0 commits behind), with three changed paths. Do not fast-forward `developer` or delete recovery refs until issue [#28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) has independent backups, SHA-256 verification, and successful restore tests from both PCs. The connected integration cannot currently verify detailed classic protection settings; its rulesets collection returned no active rulesets, so effective required checks, bypass, force-push, and deletion policies remain unverified. PR #112 was closed unmerged as superseded; retain its branch until its unique commits and both local worktrees are reviewed. Preserve the CodePilot archive and historical audit branches.
+> PR #111 merged the form-safety CI correction to `main` at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`; all five push-triggered workflows on that commit passed, and its exact PR head passed 14/14 checks. The live Git refs now show `main` and lowercase `developer` synchronized at the same SHA; the former uppercase `Developer` ref returns 404 and is absent. Both surviving branch summaries report `protected=true`, but required-status-check enforcement is `off` with empty contexts/checks; the rulesets endpoint returned no active rulesets and detailed classic protection reads are unavailable to this integration. Remote synchronization is verified, but issue [#28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) remains open until both Windows PCs have independent backups, SHA-256 verification, and restore tests. PR #112 and PR #113 were closed unmerged; preserve their unique branch history pending review.
 
 ## Learning path
 
@@ -59,7 +59,7 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-As of 12 December 2026, `main` is at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` and lowercase `developer` is at `3a92bad28e966fb72609b68e2fec593d20003bd4`. A comparison by exact commit SHA confirms that `main` is one commit ahead and `developer` is zero commits ahead; the one-commit change affects `README.md`, `.github/workflows/form-demo-safety.yml`, and `scripts/Dheeraj/check_local_only_form_demos.py`. The uppercase `Developer` ref is absent from the latest remote branch listing. The two-PC recovery issue #28 requires independent backups and restore tests before branch synchronization. Remote commit comparisons do not prove either Windows worktree is current, backed up, or restore-tested.
+As of 12 December 2026, `main` and lowercase `developer` both point to `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind). The former uppercase `Developer` remote ref is absent. This confirms remote synchronization only; local Windows worktrees, local-only commits, and backup/restore evidence remain unverified under issue #28.
 
 ### Branch retention
 
@@ -73,7 +73,7 @@ As of 12 December 2026, `main` is at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` 
 
 ### Protection evidence and limits
 
-The earlier `main` direct-push rejection was observed through the owner's GitHub UI/terminal screenshots, but the current effective rules could not be re-read by the connected integration. No active repository ruleset was returned, and detailed classic branch-protection reads are unavailable. Re-check the effective settings for both `main` and lowercase `developer` in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches). Keep `main` PR-required with exact-head checks; configure `developer` for the intended development workflow while blocking force pushes and deletion.
+The earlier `main` direct-push rejection was observed through the owner's GitHub UI/terminal screenshots. Current metadata marks `main` and lowercase `developer` as protected, but both have required-status-check enforcement `off` and no required contexts; no active repository rulesets were returned and detailed classic branch-protection reads are unavailable. Re-check the effective settings in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches). Configure required PR/check enforcement for `main`, and explicitly verify the `developer` workflow before relying on its protection.
 
 ## CI, quality, and security
 
