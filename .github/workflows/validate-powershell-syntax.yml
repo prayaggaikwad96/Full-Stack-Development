@@ -9,8 +9,7 @@ on:
   pull_request:
     branches: [main, developer]
     paths:
-      - "scripts/*.ps1"
-      - "scripts/**/*.ps1"
+      - "**/*.ps1"
       - ".github/workflows/validate-powershell-syntax.yml"
   workflow_dispatch:
 
