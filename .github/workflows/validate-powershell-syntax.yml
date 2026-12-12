@@ -2,12 +2,12 @@ name: Validate PowerShell scripts
 
 on:
   push:
-    branches: [main, Developer]
+    branches: [main, developer]
     paths:
       - "**/*.ps1"
       - ".github/workflows/validate-powershell-syntax.yml"
   pull_request:
-    branches: [main, Developer]
+    branches: [main, developer]
     paths:
       - "scripts/*.ps1"
       - "scripts/**/*.ps1"
