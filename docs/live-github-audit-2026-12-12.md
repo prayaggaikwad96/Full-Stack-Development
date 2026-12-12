@@ -49,7 +49,7 @@ The uppercase `Developer` ref was re-created at its last verified SHA after a li
 
 The historical refs contain branch-only commits. The closed #112 branch is superseded by the more complete merged #111 change, but its ref still has branch-only commits and changed paths. It should not be deleted solely because its PR is closed. The connector used for this audit does not expose a branch-ref deletion action.
 
-The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly read-only: it reports reachability candidates and never deletes, rewrites, or force-updates refs. It retains `main`, `Developer`, and the case-distinct lowercase `developer` ref pending two-PC worktree and remote verification, instead of classifying lowercase `developer` as a cleanup candidate.
+The workflow `.github/workflows/cleanup-redundant-branches.yml` is explicitly read-only: it reports reachability candidates and never deletes, rewrites, or force-updates refs. It retains `main`, `Developer`, and the case-distinct lowercase `developer` ref pending two-PC worktree and remote verification, instead of classifying lowercase `developer` as a cleanup candidate. The Windows backup helper now records all three exact remote ref names separately.
 
 ## Pull requests
 
@@ -159,7 +159,7 @@ This supplemental inventory covers the seven connected public repositories. Bran
 | **Total** |  | **108** |  |  |
 
 - Pull requests: **204 total** — 6 open and 198 closed (125 merged; 73 closed unmerged).
-- The six open PRs are Full-Stack-Development #114; virtual #29, #30, #31 and #34; and git #11.
+- The six open PRs at the account-wide audit capture were Full-Stack-Development #114; virtual #29, #30, #31 and #34; and git #11.
 - Six issues remain open: Full-Stack-Development #28, #37, #53, #64 and #66; Computer-Classes #18.
 - Default-branch push runs: Full-Stack-Development all five returned workflows passed; Computer-Classes CodeQL passed; virtual CodeQL and GitHub Actions Security Analysis passed while Release/autofix were skipped by conditions. No push runs were returned for rea, altair, git, or the profile repository; missing runs are not green CI evidence.
 - The public rulesets endpoint returned zero rulesets for all seven repositories. Detailed classic branch-protection reads are unavailable to this integration. Protected summary flags do not prove effective required reviews, contexts, bypass, force-push, or deletion policy.

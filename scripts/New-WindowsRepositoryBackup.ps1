@@ -196,14 +196,15 @@ try {
             -SanitizeUrls:$sanitize
     }
 
+    # Query both case-distinct development ref names; either may exist remotely.
     $remoteHeads = Save-GitReport -WorkingDirectory $repoRoot `
-        -GitArguments @("ls-remote", "--heads", "origin", "main", "Developer") `
+        -GitArguments @("ls-remote", "--heads", "origin", "main", "Developer", "developer") `
         -Destination (Join-Path $outputDirectory "origin-main-developer-remote-refs.txt") `
         -AllowFailure `
         -SanitizeUrls
 
     if ($remoteHeads.ExitCode -ne 0) {
-        $warnings.Add("Could not query origin's main/Developer refs. Check network access and the origin remote.")
+        $warnings.Add("Could not query origin's main/Developer/developer refs. Check network access and the origin remote.")
     }
 
     # Detect nested Git repositories (.git file or directory) without traversing common cache/build trees.
