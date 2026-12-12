@@ -7,13 +7,13 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Last live remote audit:** 12 December 2026
-- **Primary-branch synchronization:** The 12 December live audit found `main` at `3a92bad28e966fb72609b68e2fec593d20003bd4` and `Developer` at `3a05a8a1193da4e2441c758fb522bc6fda9037b2`; `main` is 2 commits ahead. Lowercase `developer` is a separate ref identical to `main`.
+- **Primary-branch synchronization:** Live GitHub refs show `main` and lowercase `developer` synchronized at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind). The former uppercase `Developer` ref is absent.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> The [11 December 2026 live repository audit](docs/live-github-audit-2026-12-11.md) remains the previous dated audit. The 12 December live check found `main` and `Developer` are not identical: `main` is 2 commits ahead, while lowercase `developer` is a separate ref identical to `main`. Do not move or delete branch refs until issue [#28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) has independent backups and successful restore tests from both PCs. The current `main` push run has four successful workflow runs and one failed local-only form-demo safety run; this remediation fixes the workflow path, validator root calculation, and style-block tracking bug found by the PR check. Branch metadata reports `main` protected and uppercase `Developer` unprotected; detailed effective rules remain unverified because the connected API is denied access. Preserve the CodePilot archive and historical audit branches. Closed PR records and actionable issues are retained as project history.
+> PR #111 merged the form-safety CI correction to `main` at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`; all five push-triggered workflows on that commit passed, and its exact PR head passed 14/14 checks. The live Git refs now show `main` and lowercase `developer` synchronized at the same SHA; the former uppercase `Developer` ref returns 404 and is absent. Both surviving branch summaries report `protected=true`, but required-status-check enforcement is `off` with empty contexts/checks; the rulesets endpoint returned no active rulesets and detailed classic protection reads are unavailable to this integration. Remote synchronization is verified, but issue [#28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) remains open until both Windows PCs have independent backups, SHA-256 verification, and restore tests. PR #112 and PR #113 were closed unmerged; preserve their unique branch history pending review.
 
 ## Learning path
 
@@ -41,48 +41,49 @@ This repository contains learning materials, practical examples, and software pr
 - `.github/dependabot.yml` — dependency-update configuration.
 - `.gitignore` — excludes common generated files, local environments, and secrets.
 - `docs/` — maintenance, audit, and operational documentation.
-- `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
+- `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; its remote-head snapshot records exact branch names, including a legacy uppercase `Developer` probe so an unexpected stale ref is visible; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 - `scripts/Dheeraj/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
-- `.github/workflows/form-demo-safety.yml` — pull-request and push check for local-only form demo safety.
+- `.github/workflows/form-demo-safety.yml` — compiles the `scripts/Dheeraj` Python files and checks local-only form demo safety on pull requests and pushes.
+- `.github/workflows/validate-powershell-syntax.yml` — parses tracked PowerShell scripts on Windows without executing them.
 - `docs/github-main-branch-ruleset.json` — importable protection-ruleset template for `main`; a template is not itself proof that a ruleset is active. See [the setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 ## Branch workflow and synchronization
 
-- `main` is the default branch and published source of truth. Direct-push protection was observed: GitHub rejected a direct push with GH006 and reported that changes must be made through a pull request, with 10 required check contexts expected.
-- `Developer` is the intended daily development branch. Current branch metadata reports it as unprotected; the effective direct-push, force-push, and deletion rules must be re-checked directly in GitHub Settings before relying on them.
-- A previous `Developer` settings screenshot showed force pushes and branch deletions disabled, but current branch metadata reports it unprotected. Verify the live rule in GitHub Settings before relying on those restrictions. The direct-push workflow does not make failed CI a pre-push gate; review push-triggered checks and fix failures promptly.
-- Use `Developer` for daily work from both PCs. Fetch and pull before starting on either PC; commit and push after finishing. Do not work on the same branch concurrently from both PCs without first synchronizing.
-- Promote stable work through a pull request from `Developer` to `main`. After a merge to `main`, merge `origin/main` into `Developer` and push the result.
-- Keep force pushes disabled. Never reset, rewrite history, or delete primary or recovery refs as a synchronization shortcut.
+- `main` is the default branch and published source of truth. Keep it protected with pull requests, exact-head required checks, resolved review conversations, and restrictions on deletion and non-fast-forward updates.
+- Lowercase `developer` is the intended daily development branch. It is a separate, case-sensitive remote ref; do not substitute or recreate uppercase `Developer`.
+- The live connector cannot currently verify the effective classic branch-protection rules for either branch, and no active repository ruleset was returned. Verify the actual rules in GitHub Settings before relying on required checks, bypass restrictions, force-push protection, or deletion protection.
+- Use `developer` for daily work on both PCs. Fetch and pull before starting on either PC; commit and push after finishing. Do not work on the same branch concurrently from both PCs without first synchronizing.
+- Promote stable work through a pull request from `developer` to `main`. After a merge to `main`, fast-forward `developer` from `origin/main` only after both PCs have independent backups and local-only work has been reviewed.
+- Keep force pushes and branch deletion disabled on both primary branches. Never reset, rewrite history, or delete primary or recovery refs as a synchronization shortcut.
 - Review learning-content changes as content, not as routine maintenance. A mergeable pull request is not automatically approved for merge.
 
 ### Current remote synchronization
 
-As of 12 December 2026, `main` is at `3a92bad28e966fb72609b68e2fec593d20003bd4` and uppercase `Developer` is at `3a05a8a1193da4e2441c758fb522bc6fda9037b2`; `main` is 2 commits ahead. Lowercase `developer` is identical to `main` and is a separate ref. The two-PC recovery issue #28 requires independent backups and restore tests before branch synchronization. Remote commit comparisons do not prove either local Windows worktree is current, backed up, or restore-tested.
+As of 12 December 2026, `main` and lowercase `developer` both point to `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind). The former uppercase `Developer` remote ref is absent. This confirms remote synchronization only; local Windows worktrees, local-only commits, and backup/restore evidence remain unverified under issue #28.
 
 ### Branch retention
 
-- Retain `main` and `Developer` as the primary branches.
-- The lowercase `developer` branch currently points to the same commit as `main`; preserve it until both local worktrees, configured remotes, and backup evidence are reviewed. Do not delete it solely because it duplicates `main` today.
+- Retain `main` and lowercase `developer` as the two primary branches. The uppercase `Developer` ref is not present in the latest live branch inventory; do not recreate it.
 - Retain `archive/codepilot-feature-history-before-sync-2026-10-27`: it has 36 commits not reachable from `main`.
-- Retain `docs/live-github-audit-2026-12-07` for now: it is the source branch of closed/superseded PR #94 and contains two branch-only commits. Review its historical report before considering removal.
-- `docs/repository-status-2026-12-10` is the source branch of closed duplicate PR #101. Its README, branch-guide, and audit edits have been superseded by merged PR #102; it is a cleanup candidate after confirming no local worktree needs it. The connected GitHub integration cannot delete branch refs.
-- The `docs/live-github-audit-2026-12-10` source branch was automatically removed after PR #102 merged.
-- The `docs/live-github-audit-2026-12-11` temporary review branch was automatically removed when PR #109 merged; no other historical branch refs were deleted.
+- Retain `docs/live-github-audit-2026-12-07`: it has two branch-only commits and preserves the historical audit for closed PR #94.
+- Retain `docs/repository-status-2026-12-10`: it has six branch-only commits and is 14 commits behind `main`; its documentation history has not been reviewed for local use.
+- PR #111's temporary `fix/form-demo-safety-path` branch was automatically removed after its squash merge. PR #112 was closed unmerged as superseded; `fix/form-demo-safety-script-path-2026-12-12` still has three branch-only commits and should be preserved until its history and local use are reviewed.
+- Retain `docs/live-github-audit-2026-12-12` (two branch-only commits from closed PR #113) and `docs/post-merge-audit-2026-12-12` (the open PR #114 source branch).
 - The branch-reachability workflow is audit-only and never deletes refs. Do not delete branches solely because they are old, behind, or associated with a closed PR.
 
 ### Protection evidence and limits
 
-The `main` settings and direct-push rejection were observed through the owner's GitHub UI/terminal screenshots. The Developer settings and successful direct push were also observed through screenshots. The connected integration cannot independently read the complete classic branch-protection rule details or write rulesets. Re-check the effective rules in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches) after policy edits. Keep `main` PR-required with its required checks; keep Developer direct-push enabled while force pushes and deletions remain disabled.
+The earlier `main` direct-push rejection was observed through the owner's GitHub UI/terminal screenshots. Current metadata marks `main` and lowercase `developer` as protected, but both have required-status-check enforcement `off` and no required contexts; no active repository rulesets were returned and detailed classic branch-protection reads are unavailable. Re-check the effective settings in [Repository Settings → Rules → Branches](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/branches). Configure required PR/check enforcement for `main`, and explicitly verify the `developer` workflow before relying on its protection.
 
 ## CI, quality, and security
 
 - [CodeQL workflow](.github/workflows/codeql.yml) scans configured GitHub Actions, JavaScript/TypeScript, and Python code.
 - [CodePilot test workflow](.github/workflows/codepilot-tests.yml) validates backend/browser behavior and supported Python/Node combinations.
 - [Dependabot configuration](.github/dependabot.yml) requests configured dependency updates.
-- [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) checks educational form demonstrations.
+- [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles both Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
+- [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - PR #105 and PR #106 each passed their exact-head pull-request validation before merging (14/14 checks each).
-- The 12 December push checks for `main` recorded four successful workflow runs and one failed local-only form-demo safety run because the workflow still referenced the validator's previous path. This PR corrects the workflow path, the validator's repository-root calculation, and the false-negative style-block assertion; check the exact PR head before merging.
+- PR #111 merged the correction for the workflow's old validator path, the validator's stale repository-root calculation, and the newsletter style-block parser false negative. Its exact PR head passed 14/14 reported checks. All five push-triggered workflows on the resulting `main` commit `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` subsequently passed, including CodeQL.
 - CI results are commit-specific. Verify exact-head checks before merging any future PR.
 - The nested-tree workflow reports differences; it is not an equality gate.
 - Complete code-scanning, Dependabot-alert, secret-scanning, push-protection, and account-level security inventories were not available through the integration. No zero-alert claim is made; review the repository Security tab and account security overview directly.
@@ -122,4 +123,4 @@ Before submitting a change:
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See the [11 December 2026 live repository audit](docs/live-github-audit-2026-12-11.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, and remaining owner-side tasks.
+See the [12 December 2026 live repository audit](docs/live-github-audit-2026-12-12.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, CI results, and remaining owner-side tasks.

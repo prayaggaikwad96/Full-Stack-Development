@@ -1,0 +1,79 @@
+name: Validate PowerShell scripts
+
+on:
+  push:
+    branches: [main, developer]
+    paths:
+      - "**/*.ps1"
+      - ".github/workflows/validate-powershell-syntax.yml"
+  pull_request:
+    branches: [main, developer]
+    paths:
+      - "**/*.ps1"
+      - ".github/workflows/validate-powershell-syntax.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powershell-syntax-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parse:
+    name: Parse tracked PowerShell scripts
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      # The learning archive contains legacy filenames longer than 260 characters.
+      # Configure Git before checkout so Windows can materialize those tracked paths.
+      - name: Enable long paths for Git checkout
+        shell: pwsh
+        run: git config --global core.longpaths true
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate PowerShell syntax without executing scripts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $scripts = @(git ls-files -- "*.ps1")
+          if ($LASTEXITCODE -ne 0) {
+            throw "git ls-files failed while listing PowerShell scripts."
+          }
+
+          if ($scripts.Count -eq 0) {
+            Write-Host "No tracked PowerShell scripts were found."
+            exit 0
+          }
+
+          $parseFailures = [System.Collections.Generic.List[string]]::new()
+          foreach ($script in $scripts) {
+            $scriptPath = (Resolve-Path -LiteralPath $script).Path
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              $scriptPath,
+              [ref]$tokens,
+              [ref]$parseErrors
+            ) | Out-Null
+
+            foreach ($parseError in $parseErrors) {
+              $parseFailures.Add(
+                ("{0}:{1}: {2}" -f $script, $parseError.Extent.StartLineNumber, $parseError.Message)
+              )
+            }
+          }
+
+          if ($parseFailures.Count -gt 0) {
+            foreach ($failure in $parseFailures) {
+              Write-Host "::error::$failure"
+            }
+            exit 1
+          }
+
+          Write-Host "PowerShell parser validated $($scripts.Count) tracked script(s)."

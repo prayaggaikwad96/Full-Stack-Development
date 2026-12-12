@@ -1,13 +1,15 @@
-# Protecting the main branch
+# Protecting main and developer
 
 **Prepared: 3 December 2026**  
-**Latest remote verification: 10 December 2026 (post-PR #107).**
+**Latest remote verification: 12 December 2026 (post-PR #111 merge).**
 
-Current branch metadata reports both `main` and `Developer` as `protected=true`, with `protection.enabled=true`. However, the branch-summary response reports required-status-check enforcement as `off` with empty `contexts/checks`; detailed classic protection reads returned HTTP 403 to the connected integration. The repository rulesets collection returned no active rulesets. A VS Code direct-push attempt to `main` was rejected with GH006 and told to use a pull request. Separately, the owner's Developer settings screenshot showed the PR requirement and required status checks disabled, force pushes and deletions disabled, and no-bypass enabled; the subsequent push from local `Developer` to `origin/Developer` succeeded. This confirms the intended direct-push workflow at audit time, but does not expose every effective setting through the API.
+The live Git ref endpoints now show `main` and lowercase `developer` both at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`; an exact-SHA comparison reports 0 ahead / 0 behind. The former uppercase `Developer` ref returns 404 and is absent. Both surviving branches report `protected=true`, but both also report required-status-check enforcement `off` with empty contexts/checks.
 
-This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure `Developer` separately according to the intended development workflow. For `main`, verify the active policy requires pull requests, strict current checks, resolved review conversations, blocks deletion and non-fast-forward updates, and has a minimal bypass policy. For `Developer`, the intended Option A configuration is direct owner pushes with force pushes and deletions disabled. The successful push confirms the workflow. Re-check the saved rule in GitHub Settings after future policy changes; do not infer the complete rule from the branch `protected` flag alone.
+The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads remain unavailable to the connected integration (HTTP 403). Therefore, the effective required-review/check, bypass, force-push, and deletion rules for `main` and `developer` remain **unverified**; a protected summary flag is not enough to certify them. Configure and verify the two intended branches by their exact lowercase names in GitHub Settings.
 
-After PR #107 merged, a fresh remote comparison confirmed that `main` and `Developer` are identical (0 ahead / 0 behind); see the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for current SHAs. The exact current primary commit has 13/13 successful check runs and 6/6 successful push-triggered workflow runs, including CodeQL. The ten candidate required contexts in this template are `CodeQL analysis`, `Verify repository invariants`, and the eight Python/Node matrix combinations; these contexts were present on the current successful validation. The template is still inactive: live metadata for both primary branches reports required-status-check enforcement `off` with empty contexts/checks, and the repository rulesets endpoint returns no active rulesets. Detailed classic-protection reads remain unavailable to this integration (HTTP 403). An administrator must import/activate the ruleset in GitHub Settings, then verify every context and the effective rules. Local-only form safety, ignore-rule validation, and nested-tree comparison are separate workflows and are not included in this ten-context template.
+PR #111 merged to `main` on 12 December 2026. Its exact head passed all 14 reported pull-request checks, including CodeQL and the eight Python/Node combinations. The resulting `main` push checks passed for form-demo safety, CodePilot tests, repository consistency, and ignore validation; CodeQL subsequently completed successfully on the merged `main` commit; all five push-triggered workflows passed. This successful PR merge does not establish that all branch policies are configured as intended.
+
+This file and `docs/github-main-branch-ruleset.json` are setup guidance/template material, not proof that the proposed ruleset is active. The JSON targets only `refs/heads/main`; inspect and configure lowercase `developer` separately according to the intended development workflow. For `main`, verify that the active policy requires pull requests, strict current checks, resolved review conversations, and blocks deletion and non-fast-forward updates. For `developer`, explicitly choose and verify the intended development-branch policy. Re-check both saved rules in GitHub Settings after policy changes; do not infer complete rules from the protected flag alone.
 
 ## What this ruleset enforces
 
@@ -37,11 +39,11 @@ GitHub documents repository ruleset import and management in [Creating rulesets 
 - Branch protections show pull requests, required checks, conversation resolution, deletion restriction, and force-push restriction enabled.
 - Open a harmless test PR into `main` and confirm every required check appears and passes before merging.
 - Confirm direct pushes, force pushes, and branch deletion are blocked by the rule.
-- Preserve `Developer` protection and inspect its effective configuration separately.
+- Protect `developer` against deletion and non-fast-forward updates; configure its pull-request/direct-push policy to match the intended workflow and verify the result.
 
 ## Required-check behavior
 
-The root gitignore validation and nested-tree report workflows have been configured to run on every pull request targeting `main` or `Developer`. This avoids a path-filtered workflow being skipped on a documentation-only PR while its check is marked required. Push triggers retain their path filters where appropriate.
+The root gitignore validation and nested-tree report workflows have been configured to run on every pull request targeting `main` or `developer`. This avoids a path-filtered workflow being skipped on a documentation-only PR while its check is marked required. Push triggers retain their path filters where appropriate.
 
 The nested-tree workflow produces a comparison report; it does not assert that the canonical and nested trees are identical. It is not included as a required check. Review its artifact when learning-tree changes are proposed.
 

@@ -7,7 +7,7 @@ Use this procedure on **each Windows PC** that has a local copy of Full-Stack-De
 The helper at scripts/New-WindowsRepositoryBackup.ps1:
 
 - Records the current branch, commit, all refs, upstream tracking, remote names/URLs, staged/unstaged/untracked state, ignored-file names, and submodule status.
-- Records the remote main and Developer refs from origin when network access is available.
+- Records the exact remote `main`, lowercase `developer`, and a legacy uppercase `Developer` probe. The current remote state has `main` and `developer` synchronized at the same SHA; uppercase `Developer` is absent.
 - Creates a Git bundle of all refs and verifies it with `git -C <repository-root> bundle verify`, a mirror clone, and `git fsck`. The explicit repository context matters when the helper is launched from another working directory.
 - Detects nested Git repositories and creates a separate bundle and status report for each one.
 - Copies the complete working tree (including hidden, ignored, and untracked files) into a ZIP while excluding .git internals. It then opens and extracts the ZIP to verify that it is readable.
@@ -48,7 +48,7 @@ Each run creates a timestamped folder, for example:
         branches-and-upstreams.txt
         refs-and-object-ids.txt
         remote-names-and-urls.txt
-        origin-main-developer-remote-refs.txt
+        origin-branch-refs.txt
         submodule-status.txt
         ...
 
@@ -73,6 +73,6 @@ The script verifies that the Git bundle can be cloned and that the working-tree 
 
 ## After both machines pass
 
-Compare the origin-main-developer-remote-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
+Compare the origin-branch-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
 
-Only after the two PC backups have been independently copied and restore-tested should PR #35's content review and synchronization be reconsidered. The PR remains a draft until the reviewed diff is approved and its exact-head checks pass.
+Remote `main` and lowercase `developer` are already synchronized at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind); uppercase `Developer` is absent. This does not prove that either local PC is synchronized. Before treating the two-PC setup as complete, inspect each local branch, upstream, commit SHA, staged/unstaged/untracked/ignored files, nested repositories, and submodules. Create and restore-test independent backups first. Only fast-forward a local branch when its unique work is preserved and the exact local branch name is verified. Do not recreate uppercase `Developer`, force-push, reset, or move remote `main`.

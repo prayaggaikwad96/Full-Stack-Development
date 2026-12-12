@@ -40,7 +40,7 @@ jobs:
             [[ "$branch" == "HEAD" ]] && continue
 
             case "$branch" in
-              main|Developer)
+              main|developer)
                 echo "PRIMARY — retain: $branch"
                 continue
                 ;;

@@ -2,13 +2,13 @@ name: Audit nested project tree
 
 on:
   push:
-    branches: [main, Developer]
+    branches: [main, developer]
     paths:
       - "Prayag Gaikwad/**"
       - "Full-Stack-Development/Prayag Gaikwad/**"
       - ".github/workflows/nested-tree-audit.yml"
   pull_request:
-    branches: [main, Developer]
+    branches: [main, developer]
   workflow_dispatch:
 
 permissions:
