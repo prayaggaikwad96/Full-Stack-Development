@@ -2,9 +2,9 @@ name: Local-only form demo safety
 
 on:
   pull_request:
-    branches: [main, Developer]
+    branches: [main, developer]
   push:
-    branches: [main, Developer]
+    branches: [main, developer]
   workflow_dispatch:
 
 permissions:
