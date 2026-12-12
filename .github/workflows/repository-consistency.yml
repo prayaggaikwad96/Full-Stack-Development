@@ -2,7 +2,7 @@ name: Repository consistency audit
 
 on:
   push:
-    branches: [main]
+    branches: [main, developer]
     paths:
       - ".github/workflows/repository-consistency.yml"
       - ".github/ISSUE_TEMPLATE/**"
@@ -19,7 +19,7 @@ on:
       - "docs/repository-health-audit-*.md"
       - "README.md"
   pull_request:
-    branches: [main, Developer]
+    branches: [main, developer]
   workflow_dispatch:
   schedule:
     - cron: "30 3 * * 1"
@@ -68,18 +68,9 @@ jobs:
             fi
           }
 
-          git fetch --no-tags origin main Developer
-          report_pair main Developer refs/remotes/origin/main refs/remotes/origin/Developer
-
-          # Lowercase developer is a separate, case-sensitive ref. It is optional,
-          # but when present it must be audited independently rather than conflated
-          # with uppercase Developer.
-          if git ls-remote --exit-code --heads origin refs/heads/developer >/dev/null 2>&1; then
-            git fetch --no-tags origin developer
-            report_pair main developer refs/remotes/origin/main refs/remotes/origin/developer
-          else
-            echo "::notice::No lowercase developer ref exists on origin; skipping its comparison."
-          fi
+          # Both intended primary refs are required. Fetch their exact case-sensitive names.
+          git fetch --no-tags origin main developer
+          report_pair main developer refs/remotes/origin/main refs/remotes/origin/developer
 
       - name: Check required repository hygiene files
         shell: bash
