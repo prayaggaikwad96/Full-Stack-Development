@@ -7,14 +7,14 @@
 
 - Default branch: `main`; repository is public and not archived.
 - Current `main` commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735`.
-- Current lowercase `developer` commit: `3a92bad28e966fb72609b68e2fec593d20003bd4`.
-- Exact-SHA comparison: `main` is 1 commit ahead / 0 behind `developer`; the one-commit delta changes `README.md`, `.github/workflows/form-demo-safety.yml`, and `scripts/Dheeraj/check_local_only_form_demos.py`.
+- Current lowercase `developer` commit: `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (same as `main`).
+- Exact-SHA comparison: `main` and `developer` are identical (0 ahead / 0 behind).
 - The current branch inventory contains 8 refs. The two primary refs are `main` and lowercase `developer`. Uppercase `Developer` is absent from the live branch listing; a direct lookup of that exact ref returned no commit.
 - Open PRs in this repository: PR #114 only (draft, unmerged). Open tracking issues: #28, #37, #53, #64 and #66.
 - All five push-triggered workflows on the current `main` commit completed successfully.
 - PR #114's head before this correction (`f3136791469aff2abaa89dacaaa08a5a2b0ff379`) passed 7/7 returned pull-request workflow runs. This is a point-in-time result; any further PR update creates a new exact head and must be rechecked.
 
-The repository is **not fully synchronized**. Issue #28's two-PC backup, hash-verification, and independent restore-test gate remains open. Do not move `developer` until both local copies are inspected and backed up.
+The two remote primary refs are synchronized. Issue #28's two-PC backup, hash-verification, and independent restore-test gate remains open, so local-worktree synchronization and recovery are not yet verified.
 
 ## Live branch inventory
 
@@ -23,7 +23,7 @@ The branch-search endpoint returned these 8 refs:
 | Branch | Head SHA | Comparison to `main` | Decision |
 |---|---|---:|---|
 | `main` | `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` | Default | Retain |
-| `developer` | `3a92bad28e966fb72609b68e2fec593d20003bd4` | 0 ahead / 1 behind | Retain; primary development ref |
+| `developer` | `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` | 0 ahead / 0 behind | Retain; synchronized development ref |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | `6c68a09756d30a004f2519dab06c9da7494005c8` | 36 ahead / 452 behind | Preserve; unique CodePilot application and test history |
 | `docs/live-github-audit-2026-12-07` | `360007b0eeac7aa187a04d2b42ec9328ffb1cdb3` | 2 ahead / 26 behind | Preserve; unique dated audit commits |
 | `docs/live-github-audit-2026-12-12` | `32b24c1c1faead9cd734056cf4f59863b200ee1f` | 2 ahead / 0 behind | Preserve; source branch for closed PR #113 |
@@ -40,7 +40,7 @@ No secondary branch is proven safe to delete merely from age or a closed PR:
 - The CodePilot archive has 36 unique commits.
 - The 7 December audit, 10 December repository-status, 12 December audit and closed-PR #112 source branches all contain branch-only commits.
 - PR #114's head is an active review branch and must remain while the PR is open.
-- The lowercase `developer` ref contains no commits unique to itself relative to `main`, but its local worktree use and both independent backups have not been checked; do not move or delete it yet.
+- `developer` points to the same SHA as `main`; preserve it as the intended development ref while both local worktrees and backups are checked.
 
 The cleanup workflow is audit-only and does not delete refs. The connected GitHub toolset available in this session exposes branch search and guarded ref updates but no branch-ref deletion operation. No branch was deleted or rewritten in this audit.
 
@@ -71,15 +71,15 @@ At `f3136791469aff2abaa89dacaaa08a5a2b0ff379`, the seven returned workflows comp
 
 ## Workflows and branch-name consistency
 
-The active workflows previously targeted uppercase `Developer` in their push/pull-request branch filters, while the live remote inventory contains lowercase `developer`. That mismatch meant the intended lowercase branch would not receive the same push/PR CI coverage.
+The original CI branch filters referenced uppercase `Developer`, while the live development ref is lowercase `developer`. The workflow audit now targets `main` and lowercase `developer`; the repository-consistency workflow compares those exact surviving refs, and the cleanup audit retains both without deleting refs.
 
-This PR changes the active workflow triggers to target `main` and lowercase `developer`, and updates the repository-consistency audit to fetch and compare those exact refs. The cleanup audit classifies both as primary and never deletes them. The backup helper records the exact current refs and probes the old uppercase spelling so any unexpected stale alias can be identified.
+This PR updates active workflow triggers to target `main` and lowercase `developer`, and updates the repository-consistency audit to fetch and compare those exact refs. The cleanup audit classifies both as primary and never deletes them. The backup helper records the exact current refs and probes the old uppercase spelling so any unexpected local or future stale ref can be identified.
 
 ## Branch protection, rulesets and repository settings
 
-- The latest branch-name search returns `main` and `developer`; it does not return a protected-status field.
+- Direct branch reads report `main` and lowercase `developer` as `protected=true`; both also report required-status-check enforcement `off` with empty contexts/checks. Uppercase `Developer` is absent.
 - The repository rulesets endpoint returned an empty list in the prior audit. Detailed classic branch-protection reads returned HTTP 403 to the connected integration.
-- Effective required pull requests, required check contexts, strict-up-to-date behavior, conversation resolution, bypass actors, force-push restrictions, and deletion restrictions for either `main` or `developer` remain **unverified**.
+- Effective required pull requests, required check contexts, strict-up-to-date behavior, conversation resolution, bypass actors, force-push restrictions, and deletion restrictions for either surviving branch remain **unverified**. The rulesets endpoint returned zero active rulesets and detailed classic-protection reads returned HTTP 403.
 - The repository allows auto-merge and merge, squash, and rebase methods; delete-head-branch-on-merge is enabled; automatic branch update is disabled.
 - `.github/CODEOWNERS` assigns all paths to the owner only. The proposed ruleset JSON is a template, not an active ruleset. It specifies zero required approvals because self-review is not independent review.
 
@@ -99,7 +99,7 @@ Review [Security and analysis settings](https://github.com/prayaggaikwad96/Full-
 
 Issue #28 remains open. Neither Windows worktree, local-only commits, dirty/untracked/ignored files, nested repositories or external backup locations can be inspected through this remote connector. No evidence of independent backup copies, SHA-256 verification or restore tests from both PCs was supplied.
 
-Before synchronizing `developer`:
+Before treating the two-PC setup as complete:
 
 1. On each PC, run `scripts/New-WindowsRepositoryBackup.ps1` before pulling or changing refs.
 2. Inspect staged, unstaged, untracked, ignored, nested-repository, submodule and local-only commit state.
@@ -107,7 +107,7 @@ Before synchronizing `developer`:
 4. Copy each backup to independent storage, verify SHA-256 hashes, and restore-test from that independent copy.
 5. Confirm both PCs use the intended repository URL and exact remote names `origin/main` and `origin/developer`.
 6. Confirm no local-only commits or uncommitted work would be lost.
-7. Only then, if the graph remains fast-forwardable and policy permits, fast-forward lowercase `developer` to `origin/main` without force; do not move `main`.
+7. The remote refs are already equal; after local backups, reconcile local branches to lowercase `developer` only if unique local work has been preserved. Never recreate the uppercase remote ref.
 
 Never upload private backup archives to GitHub. They can contain ignored .env files, credentials, personal data and local-only work.
 
@@ -125,9 +125,9 @@ Only Full-Stack-Development was freshly revalidated in this update. The other si
 
 ## Final disposition
 
-- **Verified:** current remote primary refs are `main` and lowercase `developer`; main is one commit ahead; the five current main push workflows passed; PR #114 pre-refresh head had 7/7 checks.
+- **Verified:** remote `main` and lowercase `developer` both point to `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind); the former uppercase `Developer` ref is absent; all five current `main` push workflows passed.
 - **Preserve:** `main`, `developer`, all six non-primary branches listed above, closed PR history, and five open tracking issues.
 - **Not performed:** no branch movement/deletion, force-push, reset, history rewrite, security-setting change, secret change or local PC operation.
 - **Still owner-side:** verify branch rules/security settings, complete both PC backup/restore runs, review local worktrees, then authorize a normal fast-forward if safe.
 
-**Completion status:** remote CI repair on `main` is verified. Repository branch synchronization, detailed governance/security verification and two-PC recovery are not complete until their owner-side evidence is available.
+**Completion status:** remote CI repair on `main` is verified and the two remote primary refs are synchronized. Detailed governance/security verification and two-PC local backup/restore remain incomplete until owner-side evidence is available.
