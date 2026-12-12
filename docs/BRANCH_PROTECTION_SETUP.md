@@ -3,7 +3,7 @@
 **Prepared: 3 December 2026**  
 **Latest remote verification: 12 December 2026 (post-PR #111 merge).**
 
-The latest live branch inventory contains the two primary refs `main` and lowercase `developer`. Their observed heads are `main=e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` and `developer=3a92bad28e966fb72609b68e2fec593d20003bd4`. A comparison by exact commit SHA reports `main` one commit ahead / 0 behind `developer`; the one-commit change affects the README, local-only form-safety workflow, and form-safety validator. The separate uppercase `developer` ref is not present in the latest branch inventory and its direct ref lookup returned no commit. Do not recreate it.
+The latest live branch inventory contains the two primary refs `main` and lowercase `developer`. Their observed heads are `main=e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` and `developer=3a92bad28e966fb72609b68e2fec593d20003bd4`. A comparison by exact commit SHA reports `main` one commit ahead / 0 behind `developer`; the one-commit change affects the README, local-only form-safety workflow, and form-safety validator. The separate uppercase `Developer` ref is not present in the latest branch inventory and its direct ref lookup returned no commit. Do not recreate it.
 
 The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads remain unavailable to the connected integration (HTTP 403). Therefore, the effective required-review/check, bypass, force-push, and deletion rules for `main` and `developer` remain **unverified**; a branch's protected summary flag is not enough to certify them. Configure and verify the two intended branches by their exact lowercase names in GitHub Settings.
 
