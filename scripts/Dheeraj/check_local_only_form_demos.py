@@ -87,8 +87,6 @@ class FormMarkup(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "head":
             self.in_head = False
-        elif tag == "style":
-            self.style_in_head = False
         elif tag == "script" and self.in_script:
             self.scripts.append("".join(self._script_chunks))
             self._script_chunks = []
