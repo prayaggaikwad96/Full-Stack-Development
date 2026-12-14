@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Order of World Landmarks</title>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --bg-overlay: rgba(248, 250, 252, 0.88);
+            --bg-surface: rgba(255, 255, 255, 0.94);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --grid-track-bg: rgba(29, 78, 216, 0.9);
+            --card-bg: #ffffff;
+            --card-hover-bg: #f8fafc;
+            --card-border: #cbd5e1;
+            --img-frame-bg: #ffffff;
+            --img-frame-border: #e2e8f0;
+            --btn-bg: #0f172a;
+            --btn-text: #ffffff;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.22);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0b1120;
+            --bg-overlay: rgba(11, 17, 32, 0.88);
+            --bg-surface: rgba(17, 24, 39, 0.92);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --grid-track-bg: rgba(30, 58, 138, 0.9);
+            --card-bg: #1e293b;
+            --card-hover-bg: #26354d;
+            --card-border: #334155;
+            --img-frame-bg: #ffffff;
+            --img-frame-border: #475569;
+            --btn-bg: #f8fafc;
+            --btn-text: #0f172a;
+            --badge-bg: #172554;
+            --badge-text: #93c5fd;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+            background-image:
+                linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                url("https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1800&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .hero-banner {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            background-image:
+                linear-gradient(90deg, var(--bg-surface) 58%, rgba(255, 255, 255, 0.15) 100%),
+                url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center right;
+        }
+
+        [data-theme="dark"] .hero-banner {
+            background-image:
+                linear-gradient(90deg, var(--bg-surface) 60%, rgba(15, 23, 42, 0.35) 100%),
+                url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80");
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--card-border);
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.4rem, 3vw, 2.15rem);
+            line-height: 1.2;
+        }
+
+        .hero-banner p {
+            margin: 6px 0;
+            max-width: 68ch;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px 8px 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+                background-color 0.14s ease,
+                color 0.14s ease,
+                box-shadow 0.14s ease;
+        }
+
+        .btn-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ffffff;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .theme-toggle:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            padding: 18px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            background-color: var(--grid-track-bg);
+            background-image:
+                linear-gradient(var(--grid-track-bg), var(--grid-track-bg)),
+                url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=80");
+            background-size: cover;
+            background-position: center;
+            transition: background-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .container>div {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            cursor: pointer;
+            will-change: transform, box-shadow;
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+                background-color 0.14s ease,
+                border-color 0.14s ease,
+                box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .container>div:hover {
+            transform: translateY(-5px);
+            background-color: var(--card-hover-bg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .img-box {
+            position: relative;
+            background-color: var(--img-frame-bg);
+            border: 1px solid var(--img-frame-border);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 175px;
+            transition: border-color 0.14s ease;
+        }
+
+        .place-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background-color: #ffffff;
+            transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .container>div:hover .place-photo {
+            transform: scale(1.04);
+        }
+
+        .country-pill {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            padding: 4px 10px 4px 6px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+        }
+
+        .country-mini-img {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ffffff;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 4px;
+        }
+
+        .item-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .footer-thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--img-frame-border);
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .item-label {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-caption {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .order-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .item1 {
+            order: 3;
+        }
+
+        .item2 {
+            order: 6;
+        }
+
+        .item3 {
+            order: 1;
+        }
+
+        .item4 {
+            order: 2;
+        }
+
+        .item5 {
+            order: 4;
+        }
+
+        .item6 {
+            order: 5;
+        }
+
+        @media (max-width: 860px) {
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                padding: 12px;
+            }
+
+            .img-box {
+                height: 155px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            body {
+                padding: 14px 10px;
+                background-attachment: scroll;
+            }
+
+            .hero-banner {
+                padding: 16px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .img-box {
+                height: 185px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="hero-banner">
+            <div class="header">
+                <div class="title-group">
+                    <img class="title-thumb"
+                        src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=200&q=80"
+                        alt="World globe landmark icon" />
+                    <h1>Visual Order of World Landmarks</h1>
+                </div>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode">
+                    <img class="btn-thumb"
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=100&q=80"
+                        alt="" />
+                    <span id="themeToggleText">Switch to Dark Mode</span>
+                </button>
+            </div>
+
+            <p>The grid items do not have to be displayed in the same order as they are written in the HTML source code.
+            </p>
+            <p>The CSS order property rearranges iconic destinations from India, Japan, Italy, Peru, France, and Greece.
+            </p>
+        </div>
+
+        <div class="container">
+            <!-- Item 1: Italy (Order 3) -->
+            <div class="item1">
+                <div class="img-box">
+                    <span class="country-pill">
+                        <img class="country-mini-img"
+                            src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=100&q=80"
+                            alt="Italy" />
+                        Italy
+                    </span>
+                    <img class="place-photo"
+                        src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80"
+                        alt="Colosseum in Rome, Italy" />
+                </div>
+                <div class="card-footer">
+                    <div class="item-meta">
+                        <img class="footer-thumb"
+                            src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=120&q=80"
+                            alt="Venice canal thumbnail" />
+                        <div class="item-text">
+                            <span class="item-label">1 · Colosseum</span>
+                            <span class="item-caption">Rome · 3rd visual slot</span>
+                        </div>
+                    </div>
+                    <span class="order-badge">Order: 3</span>
+                </div>
+            </div>
+
+            <!-- Item 2: Greece (Order 6) -->
+            <div class="item2">
+                <div class="img-box">
+                    <span class="country-pill">
+                        <img class="country-mini-img"
+                            src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=100&q=80"
+                            alt="Greece" />
+                        Greece
+                    </span>
+                    <img class="place-photo"
+                        src="https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=800&q=80"
+                        alt="Santorini whitewashed cliffside in Greece" />
+                </div>
+                <div class="card-footer">
+                    <div class="item-meta">
+                        <img class="footer-thumb"
+                            src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=120&q=80"
+                            alt="Acropolis Athens thumbnail" />
+                        <div class="item-text">
+                            <span class="item-label">2 · Santorini</span>
+                            <span class="item-caption">Aegean · 6th visual slot</span>
+                        </div>
+                    </div>
+                    <span class="order-badge">Order: 6</span>
+                </div>
+            </div>
+
+            <!-- Item 3: India (Order 1) -->
+            <div class="item3">
+                <div class="img-box">
+                    <span class="country-pill">
+                        <img class="country-mini-img"
+                            src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=100&q=80"
+                            alt="India" />
+                        India
+                    </span>
+                    <img class="place-photo"
+                        src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80"
+                        alt="Taj Mahal in Agra, India" />
+                </div>
+                <div class="card-footer">
+                    <div class="item-meta">
+                        <img class="footer-thumb"
+                            src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=120&q=80"
+                            alt="Jaipur Hawa Mahal thumbnail" />
+                        <div class="item-text">
+                            <span class="item-label">3 · Taj Mahal</span>
+                            <span class="item-caption">Agra · 1st visual slot</span>
+                        </div>
+                    </div>
+                    <span class="order-badge">Order: 1</span>
+                </div>
+            </div>
+
+            <!-- Item 4: Japan (Order 2) -->
+            <div class="item4">
+                <div class="img-box">
+                    <span class="country-pill">
+                        <img class="country-mini-img"
+                            src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=100&q=80"
+                            alt="Japan" />
+                        Japan
+                    </span>
+                    <img class="place-photo"
+                        src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80"
+                        alt="Mount Fuji and Chureito Pagoda in Japan" />
+                </div>
+                <div class="card-footer">
+                    <div class="item-meta">
+                        <img class="footer-thumb"
+                            src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=120&q=80"
+                            alt="Kyoto torii gates thumbnail" />
+                        <div class="item-text">
+                            <span class="item-label">4 · Mount Fuji</span>
+                            <span class="item-caption">Honshu · 2nd visual slot</span>
+                        </div>
+                    </div>
+                    <span class="order-badge">Order: 2</span>
+                </div>
+            </div>
+
+            <!-- Item 5: Peru (Order 4) -->
+            <div class="item5">
+                <div class="img-box">
+                    <span class="country-pill">
+                        <img class="country-mini-img"
+                            src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=100&q=80"
+                            alt="Peru" />
+                        Peru
+                    </span>
+                    <img class="place-photo"
+                        src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=800&q=80"
+                        alt="Machu Picchu citadel in Peru" />
+                </div>
+                <div class="card-footer">
+                    <div class="item-meta">
+                        <img class="footer-thumb"
+                            src="https://images.unsplash.com/photo-1531065208531-4036c0dba3ca?auto=format&fit=crop&w=120&q=80"
+                            alt="Andes mountains thumbnail" />
+                        <div class="item-text">
+                            <span class="item-label">5 · Machu Picchu</span>
+                            <span class="item-caption">Cusco · 4th visual slot</span>
+                        </div>
+                    </div>
+                    <span class="order-badge">Order: 4</span>
+                </div>
+            </div>
+
+            <!-- Item 6: France (Order 5) -->
+            <div class="item6">
+                <div class="img-box">
+                    <span class="country-pill">
+                        <img class="country-mini-img"
+                            src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=100&q=80"
+                            alt="France" />
+                        France
+                    </span>
+                    <img class="place-photo"
+                        src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80"
+                        alt="Eiffel Tower in Paris, France" />
+                </div>
+                <div class="card-footer">
+                    <div class="item-meta">
+                        <img class="footer-thumb"
+                            src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=120&q=80"
+                            alt="Paris Louvre architecture thumbnail" />
+                        <div class="item-text">
+                            <span class="item-label">6 · Eiffel Tower</span>
+                            <span class="item-caption">Paris · 5th visual slot</span>
+                        </div>
+                    </div>
+                    <span class="order-badge">Order: 5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const htmlEl = document.documentElement;
+        const toggleBtn = document.getElementById("themeToggle");
+        const toggleText = document.getElementById("themeToggleText");
+
+        function updateButtonLabel(theme) {
+            toggleText.textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+        }
+
+        const savedTheme = localStorage.getItem("grid-theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const initialTheme = savedTheme || (systemPrefersDark ? "dark" : "light");
+
+        htmlEl.setAttribute("data-theme", initialTheme);
+        updateButtonLabel(initialTheme);
+
+        toggleBtn.addEventListener("click", () => {
+            const currentTheme = htmlEl.getAttribute("data-theme");
+            const nextTheme = currentTheme === "dark" ? "light" : "dark";
+            htmlEl.setAttribute("data-theme", nextTheme);
+            localStorage.setItem("grid-theme", nextTheme);
+            updateButtonLabel(nextTheme);
+        });
+    </script>
+</body>
+
+</html>

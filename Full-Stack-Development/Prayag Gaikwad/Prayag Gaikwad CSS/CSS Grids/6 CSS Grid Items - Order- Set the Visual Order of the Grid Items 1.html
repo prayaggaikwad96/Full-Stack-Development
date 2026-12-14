@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PEP PALS — Dinner Got Company</title>
+    <style>
+        :root {
+            --bg-page: #fffaf5;
+            --bg-surface: #ffffff;
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --grid-track-bg: #fff1e6;
+            --card-bg: #ffffff;
+            --card-hover-bg: #fffcf9;
+            --card-border: #e4e4e7;
+            --img-frame-bg: #ffffff;
+            --img-frame-border: #e4e4e7;
+            --btn-bg: #18181b;
+            --btn-text: #ffffff;
+            --accent: #ea580c;
+            --accent-soft: #ffedd5;
+            --accent-text: #9a3412;
+            --meter-track: #e4e4e7;
+            --modal-backdrop: rgba(9, 9, 11, 0.62);
+            --shadow: 0 8px 24px rgba(24, 24, 27, 0.08);
+            --shadow-hover: 0 14px 28px rgba(24, 24, 27, 0.16);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0f0f12;
+            --bg-surface: #18181b;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --grid-track-bg: #271b14;
+            --card-bg: #18181b;
+            --card-hover-bg: #222227;
+            --card-border: #27272a;
+            --img-frame-bg: #ffffff;
+            --img-frame-border: #3f3f46;
+            --btn-bg: #fafafa;
+            --btn-text: #18181b;
+            --accent: #fb923c;
+            --accent-soft: #431407;
+            --accent-text: #fdba74;
+            --meter-track: #27272a;
+            --modal-backdrop: rgba(0, 0, 0, 0.75);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px 48px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px 22px;
+            border-radius: 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pill-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+                background-color 0.14s ease,
+                color 0.14s ease,
+                box-shadow 0.14s ease;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pill-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .bag-status {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .intro-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+        }
+
+        .intro-box p {
+            margin: 4px 0;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .spice-meter-panel {
+            margin-top: 16px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .spice-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .spice-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .spice-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preset-btn {
+            background-color: var(--grid-track-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .preset-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .preset-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 14px;
+            border-radius: 999px;
+            background-color: var(--meter-track);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 55%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #16a34a 0%, #f59e0b 55%, #dc2626 100%);
+            transition: width 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .spice-slider-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .spice-slider-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .spice-readout {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .spice-readout strong {
+            color: var(--text-primary);
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .filter-chip {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .filter-chip:hover {
+            transform: translateY(-1px);
+        }
+
+        .filter-chip.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            background-color: var(--grid-track-bg);
+            padding: 18px;
+            border-radius: 18px;
+            margin-top: 18px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .container.natural-order>div {
+            order: initial;
+        }
+
+        .container>div {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            will-change: transform, box-shadow;
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+                background-color 0.14s ease,
+                border-color 0.14s ease,
+                box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .container>div:hover {
+            transform: translateY(-5px);
+            background-color: var(--card-hover-bg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .container>div.hidden-item {
+            display: none;
+        }
+
+        .img-box {
+            background-color: var(--img-frame-bg);
+            border: 1px solid var(--img-frame-border);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .container>div:hover .card-svg {
+            transform: scale(1.03);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .order-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            white-space: nowrap;
+        }
+
+        .card-tags {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .card-desc {
+            margin: 0;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .price-tag {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .recipe-btn {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.12s ease;
+        }
+
+        .recipe-btn:hover {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            transform: translateY(-1px);
+        }
+
+        .add-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, opacity 0.12s ease;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .add-btn:active,
+        .recipe-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: var(--modal-backdrop);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 520px;
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: modalPop 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 900;
+        }
+
+        .close-btn {
+            background-color: var(--grid-track-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .modal-img-wrap {
+            background-color: #ffffff;
+            border: 1px solid var(--img-frame-border);
+            border-radius: 12px;
+            height: 165px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-section h3 {
+            margin: 0 0 6px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+        }
+
+        .modal-section p,
+        .modal-section ul {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .modal-section ul {
+            padding-left: 18px;
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .item1 {
+            order: 3;
+        }
+
+        .item2 {
+            order: 6;
+        }
+
+        .item3 {
+            order: 1;
+        }
+
+        .item4 {
+            order: 2;
+        }
+
+        .item5 {
+            order: 4;
+        }
+
+        .item6 {
+            order: 5;
+        }
+
+        @media (max-width: 860px) {
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            body {
+                padding: 14px 10px 36px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <header class="topbar">
+            <div class="brand-lockup">
+                <div class="img-box" style="width: 52px; height: 52px; border-radius: 12px;">
+                    <svg class="card-svg" viewBox="0 0 100 100" role="img" aria-label="PEP PALS chili emblem">
+                        <rect width="100" height="100" fill="#ffffff" />
+                        <path d="M28 66 C28 38, 56 22, 74 20 C68 42, 62 74, 34 78 C26 79, 22 72, 28 66 Z"
+                            fill="#ea580c" />
+                        <path d="M68 22 C74 14, 82 14, 84 20" fill="none" stroke="#16a34a" stroke-width="5"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">PEP PALS</h1>
+                    <p class="brand-sub">Dinner Got Company — Three hot sauces &amp; table pairings</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <span id="bagCount" class="bag-status">Bag: 0 items</span>
+                <button id="orderToggle" class="pill-btn" type="button">Order: Custom CSS</button>
+                <button id="themeToggle" class="pill-btn" type="button">Switch to Dark Mode</button>
+            </div>
+        </header>
+
+        <section class="intro-box">
+            <p>Meet <strong>Jalapeño Joe</strong>, <strong>Mango Mayhem</strong>, and <strong>Fire
+                    Buddy</strong>—character-led sauces arranged with CSS <code>order</code> so your table lineup can
+                shift dynamically.</p>
+            <div class="filter-row" role="group" aria-label="Filter grid items">
+                <button class="filter-chip active" data-filter="all" type="button">All (6)</button>
+                <button class="filter-chip" data-filter="sauce" type="button">Hot Sauces (3)</button>
+                <button class="filter-chip" data-filter="table" type="button">Table &amp; Recipes (3)</button>
+            </div>
+        </section>
+
+        <section class="spice-meter-panel" aria-label="Interactive Spice Meter">
+            <div class="spice-header">
+                <h2 class="spice-title">Interactive Spice Meter</h2>
+                <div class="spice-presets">
+                    <button class="preset-btn" data-sauce="joe" data-heat="35" type="button">Jalapeño Joe (35%)</button>
+                    <button class="preset-btn active" data-sauce="mango" data-heat="55" type="button">Mango Mayhem
+                        (55%)</button>
+                    <button class="preset-btn" data-sauce="fire" data-heat="92" type="button">Fire Buddy (92%)</button>
+                </div>
+            </div>
+
+            <div class="meter-track">
+                <div id="meterFill" class="meter-fill" style="width: 55%;"></div>
+            </div>
+
+            <div class="spice-slider-row">
+                <label for="spiceRange" style="font-size: 0.82rem; font-weight: 700;">Adjust Heat:</label>
+                <input id="spiceRange" type="range" min="10" max="100" value="55" />
+            </div>
+
+            <div class="spice-readout">
+                <span><strong>Level:</strong> <span id="spiceLabel">Medium-Bright Kick (55%)</span></span>
+                <span><strong>Est. Heat:</strong> <span id="scovilleText">~18,000 SHU</span></span>
+                <span><strong>Best Pairing:</strong> <span id="pairingText">Grilled chicken, tacos &amp; rice
+                        bowls</span></span>
+            </div>
+        </section>
+
+        <main id="gridContainer" class="container">
+            <!-- Item 1: Mango Mayhem Concept (Order 3) -->
+            <div class="item1" data-category="sauce" data-sauce-key="mango">
+                <div>
+                    <div class="img-box">
+                        <svg class="card-svg" viewBox="0 0 360 170" role="img"
+                            aria-label="Mango Mayhem concept art with bottle, mango slice, and sun rays">
+                            <rect width="360" height="170" fill="#ffffff" />
+                            <!-- Tropical sun burst -->
+                            <circle cx="180" cy="85" r="64" fill="#fef3c7" />
+                            <circle cx="180" cy="85" r="48" fill="#fde68a" />
+                            <!-- Mango slice & chili accent -->
+                            <path d="M98 118 C82 94, 92 64, 118 58 C116 86, 112 104, 98 118 Z" fill="#f59e0b" />
+                            <path d="M258 116 C272 96, 268 72, 248 64 C248 88, 250 104, 258 116 Z" fill="#ea580c" />
+                            <!-- Sauce Bottle -->
+                            <rect x="167" y="20" width="26" height="16" rx="4" fill="#18181b" />
+                            <rect x="171" y="36" width="18" height="22" fill="#f59e0b" />
+                            <rect x="154" y="56" width="52" height="90" rx="14" fill="#f59e0b" stroke="#b45309"
+                                stroke-width="2.5" />
+                            <!-- Label -->
+                            <rect x="158" y="72" width="44" height="54" rx="6" fill="#ffffff" />
+                            <circle cx="173" cy="91" r="3.5" fill="#18181b" />
+                            <circle cx="187" cy="91" r="3.5" fill="#18181b" />
+                            <path d="M172 103 Q180 112 188 103" fill="none" stroke="#ea580c" stroke-width="3"
+                                stroke-linecap="round" />
+                            <text x="180" y="121" text-anchor="middle" font-size="7.5" font-weight="800"
+                                fill="#9a3412">MANGO</text>
+                        </svg>
+                    </div>
+                    <div class="card-head" style="margin-top: 10px;">
+                        <h2 class="card-title">Mango Mayhem</h2>
+                        <span class="order-badge">Order: 3</span>
+                    </div>
+                    <div class="card-tags">Tropical · Loud · Sweet</div>
+                    <p class="card-desc">Ripe mango brightness with a lively chili kick for tacos, grilled wings, and
+                        bowls.</p>
+                </div>
+                <div class="card-actions">
+                    <span class="price-tag">₹349</span>
+                    <div class="btn-group">
+                        <button class="recipe-btn" type="button" data-open-sauce="mango">Recipe &amp; Pairing</button>
+                        <button class="add-btn" type="button" data-item="Mango Mayhem">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Table Pairings Concept (Order 6) -->
+            <div class="item2" data-category="table" data-sauce-key="mango">
+                <div>
+                    <div class="img-box">
+                        <svg class="card-svg" viewBox="0 0 360 170" role="img"
+                            aria-label="Dinner table pairings concept with plated tacos, bowl, and drizzle">
+                            <rect width="360" height="170" fill="#ffffff" />
+                            <!-- Table mat -->
+                            <rect x="58" y="24" width="244" height="122" rx="18" fill="#fff7ed" stroke="#fed7aa"
+                                stroke-width="2" />
+                            <!-- Main Dinner Plate -->
+                            <circle cx="165" cy="86" r="46" fill="#ffffff" stroke="#18181b" stroke-width="3" />
+                            <!-- Taco shells -->
+                            <path d="M136 92 A22 22 0 0 1 176 92 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
+                            <path d="M154 98 A22 22 0 0 1 194 98 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
+                            <!-- Herb garnish & sauce drizzle -->
+                            <circle cx="152" cy="76" r="4" fill="#16a34a" />
+                            <circle cx="174" cy="78" r="4" fill="#16a34a" />
+                            <path d="M144 88 Q165 80 186 90" fill="none" stroke="#ea580c" stroke-width="3"
+                                stroke-linecap="round" />
+                            <!-- Dipping ramekin -->
+                            <circle cx="246" cy="64" r="18" fill="#ffffff" stroke="#18181b" stroke-width="2.5" />
+                            <circle cx="246" cy="64" r="12" fill="#ea580c" />
+                            <!-- Fork & knife lines -->
+                            <line x1="94" y1="54" x2="94" y2="118" stroke="#52525b" stroke-width="3.5"
+                                stroke-linecap="round" />
+                            <line x1="246" y1="96" x2="246" y2="124" stroke="#52525b" stroke-width="3.5"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="card-head" style="margin-top: 10px;">
+                        <h2 class="card-title">Dinner Table Pairings</h2>
+                        <span class="order-badge">Order: 6</span>
+                    </div>
+                    <div class="card-tags">From Bottle to Table</div>
+                    <p class="card-desc">Everyday meal pairings showing how each pal finishes burgers, roasted veggies,
+                        and noodles.</p>
+                </div>
+                <div class="card-actions">
+                    <span class="price-tag">Guide</span>
+                    <div class="btn-group">
+                        <button class="recipe-btn" type="button" data-open-sauce="joe">Pairings</button>
+                        <button class="add-btn" type="button" data-item="Dinner Table Pairings">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Jalapeño Joe Concept (Order 1) -->
+            <div class="item3" data-category="sauce" data-sauce-key="joe">
+                <div>
+                    <div class="img-box">
+                        <svg class="card-svg" viewBox="0 0 360 170" role="img"
+                            aria-label="Jalapeno Joe concept art with green bottle and sliced jalapeno rings">
+                            <rect width="360" height="170" fill="#ffffff" />
+                            <!-- Fresh green backdrop circle -->
+                            <circle cx="180" cy="85" r="64" fill="#dcfce7" />
+                            <!-- Sliced jalapeno rings -->
+                            <circle cx="106" cy="66" r="15" fill="#16a34a" />
+                            <circle cx="106" cy="66" r="9" fill="#bbf7d0" />
+                            <circle cx="106" cy="66" r="3" fill="#15803d" />
+                            <circle cx="254" cy="106" r="16" fill="#16a34a" />
+                            <circle cx="254" cy="106" r="10" fill="#bbf7d0" />
+                            <circle cx="254" cy="106" r="3.5" fill="#15803d" />
+                            <!-- Sauce Bottle -->
+                            <rect x="167" y="20" width="26" height="16" rx="4" fill="#14532d" />
+                            <rect x="171" y="36" width="18" height="22" fill="#16a34a" />
+                            <rect x="154" y="56" width="52" height="90" rx="14" fill="#16a34a" stroke="#15803d"
+                                stroke-width="2.5" />
+                            <!-- Label -->
+                            <rect x="158" y="72" width="44" height="54" rx="6" fill="#ffffff" />
+                            <circle cx="173" cy="91" r="3.5" fill="#14532d" />
+                            <circle cx="187" cy="91" r="3.5" fill="#14532d" />
+                            <path d="M172 103 Q180 110 188 103" fill="none" stroke="#16a34a" stroke-width="3"
+                                stroke-linecap="round" />
+                            <text x="180" y="121" text-anchor="middle" font-size="7.5" font-weight="800"
+                                fill="#14532d">JOE</text>
+                        </svg>
+                    </div>
+                    <div class="card-head" style="margin-top: 10px;">
+                        <h2 class="card-title">Jalapeño Joe</h2>
+                        <span class="order-badge">Order: 1</span>
+                    </div>
+                    <div class="card-tags">Fresh · Bold · Kicky</div>
+                    <p class="card-desc">Crisp green jalapeño punch built for daily splash-and-drizzle versatility.</p>
+                </div>
+                <div class="card-actions">
+                    <span class="price-tag">₹299</span>
+                    <div class="btn-group">
+                        <button class="recipe-btn" type="button" data-open-sauce="joe">Recipe &amp; Pairing</button>
+                        <button class="add-btn" type="button" data-item="Jalapeño Joe">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4: Fire Buddy Concept (Order 2) -->
+            <div class="item4" data-category="sauce" data-sauce-key="fire">
+                <div>
+                    <div class="img-box">
+                        <svg class="card-svg" viewBox="0 0 360 170" role="img"
+                            aria-label="Fire Buddy concept art with red hot sauce bottle and flames">
+                            <rect width="360" height="170" fill="#ffffff" />
+                            <!-- Flame aura -->
+                            <path
+                                d="M180 18 C222 54, 236 96, 210 132 C198 148, 162 148, 150 132 C124 96, 138 54, 180 18 Z"
+                                fill="#fee2e2" />
+                            <path d="M112 114 C102 96, 108 78, 120 68 C120 84, 124 96, 132 108 Z" fill="#f97316" />
+                            <path d="M248 114 C258 96, 252 78, 240 68 C240 84, 236 96, 228 108 Z" fill="#f97316" />
+                            <!-- Sauce Bottle -->
+                            <rect x="167" y="20" width="26" height="16" rx="4" fill="#7f1d1d" />
+                            <rect x="171" y="36" width="18" height="22" fill="#dc2626" />
+                            <rect x="154" y="56" width="52" height="90" rx="14" fill="#dc2626" stroke="#991b1b"
+                                stroke-width="2.5" />
+                            <!-- Label -->
+                            <rect x="158" y="72" width="44" height="54" rx="6" fill="#ffffff" />
+                            <path d="M169 88 L176 92" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M191 88 L184 92" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round" />
+                            <circle cx="173" cy="94" r="3" fill="#7f1d1d" />
+                            <circle cx="187" cy="94" r="3" fill="#7f1d1d" />
+                            <path d="M172 107 Q180 100 188 107" fill="none" stroke="#dc2626" stroke-width="3"
+                                stroke-linecap="round" />
+                            <text x="180" y="121" text-anchor="middle" font-size="7.5" font-weight="800"
+                                fill="#991b1b">FIRE</text>
+                        </svg>
+                    </div>
+                    <div class="card-head" style="margin-top: 10px;">
+                        <h2 class="card-title">Fire Buddy</h2>
+                        <span class="order-badge">Order: 2</span>
+                    </div>
+                    <div class="card-tags">Hot · Feisty · Unforgettable</div>
+                    <p class="card-desc">High-heat companion for spice lovers who want bold fire without losing flavor.
+                    </p>
+                </div>
+                <div class="card-actions">
+                    <span class="price-tag">₹379</span>
+                    <div class="btn-group">
+                        <button class="recipe-btn" type="button" data-open-sauce="fire">Recipe &amp; Pairing</button>
+                        <button class="add-btn" type="button" data-item="Fire Buddy">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5: Find Your Pal Trio Concept (Order 4) -->
+            <div class="item5" data-category="table" data-sauce-key="fire">
+                <div>
+                    <div class="img-box">
+                        <svg class="card-svg" viewBox="0 0 360 170" role="img"
+                            aria-label="Find Your Pal Trio gift box with three hot sauce bottles">
+                            <rect width="360" height="170" fill="#ffffff" />
+                            <!-- Trio Gift Tray -->
+                            <rect x="92" y="114" width="176" height="32" rx="8" fill="#18181b" />
+                            <text x="180" y="134" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff"
+                                letter-spacing="1.5">PEP PALS TRIO</text>
+                            <!-- Bottle 1: Joe -->
+                            <rect x="112" y="34" width="16" height="12" rx="3" fill="#14532d" />
+                            <rect x="104" y="46" width="32" height="68" rx="8" fill="#16a34a" />
+                            <rect x="108" y="62" width="24" height="34" rx="4" fill="#ffffff" />
+                            <!-- Bottle 2: Mango -->
+                            <rect x="172" y="26" width="16" height="12" rx="3" fill="#9a3412" />
+                            <rect x="164" y="38" width="32" height="76" rx="8" fill="#f59e0b" />
+                            <rect x="168" y="56" width="24" height="38" rx="4" fill="#ffffff" />
+                            <!-- Bottle 3: Fire -->
+                            <rect x="232" y="34" width="16" height="12" rx="3" fill="#7f1d1d" />
+                            <rect x="224" y="46" width="32" height="68" rx="8" fill="#dc2626" />
+                            <rect x="228" y="62" width="24" height="34" rx="4" fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="card-head" style="margin-top: 10px;">
+                        <h2 class="card-title">Find Your Pal Trio</h2>
+                        <span class="order-badge">Order: 4</span>
+                    </div>
+                    <div class="card-tags">All 3 Pals · Complete Set</div>
+                    <p class="card-desc">All three personalities together so every guest at the table picks their heat
+                        level.</p>
+                </div>
+                <div class="card-actions">
+                    <span class="price-tag">₹899</span>
+                    <div class="btn-group">
+                        <button class="recipe-btn" type="button" data-open-sauce="fire">Spice Guide</button>
+                        <button class="add-btn" type="button" data-item="Find Your Pal Trio">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6: Stickers & Brooches Concept (Order 5) -->
+            <div class="item6" data-category="table" data-sauce-key="joe">
+                <div>
+                    <div class="img-box">
+                        <svg class="card-svg" viewBox="0 0 360 170" role="img"
+                            aria-label="Die-cut stickers and enamel pin badges concept">
+                            <rect width="360" height="170" fill="#ffffff" />
+                            <!-- Left Pin Badge: Chili -->
+                            <circle cx="118" cy="88" r="34" fill="#dcfce7" stroke="#16a34a" stroke-width="3" />
+                            <path d="M106 100 C106 78, 120 68, 134 68 C131 86, 122 106, 108 106 Z" fill="#16a34a" />
+                            <!-- Center Star Enamel Pin -->
+                            <polygon points="180,26 196,58 232,63 206,88 212,124 180,107 148,124 154,88 128,63 164,58"
+                                fill="#ea580c" stroke="#18181b" stroke-width="2.5" stroke-linejoin="round" />
+                            <circle cx="180" cy="78" r="15" fill="#ffffff" />
+                            <circle cx="175" cy="76" r="2.5" fill="#18181b" />
+                            <circle cx="185" cy="76" r="2.5" fill="#18181b" />
+                            <path d="M174 83 Q180 88 186 83" fill="none" stroke="#18181b" stroke-width="2"
+                                stroke-linecap="round" />
+                            <!-- Right Pin Badge: Flame -->
+                            <circle cx="244" cy="92" r="32" fill="#fee2e2" stroke="#dc2626" stroke-width="3" />
+                            <path
+                                d="M244 70 C256 82, 258 96, 250 106 C246 110, 242 110, 238 106 C230 96, 232 82, 244 70 Z"
+                                fill="#dc2626" />
+                        </svg>
+                    </div>
+                    <div class="card-head" style="margin-top: 10px;">
+                        <h2 class="card-title">Stickers &amp; Brooches</h2>
+                        <span class="order-badge">Order: 5</span>
+                    </div>
+                    <div class="card-tags">Character Merch · Everyday Carry</div>
+                    <p class="card-desc">Playful character badges and stickers inspired by the Pep Pals cast.</p>
+                </div>
+                <div class="card-actions">
+                    <span class="price-tag">₹199</span>
+                    <div class="btn-group">
+                        <button class="recipe-btn" type="button" data-open-sauce="mango">Cast Info</button>
+                        <button class="add-btn" type="button" data-item="Stickers & Brooches">Add</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Recipe & Pairing Modal -->
+    <div id="recipeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h2 id="modalTitle" class="modal-title">Sauce Pairing</h2>
+                <button id="closeModal" class="close-btn" type="button" aria-label="Close modal">Close</button>
+            </div>
+
+            <div id="modalArtwork" class="modal-img-wrap"></div>
+
+            <div class="modal-section">
+                <h3>Flavor &amp; Heat Profile</h3>
+                <p id="modalProfile"></p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Best Table Pairings</h3>
+                <ul id="modalPairings"></ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>Quick Dinner Recipe Idea</h3>
+                <p id="modalRecipe"></p>
+            </div>
+
+            <div class="modal-footer">
+                <span id="modalPrice" class="price-tag"></span>
+                <button id="modalAddBtn" class="pill-btn" type="button">Add Sauce to Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SAUCES = {
+            joe: {
+                name: "Jalapeño Joe",
+                price: "₹299",
+                heat: 35,
+                profile: "Fresh green jalapeño zest with a clean, everyday kick (35% heat · ~6,500 SHU).",
+                pairings: [
+                    "Crispy breakfast eggs, avocado toast, and quesadillas",
+                    "Green salads, grain bowls, and pan-seared paneer or chicken",
+                    "Swirled into yogurt or mayo for a bright dipping sauce"
+                ],
+                recipe: "Char blistered green peppers and onions, toss warm noodles or flatbread with olive oil and lime, and finish generously with Jalapeño Joe right before serving.",
+                svg: document.querySelector(".item3 .img-box").innerHTML
+            },
+            mango: {
+                name: "Mango Mayhem",
+                price: "₹349",
+                heat: 55,
+                profile: "Sun-ripened tropical mango sweetness balanced by lively chili heat (55% heat · ~18,000 SHU).",
+                pairings: [
+                    "Grilled chicken skewers, shrimp tacos, and roasted sweet potatoes",
+                    "Crispy wings, spring rolls, and chargrilled corn",
+                    "Glazed over roasted cauliflower or tofu bites"
+                ],
+                recipe: "Sear diced mango, bell peppers, and onions on high heat, fold into warm rice or tacos, and glaze with Mango Mayhem during the last 60 seconds.",
+                svg: document.querySelector(".item1 .img-box").innerHTML
+            },
+            fire: {
+                name: "Fire Buddy",
+                price: "₹379",
+                heat: 92,
+                profile: "High-voltage chili heat with deep savory character for serious spice fans (92% heat · ~65,000+ SHU).",
+                pairings: [
+                    "Smoky burgers, loaded fries, and spicy chili noodles",
+                    "Charred meats, hearty stews, and late-night pizza slices",
+                    "A few drops stirred into broths or spicy glazes"
+                ],
+                recipe: "Crisp up garlic and scallions in a hot skillet, toss in cooked noodles or roasted potatoes, and drizzle Fire Buddy a few drops at a time to dial in your exact fire.",
+                svg: document.querySelector(".item4 .img-box").innerHTML
+            }
+        };
+
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById("themeToggle");
+        const orderBtn = document.getElementById("orderToggle");
+        const gridContainer = document.getElementById("gridContainer");
+        const bagCountEl = document.getElementById("bagCount");
+        const filterChips = document.querySelectorAll(".filter-chip");
+        const addButtons = document.querySelectorAll(".add-btn");
+
+        const meterFill = document.getElementById("meterFill");
+        const spiceRange = document.getElementById("spiceRange");
+        const spiceLabel = document.getElementById("spiceLabel");
+        const scovilleText = document.getElementById("scovilleText");
+        const pairingText = document.getElementById("pairingText");
+        const presetBtns = document.querySelectorAll(".preset-btn");
+
+        const recipeModal = document.getElementById("recipeModal");
+        const closeModalBtn = document.getElementById("closeModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalArtwork = document.getElementById("modalArtwork");
+        const modalProfile = document.getElementById("modalProfile");
+        const modalPairings = document.getElementById("modalPairings");
+        const modalRecipe = document.getElementById("modalRecipe");
+        const modalPrice = document.getElementById("modalPrice");
+        const modalAddBtn = document.getElementById("modalAddBtn");
+
+        let bagCount = 0;
+        let isNaturalOrder = false;
+
+        function updateBag(delta = 1) {
+            bagCount += delta;
+            bagCountEl.textContent = `Bag: ${bagCount} ${bagCount === 1 ? "item" : "items"}`;
+        }
+
+        function setTheme(theme) {
+            htmlEl.setAttribute("data-theme", theme);
+            localStorage.setItem("peppals-theme", theme);
+            themeBtn.textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+        }
+
+        function updateSpiceMeter(val, activeKey = null) {
+            const pct = Math.max(10, Math.min(100, Number(val)));
+            meterFill.style.width = `${pct}%`;
+            spiceRange.value = pct;
+
+            let tier = "Mild-Fresh Kick";
+            let shu = "~6,500 SHU";
+            let pairing = "Eggs, avocado toast & green bowls";
+
+            if (pct >= 75) {
+                tier = "Full-Throttle Fire";
+                shu = "~65,000+ SHU";
+                pairing = "Smoky burgers, spicy noodles & late-night bites";
+            } else if (pct >= 45) {
+                tier = "Medium-Bright Kick";
+                shu = "~18,000 SHU";
+                pairing = "Grilled chicken, tacos & rice bowls";
+            }
+
+            spiceLabel.textContent = `${tier} (${pct}%)`;
+            scovilleText.textContent = shu;
+            pairingText.textContent = pairing;
+
+            presetBtns.forEach((btn) => {
+                const isMatch = activeKey && btn.getAttribute("data-sauce") === activeKey;
+                btn.classList.toggle("active", Boolean(isMatch));
+            });
+        }
+
+        function openRecipeModal(key) {
+            const data = SAUCES[key] || SAUCES.mango;
+            modalTitle.textContent = `${data.name} — Recipe & Pairing`;
+            modalArtwork.innerHTML = data.svg;
+            modalProfile.textContent = data.profile;
+            modalRecipe.textContent = data.recipe;
+            modalPrice.textContent = data.price;
+
+            modalPairings.innerHTML = "";
+            data.pairings.forEach((item) => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                modalPairings.appendChild(li);
+            });
+
+            updateSpiceMeter(data.heat, key);
+            recipeModal.classList.add("open");
+        }
+
+        function closeRecipeModal() {
+            recipeModal.classList.remove("open");
+        }
+
+        const savedTheme = localStorage.getItem("peppals-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+        updateSpiceMeter(55, "mango");
+
+        themeBtn.addEventListener("click", () => {
+            const current = htmlEl.getAttribute("data-theme");
+            setTheme(current === "dark" ? "light" : "dark");
+        });
+
+        orderBtn.addEventListener("click", () => {
+            isNaturalOrder = !isNaturalOrder;
+            gridContainer.classList.toggle("natural-order", isNaturalOrder);
+            orderBtn.textContent = isNaturalOrder ? "Order: Natural DOM" : "Order: Custom CSS";
+        });
+
+        filterChips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                const selected = chip.getAttribute("data-filter");
+                filterChips.forEach((c) => c.classList.remove("active"));
+                chip.classList.add("active");
+
+                gridContainer.querySelectorAll(":scope > div").forEach((card) => {
+                    const cat = card.getAttribute("data-category");
+                    const show = selected === "all" || cat === selected;
+                    card.classList.toggle("hidden-item", !show);
+                });
+            });
+        });
+
+        presetBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const heat = btn.getAttribute("data-heat");
+                const key = btn.getAttribute("data-sauce");
+                updateSpiceMeter(heat, key);
+            });
+        });
+
+        spiceRange.addEventListener("input", (e) => {
+            updateSpiceMeter(e.target.value, null);
+        });
+
+        document.querySelectorAll("[data-open-sauce]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openRecipeModal(btn.getAttribute("data-open-sauce"));
+            });
+        });
+
+        addButtons.forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                updateBag(1);
+            });
+        });
+
+        modalAddBtn.addEventListener("click", () => {
+            updateBag(1);
+            closeRecipeModal();
+        });
+
+        closeModalBtn.addEventListener("click", closeRecipeModal);
+
+        recipeModal.addEventListener("click", (e) => {
+            if (e.target === recipeModal) {
+                closeRecipeModal();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && recipeModal.classList.contains("open")) {
+                closeRecipeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

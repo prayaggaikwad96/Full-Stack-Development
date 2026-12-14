@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid Interactive Demo</title>
+    <style>
+        :root {
+            --text: #111827;
+            --muted: #374151;
+            --shell: rgba(255, 255, 255, .78);
+            --button: #fff;
+            --border: #cbd5e1;
+            --active: #111827;
+            --active-text: #fff;
+            --grid: rgba(248, 250, 252, .66);
+            --line: rgba(15, 23, 42, .14);
+            --accent: #2563eb;
+            --ring: rgba(37, 99, 235, .3);
+            --bg-filter: brightness(1) saturate(1.02);
+            --overlay-opacity: .26;
+            --overlay-filter: brightness(1);
+        }
+
+        body.dark-mode {
+            --text: #f9fafb;
+            --muted: #e5e7eb;
+            --shell: rgba(15, 23, 42, .82);
+            --button: #1e293b;
+            --border: #64748b;
+            --active: #38bdf8;
+            --active-text: #090d16;
+            --grid: rgba(15, 23, 42, .68);
+            --line: rgba(255, 255, 255, .15);
+            --accent: #38bdf8;
+            --ring: rgba(56, 189, 248, .38);
+            --bg-filter: brightness(.42) saturate(.85);
+            --overlay-opacity: .16;
+            --overlay-filter: brightness(.65);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: clamp(14px, 3vw, 32px);
+            font-family: system-ui, sans-serif;
+            color: var(--text);
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: url("https://images.unsplash.com/photo-1787469207839-42f2d7f59780?fm=jpg&q=60&w=3000&auto=format&fit=crop") center/cover;
+            filter: var(--bg-filter);
+            transition: filter .35s ease;
+        }
+
+        .page-shell {
+            position: relative;
+            overflow: hidden;
+            max-width: 980px;
+            margin: auto;
+            padding: clamp(16px, 2.5vw, 28px);
+            border-radius: 14px;
+            background: var(--shell);
+            box-shadow: 0 16px 38px #0003;
+            transition: background-color .35s ease, box-shadow .35s ease;
+        }
+
+        .page-shell::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: url("https://chongqingtravels.com/wp-content/uploads/2026/06/Chongqing-at-night-cyberpunk-skyline-with-neon-reflections-on-the-Jialing-River-1024x683.webp") center/cover;
+            opacity: var(--overlay-opacity);
+            filter: var(--overlay-filter);
+            transition: opacity .35s ease, filter .35s ease;
+        }
+
+        .page-shell>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.35rem, 2.6vw, 2rem);
+        }
+
+        .lead {
+            margin: 0 0 16px;
+            color: var(--muted);
+        }
+
+        .controls-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .controls-label {
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: var(--button);
+            font-size: .84rem;
+            font-weight: 600;
+            transition: background-color .25s ease;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--button);
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .18s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn[aria-pressed="true"] {
+            background: var(--active);
+            color: var(--active-text);
+            border-color: var(--active);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .theme-btn {
+            border-color: #0ea5e9;
+        }
+
+        .reset-btn {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        body.dark-mode .reset-btn {
+            background: #7f1d1d;
+            color: #fff;
+        }
+
+        #container {
+            min-height: clamp(360px, 56vh, 560px);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(175px, 1fr));
+            grid-auto-flow: row;
+            gap: clamp(10px, 1.8vw, 18px);
+            padding: clamp(10px, 1.8vw, 18px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0/50% 100%,
+                linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0/100% 50%, var(--grid);
+            transition: background-color .3s ease, border-color .3s ease;
+        }
+
+        .card {
+            position: relative;
+            width: 58%;
+            height: 68%;
+            min-width: 112px;
+            min-height: 92px;
+            overflow: hidden;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            background: #1e293b;
+            box-shadow: 0 8px 20px #0004;
+            cursor: pointer;
+            place-self: center;
+            transform-origin: top left;
+            transition: border-color .2s ease, box-shadow .2s ease, width .32s cubic-bezier(.22, 1, .36, 1), height .32s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        #myDiv {
+            border-width: 3px;
+        }
+
+        .card[data-justify="stretch"] {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .card[data-align="stretch"] {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .card-bg {
+            position: absolute;
+            inset: 0;
+            background: center/cover no-repeat;
+            transition: transform .28s ease;
+        }
+
+        .card:hover .card-bg {
+            transform: scale(1.09);
+        }
+
+        .card:hover,
+        .card.is-selected {
+            border-color: var(--accent);
+        }
+
+        .card.is-selected {
+            box-shadow: 0 0 0 3px var(--ring), 0 10px 22px #0004;
+        }
+
+        .india .card-bg {
+            background-image: url("https://cdn.britannica.com/45/248845-050-9ED3B824/Aerial-view-of-Taj-Mahal-Agra-India.jpg");
+        }
+
+        .japan .card-bg {
+            background-image: url("https://thetravelagentinc.com/wp-content/uploads/2017/10/mt-fuji-477832_1920.jpg");
+        }
+
+        .france .card-bg {
+            background-image: url("https://cdn.britannica.com/31/255531-050-B7E07090/eiffel-tower-paris-france-champ-de-mars-view.jpg");
+        }
+
+        .italy .card-bg {
+            background-image: url("https://cdn.britannica.com/36/162636-050-932C5D49/Colosseum-Rome-Italy.jpg");
+        }
+
+        .badge-bar {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .badge,
+        .align-tag {
+            padding: 3px 8px;
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .badge {
+            background: #0f172add;
+        }
+
+        .align-tag {
+            background: #2563ebed;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--button);
+            font-size: .84rem;
+        }
+
+        @media(max-width:640px) {
+            #container {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, minmax(165px, auto));
+                background: linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0/100% 25%, var(--grid);
+            }
+
+            .card {
+                width: 76%;
+                height: 142px;
+            }
+
+            .toolbar-actions {
+                margin-left: 0;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .btn:hover,
+            .card:hover .card-bg {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page-shell">
+        <h1>Self-Alignment, Track Span & Flow: <code>place-self</code> & <code>grid-auto-flow</code></h1>
+        <p class="lead">Control alignment, expand cards across rows or columns using span, and adjust grid-auto-flow
+            auto-placement (<code>dense</code> backfills earlier gaps when space fits, rather than guaranteeing every
+            gap closes).</p>
+
+        <div class="controls-stack">
+            <div class="controls">
+                <span class="controls-label" id="activeTargetLabel">#myDiv (Japan)</span>
+                <span class="controls-label">place-self:</span>
+                <button class="btn" data-prop="place-self" data-value="start">start</button>
+                <button class="btn" data-prop="place-self" data-value="center">center</button>
+                <button class="btn" data-prop="place-self" data-value="end">end</button>
+                <button class="btn" data-prop="place-self" data-value="stretch">stretch</button>
+                <div class="toolbar-actions">
+                    <button class="btn theme-btn" id="themeToggleBtn">Night Mode</button>
+                    <button class="btn reset-btn" id="resetBtn">Reset</button>
+                </div>
+            </div>
+            <div class="controls">
+                <span class="controls-label">align-self:</span>
+                <button class="btn" data-prop="align-self" data-value="start">start</button>
+                <button class="btn" data-prop="align-self" data-value="center">center</button>
+                <button class="btn" data-prop="align-self" data-value="end">end</button>
+                <button class="btn" data-prop="align-self" data-value="stretch">stretch</button>
+            </div>
+            <div class="controls">
+                <span class="controls-label">justify-self:</span>
+                <button class="btn" data-prop="justify-self" data-value="start">start</button>
+                <button class="btn" data-prop="justify-self" data-value="center">center</button>
+                <button class="btn" data-prop="justify-self" data-value="end">end</button>
+                <button class="btn" data-prop="justify-self" data-value="stretch">stretch</button>
+            </div>
+            <div class="controls">
+                <span class="controls-label">grid-column:</span>
+                <button class="btn" data-prop="col-span" data-value="1">span 1</button>
+                <button class="btn" data-prop="col-span" data-value="2">span 2</button>
+                <span class="controls-label">grid-row:</span>
+                <button class="btn" data-prop="row-span" data-value="1">span 1</button>
+                <button class="btn" data-prop="row-span" data-value="2">span 2</button>
+                <span class="controls-label">grid-auto-flow:</span>
+                <button class="btn" data-prop="auto-flow" data-value="row">row</button>
+                <button class="btn" data-prop="auto-flow" data-value="dense">dense</button>
+            </div>
+        </div>
+
+        <div id="container">
+            <div class="card india" id="card-india" tabindex="0" data-country="India" data-align="center"
+                data-justify="center" data-col-span="1" data-row-span="1">
+                <div class="card-bg"></div>
+                <div class="badge-bar"><span class="badge">India</span><span class="align-tag">center</span></div>
+            </div>
+            <div class="card japan" id="myDiv" tabindex="0" data-country="Japan" data-align="end" data-justify="end"
+                data-col-span="1" data-row-span="1">
+                <div class="card-bg"></div>
+                <div class="badge-bar"><span class="badge">Japan</span><span class="align-tag">end</span></div>
+            </div>
+            <div class="card france" id="card-france" tabindex="0" data-country="France" data-align="center"
+                data-justify="center" data-col-span="1" data-row-span="1">
+                <div class="card-bg"></div>
+                <div class="badge-bar"><span class="badge">France</span><span class="align-tag">center</span></div>
+            </div>
+            <div class="card italy" id="card-italy" tabindex="0" data-country="Italy" data-align="center"
+                data-justify="center" data-col-span="1" data-row-span="1">
+                <div class="card-bg"></div>
+                <div class="badge-bar"><span class="badge">Italy</span><span class="align-tag">center</span></div>
+            </div>
+        </div>
+
+        <div class="status-bar" aria-live="polite">
+            <span>Click a card to select. Double-click or press Enter/Space to cycle place-self.</span>
+            <code id="cssReadout"></code>
+        </div>
+    </main>
+
+    <script>
+        const container = document.getElementById("container");
+        const cards = [...document.querySelectorAll(".card")];
+        const buttons = [...document.querySelectorAll("[data-prop]")];
+        const targetLabel = document.getElementById("activeTargetLabel");
+        const cssReadout = document.getElementById("cssReadout");
+        const themeBtn = document.getElementById("themeToggleBtn");
+        const alignments = ["start", "center", "end", "stretch"];
+        const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        let activeCard = document.getElementById("myDiv");
+        let autoFlow = "row";
+
+        function animateGrid(fn) {
+            if (reducedMotion()) return fn();
+            const first = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
+            fn();
+            requestAnimationFrame(() => {
+                for (const c of cards) {
+                    const prev = first.get(c), next = c.getBoundingClientRect();
+                    const dx = prev.left - next.left, dy = prev.top - next.top;
+                    const sx = prev.width / (next.width || 1), sy = prev.height / (next.height || 1);
+                    if (Math.abs(dx) > .5 || Math.abs(dy) > .5 || Math.abs(sx - 1) > .01 || Math.abs(sy - 1) > .01) {
+                        c.style.transition = "none";
+                        c.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+                        c.getBoundingClientRect();
+                        c.style.transition = "transform .34s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .2s ease, width .32s cubic-bezier(.22,1,.36,1), height .32s cubic-bezier(.22,1,.36,1)";
+                        c.style.transform = "";
+                    }
+                }
+            });
+        }
+
+        function updateCard(card) {
+            const { align, justify, colSpan, rowSpan } = card.dataset;
+            card.style.alignSelf = align;
+            card.style.justifySelf = justify;
+            card.style.gridColumn = `span ${colSpan}`;
+            card.style.gridRow = `span ${rowSpan}`;
+            const mode = align === justify ? align : `${align} / ${justify}`;
+            const spans = [colSpan !== "1" ? `c:${colSpan}` : "", rowSpan !== "1" ? `r:${rowSpan}` : ""].filter(Boolean).join(" ");
+            card.querySelector(".align-tag").textContent = mode + (spans ? ` · ${spans}` : "");
+        }
+
+        function updateUI() {
+            const { align, justify, country, colSpan, rowSpan } = activeCard.dataset;
+            targetLabel.textContent = `#${activeCard.id} (${country})`;
+            for (const btn of buttons) {
+                const { prop, value } = btn.dataset;
+                const on = (prop === "place-self" && align === justify && value === align) ||
+                    (prop === "align-self" && value === align) ||
+                    (prop === "justify-self" && value === justify) ||
+                    (prop === "col-span" && value === colSpan) ||
+                    (prop === "row-span" && value === rowSpan) ||
+                    (prop === "auto-flow" && value === autoFlow);
+                btn.setAttribute("aria-pressed", on);
+            }
+            const selfRule = align === justify ? `place-self: ${align};` : `align-self: ${align}; justify-self: ${justify};`;
+            cssReadout.textContent = `#container { grid-auto-flow: ${autoFlow}; } · #${activeCard.id} { ${selfRule} grid-column: span ${colSpan}; grid-row: span ${rowSpan}; }`;
+        }
+
+        function selectCard(card) {
+            activeCard = card;
+            for (const c of cards) c.classList.toggle("is-selected", c === card);
+            updateUI();
+        }
+
+        function setProperty(prop, value) {
+            animateGrid(() => {
+                if (prop === "auto-flow") {
+                    autoFlow = value;
+                    container.style.gridAutoFlow = value;
+                } else {
+                    const d = activeCard.dataset;
+                    if (prop === "place-self") d.align = d.justify = value;
+                    if (prop === "align-self") d.align = value;
+                    if (prop === "justify-self") d.justify = value;
+                    if (prop === "col-span") d.colSpan = value;
+                    if (prop === "row-span") d.rowSpan = value;
+                    updateCard(activeCard);
+                }
+            });
+            updateUI();
+        }
+
+        function cycleCard(card) {
+            const cur = card.dataset.align === card.dataset.justify ? card.dataset.align : "start";
+            const next = alignments[(alignments.indexOf(cur) + 1) % 4];
+            selectCard(card);
+            setProperty("place-self", next);
+        }
+
+        for (const btn of buttons) btn.addEventListener("click", () => setProperty(btn.dataset.prop, btn.dataset.value));
+
+        for (const card of cards) {
+            updateCard(card);
+            card.addEventListener("click", () => selectCard(card));
+            card.addEventListener("dblclick", () => cycleCard(card));
+            card.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cycleCard(card); }
+            });
+        }
+
+        themeBtn.addEventListener("click", () => {
+            const dark = document.body.classList.toggle("dark-mode");
+            themeBtn.textContent = dark ? "Day Mode" : "Night Mode";
+            themeBtn.setAttribute("aria-pressed", dark);
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            animateGrid(() => {
+                autoFlow = "row";
+                container.style.gridAutoFlow = "row";
+                for (const card of cards) {
+                    const align = card.id === "myDiv" ? "end" : "center";
+                    Object.assign(card.dataset, { align, justify: align, colSpan: "1", rowSpan: "1" });
+                    updateCard(card);
+                }
+            });
+            selectCard(document.getElementById("myDiv"));
+        });
+
+        selectCard(activeCard);
+    </script>
+</body>
+
+</html>
