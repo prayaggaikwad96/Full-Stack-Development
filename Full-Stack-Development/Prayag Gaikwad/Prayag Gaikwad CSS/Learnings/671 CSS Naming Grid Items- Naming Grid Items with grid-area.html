@@ -1,50 +1,582 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The grid-area Property — Golden Gate Backdrop & Grid Toggle</title>
     <style>
-        body{
-            background-color: rgb(229, 240, 249);
-            
-        }
-        .container {
-            display: grid;
-            grid-template-areas: 'myHeader myHeader myHeader myHeader myHeader';
-            background-color: dodgerblue;
-            padding: 5px;
-            gap: 5px;
+        :root {
+            --grid-shell: rgba(30, 144, 255, 0.28);
+            --card-glass: rgba(15, 23, 42, 0.72);
+            --card-glass-hover: rgba(15, 23, 42, 0.84);
+            --scrim-top: rgba(15, 23, 42, 0.35);
+            --scrim-mid: rgba(15, 23, 42, 0.2);
+            --scrim-bottom: rgba(15, 23, 42, 0.45);
+            --header-glass: rgba(15, 23, 42, 0.62);
+            --text-light: #ffffff;
+            --text-muted-light: rgba(255, 255, 255, 0.88);
+            --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
         }
 
-        .container div {
-            background-color: #f1f1f1;
-            color: #000;
+        /* Full bridge visibility mode (also active when grid is hidden) */
+        body.bridge-full,
+        body.grid-hidden {
+            --grid-shell: rgba(30, 144, 255, 0.14);
+            --card-glass: rgba(15, 23, 42, 0.44);
+            --card-glass-hover: rgba(15, 23, 42, 0.68);
+            --scrim-top: rgba(15, 23, 42, 0.04);
+            --scrim-mid: rgba(15, 23, 42, 0);
+            --scrim-bottom: rgba(15, 23, 42, 0.12);
+            --header-glass: rgba(15, 23, 42, 0.36);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fcfd;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Clear full-bleed Vietnam Golden Gate Bridge background */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                url("https://media.assettype.com/dhie/2026-01-29/7wu0tk5x/iStock-2035266012.jpg.jpeg?w=1200&h=900&auto=format%2Ccompress&fit=max&enlarge=true") center / cover no-repeat fixed;
+            z-index: -2;
+        }
+
+        /* Adjustable scrim layer */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                    var(--scrim-top) 0%,
+                    var(--scrim-mid) 50%,
+                    var(--scrim-bottom) 100%);
+            transition: background 180ms var(--ease-snap);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto 16px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: var(--header-glass);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: background 180ms var(--ease-snap), backdrop-filter 180ms var(--ease-snap);
+        }
+
+        body.bridge-full .page-header,
+        body.grid-hidden .page-header {
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+            color: var(--text-light);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+        }
+
+        p {
+            margin: 0 0 8px;
+            color: var(--text-muted-light);
+            line-height: 1.5;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        code {
+            color: #93c5fd;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transform: translateZ(0);
+            transition:
+                transform 150ms var(--ease-snap),
+                background-color 150ms var(--ease-snap),
+                border-color 150ms var(--ease-snap),
+                box-shadow 150ms var(--ease-snap),
+                opacity 150ms var(--ease-snap);
+        }
+
+        .toggle-btn:hover,
+        .toggle-btn:focus-visible {
+            transform: translateY(-2px);
+            background: rgba(30, 64, 175, 0.88);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+            outline: none;
+        }
+
+        .toggle-btn:active {
+            transform: translateY(0) scale(0.98);
+            transition-duration: 75ms;
+        }
+
+        .toggle-btn[aria-pressed="true"] {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            border-color: #ffffff;
+        }
+
+        .toggle-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+        }
+
+        .toggle-btn[aria-pressed="true"] .status-dot {
+            background: #16a34a;
+            box-shadow: 0 0 8px #16a34a;
+        }
+
+        /* Smooth collapsible wrapper for the grid */
+        .grid-wrapper {
+            display: grid;
+            grid-template-rows: 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 1;
+            transform: translateY(0) scale(1) translateZ(0);
+            transform-origin: top center;
+            will-change: grid-template-rows, opacity, transform;
+            transition:
+                grid-template-rows 220ms var(--ease-snap),
+                opacity 180ms var(--ease-snap),
+                transform 220ms var(--ease-snap);
+        }
+
+        body.grid-hidden .grid-wrapper {
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transform: translateY(-10px) scale(0.985) translateZ(0);
+            pointer-events: none;
+        }
+
+        .grid-inner {
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        /* Desktop: 5 columns, item1 spans all 5 via myHeader */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-areas: "myHeader myHeader myHeader myHeader myHeader";
+            background-color: var(--grid-shell);
+            backdrop-filter: blur(4px);
             padding: 10px;
-            font-size: 30px;
-            text-align: center;
+            gap: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+            transition: background-color 180ms var(--ease-snap), backdrop-filter 180ms var(--ease-snap);
+        }
+
+        body.bridge-full .container {
+            backdrop-filter: blur(1px);
+        }
+
+        .tile {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            min-height: 205px;
+            padding: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+            background-color: var(--card-glass);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            outline: none;
+            transform: translateZ(0);
+            will-change: transform, box-shadow;
+            transition:
+                transform 150ms var(--ease-snap),
+                box-shadow 160ms var(--ease-snap),
+                background-color 160ms var(--ease-snap),
+                backdrop-filter 160ms var(--ease-snap);
+        }
+
+        body.bridge-full .tile {
+            backdrop-filter: blur(2px);
+        }
+
+        .tile::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(15, 23, 42, 0.88) 0%,
+                    rgba(15, 23, 42, 0.34) 55%,
+                    rgba(15, 23, 42, 0.08) 100%);
+            opacity: 0.85;
+            transition: opacity 150ms var(--ease-snap);
+            z-index: 1;
+        }
+
+        body.bridge-full .tile::after {
+            opacity: 0.52;
+        }
+
+        .tile:hover,
+        .tile:focus-visible {
+            transform: translateY(-4px) scale(1.015);
+            background-color: var(--card-glass-hover);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.42);
+            z-index: 2;
+        }
+
+        body.bridge-full .tile:hover::after,
+        body.bridge-full .tile:focus-visible::after {
+            opacity: 0.92;
+        }
+
+        .tile:focus-visible {
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #1d4ed8, 0 14px 24px rgba(0, 0, 0, 0.42);
+        }
+
+        .tile:active {
+            transform: translateY(-1px) scale(0.99);
+            transition-duration: 75ms;
         }
 
         .item1 {
             grid-area: myHeader;
+            min-height: 225px;
+        }
+
+        .scene-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1) translateZ(0);
+            will-change: transform;
+            transition: transform 170ms var(--ease-snap);
+            z-index: 0;
+        }
+
+        .tile:hover .scene-img,
+        .tile:focus-visible .scene-img {
+            transform: scale(1.08) translateZ(0);
+        }
+
+        .tile-label {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            color: var(--text-light);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+            transform: translateY(0) translateZ(0);
+            transition: transform 160ms var(--ease-snap);
+        }
+
+        .country-code {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--text-muted-light);
+        }
+
+        .country-name {
+            font-size: 1.12rem;
+            font-weight: 700;
+        }
+
+        .item1 .country-name {
+            font-size: 1.38rem;
+        }
+
+        /* Slide-up travel caption */
+        .travel-caption {
+            margin-top: 6px;
+            font-size: 0.84rem;
+            line-height: 1.35;
+            color: rgba(255, 255, 255, 0.95);
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(10px) translateZ(0);
+            overflow: hidden;
+            will-change: transform, opacity, max-height;
+            transition:
+                transform 165ms var(--ease-snap),
+                opacity 140ms ease-out,
+                max-height 175ms var(--ease-snap);
+        }
+
+        .tile:hover .travel-caption,
+        .tile:focus-visible .travel-caption {
+            max-height: 64px;
+            opacity: 1;
+            transform: translateY(0) translateZ(0);
+        }
+
+        /* Tablet: 3 columns, item1 spans all 3 */
+        @media (max-width: 900px) {
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .header-controls {
+                justify-content: flex-start;
+            }
+
+            .container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-areas: "myHeader myHeader myHeader";
+            }
+
+            .tile {
+                min-height: 180px;
+            }
+
+            .item1 {
+                min-height: 205px;
+            }
+        }
+
+        /* Mobile: 2 columns, item1 spans all 2 */
+        @media (max-width: 560px) {
+            body {
+                padding: 14px;
+            }
+
+            .header-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toggle-btn {
+                justify-content: center;
+            }
+
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas: "myHeader myHeader";
+                gap: 8px;
+                padding: 8px;
+            }
+
+            .tile {
+                min-height: 155px;
+                padding: 10px;
+            }
+
+            .item1 {
+                min-height: 175px;
+            }
+
+            .travel-caption {
+                font-size: 0.78rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            body::after,
+            .page-header,
+            .toggle-btn,
+            .grid-wrapper,
+            .container,
+            .tile,
+            .tile::after,
+            .scene-img,
+            .tile-label,
+            .travel-caption {
+                transition: none;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>The grid-area Property</h1>
+    <div class="page-header">
+        <div>
+            <h1>The grid-area Property</h1>
+            <p>You can use the <em>grid-area</em> property to name grid items.</p>
+            <p>Use the controls to brighten the Golden Gate Bridge backdrop or collapse the <code>myHeader</code> grid
+                completely:</p>
+        </div>
 
-    <p>You can use the <em>grid-area</em> property to name grid items.</p>
+        <div class="header-controls">
+            <button type="button" class="toggle-btn" id="bridgeToggle" aria-pressed="false"
+                aria-label="Toggle full visibility of the background Golden Gate Bridge image">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="bridgeToggleText">Full Bridge View: Off</span>
+            </button>
 
-    <p>Item1, is called "myHeader" and will take up the place of all five columns:</p>
-
-    <div class="container">
-        <div class="item1">1</div>
-        <div class="item2">2</div>
-        <div class="item3">3</div>
-        <div class="item4">4</div>
-        <div class="item5">5</div>
-        <div class="item6">6</div>
+            <button type="button" class="toggle-btn" id="gridToggle" aria-pressed="false" aria-expanded="true"
+                aria-controls="landmarkGridWrapper" aria-label="Hide or show the country landmark grid">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="gridToggleText">Hide Grid</span>
+            </button>
+        </div>
     </div>
+
+    <div class="grid-wrapper" id="landmarkGridWrapper">
+        <div class="grid-inner">
+            <div class="container">
+                <div class="tile item1" tabindex="0">
+                    <img class="scene-img"
+                        src="https://cdn.britannica.com/45/248845-050-9ED3B824/Aerial-view-of-Taj-Mahal-Agra-India.jpg"
+                        alt="Aerial view of the Taj Mahal in Agra, India" loading="eager" />
+                    <div class="tile-label">
+                        <div class="country-code">1 · IN · Agra</div>
+                        <div class="country-name">India</div>
+                        <div class="travel-caption">Visit the Taj Mahal at sunrise for soft marble reflections and
+                            cooler crowds.</div>
+                    </div>
+                </div>
+
+                <div class="tile item2" tabindex="0">
+                    <img class="scene-img"
+                        src="https://images.squarespace-cdn.com/content/v1/5ecd0f858666115ae94ac78e/1600175815755-PSMCUTGPO7O4G4OOO7NW/Lake+Kawaguchi-2.jpg"
+                        alt="Mount Fuji and autumn foliage in Japan" loading="lazy" />
+                    <div class="tile-label">
+                        <div class="country-code">2 · JP</div>
+                        <div class="country-name">Japan</div>
+                        <div class="travel-caption">Clear morning skies around Lake Kawaguchi frame Mount Fuji best.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile item3" tabindex="0">
+                    <img class="scene-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Brandenburger_Tor_abends.jpg"
+                        alt="Brandenburg Gate in Berlin, Germany" loading="lazy" />
+                    <div class="tile-label">
+                        <div class="country-code">3 · DE</div>
+                        <div class="country-name">Germany</div>
+                        <div class="travel-caption">Stroll Pariser Platz at dusk as Berlin's iconic gate lights up.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile item4" tabindex="0">
+                    <img class="scene-img"
+                        src="https://cdn.britannica.com/54/150754-050-5B93A950/statue-Christ-the-Redeemer-Rio-de-Janeiro.jpg"
+                        alt="Christ the Redeemer in Rio de Janeiro, Brazil" loading="lazy" />
+                    <div class="tile-label">
+                        <div class="country-code">4 · BR</div>
+                        <div class="country-name">Brazil</div>
+                        <div class="travel-caption">Ride up Corcovado early for wide views across Rio's bays and peaks.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile item5" tabindex="0">
+                    <img class="scene-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Moraine_Lake_17092005.jpg"
+                        alt="Moraine Lake and Rocky Mountains in Banff National Park, Canada" loading="lazy" />
+                    <div class="tile-label">
+                        <div class="country-code">5 · CA</div>
+                        <div class="country-name">Canada</div>
+                        <div class="travel-caption">Glacial rock flour gives Banff's alpine lakes their vivid turquoise
+                            hue.</div>
+                    </div>
+                </div>
+
+                <div class="tile item6" tabindex="0">
+                    <img class="scene-img"
+                        src="https://cdn.britannica.com/96/100196-050-C92064E0/Sydney-Opera-House-Port-Jackson.jpg"
+                        alt="Sydney Opera House in Australia" loading="lazy" />
+                    <div class="tile-label">
+                        <div class="country-code">6 · AU</div>
+                        <div class="country-name">Australia</div>
+                        <div class="travel-caption">Walk the harbour foreshore near Circular Quay for classic sail
+                            angles.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const bridgeBtn = document.getElementById("bridgeToggle");
+            const bridgeLabel = document.getElementById("bridgeToggleText");
+            const gridBtn = document.getElementById("gridToggle");
+            const gridLabel = document.getElementById("gridToggleText");
+            const gridWrapper = document.getElementById("landmarkGridWrapper");
+
+            bridgeBtn.addEventListener("click", () => {
+                const isFull = document.body.classList.toggle("bridge-full");
+                bridgeBtn.setAttribute("aria-pressed", String(isFull));
+                bridgeLabel.textContent = isFull ? "Full Bridge View: On" : "Full Bridge View: Off";
+            });
+
+            gridBtn.addEventListener("click", () => {
+                const isHidden = document.body.classList.toggle("grid-hidden");
+                gridBtn.setAttribute("aria-pressed", String(isHidden));
+                gridBtn.setAttribute("aria-expanded", String(!isHidden));
+                gridLabel.textContent = isHidden ? "Show Grid" : "Hide Grid";
+                gridWrapper.toggleAttribute("inert", isHidden);
+                bridgeBtn.disabled = isHidden;
+            });
+        })();
+    </script>
 
 </body>
 

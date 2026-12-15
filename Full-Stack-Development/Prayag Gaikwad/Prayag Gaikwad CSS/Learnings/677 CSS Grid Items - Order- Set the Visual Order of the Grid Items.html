@@ -1,27 +1,163 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Order of the Grid Items</title>
     <style>
-        body{
-            margin: 0%;
-            height: 200vh;
-            background: url("https://images.travelandleisureasia.com/wp-content/uploads/sites/2/2024/03/05150015/bergen.jpeg") no-repeat ;
-            background-size: cover;
-        }
-        .container {
-            display: grid;
-            grid-template-columns: auto auto auto;
-            gap: 5px;
-            background-color: dodgerblue;
-            padding: 5px;
+        :root {
+            --ease-fast: cubic-bezier(0.22, 1, 0.36, 1);
+            --speed-fast: 180ms;
+            --speed-med: 240ms;
         }
 
-        .container div {
-            background-color: #f7d7d7;
-            text-align: center;
-            padding: 10px;
-            font-size: 30px;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #0f172a;
+            background-image: url("https://www.travelawaits.com/wp-content/uploads/2021/04/feea6afb2da24a4ad318b0950ebf0feea6a.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #f8fafc;
+            padding: clamp(16px, 3vw, 36px);
+        }
+
+        .page-header {
+            max-width: 1120px;
+            margin: 0 auto 24px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: transparent;
+            /* background: rgba(245, 245, 247, 0.014); */
+            backdrop-filter: blur(0px);
+            box-shadow: 0 8px 24px rgba(221, 227, 252, 0.45);
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+            line-height: 1.2;
+        }
+
+        .page-header p {
+            margin: 6px 0;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(12px, 1.5vw, 18px);
+            max-width: 1120px;
+            margin: 0 auto;
+            background-color: rgba(2, 6, 23, 0.35);
+            backdrop-filter: blur(4px);
+            padding: clamp(12px, 1.5vw, 18px);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45);
+        }
+
+        .card {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: #1e293b;
+            cursor: pointer;
+            transform: translate3d(0, 0, 0);
+            box-shadow: 0 6px 16px rgba(2, 6, 23, 0.4);
+            transition:
+                transform var(--speed-fast) var(--ease-fast),
+                box-shadow var(--speed-fast) var(--ease-fast);
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(1.03) contrast(1.04);
+            transform: scale(1) translate3d(0, 0, 0);
+            transition: transform var(--speed-med) var(--ease-fast), filter var(--speed-fast) var(--ease-fast);
+        }
+
+        .card-label {
+            position: absolute;
+            inset-inline: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 20px 12px 9px;
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0));
+            font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transform: translate3d(0, 0, 0);
+            transition: transform var(--speed-fast) var(--ease-fast);
+        }
+
+        .card-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-order,
+        .card-view-btn {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+
+        .card-order {
+            background: rgba(247, 215, 215, 0.95);
+            color: #0f172a;
+        }
+
+        .card-view-btn {
+            background: rgba(15, 23, 42, 0.88);
+            color: #f8fafc;
+            border: 1px solid rgba(248, 250, 252, 0.35);
+            cursor: pointer;
+            transition: background-color var(--speed-fast) var(--ease-fast), color var(--speed-fast) var(--ease-fast);
+        }
+
+        .card-view-btn:hover,
+        .card-view-btn:focus-visible {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .card:hover,
+        .card:focus-within {
+            transform: translate3d(0, -5px, 0);
+            box-shadow: 0 14px 26px rgba(2, 6, 23, 0.55);
+        }
+
+        .card:hover img,
+        .card:focus-within img {
+            transform: scale(1.06) translate3d(0, 0, 0);
+            filter: brightness(1.07) contrast(1.05);
+        }
+
+        .card:hover .card-label,
+        .card:focus-within .card-label {
+            transform: translate3d(0, -2px, 0);
         }
 
         .item1 {
@@ -47,24 +183,404 @@
         .item6 {
             order: 5;
         }
+
+        /* Image Lightbox Viewer */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 12px;
+            padding: 16px clamp(12px, 3vw, 32px);
+            background: rgba(2, 6, 23, 0.94);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--speed-fast) var(--ease-fast), visibility var(--speed-fast) var(--ease-fast);
+        }
+
+        .lightbox.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .lightbox-counter {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lb-btn {
+            appearance: none;
+            border: 1px solid rgba(248, 250, 252, 0.25);
+            background: rgba(30, 41, 59, 0.9);
+            color: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--speed-fast) var(--ease-fast), transform var(--speed-fast) var(--ease-fast);
+        }
+
+        .lb-btn:hover,
+        .lb-btn:focus-visible {
+            background: #334155;
+            outline: 2px solid #93c5fd;
+            outline-offset: 1px;
+        }
+
+        .lb-btn:active {
+            transform: scale(0.97);
+        }
+
+        .lightbox-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1120px;
+            width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .lightbox-stage img {
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            transform: scale(1);
+            transition: transform var(--speed-med) var(--ease-fast);
+            user-select: none;
+        }
+
+        .lightbox-stage.is-zoomed img {
+            transform: scale(1.65);
+            cursor: zoom-out;
+        }
+
+        .lightbox-stage:not(.is-zoomed) img {
+            cursor: zoom-in;
+        }
+
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-size: 1.25rem;
+            padding: 0;
+        }
+
+        .lb-prev {
+            left: 12px;
+        }
+
+        .lb-next {
+            right: 12px;
+        }
+
+        .lightbox-caption {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1rem;
+            color: #f1f5f9;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                aspect-ratio: 16 / 11;
+            }
+
+            .card-badges {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .card,
+            .card img,
+            .card-label,
+            .lightbox,
+            .lightbox-stage img,
+            .lb-btn {
+                transition-duration: 0.01ms;
+            }
+
+            .card:hover,
+            .card:focus-within,
+            .card:hover img,
+            .card:focus-within img,
+            .card:hover .card-label,
+            .card:focus-within .card-label {
+                transform: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <h1>Visual Order of the Grid Items</h1>
+    <header class="page-header">
+        <h1>Visual Order of the Grid Items</h1>
+        <p>The grid items do not have to be displayed in the same order as they are written in the HTML source code.</p>
+        <p>The CSS <code>order</code> property can be used to define the visual order of the grid items. Click any image
+            to open the full viewer.</p>
+    </header>
 
-    <p>The grid items do not have to be displayed in the same order as they are written in the HTML source code.</p>
-    <p>The CSS order property can be used to define the visual order of the grid items.</p>
+    <main class="container" id="gridGallery">
+        <div class="card item1" tabindex="0" role="button" aria-label="View Japan image, DOM #1, CSS order 3">
+            <img src="https://thetravelagentinc.com/wp-content/uploads/2017/10/mt-fuji-477832_1920.jpg"
+                alt="Snow-capped Mount Fuji rising above the Japanese landscape">
+            <span class="card-label">
+                <span>Japan</span>
+                <span class="card-badges">
+                    <span class="card-order">#1 · Order 3</span>
+                    <button type="button" class="card-view-btn" aria-label="Open Japan in viewer">View</button>
+                </span>
+            </span>
+        </div>
 
-    <div class="container">
-        <div class="item1">1</div>
-        <div class="item2">2</div>
-        <div class="item3">3</div>
-        <div class="item4">4</div>
-        <div class="item5">5</div>
-        <div class="item6">6</div>
+        <div class="card item2" tabindex="0" role="button" aria-label="View Switzerland image, DOM #2, CSS order 6">
+            <img src="https://d3dqioy2sca31t.cloudfront.net/Projects/cms/production/000/037/175/original/c19a35fb4e45a940642ea69d52ae77d1/article-switzerland-lauterbrunnen-valley.jpg"
+                alt="Green valley and cliffs in the Swiss Alps">
+            <span class="card-label">
+                <span>Switzerland</span>
+                <span class="card-badges">
+                    <span class="card-order">#2 · Order 6</span>
+                    <button type="button" class="card-view-btn" aria-label="Open Switzerland in viewer">View</button>
+                </span>
+            </span>
+        </div>
+
+        <div class="card item3" tabindex="0" role="button" aria-label="View Italy image, DOM #3, CSS order 1">
+            <img src="https://cdn.britannica.com/36/162636-050-932C5D49/Colosseum-Rome-Italy.jpg"
+                alt="Stone arches of the Colosseum in Rome, Italy">
+            <span class="card-label">
+                <span>Italy</span>
+                <span class="card-badges">
+                    <span class="card-order">#3 · Order 1</span>
+                    <button type="button" class="card-view-btn" aria-label="Open Italy in viewer">View</button>
+                </span>
+            </span>
+        </div>
+
+        <div class="card item4" tabindex="0" role="button" aria-label="View Brazil image, DOM #4, CSS order 2">
+            <img src="https://i.natgeofe.com/n/9d4c3178-78d9-49c1-bd6e-f00b7db0817d/26603.jpg"
+                alt="Aerial view of coastline, hills, and bay in Rio de Janeiro, Brazil">
+            <span class="card-label">
+                <span>Brazil</span>
+                <span class="card-badges">
+                    <span class="card-order">#4 · Order 2</span>
+                    <button type="button" class="card-view-btn" aria-label="Open Brazil in viewer">View</button>
+                </span>
+            </span>
+        </div>
+
+        <div class="card item5" tabindex="0" role="button" aria-label="View Egypt image, DOM #5, CSS order 4">
+            <img src="https://cdn.britannica.com/39/155939-159-C83534D3/Pyramids-Giza-Cairo-Egypt.jpg"
+                alt="Pyramids of Giza rising across the desert in Egypt">
+            <span class="card-label">
+                <span>Egypt</span>
+                <span class="card-badges">
+                    <span class="card-order">#5 · Order 4</span>
+                    <button type="button" class="card-view-btn" aria-label="Open Egypt in viewer">View</button>
+                </span>
+            </span>
+        </div>
+
+        <div class="card item6" tabindex="0" role="button" aria-label="View Iceland image, DOM #6, CSS order 5">
+            <img src="https://thephotohikes.com/wp-content/uploads/2025/08/Iceland-Northern-Lights-4.jpg"
+                alt="Green northern lights glowing above mountains in Iceland">
+            <span class="card-label">
+                <span>Iceland</span>
+                <span class="card-badges">
+                    <span class="card-order">#6 · Order 5</span>
+                    <button type="button" class="card-view-btn" aria-label="Open Iceland in viewer">View</button>
+                </span>
+            </span>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption"
+        aria-hidden="true">
+        <div class="lightbox-top">
+            <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+            <div class="lightbox-controls">
+                <button type="button" class="lb-btn" id="lightboxZoom" aria-pressed="false">Zoom</button>
+                <button type="button" class="lb-btn" id="lightboxClose" aria-label="Close viewer">Close (Esc)</button>
+            </div>
+        </div>
+
+        <div class="lightbox-stage" id="lightboxStage">
+            <button type="button" class="lb-btn lb-nav lb-prev" id="lightboxPrev"
+                aria-label="Previous image">&#8249;</button>
+            <img id="lightboxImg" src="" alt="">
+            <button type="button" class="lb-btn lb-nav lb-next" id="lightboxNext"
+                aria-label="Next image">&#8250;</button>
+        </div>
+
+        <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
+
+    <script>
+        (() => {
+            const cards = Array.from(document.querySelectorAll('#gridGallery .card'));
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxStage = document.getElementById('lightboxStage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            const closeBtn = document.getElementById('lightboxClose');
+            const prevBtn = document.getElementById('lightboxPrev');
+            const nextBtn = document.getElementById('lightboxNext');
+            const zoomBtn = document.getElementById('lightboxZoom');
+
+            const items = cards.map((card) => {
+                const img = card.querySelector('img');
+                const country = card.querySelector('.card-label > span:first-child')?.textContent.trim() || '';
+                const orderText = card.querySelector('.card-order')?.textContent.trim() || '';
+                return {
+                    src: img.src,
+                    alt: img.alt,
+                    caption: `${country} — ${img.alt} (${orderText})`
+                };
+            });
+
+            let currentIndex = 0;
+            let lastFocused = null;
+            let isZoomed = false;
+
+            function setZoom(zoomState) {
+                isZoomed = zoomState;
+                lightboxStage.classList.toggle('is-zoomed', isZoomed);
+                zoomBtn.setAttribute('aria-pressed', String(isZoomed));
+                zoomBtn.textContent = isZoomed ? 'Reset Zoom' : 'Zoom';
+            }
+
+            function renderItem(index) {
+                currentIndex = (index + items.length) % items.length;
+                const item = items[currentIndex];
+                setZoom(false);
+                lightboxImg.src = item.src;
+                lightboxImg.alt = item.alt;
+                lightboxCaption.textContent = item.caption;
+                lightboxCounter.textContent = `${currentIndex + 1} / ${items.length}`;
+            }
+
+            function openLightbox(index, triggerEl) {
+                lastFocused = triggerEl || document.activeElement;
+                renderItem(index);
+                lightbox.classList.add('is-open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('is-open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                setZoom(false);
+                if (lastFocused && typeof lastFocused.focus === 'function') {
+                    lastFocused.focus();
+                }
+            }
+
+            cards.forEach((card, idx) => {
+                card.addEventListener('click', () => openLightbox(idx, card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLightbox(idx, card);
+                    }
+                });
+            });
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderItem(currentIndex - 1);
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderItem(currentIndex + 1);
+            });
+
+            zoomBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setZoom(!isZoomed);
+            });
+
+            lightboxImg.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setZoom(!isZoomed);
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || e.target === lightboxStage) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('is-open')) return;
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowRight') {
+                    renderItem(currentIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    renderItem(currentIndex - 1);
+                }
+            });
+        })();
+    </script>
 
 </body>
 

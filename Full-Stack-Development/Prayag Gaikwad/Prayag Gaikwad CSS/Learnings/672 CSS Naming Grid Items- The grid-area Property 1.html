@@ -1,29 +1,333 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country Grid Backgrounds & Preview Modal</title>
     <style>
-        body{
-            background-image: url("https://etimg.etb2bimg.com/photo/98516654.cms?mod=2486606");
-        }
-        .container {
-            display: grid;
-            grid-template-areas: 'myHeader myHeader myHeader . .';
-            background-color: dodgerblue;
-            padding: 5px;
-            gap: 5px;
+        :root {
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --fast-anim: 200ms;
         }
 
-        .container div {
-            background-color: #f7e2e2;
-            color: #000;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #eef4ff;
+            color: #0f172a;
+            position: relative;
+        }
+
+        /* Subtle, clearly visible page background layer */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("https://images.unsplash.com/photo-1526778537897-0fe8a457e748?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.22;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1,
+        p {
+            position: relative;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-areas:
+                "myHeader myHeader myHeader . ."
+                ". . . . .";
+            background-color: rgba(29, 78, 216, 0.88);
+            backdrop-filter: blur(6px);
             padding: 10px;
-            font-size: 30px;
-            text-align: center;
+            gap: 10px;
+            border-radius: 12px;
+        }
+
+        .container>div {
+            position: relative;
+            overflow: hidden;
+            min-height: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9);
+            border-radius: 8px;
+            cursor: pointer;
+            transform: translateZ(0);
+            transition: transform var(--fast-anim) var(--ease-smooth),
+                box-shadow var(--fast-anim) var(--ease-smooth);
+        }
+
+        .container>div:focus-visible {
+            outline: 3px solid #fde047;
+            outline-offset: 2px;
+        }
+
+        /* Full-clarity country photo layer */
+        .container>div::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: contrast(1.05) saturate(1.08) brightness(1.03);
+            z-index: -2;
+            transform: scale(1) translateZ(0);
+            transition: transform 300ms var(--ease-smooth), filter 220ms var(--ease-smooth);
+            will-change: transform;
+        }
+
+        /* Light bottom scrim so the middle and top of every photo stay clear */
+        .container>div::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(15, 23, 42, 0.04) 0%,
+                    rgba(15, 23, 42, 0.12) 55%,
+                    rgba(15, 23, 42, 0.48) 100%);
+            z-index: -1;
+            transition: opacity var(--fast-anim) var(--ease-smooth);
+        }
+
+        .container>div:hover {
+            transform: translateY(-4px) translateZ(0);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.35);
+        }
+
+        .container>div:hover::before {
+            transform: scale(1.07) translateZ(0);
+            filter: contrast(1.08) saturate(1.14) brightness(1.05);
+        }
+
+        .container>div:hover::after {
+            opacity: 0.82;
+        }
+
+        .container>div span {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.45);
+            padding: 3px 10px;
+            border-radius: 999px;
         }
 
         .item1 {
             grid-area: myHeader;
+        }
+
+        .item1::before {
+            background-image: url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85");
+        }
+
+        .item2::before {
+            background-image: url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        .item3::before {
+            background-image: url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        .item4::before {
+            background-image: url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        .item5::before {
+            background-image: url("https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        .item6::before {
+            background-image: url("https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=85");
+        }
+
+        /* Smooth Preview Modal */
+        dialog.country-modal {
+            width: min(560px, calc(100vw - 24px));
+            padding: 0;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            border-radius: 16px;
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(12px) scale(0.97);
+            transition: opacity 220ms var(--ease-smooth),
+                transform 220ms var(--ease-smooth),
+                overlay 220ms allow-discrete,
+                display 220ms allow-discrete;
+        }
+
+        dialog.country-modal[open] {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @starting-style {
+            dialog.country-modal[open] {
+                opacity: 0;
+                transform: translateY(12px) scale(0.97);
+            }
+        }
+
+        dialog.country-modal::backdrop {
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transition: opacity 220ms var(--ease-smooth),
+                overlay 220ms allow-discrete,
+                display 220ms allow-discrete;
+        }
+
+        dialog.country-modal[open]::backdrop {
+            opacity: 1;
+        }
+
+        @starting-style {
+            dialog.country-modal[open]::backdrop {
+                opacity: 0;
+            }
+        }
+
+        .modal-banner {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            filter: contrast(1.05) saturate(1.08);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 160ms var(--ease-smooth), transform 160ms var(--ease-smooth);
+        }
+
+        .modal-close:hover {
+            background: rgba(15, 23, 42, 0.96);
+            transform: scale(1.06);
+        }
+
+        .modal-body {
+            padding: 20px 24px 24px;
+        }
+
+        .modal-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #1d4ed8;
+        }
+
+        .modal-title {
+            margin: 4px 0 10px;
+            font-size: 28px;
+            color: #0f172a;
+        }
+
+        .modal-description {
+            margin: 0 0 16px;
+            line-height: 1.55;
+            color: #334155;
+        }
+
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .modal-meta span {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas:
+                    "myHeader myHeader"
+                    ". ."
+                    ". .";
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "myHeader"
+                    "."
+                    "."
+                    "."
+                    "."
+                    ".";
+            }
+
+            .container>div {
+                min-height: 150px;
+                font-size: 24px;
+            }
+
+            .modal-banner {
+                height: 190px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .container>div,
+            .container>div::before,
+            .container>div::after,
+            dialog.country-modal,
+            dialog.country-modal::backdrop,
+            .modal-close {
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -34,16 +338,116 @@
 
     <p>You can use the <em>grid-area</em> property to name grid items.</p>
 
-    <p>Item1, is called "myHeader" and will take up the place of three columns (out of five):</p>
+    <p>Click any country card to open a smooth preview modal:</p>
 
     <div class="container">
-        <div class="item1">1</div>
-        <div class="item2">2</div>
-        <div class="item3">3</div>
-        <div class="item4">4</div>
-        <div class="item5">5</div>
-        <div class="item6">6</div>
+        <div class="item1" tabindex="0" role="button" data-card="1" data-country="India" data-region="South Asia"
+            data-capital="New Delhi"
+            data-image="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85"
+            data-description="Known for architectural landmarks like the Taj Mahal, diverse regional cuisines, and rapid digital growth.">
+            1 <span>India</span>
+        </div>
+
+        <div class="item2" tabindex="0" role="button" data-card="2" data-country="Japan" data-region="East Asia"
+            data-capital="Tokyo"
+            data-image="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85"
+            data-description="Blends historic shrines and quiet gardens with high-speed rail networks and modern cityscapes.">
+            2 <span>Japan</span>
+        </div>
+
+        <div class="item3" tabindex="0" role="button" data-card="3" data-country="France" data-region="Western Europe"
+            data-capital="Paris"
+            data-image="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85"
+            data-description="Celebrated for art museums, historic boulevards, culinary traditions, and varied landscapes.">
+            3 <span>France</span>
+        </div>
+
+        <div class="item4" tabindex="0" role="button" data-card="4" data-country="United Kingdom"
+            data-region="Northern Europe" data-capital="London"
+            data-image="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=85"
+            data-description="Features centuries-old landmarks, theatre districts, coastal cliffs, and global cultural hubs.">
+            4 <span>United Kingdom</span>
+        </div>
+
+        <div class="item5" tabindex="0" role="button" data-card="5" data-country="Australia" data-region="Oceania"
+            data-capital="Canberra"
+            data-image="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=85"
+            data-description="Spans coastal cities, coral reefs, rainforests, and outback deserts across a vast island continent.">
+            5 <span>Australia</span>
+        </div>
+
+        <div class="item6" tabindex="0" role="button" data-card="6" data-country="Brazil" data-region="South America"
+            data-capital="Brasília"
+            data-image="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=85"
+            data-description="Home to the Amazon basin, vibrant coastal cities, and lively music and festival culture.">
+            6 <span>Brazil</span>
+        </div>
     </div>
+
+    <dialog class="country-modal" id="countryModal" aria-labelledby="modalTitle">
+        <div class="modal-banner" id="modalBanner">
+            <button type="button" class="modal-close" id="closeModal" aria-label="Close preview">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-eyebrow" id="modalEyebrow">Card #1 · Region</div>
+            <h2 class="modal-title" id="modalTitle">Country</h2>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-meta">
+                <span id="modalCapital">Capital: —</span>
+                <span id="modalSlot">Grid Slot: —</span>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        const container = document.querySelector(".container");
+        const modal = document.getElementById("countryModal");
+        const closeBtn = document.getElementById("closeModal");
+        const modalBanner = document.getElementById("modalBanner");
+        const modalEyebrow = document.getElementById("modalEyebrow");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDescription = document.getElementById("modalDescription");
+        const modalCapital = document.getElementById("modalCapital");
+        const modalSlot = document.getElementById("modalSlot");
+
+        function openCountryModal(card) {
+            const { card: slotNum, country, region, capital, image, description } = card.dataset;
+
+            modalBanner.style.backgroundImage = `url("${image}")`;
+            modalEyebrow.textContent = `Card ${slotNum} · ${region}`;
+            modalTitle.textContent = country;
+            modalDescription.textContent = description;
+            modalCapital.textContent = `Capital: ${capital}`;
+            modalSlot.textContent = slotNum === "1" ? "Area: myHeader (3 cols)" : `Grid Item ${slotNum}`;
+
+            if (!modal.open) {
+                modal.showModal();
+            }
+        }
+
+        container.addEventListener("click", (event) => {
+            const card = event.target.closest("[data-country]");
+            if (card) openCountryModal(card);
+        });
+
+        container.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                const card = event.target.closest("[data-country]");
+                if (card) {
+                    event.preventDefault();
+                    openCountryModal(card);
+                }
+            }
+        });
+
+        closeBtn.addEventListener("click", () => modal.close());
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                modal.close();
+            }
+        });
+    </script>
 
 </body>
 
