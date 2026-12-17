@@ -78,6 +78,14 @@
           {
             "context": "Python 3.15 / Node.js 24",
             "integration_id": 15368
+          },
+          {
+            "context": "Local-only form demo safety",
+            "integration_id": 15368
+          },
+          {
+            "context": "Validate ignore rules",
+            "integration_id": 15368
           }
         ]
       }
