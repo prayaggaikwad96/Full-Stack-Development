@@ -16,9 +16,7 @@ The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8
 
 The live inventory at the post-update capture contained 11 refs: the two primary branches and nine secondary branches. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
 
-Open documentation pull requests at capture:
-- [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120): draft documentation refresh targeting `main`.
-- [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122): draft shared branch-health snapshot targeting `developer`.
+At the initial capture, documentation PRs #120 and #122 were open as drafts. Both were later closed as superseded without merging after their content was incorporated into the primary and secondary refs. Their source branches and pull-request records were retained.
 
 PR #119 merged; PR #121 closed without merging. Closed PR records are history and are not cleanup targets.
 
@@ -40,3 +38,7 @@ Neither Windows PC's worktree was inspected. Uncommitted, untracked, ignored, ne
 
 ---
 This report records remote GitHub evidence only. It does not certify local synchronization, backup recovery, effective protection enforcement, or a zero-alert security posture.
+
+## Subsequent cleanup
+
+PRs #120 and #122 were closed as superseded without merging. Their documentation was published to `main` and `developer`, and the shared branch-health and post-merge verification reports were distributed to all 11 branch refs. No PR record or unique-history branch was deleted.
