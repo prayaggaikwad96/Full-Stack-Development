@@ -7,9 +7,9 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Latest remote audit:** 18 December 2026
-- **Primary branch baseline:** `main` and lowercase `developer` were verified identical at synchronization checkpoint `052613d6268007448adb89a53c855df1b66fa584`; subsequent documentation-only status edits are fast-forwarded to both.
-- **Live branch inventory:** 12 refs at audit capture.
-- **Open pull requests:** none. Draft documentation PRs #120 and #122 were closed as superseded after their documentation was published.
+- **Primary branch baseline:** `main` and lowercase `developer` were verified identical at synchronization checkpoint `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b`; subsequent documentation-only status edits are fast-forwarded to both.
+- **Live branch inventory:** 13 refs at audit capture.
+- **Open pull requests:** none. Draft documentation PRs #120, #122, and #123 were closed as superseded after their changes were incorporated.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
@@ -62,15 +62,15 @@ This repository contains learning materials, practical examples, and software pr
 ### Current remote synchronization
 
 As verified at the 18 December 2026 synchronization checkpoint:
-- `main`: `052613d6268007448adb89a53c855df1b66fa584`
-- `developer`: `052613d6268007448adb89a53c855df1b66fa584`
+- `main`: `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b`
+- `developer`: `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b`
 - GitHub comparison: **0 commits ahead / 0 commits behind**.
 
 The equality was confirmed with GitHub's compare endpoint (0 ahead / 0 behind). This proves remote branch equality only. It does **not** complete issue #28: both Windows worktrees, untracked/ignored files, nested repositories, independent backups, SHA-256 verification, and restore tests still require local evidence.
 
 ### Branch inventory and retention
 
-The live branch listing returned 12 refs at audit capture:
+The live branch listing returned 13 refs at audit capture:
 
 | Branch | Purpose / evidence | Disposition |
 |---|---|---|
@@ -80,6 +80,7 @@ The live branch listing returned 12 refs at audit capture:
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already present on both primary branches | Preserve branch and PR history pending backup/content review |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; its documentation was incorporated on primary branches | Preserve branch and PR history pending backup/content review |
+| `docs/current-state-audit-2026-12-18` | Exact mirror of `main`, 0 ahead / 0 behind, no unique commits or open PR | Deletion candidate if unused; retained because the connector cannot delete branch refs |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
@@ -87,9 +88,9 @@ The live branch listing returned 12 refs at audit capture:
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-safety fix with unique commits | Preserve pending backup/content review |
 
-All ten secondary refs contain unique branch-only commits relative to `main` at the latest comparison capture. The `docs/remote-sync-audit-2026-12-18` branch includes distinct local recovery checklist changes and must be preserved. Keep issue #28 open until independent backups and restore tests are evidenced.
+Ten of eleven secondary refs contain unique branch-only commits and must be preserved. `docs/current-state-audit-2026-12-18` is an exact mirror of `main` with no unique commits; it is the only safe-looking retirement candidate, but it remains because the connector cannot delete branch refs. The remote-sync audit branch contains distinct recovery checklist changes. Keep issue #28 open until independent backups and restore tests are evidenced.
 
-PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) were closed as superseded without merging after their documentation was published on the primary and secondary branch refs. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
+PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120), [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122), and [#123](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/123) were closed as superseded without merging after their documentation was incorporated. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
 ### Protection evidence and limits
 
@@ -105,7 +106,7 @@ Use GitHub Settings → Rules / Rulesets to verify the effective policy. The `pr
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles the Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
 - [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - On 17 December 2026, PR #117 upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`. GitHub's upstream release notes identify this release as the fix for GHSA-r4rr-x8p7-qv2x.
-- After the non-force fast-forward, `main` and `developer` were verified identical at `052613d6268007448adb89a53c855df1b66fa584`. The latest exact-SHA check collection contained completed successes and queued/in-progress records, including CodeQL in progress; do not claim the complete check set is green until all applicable runs finish.
+- After the non-force fast-forward, `main` and `developer` were verified identical at `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b`. The latest exact-SHA check collection contained completed successes and queued/in-progress records, including CodeQL in progress; do not claim the complete check set is green until all applicable runs finish.
 - CI results are commit-specific. Verify the exact PR head before every merge; after merging, verify the new target-branch checks separately.
 - The nested-tree workflow is a report-only comparison, not an equality gate. Review its report when learning-tree changes are proposed.
 - Complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection, and account-level security inventories remain unavailable through the connected integration. Do not claim zero alerts or complete security clearance; review each repository's Security tab and Security and analysis settings directly.
