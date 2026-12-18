@@ -7,9 +7,9 @@
 
 ## Executive status
 
-- `main` and lowercase `developer` were rechecked after synchronization and were identical at `5cfade3ea599b8f8f988f5125276a668e9738e0c` (0 ahead / 0 behind).
-- The live branch listing contained 11 refs: `main`, `developer`, and nine secondary refs.
-- Two open draft PRs were returned: #120 (documentation refresh to `main`) and #122 (branch-health snapshot to `developer`).
+- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `052613d6268007448adb89a53c855df1b66fa584` (0 ahead / 0 behind).
+- The live branch listing contained 12 refs: `main`, `developer`, and ten secondary refs.
+- No open PRs remain after draft documentation PRs #120 and #122 were closed as superseded without merging; their source branches and PR records are retained.
 - PR #119 merged. PR #121 is closed without merging and its source branch remains present.
 - The repository rulesets endpoint returned zero active rulesets. Detailed classic protection reads returned HTTP 403 to the connected integration.
 - Check results for the exact primary SHA included completed successes plus pending/in-progress runs; CodeQL was still in progress in the latest push-run query. The full current check set is not yet certified green.
@@ -19,8 +19,8 @@
 
 | Ref | SHA at verification | Branch summary | Relationship |
 |---|---|---|---|
-| `main` | `5cfade3ea599b8f8f988f5125276a668e9738e0c` | `protected=true` | Default branch |
-| `developer` | `5cfade3ea599b8f8f988f5125276a668e9738e0c` | `protected=true` | 0 ahead / 0 behind `main` |
+| `main` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | Default branch |
+| `developer` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | 0 ahead / 0 behind `main` |
 
 The `developer` update was a non-force fast-forward with an expected-head check against its prior SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`. GitHub confirmed the ref update succeeded, and the subsequent compare returned `status=identical`, `ahead_by=0`, and `behind_by=0`. No history was rewritten.
 
@@ -34,20 +34,21 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `developer` | Primary development branch | Keep; maintain safe alignment with `main` |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | CodePilot and recovery history; unique commits remain | Preserve |
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch with unique commits | Preserve pending backup/content review |
-| `docs/branch-health-developer-2026-12-18` | PR #122 source | Keep through review |
-| `docs/branch-health-refresh-2026-12-18` | PR #120 source | Keep through review |
+| `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already distributed | Preserve source branch and PR record |
+| `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; docs integrated into primary refs | Preserve source branch and PR record |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
+| `docs/remote-sync-audit-2026-12-18` | 6 commits ahead / 2 behind `main`; contains distinct local recovery checklist changes | Preserve unique content |
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-All nine secondary refs contain branch-only commits relative to `main` at the comparison point. A branch being superseded in purpose is not enough to justify deletion when its commit history is still unique.
+All ten secondary refs contain commits not reachable from `main` in the latest comparison capture. The `docs/remote-sync-audit-2026-12-18` branch includes distinct local recovery checklist content and is retained with the other history-bearing refs.
 
 ## Pull requests and issues
 
-- PR #120 — open, draft, documentation-only refresh targeting `main`.
-- PR #122 — open, draft, documentation-only health snapshot targeting `developer`.
+- PR #120 — closed as superseded without merging after its documentation was incorporated; source branch retained.
+- PR #122 — closed as superseded without merging because the shared snapshot is already on `developer` and every other branch; source branch retained.
 - PR #121 — closed unmerged; source branch retained.
 - PR #119 — merged.
 - Issues #28, #37, #53, #64, and #66 remain open and track distinct recovery, account-wide health, governance, security, and audit evidence. Do not close them merely because a remote ref update succeeded.
