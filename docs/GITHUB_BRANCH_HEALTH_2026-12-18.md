@@ -1,0 +1,89 @@
+# GitHub branch health and documentation status — 18 December 2026
+
+**Repository:** [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
+**Audit date:** 18 December 2026
+**Scope:** Remote GitHub refs and selected repository metadata. Local Windows worktrees, external backups, and the full Security and analysis alert inventory are outside this remote audit.
+
+## Executive status
+
+- The default branch is `main`; the intended development branch is lowercase `developer`. The uppercase `Developer` ref is absent.
+- After a non-force, expected-head-checked fast-forward, `main` and `developer` were identical at baseline SHA `f01b5cc25939648e0225d9c26248f97a83371808` (0 ahead / 0 behind).
+- The live branch listing contained 11 refs: two primary refs and nine secondary refs.
+- Two draft documentation pull requests were open at audit capture: [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) targeting `main`, and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) targeting `developer`.
+- PR #119 had merged; PR #121 was closed without merging. Closed PR records are history and are not deletion targets.
+- Five issues remained open: #28 (two-PC recovery), #37 (account-wide health), #53 (branch governance), #64 (security remediation), and #66 (account-wide audit).
+- No secondary branch was proven safe to delete. Every secondary ref retained branch-only commits at the comparison point.
+- No local-worktree or two-PC recovery completion is claimed.
+
+## Primary branches
+
+| Branch | Baseline SHA | Protection summary | Remote relationship |
+|---|---|---|---|
+| `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Default branch |
+| `developer` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Identical to `main` |
+
+The equality is a remote GitHub ref comparison. It does not prove that either PC has a clean worktree, no local-only commits, no untracked or ignored files, or a restorable backup. Keep issue #28 open until both PCs have independent backups, matching SHA-256 evidence, and successful restore tests.
+
+## Complete branch inventory at audit capture
+
+| Branch | Purpose / current evidence | Retention decision |
+|---|---|---|
+| `main` | Default/published source of truth | Keep |
+| `developer` | Primary development branch | Keep; keep aligned with `main` by safe fast-forward after reviewed changes |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | CodePilot project and recovery history; many commits are not reachable from `main` | Preserve |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch; retains unique commits | Preserve until backup and content review |
+| `docs/branch-health-developer-2026-12-18` | Source branch for draft PR #122 | Keep through PR review; snapshot-only work |
+| `docs/branch-health-refresh-2026-12-18` | Source branch for draft PR #120; contains README, governance, and audit documentation changes | Keep through PR review |
+| `docs/live-github-audit-2026-12-07` | Historical audit snapshot | Preserve as history |
+| `docs/live-github-audit-2026-12-12` | Historical audit snapshot | Preserve as history |
+| `docs/post-merge-audit-2026-12-18` | Source branch for closed duplicate PR #121; distinct documentation history | Preserve pending diff/backup review |
+| `docs/repository-status-2026-12-10` | Earlier governance and repository-status documentation | Preserve as history |
+| `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo fix branch; still has unique commits | Preserve until backup and content review |
+
+Branch counts and ancestry are point-in-time evidence. A branch being behind, old, or superseded in purpose does not make its unique commits disposable. Do not delete the archive, historical audit, or recovery branches based only on age, naming, or ahead/behind counts.
+
+## Pull requests and checks
+
+- PR #120: open, draft, documentation refresh targeting `main`.
+- PR #122: open, draft, documentation snapshot targeting `developer`.
+- PR #121: closed without merging; its source branch remains and contains separate documentation history.
+- PR #119: merged on 18 December 2026.
+- The current `f01b5cc25939648e0225d9c26248f97a83371808` check collection returned a mixture of completed successes and queued/in-progress runs. The push-run query showed CodeQL still in progress; do not claim the complete current check set has passed until every applicable run on the exact SHA is complete.
+- No failing result was returned in the latest check query. Re-fetch the Checks tab for the exact head immediately before merging any PR; CI results are commit-specific.
+
+## Branch protection and GitHub rulesets
+
+- Branch metadata reports `protected=true` for both `main` and `developer`.
+- The repository rulesets endpoint returned an empty list (`[]`).
+- Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Therefore the effective required reviews, required status contexts, bypass policy, deletion restriction, and force-push restriction could not be certified.
+- Treat the `protected=true` summary as a signal that a protection object exists, not proof that the intended policy is enforced.
+- Use repository rulesets for a reviewable policy. For `main`, require pull requests, resolved conversations, current passing CI contexts, and block force-pushes and deletion. Keep bypass permissions minimal. For `developer`, protect deletion and non-fast-forward updates; allow the intended owner development workflow only if that remains deliberate.
+- Ensure required check/job names are unique across workflows to avoid ambiguous status contexts.
+
+Official guidance: [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets), and [available rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
+
+## Security and dependency checks
+
+- The CodeQL Action update to immutable upstream v4.39.7 was merged in PR #117.
+- The connected integration did not provide the complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, dependency-graph, or push-protection inventory. No zero-alert or complete-security-clearance claim is made.
+- Review Security and analysis settings and the Security tab directly. Enable applicable dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning features for the repository. Rotate exposed credentials; deleting a secret from the latest tree is not sufficient.
+- Keep issue #64 open until the alert inventory and security settings have been reviewed and evidence is recorded.
+
+## Local recovery and two-PC synchronization
+
+Neither Windows PC's local worktree was inspected in this audit. Staged, unstaged, untracked, ignored, nested-repository, and local-only commit states remain unknown. Independent external backups, SHA-256 verification, and restore tests have not been evidenced.
+
+Keep issue #28 open until both PCs have independently stored private backups, matching hashes, and successful restore tests from the independent copies. Do not reset, force-push, rewrite history, or delete recovery refs based only on remote branch equality. Do not upload private backup archives to this public repository.
+
+## Safe cleanup decision
+
+No branch is proven disposable by ancestry. The Dependabot and form-safety branches are superseded in purpose but still contain unique commits; the archive and dated documentation branches clearly preserve history. Retain all secondary refs until unique commits have been reviewed and recoverable backups are evidenced.
+
+The connected GitHub action set exposes no branch-ref deletion operation. No branch was deleted, force-pushed, reset, or rewritten during this audit. Keep the cleanup workflow report-only; do not automate deletion based on branch age or reachability alone.
+
+## Documentation distribution
+
+This branch-health report is the shared current snapshot intended to be present on each active and retained branch. Historical reports remain historical; their original audit findings are not silently rewritten. The current snapshot supplements them with the latest branch, PR, CI, governance, and recovery status.
+
+---
+This report is a point-in-time remote audit. It does not certify local worktrees, backup restoration, effective protection enforcement, or a zero-alert security posture.
