@@ -7,7 +7,7 @@
 ## Executive status
 
 - The default branch is `main`; the intended development branch is lowercase `developer`. The uppercase `Developer` ref is absent.
-- After two non-force, expected-head-checked fast-forward updates, `main` and `developer` were verified identical at SHA `5cfade3ea599b8f8f988f5125276a668e9738e0c` (0 ahead / 0 behind). The first fast-forward brought `developer` to the then-current `main`; the second included the documentation refresh and this shared health snapshot.
+- After two non-force, expected-head-checked fast-forward updates, `main` and `developer` were verified identical at synchronization checkpoint SHA `c04c3547376c6da04ef966bb5ab039bfab07eb22` (0 ahead / 0 behind). The first fast-forward brought `developer` to the then-current `main`; the second included the documentation refresh and this shared health snapshot.
 - The live branch listing contained 11 refs: two primary refs and nine secondary refs. The shared snapshot was then propagated to each secondary branch without removing branch-only history.
 - Draft documentation PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) were later closed as superseded without merging after their docs were published on the primary and secondary refs. Their PR records and source branches are retained.
 - PR #119 had merged; PR #121 was closed without merging. Closed PR records are history and are not deletion targets.
@@ -19,8 +19,8 @@
 
 | Branch | Baseline SHA | Protection summary | Remote relationship |
 |---|---|---|---|
-| `main` | `5cfade3ea599b8f8f988f5125276a668e9738e0c` | `protected=true` | Default branch |
-| `developer` | `5cfade3ea599b8f8f988f5125276a668e9738e0c` | `protected=true` | Identical to `main` |
+| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | Default branch |
+| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | Identical to `main` |
 
 The equality is a remote GitHub ref comparison. It does not prove that either PC has a clean worktree, no local-only commits, no untracked or ignored files, or a restorable backup. Keep issue #28 open until both PCs have independent backups, matching SHA-256 evidence, and successful restore tests.
 
@@ -48,7 +48,7 @@ Branch counts and ancestry are point-in-time evidence. A branch being behind, ol
 - PR #122: closed as superseded without merging; the same snapshot is present on `developer` and every secondary branch.
 - PR #121: closed without merging; its source branch remains and contains separate documentation history.
 - PR #119: merged on 18 December 2026.
-- The current `5cfade3ea599b8f8f988f5125276a668e9738e0c` check collection returned a mixture of completed successes and queued/in-progress runs. The push-run query showed CodeQL still in progress; do not claim the complete current check set has passed until every applicable run on the exact SHA is complete.
+- The current `c04c3547376c6da04ef966bb5ab039bfab07eb22` check collection returned a mixture of completed successes and queued/in-progress runs. The push-run query showed CodeQL still in progress; do not claim the complete current check set has passed until every applicable run on the exact SHA is complete.
 - No failing result was returned in the latest check query. Re-fetch the Checks tab for the exact head immediately before merging any PR; CI results are commit-specific.
 
 ## Branch protection and GitHub rulesets
