@@ -9,8 +9,8 @@
 
 - Remote `main` and lowercase `developer` are synchronized at `3ddc16c05addc646af74473cd5e8865dec7322aa` (0 ahead / 0 behind).
 - Uppercase `Developer` is absent.
-- The live branch list contains eight refs.
-- The live pull-request listing contains zero open PRs.
+- The live branch list contains nine refs, including the temporary source branch for this audit's draft PR #119.
+- The live pull-request listing contains one open draft PR: #119, which carries this audit update.
 - Five repository issues remain open: #28, #37, #53, #64, and #66. Their recovery, governance, security, and account-wide audit criteria are not yet complete.
 - GitHub returned 24 check-run records for exact SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`; all returned records were completed successfully.
 - Both primary branch-list entries report `protected=true`. The rulesets endpoint returns zero active rulesets; detailed protection and required-status-check reads return HTTP 403 to the connected integration. Effective protections are therefore unverified.
@@ -27,7 +27,7 @@ The remote comparison is 0 ahead / 0 behind. The 17 December CodeQL v4.39.7 secu
 
 ## Branch inventory and cleanup decision
 
-The live branch-list response returned the following eight branches. Ahead/behind values are comparisons with current `main`.
+The live branch-list response returned the following nine branches. Ahead/behind values are comparisons with current `main`; the audit branch's ahead count includes this report and the two documentation updates.
 
 | Branch | Ahead | Behind | Disposition |
 |---|---:|---:|---|
@@ -38,11 +38,12 @@ The live branch-list response returned the following eight branches. Ahead/behin
 | `docs/live-github-audit-2026-12-07` | 2 | 38 | Preserve; unique historical audit commits for closed PR #94 |
 | `docs/live-github-audit-2026-12-12` | 2 | 12 | Preserve; unique dated audit history |
 | `docs/repository-status-2026-12-10` | 6 | 26 | Preserve; unique governance and status documentation |
+| `docs/live-github-audit-2026-12-18` | 5 | 0 | Keep through draft PR #119 review; auto-delete on merge is enabled |
 | `fix/form-demo-safety-script-path-2026-12-12` | 3 | 13 | Cleanup candidate; its earlier workflow/script implementation is superseded by the corrected version on main |
 
 ### Cleanup policy
 
-The Dependabot and form-demo refs are the only identified retirement candidates. Their branch-only commits are no longer needed for current behavior because the corresponding security and form-safety changes are superseded on `main`. However, the repository's still-open issue #28 requires independent backup, SHA-256, and restore-test evidence before destructive cleanup. No deletion was performed: the connected GitHub action set has no branch-deletion operation. Once issue #28's backup gate is met, review these two refs again and delete them through GitHub's Branches UI. Preserve the archive and all dated documentation refs unless a separate content-level retention review proves their unique commits are safely archived.
+The Dependabot and form-demo refs are the only identified retirement candidates. The 18 December audit branch is temporary review work for draft PR #119 and is expected to be removed by GitHub automatically when that PR is merged, because `delete_branch_on_merge=true`. Their branch-only commits are no longer needed for current behavior because the corresponding security and form-safety changes are superseded on `main`. However, the repository's still-open issue #28 requires independent backup, SHA-256, and restore-test evidence before destructive cleanup. No direct branch deletion was performed: the connected GitHub action set has no branch-deletion operation. Once issue #28's backup gate is met, review these two refs again and delete them through GitHub's Branches UI. Preserve the archive and all dated documentation refs unless a separate content-level retention review proves their unique commits are safely archived.
 
 GitHub's `delete_branch_on_merge=true` setting is enabled. It automatically removes eligible merged PR head branches; it does not remove branches from closed-unmerged PRs. Zero open PRs are currently reported.
 
