@@ -46,7 +46,7 @@ PRs #120 and #122 were closed as superseded without merging. Their documentation
 
 ## Latest inventory follow-up — 18 December 2026
 
-The current inventory contains 13 refs: `main`, `developer`, and eleven secondary branches. The `docs/current-state-audit-2026-12-18` branch has the same final Git tree as `main` but retains separate documentation-only commit history. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
+The current inventory contains 13 refs: `main`, `developer`, and eleven secondary branches. The `docs/current-state-audit-2026-12-18` branch has separate audit history; its principal current docs were refreshed from `main`, but GitHub still reports divergent branch history. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
 
 
-The additional `docs/current-state-audit-2026-12-18` ref has a Git tree identical to `main` but separate documentation-only commit history. It is the only apparent branch-retirement candidate after external-use review; it remains because the connected integration does not expose branch deletion.
+The additional `docs/current-state-audit-2026-12-18` ref has separate audit history and remains divergent from `main` in GitHub's comparison. Preserve it pending full ancestry and content review; no branch was deleted.
