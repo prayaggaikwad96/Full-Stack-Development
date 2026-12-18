@@ -9,7 +9,7 @@
 
 - `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` (0 ahead / 0 behind).
 - The live branch listing contained 13 refs: `main`, `developer`, and eleven secondary refs.
-- No open PRs remain after draft documentation PRs #120, #122, and #123 were closed as superseded without merging; their source branches and PR records are retained.
+- The open-PR endpoint returned zero at the baseline audit capture. PR #124 is the current draft documentation refresh; PRs #120, #122, and #123 are closed unmerged with their source branches retained.
 - PR #119 merged. PR #121 is closed without merging and its source branch remains present.
 - The repository rulesets endpoint returned zero active rulesets. Detailed classic protection reads returned HTTP 403 to the connected integration.
 - Check results for the exact primary SHA included completed successes plus pending/in-progress runs; CodeQL was still in progress in the latest push-run query. The full current check set is not yet certified green.
@@ -36,7 +36,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already distributed | Preserve source branch and PR record |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; docs integrated into primary refs | Preserve source branch and PR record |
-| `docs/current-state-audit-2026-12-18` | Exact mirror of `main` (0 ahead / 0 behind), no unique commits | Deletion candidate if unused; retained because no branch-delete action is available |
+| `docs/current-state-audit-2026-12-18` | Temporary source for draft PR #124, documentation-only | Preserve through review; automatic head deletion is enabled on merge |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
@@ -44,7 +44,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-Ten of eleven secondary refs contain commits not reachable from `main`. `docs/current-state-audit-2026-12-18` is an exact mirror of `main` with no unique commits; it is the only safe-looking deletion candidate, retained because the connector does not expose branch deletion. The `docs/remote-sync-audit-2026-12-18` branch contains distinct local recovery checklist content and is preserved.
+Ten retained secondary refs contain branch-only commits not reachable from `main` and remain preserved. The new current-state branch is a temporary PR #124 source; automatic head deletion is enabled on merge. The `docs/remote-sync-audit-2026-12-18` branch contains distinct local recovery checklist content and is preserved.
 
 ## Pull requests and issues
 
@@ -59,7 +59,7 @@ Before merging any PR, fetch its current head and require all applicable checks 
 
 ## CI and security
 
-The check-runs endpoint returned 24 records for the primary SHA, with a mixture of completed successes and queued/in-progress entries. The push-run endpoint returned successful completed runs and an active CodeQL run. No failure was returned in the latest query, but the full exact-SHA check set was not complete at capture.
+At checkpoint `712c77e955b348b3258f700f0752c68329c100ae`, the exact check-runs endpoint returned 22 records: 18 success and four in progress. No failing conclusion was returned. Recheck the current exact SHA after all later commits.
 
 The CodeQL Action update to immutable upstream v4.39.7 was merged through PR #117. This does not establish that there are no other security alerts.
 
