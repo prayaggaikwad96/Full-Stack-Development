@@ -7,7 +7,7 @@
 
 ## Executive status
 
-- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` (0 ahead / 0 behind).
+- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `712c77e955b348b3258f700f0752c68329c100ae` (0 ahead / 0 behind).
 - The live branch listing contained 13 refs: `main`, `developer`, and eleven secondary refs.
 - No open PRs remain after draft documentation PRs #120, #122, and #123 were closed as superseded without merging; their source branches and PR records are retained.
 - PR #119 merged. PR #121 is closed without merging and its source branch remains present.
@@ -19,8 +19,8 @@
 
 | Ref | SHA at verification | Branch summary | Relationship |
 |---|---|---|---|
-| `main` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | `protected=true` | Default branch |
-| `developer` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | `protected=true` | 0 ahead / 0 behind `main` |
+| `main` | `712c77e955b348b3258f700f0752c68329c100ae` | `protected=true` | Default branch |
+| `developer` | `712c77e955b348b3258f700f0752c68329c100ae` | `protected=true` | 0 ahead / 0 behind `main` |
 
 The `developer` update was a non-force fast-forward with an expected-head check against its prior SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`. GitHub confirmed the ref update succeeded, and the subsequent compare returned `status=identical`, `ahead_by=0`, and `behind_by=0`. No history was rewritten.
 
@@ -36,7 +36,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already distributed | Preserve source branch and PR record |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; docs integrated into primary refs | Preserve source branch and PR record |
-| `docs/current-state-audit-2026-12-18` | Exact mirror of `main` (0 ahead / 0 behind), no unique commits | Deletion candidate if unused; retained because no branch-delete action is available |
+| `docs/current-state-audit-2026-12-18` | Current Git tree matches `main`; separate documentation-only commit history remains | Cleanup candidate after external-use review; no branch-delete action is available |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
@@ -44,7 +44,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-Ten of eleven secondary refs contain commits not reachable from `main`. `docs/current-state-audit-2026-12-18` is an exact mirror of `main` with no unique commits; it is the only safe-looking deletion candidate, retained because the connector does not expose branch deletion. The `docs/remote-sync-audit-2026-12-18` branch contains distinct local recovery checklist content and is preserved.
+All eleven secondary refs retain separate branch history. Ten have branch-specific tree changes; `docs/current-state-audit-2026-12-18` has a current file tree identical to `main` but keeps its own documentation-only commits. It is the only cleanup candidate after confirming no external use, but no branch-delete action is available. The remote-sync audit branch contains distinct local recovery checklist content and is preserved.
 
 ## Pull requests and issues
 
