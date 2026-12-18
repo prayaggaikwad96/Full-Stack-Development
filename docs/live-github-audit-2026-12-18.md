@@ -7,20 +7,20 @@
 
 ## Executive status
 
-- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `712c77e955b348b3258f700f0752c68329c100ae` (0 ahead / 0 behind).
-- The live branch listing contained 13 refs: `main`, `developer`, and eleven secondary refs.
+- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `afd56f53367a831319ac731423f4f2b93edf7b47` (0 ahead / 0 behind).
+- The live branch listing contained 14 refs: `main`, `developer`, and twelve secondary refs.
 - No open PRs remain after draft documentation PRs #120, #122, and #123 were closed as superseded without merging; their source branches and PR records are retained.
 - PR #119 merged. PR #121 is closed without merging and its source branch remains present.
 - The repository rulesets endpoint returned zero active rulesets. Detailed classic protection reads returned HTTP 403 to the connected integration.
-- Check results for the exact primary SHA included completed successes plus pending/in-progress runs; CodeQL was still in progress in the latest push-run query. The full current check set is not yet certified green.
+- At exact primary SHA `afd56f53367a831319ac731423f4f2b93edf7b47`, 24 check-run records were returned: 22 successful and 2 in progress, with no failures returned. Recheck after those remaining runs complete.
 - Five issues remain open: #28, #37, #53, #64, and #66.
 
 ## Primary refs and remote synchronization
 
 | Ref | SHA at verification | Branch summary | Relationship |
 |---|---|---|---|
-| `main` | `712c77e955b348b3258f700f0752c68329c100ae` | `protected=true` | Default branch |
-| `developer` | `712c77e955b348b3258f700f0752c68329c100ae` | `protected=true` | 0 ahead / 0 behind `main` |
+| `main` | `afd56f53367a831319ac731423f4f2b93edf7b47` | `protected=true` | Default branch |
+| `developer` | `afd56f53367a831319ac731423f4f2b93edf7b47` | `protected=true` | 0 ahead / 0 behind `main` |
 
 The `developer` update was a non-force fast-forward with an expected-head check against its prior SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`. GitHub confirmed the ref update succeeded, and the subsequent compare returned `status=identical`, `ahead_by=0`, and `behind_by=0`. No history was rewritten.
 
@@ -36,7 +36,8 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already distributed | Preserve source branch and PR record |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; docs integrated into primary refs | Preserve source branch and PR record |
-| `docs/current-state-audit-2026-12-18` | Separate audit-branch history; key current docs were refreshed, but GitHub still reports divergence | Preserve pending full content and ancestry review |
+| `docs/current-state-audit-2026-12-18` | Separate, diverged audit-branch history; key current docs refreshed | Preserve |
+| `docs/final-primary-sync-2026-12-18` | Exact same ref SHA as `main` and `developer`; no unique commits or open PR | Cleanup candidate after external-use check; no deletion action available |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
@@ -44,7 +45,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-All eleven secondary refs retain separate branch history. The current-state audit branch's principal current docs were refreshed from `main`, but the compare endpoint continues to report divergence; preserve it pending full review. No secondary branch is proven safe to delete. The remote-sync audit branch contains distinct local recovery checklist content and is preserved.
+Eleven secondary refs retain separate history. `docs/final-primary-sync-2026-12-18` is an exact duplicate of the primary ref and the only cleanup candidate after external-use review; it remains because branch deletion is unavailable. Preserve the divergent current-state audit and remote-sync branches.
 
 ## Pull requests and issues
 
