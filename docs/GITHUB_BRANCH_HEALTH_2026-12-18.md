@@ -8,45 +8,47 @@
 ## Executive status
 
 - The default branch is `main`; lowercase `developer` is the protected development branch.
-- The live inventory contained ten refs before this documentation distribution. A new documentation-only branch, `docs/branch-health-developer-2026-12-18`, is used to propose the same snapshot to protected `developer`; the inventory is now eleven refs.
-- PR #120 is the existing draft documentation refresh targeting `main`. Its head at audit capture was `b697e177342220baf3a4cdd9d7ff8ddcab310122`.
-- PR #119 merged successfully. PR #121 was closed without merging; its source branch is retained.
+- The live inventory contains eleven refs: the two primary branches, eight existing secondary refs, and the new documentation proposal branch for `developer`.
+- At the latest live revalidation, `main` and `developer` both point to `f01b5cc25939648e0225d9c26248f97a83371808`; GitHub reports them identical (0 ahead / 0 behind).
+- PR #120 is the draft documentation refresh targeting `main`. Its head at this capture is `fa71866a51463810deccc3f3b47fd990277d9b8a`; 12 of 13 checks succeeded and one was still in progress.
+- PR #122 is the draft documentation proposal targeting protected `developer`. Its head at this capture is `c636f67d900929e3a73729c9496cdd75dd4ef299`; all 14 returned check runs succeeded.
+- PR #119 merged successfully. PR #121 was closed without merging; its source branch remains retained.
 - No branch is proven safe to delete. All secondary refs contain branch-only history.
 - No history rewrite, force-push, application-code change, dependency change, or workflow change is part of this documentation distribution.
 
 ## Primary refs
 
-| Branch | Head at audit capture | Protected summary | Relationship to main |
+| Branch | Head at audit capture | Protected summary | Relationship |
 |---|---|---|---|
 | `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | true | Default |
-| `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | true | 0 ahead / 1 behind |
+| `developer` | `f01b5cc25939648e0225d9c26248f97a83371808` | true | Identical to main |
 
-PR #119's documentation-only merge is the one-commit difference. Do not fast-forward, reset, rebase, or otherwise synchronize `developer` until issue #28's independent two-PC backups, SHA-256 verification, and successful restore tests are evidenced. The uppercase `Developer` ref is absent.
+The remote refs are synchronized at this capture. This does not prove either Windows worktree is clean, backed up, or restorable. Keep issue #28 open until independent two-PC backups, SHA-256 verification, and successful restore tests are evidenced. Do not infer local recovery completion from remote ref equality. The uppercase `Developer` ref is absent.
 
 ## Branch inventory and ancestry
 
-Ahead/behind values below are the live GitHub comparison against `main` at the audit capture. They describe ancestry, not a merge or deletion recommendation. Head SHAs are the branch-list values at capture; the PR #120 head is taken from the live pull-request endpoint.
+Ahead/behind values below compare each branch with current `main` at this audit capture. They describe ancestry, not a merge or deletion recommendation. The branch heads and counts are the baseline immediately before this common documentation file is refreshed on the ten secondary refs; each destination branch will gain one documentation-only commit from this distribution.
 
 | Branch | Head SHA at capture | Ahead | Behind | Disposition |
 |---|---|---:|---:|---|
 | `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | 0 | 0 | Keep; default |
-| `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | 0 | 1 | Keep; protected primary; sync gated by issue #28 |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | `6173de64c76deb5c52e7f6c0b9ff23b61c89cadf` | 41 | 465 | Preserve CodePilot/recovery history |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `20e1af38841e96dddc4a4bce80389c6ef7fad93f` | 6 | 10 | Superseded purpose; preserve unique commits pending backup/content review |
-| `docs/branch-health-refresh-2026-12-18` | `b697e177342220baf3a4cdd9d7ff8ddcab310122` | 19 | 0 | PR #120 source; retain through review |
-| `docs/live-github-audit-2026-12-07` | `1cfb2740d37c8a6ac837b263bb57bd2fac64550f` | 7 | 39 | Preserve historical audit |
-| `docs/live-github-audit-2026-12-12` | `79b2c3679b85a657dd15a72fa67359a6c19790ed` | 7 | 13 | Preserve historical audit |
-| `docs/post-merge-audit-2026-12-18` | `8feb51ecfe9f09b4191b00eb8bb8192ee9a84ab8` | 7 | 0 | Preserve unique post-merge documentation |
-| `docs/repository-status-2026-12-10` | `9860c5d081d6a94f30054d846d3be56ee821122b` | 11 | 27 | Preserve governance history |
-| `fix/form-demo-safety-script-path-2026-12-12` | `303c8379f134f141fc16f2d916a5dc57b0a34ab0` | 8 | 14 | Superseded purpose; preserve unique commits pending backup/content review |
-| `docs/branch-health-developer-2026-12-18` | Created from `3ddc16c05addc646af74473cd5e8865dec7322aa` | 0 | 1 before its docs commit | PR #122 source; documentation-only proposal to protected developer |
+| `developer` | `f01b5cc25939648e0225d9c26248f97a83371808` | 0 | 0 | Keep; protected primary |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | `1c70b7ebae60195a42aca2bead0a941782c41cb4` | 42 | 465 | Preserve CodePilot/recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `a8d9885e5635fc9752cbe758ebdf5af040f1168b` | 7 | 10 | Superseded purpose; preserve unique commits pending backup/content review |
+| `docs/branch-health-developer-2026-12-18` | `c636f67d900929e3a73729c9496cdd75dd4ef299` | 1 | 1 | PR #122 source; documentation-only proposal to protected developer |
+| `docs/branch-health-refresh-2026-12-18` | `fa71866a51463810deccc3f3b47fd990277d9b8a` | 29 | 0 | PR #120 source; retain through review |
+| `docs/live-github-audit-2026-12-07` | `cd5050c62e64cee040706e1b5602602ca1e17599` | 8 | 39 | Preserve historical audit |
+| `docs/live-github-audit-2026-12-12` | `4f3cf8acbefba0b62bfa910f11747532ab365d2d` | 8 | 13 | Preserve historical audit |
+| `docs/post-merge-audit-2026-12-18` | `9e2511d132f309abe99af4fcf55e7558904d2848` | 8 | 0 | Preserve unique post-merge documentation |
+| `docs/repository-status-2026-12-10` | `6092cb7317d77c9ef43be0ad86f57449c2b573b9` | 12 | 27 | Preserve governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | `441425cacb5e9ea0270bd2edd020da1baa598607` | 9 | 14 | Superseded purpose; preserve unique commits pending backup/content review |
 
-The branch-health snapshot is being refreshed on all existing secondary refs. The protected primary branches receive it through PRs rather than bypassing their protections.
+Every secondary ref has commits not reachable from `main`. The branch-health snapshot is being refreshed on all ten secondary refs. The protected primary branches receive it through PR #120 and PR #122 rather than by bypassing protection.
 
-## Pull requests and checks
+## Pull requests, issues, and checks
 
-- PR #120 is open and draft, targeting `main`. At the exact head `b697e177342220baf3a4cdd9d7ff8ddcab310122`, 12 of 13 check runs had succeeded and CodeQL analysis was still in progress. Keep it draft until the current exact head has completed checks and the full diff is reviewed.
-- PR #122 is the documentation-only proposal targeting protected `developer`. It must remain separate from application synchronization and must not be merged by bypassing branch protections.
+- PR #120 is open and draft, targeting `main`. At head `fa71866a51463810deccc3f3b47fd990277d9b8a`, 12/13 check runs had succeeded and one was still in progress. Keep it draft until the exact current head completes checks and the full diff is reviewed.
+- PR #122 is open and draft, targeting protected `developer`. At head `c636f67d900929e3a73729c9496cdd75dd4ef299`, all 14 returned check runs succeeded. The PR base advanced to the same current SHA as `main` after the source branch was created; GitHub reports the PR mergeable. Recheck the live base/head and exact-head checks before changing its draft state or merging.
 - PR #119 merged successfully. PR #121 is closed unmerged; its source branch remains retained for history review.
 - The exact `main` commit `f01b5cc25939648e0225d9c26248f97a83371808` has 12/12 returned check runs completed successfully.
 - Five repository issues remain open: #28 (two-PC backup/restore), #37 (account-wide health), #53 (branch governance), #64 (security alerts), and #66 (account-wide audit).
@@ -72,7 +74,7 @@ Neither Windows PC's current worktree has been inspected in this remote-only aud
 
 ## Documentation distribution status
 
-This file is the common current branch-health snapshot. It is being refreshed on all eight pre-existing secondary refs and is present on the new developer documentation proposal branch. PR #120 carries it toward `main`; PR #122 carries it toward `developer`. The two protected primary branches are not changed directly. Each PR source branch must remain available until review and merge decisions are complete.
+This file is the common current branch-health snapshot. It is being refreshed on all ten secondary refs. PR #120 carries it toward `main`; PR #122 carries it toward `developer`. The two protected primary branches are not changed directly. Each PR source branch must remain available until review and merge decisions are complete.
 
 ## Maintenance rules
 
