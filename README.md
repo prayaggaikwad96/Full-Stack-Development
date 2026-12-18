@@ -7,7 +7,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Latest remote audit:** 18 December 2026
-- **Primary branch baseline:** `main` and lowercase `developer` were verified identical at synchronization checkpoint `712c77e955b348b3258f700f0752c68329c100ae`; subsequent documentation-only status edits are fast-forwarded to both.
+- **Primary branch baseline (pre-refresh audit capture):** `main` and lowercase `developer` both pointed to `01c8ecc159350e0e6d43afd461b7c4530c14c25d`; the current branch-health report records the full 14-ref inventory and this documentation refresh.
 - **Live branch inventory:** 13 refs at audit capture.
 - **Open pull requests:** none. Draft documentation PRs #120, #122, and #123 were closed as superseded after their changes were incorporated.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
@@ -15,7 +15,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> PR #117 updated the CodeQL Action steps to immutable upstream v4.39.7. The lowercase `developer` ref was safely fast-forwarded to `main` with an expected-head check; the two remote refs were then verified identical. This is remote GitHub evidence only. The current exact-SHA check collection still contained queued/in-progress runs, including CodeQL, at audit capture. The two Windows worktrees, private backups, SHA-256 evidence, and restore tests remain unverified. Both primary refs report `protected=true`, but the rulesets endpoint returned zero active rulesets and detailed classic-protection reads returned HTTP 403 to the integration. Verify effective settings in GitHub before relying on them. The uppercase `Developer` ref is absent. Preserve unique-history branches until content review and independent recovery evidence are complete.
+> At the 18 December 2026 11:30 IST remote audit capture, `main` and lowercase `developer` were identical at `01c8ecc159350e0e6d43afd461b7c4530c14c25d`. Nine workflow-run records existed for that exact SHA: eight succeeded and one CodePilot test remained pending. The live inventory contained 14 refs: eleven secondary branches have unique history, while `docs/final-primary-sync-2026-12-18` is identical to the primary commit. Both primary branches report `protected=true`, but the rulesets endpoint returned zero rulesets and detailed classic-protection reads returned HTTP 403. Local Windows worktrees, independent backups, SHA-256 verification, and restore tests remain unverified. See the current branch-health report for the complete snapshot.
 
 ## Learning path
 
@@ -61,34 +61,15 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-As verified at the 18 December 2026 synchronization checkpoint:
-- `main`: `712c77e955b348b3258f700f0752c68329c100ae`
-- `developer`: `712c77e955b348b3258f700f0752c68329c100ae`
-- GitHub comparison: **0 commits ahead / 0 commits behind**.
+Immediately before this documentation refresh, `main` and `developer` pointed to the same commit, `01c8ecc159350e0e6d43afd461b7c4530c14c25d` (0 ahead / 0 behind). The documentation refresh is committed without rewriting history; the resulting primary refs are verified again after the write.
 
-The equality was confirmed with GitHub's compare endpoint (0 ahead / 0 behind). This proves remote branch equality only. It does **not** complete issue #28: both Windows worktrees, untracked/ignored files, nested repositories, independent backups, SHA-256 verification, and restore tests still require local evidence.
+The workflow records reported for that pre-refresh SHA are commit-specific. Re-fetch checks for the resulting documentation commit before treating its CI state as green. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
 
 ### Branch inventory and retention
 
-The live branch listing returned 13 refs at audit capture:
+The live 18 December 2026 audit returned 14 refs: `main`, `developer`, and twelve secondary refs. Eleven secondary branches are diverged and contain branch-only commits, so preserve them pending content and backup review. `docs/final-primary-sync-2026-12-18` is the only secondary ref that currently points to the same commit as both primary branches (0 ahead / 0 behind); it is the only graph-level cleanup candidate, but no branch deletion was performed.
 
-| Branch | Purpose / evidence | Disposition |
-|---|---|---|
-| `main` | Default/published source | Keep |
-| `developer` | Primary development branch | Keep; maintain safe fast-forward alignment with `main` |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | CodePilot and recovery history | Preserve |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update with unique commits | Preserve pending backup/content review |
-| `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already present on both primary branches | Preserve branch and PR history pending backup/content review |
-| `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; its documentation was incorporated on primary branches | Preserve branch and PR history pending backup/content review |
-| `docs/current-state-audit-2026-12-18` | Separate audit-branch history; its principal current docs were refreshed, but GitHub comparison still reports divergence | Preserve pending full content and ancestry review |
-| `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
-| `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
-| `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
-| `docs/remote-sync-audit-2026-12-18` | 6 commits ahead / 2 behind `main`; contains distinct local recovery checklist changes | Preserve unique content |
-| `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
-| `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-safety fix with unique commits | Preserve pending backup/content review |
-
-All eleven secondary refs retain separate branch histories. The principal current documents on `docs/current-state-audit-2026-12-18` were refreshed, but GitHub still reports divergent branch history; preserve it pending full review. No secondary branch has been proven safe to delete. The remote-sync audit branch includes distinct recovery checklist work. Keep issue #28 open until independent backups and restore tests are evidenced. The remote-sync audit branch contains distinct recovery checklist changes. Keep issue #28 open until independent backups and restore tests are evidenced.
+The scheduled/manual `.github/workflows/cleanup-redundant-branches.yml` workflow is report-only with read-only contents permission. It does not delete or rewrite refs. See [the current branch-health report](docs/GITHUB_BRANCH_HEALTH_2026-12-18.md) for the complete branch-by-branch SHA and ahead/behind inventory.
 
 PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120), [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122), and [#123](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/123) were closed as superseded without merging after their documentation was incorporated. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
@@ -106,7 +87,7 @@ Use GitHub Settings → Rules / Rulesets to verify the effective policy. The `pr
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles the Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
 - [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - On 17 December 2026, PR #117 upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`. GitHub's upstream release notes identify this release as the fix for GHSA-r4rr-x8p7-qv2x.
-- After the non-force fast-forward, `main` and `developer` were verified identical at `712c77e955b348b3258f700f0752c68329c100ae`. The latest exact-SHA check collection contained completed successes and queued/in-progress records, including CodeQL in progress; do not claim the complete check set is green until all applicable runs finish.
+- The pre-refresh SHA `01c8ecc159350e0e6d43afd461b7c4530c14c25d` had 9 workflow-run records (8 success, 1 pending CodePilot test); verify the new documentation commit separately.
 - CI results are commit-specific. Verify the exact PR head before every merge; after merging, verify the new target-branch checks separately.
 - The nested-tree workflow is a report-only comparison, not an equality gate. Review its report when learning-tree changes are proposed.
 - Complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection, and account-level security inventories remain unavailable through the connected integration. Do not claim zero alerts or complete security clearance; review each repository's Security tab and Security and analysis settings directly.
@@ -146,4 +127,4 @@ Before submitting a change:
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See the [18 December 2026 live repository audit](docs/live-github-audit-2026-12-18.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, CI results, and remaining owner-side tasks.
+See the [current 18 December 2026 branch-health report](docs/GITHUB_BRANCH_HEALTH_2026-12-18.md) for the latest remote evidence, cleanup decisions, PR disposition, branch retention, CI results, and remaining owner-side tasks.
