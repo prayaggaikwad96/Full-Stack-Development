@@ -75,7 +75,7 @@ GitHub's official guidance: [protected branches](https://docs.github.com/en/repo
 
 ## Security and dependency controls
 
-For a public repository, verify the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning under [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis). The CodeQL workflow is enabled and the patched v4.39.7 action is present on `main`. PR #119's exact head passed 14/14 checks; on the resulting main commit, 11 of 12 returned check runs succeeded and CodeQL remained in progress at the latest audit. The connected integration cannot retrieve the complete Dependabot, code-scanning, or secret-scanning alert inventories and cannot change Security and analysis settings. An inaccessible alert endpoint is not evidence of zero alerts.
+For a public repository, verify the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning under [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis). The CodeQL workflow is enabled and the patched v4.39.7 action is present on `main`. PR #119's exact head passed 14/14 checks, and all 12 returned check runs on the resulting main commit passed. PR #120 is a documentation-only draft; its previously queried head had 2/12 check runs successful and 10 queued/in progress, with no failures. Fresh checks are required after the latest documentation commit. The connected integration cannot retrieve the complete Dependabot, code-scanning, or secret-scanning alert inventories and cannot change Security and analysis settings. An inaccessible alert endpoint is not evidence of zero alerts.
 
 The repository's `.github/dependabot.yml` currently checks GitHub Actions weekly. Add other ecosystems only when their actual manifest/lockfile exists. Review every alert; revoke and rotate any exposed credential rather than merely deleting it from the current tree. Keep issue #64 open until alert inventories and settings have been verified.
 
@@ -87,3 +87,7 @@ The zero-approval setting is a deliberate solo-maintainer accommodation, not a c
 ## Branch health snapshot
 
 The current eight-ref inventory, post-PR #119 primary-branch relationship, CI evidence, and retention decisions are recorded in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md). This repository-specific snapshot must not be treated as an account-wide audit.
+
+## Current branch-cleanup evidence
+
+The 18 December live inventory contains ten refs. Six retained secondary branches have unique commits and now contain the dated branch-health snapshot. `docs/post-merge-audit-2026-12-18` is identical to `main` (zero ahead/behind) and is the only safe-by-ancestry deletion candidate; confirm no external automation relies on it before deletion. The connected GitHub integration cannot delete branch refs. See [the current audit](live-github-audit-2026-12-18.md) and [branch health snapshot](GITHUB_BRANCH_HEALTH_2026-12-18.md).
