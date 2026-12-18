@@ -36,7 +36,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already distributed | Preserve source branch and PR record |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; docs integrated into primary refs | Preserve source branch and PR record |
-| `docs/current-state-audit-2026-12-18` | Exact mirror of `main` (0 ahead / 0 behind), no unique commits | Deletion candidate if unused; retained because no branch-delete action is available |
+| `docs/current-state-audit-2026-12-18` | Current Git tree matches `main`; separate documentation-only commit history remains | Cleanup candidate after external-use review; no branch-delete action is available |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
@@ -44,7 +44,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-Ten of eleven secondary refs contain commits not reachable from `main`. `docs/current-state-audit-2026-12-18` is an exact mirror of `main` with no unique commits; it is the only safe-looking deletion candidate, retained because the connector does not expose branch deletion. The `docs/remote-sync-audit-2026-12-18` branch contains distinct local recovery checklist content and is preserved.
+All eleven secondary refs retain separate branch history. Ten have branch-specific tree changes; `docs/current-state-audit-2026-12-18` has a current file tree identical to `main` but keeps its own documentation-only commits. It is the only cleanup candidate after confirming no external use, but no branch-delete action is available. The remote-sync audit branch contains distinct local recovery checklist content and is preserved.
 
 ## Pull requests and issues
 
