@@ -14,7 +14,7 @@
 - Five repository issues remain open: #28, #37, #53, #64, and #66. Their recovery, governance, security, and account-wide audit criteria are not yet complete.
 - GitHub returned 24 check-run records for exact SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`; all returned records were completed successfully.
 - Both primary branch-list entries report `protected=true`. The rulesets endpoint returns zero active rulesets; detailed protection and required-status-check reads return HTTP 403 to the connected integration. Effective protections are therefore unverified.
-- No branch, PR record, issue, workflow, learning file, or security setting was deleted or rewritten in this audit.
+- This update changes the README and this audit report on the existing draft PR #119 branch only. No existing branch ref, PR record, issue, workflow, learning-tree content, or security setting was deleted or rewritten.
 
 ## Primary refs and synchronization
 
@@ -27,7 +27,7 @@ The remote comparison is 0 ahead / 0 behind. The 17 December CodeQL v4.39.7 secu
 
 ## Branch inventory and cleanup decision
 
-The live branch-list response returned the following nine branches. Ahead/behind values are comparisons with current `main`; the audit branch's ahead count includes this report and the two documentation updates.
+The live branch-list response returned the following nine branches. Ahead/behind values are comparisons with current `main`; dashes for the active audit branch avoid a self-referential count that changes as this report is updated.
 
 | Branch | Ahead | Behind | Disposition |
 |---|---:|---:|---|
@@ -38,7 +38,7 @@ The live branch-list response returned the following nine branches. Ahead/behind
 | `docs/live-github-audit-2026-12-07` | 2 | 38 | Preserve; unique historical audit commits for closed PR #94 |
 | `docs/live-github-audit-2026-12-12` | 2 | 12 | Preserve; unique dated audit history |
 | `docs/repository-status-2026-12-10` | 6 | 26 | Preserve; unique governance and status documentation |
-| `docs/live-github-audit-2026-12-18` | 5 | 0 | Keep through draft PR #119 review; auto-delete on merge is enabled |
+| `docs/live-github-audit-2026-12-18` | — | — | Keep through draft PR #119 review; auto-delete on merge is enabled |
 | `fix/form-demo-safety-script-path-2026-12-12` | 3 | 13 | Cleanup candidate; its earlier workflow/script implementation is superseded by the corrected version on main |
 
 ### Cleanup policy
