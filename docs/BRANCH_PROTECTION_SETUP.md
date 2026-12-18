@@ -86,11 +86,11 @@ The zero-approval setting is a deliberate solo-maintainer accommodation, not a c
 
 ## Branch health snapshot
 
-The current ten-ref inventory, post-PR #119 primary-branch relationship, CI evidence, and retention decisions are recorded in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md). This repository-specific snapshot must not be treated as an account-wide audit.
+The current eleven-ref inventory, post-PR #119 primary-branch relationship, CI evidence, and retention decisions are recorded in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md). This repository-specific snapshot must not be treated as an account-wide audit.
 
 ## Current branch-cleanup evidence
 
-The 18 December live inventory contains ten refs. PR #120 is the only open PR. PR #121 was closed as a duplicate; its `docs/post-merge-audit-2026-12-18` branch contains five documentation-only commits (5 ahead / 0 behind), not an empty or identical-to-main ref. Its post-merge report and overlapping README/protection updates are being consolidated into PR #120. After the content has landed, compare the entire branch-only diff and retain a restorable backup of its unique commits before considering manual cleanup. A copied file alone does not preserve commit history; the connected GitHub integration does not expose branch deletion.
+The 18 December live inventory now contains eleven refs after the documentation-only PR #122 source branch was created. PR #120 and PR #122 are open draft documentation PRs; #120 targets `main` and #122 targets protected `developer`. PR #121 was closed as a duplicate; its `docs/post-merge-audit-2026-12-18` branch contains five documentation-only commits (5 ahead / 0 behind), not an empty or identical-to-main ref. Its post-merge report and overlapping README/protection updates are being consolidated into PR #120. After the content has landed, compare the entire branch-only diff and retain a restorable backup of its unique commits before considering manual cleanup. A copied file alone does not preserve commit history; the connected GitHub integration does not expose branch deletion.
 
 ## Duplicate documentation branch
 
