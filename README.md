@@ -7,14 +7,15 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Latest remote audit:** 18 December 2026
-- **Latest `main` commit:** `f01b5cc25939648e0225d9c26248f97a83371808`
-- **Development branch:** lowercase `developer`, identical to `main` at `f01b5cc25939648e0225d9c26248f97a83371808` (0 ahead / 0 behind)
+- **Primary branch baseline:** `main` and lowercase `developer` were verified identical at `f01b5cc25939648e0225d9c26248f97a83371808`.
+- **Live branch inventory:** 11 refs at audit capture.
+- **Open pull requests:** draft documentation PRs #120 and #122.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Security PR #117 was merged on 17 December 2026 and pinned the CodeQL Action to immutable upstream v4.39.7. PR #119 was merged on 18 December 2026 at `f01b5cc25939648e0225d9c26248f97a83371808`. The live remote `main` and lowercase `developer` refs now point to that exact same SHA (0 ahead / 0 behind). The current main commit has 24/24 successful check-run records. PR #120 and PR #122 remain open draft documentation proposals; PR #120 has 12/13 checks successful with CodeQL in progress, and PR #122 has 14/14 successful checks but its base advanced after branch creation. PR #121 is closed without merging; its source branch is preserved. The live inventory contains 11 refs. Effective branch-protection enforcement and complete security-alert inventories remain unverified, and issue #28's two-PC backup/restore requirements remain outstanding.
+> PR #117 updated the CodeQL Action steps to immutable upstream v4.39.7. The lowercase `developer` ref was safely fast-forwarded to `main` with an expected-head check; the two remote refs were then verified identical. This is remote GitHub evidence only. The current exact-SHA check collection still contained queued/in-progress runs, including CodeQL, at audit capture. The two Windows worktrees, private backups, SHA-256 evidence, and restore tests remain unverified. Both primary refs report `protected=true`, but the rulesets endpoint returned zero active rulesets and detailed classic-protection reads returned HTTP 403 to the integration. Verify effective settings in GitHub before relying on them. The uppercase `Developer` ref is absent. Preserve unique-history branches until content review and independent recovery evidence are complete.
 
 ## Learning path
 
@@ -42,7 +43,7 @@ This repository contains learning materials, practical examples, and software pr
 - `.github/dependabot.yml` — dependency-update configuration.
 - `.gitignore` — excludes common generated files, local environments, and secrets.
 - `docs/` — maintenance, audit, and operational documentation.
-- `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` — live remote branch, PR, CI, governance, and retention snapshot.
+- `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` — shared current branch, PR, CI, governance, and retention snapshot.
 - `scripts/New-WindowsRepositoryBackup.ps1` — local Windows Git/ref and working-tree backup helper; its remote-head snapshot records exact branch names, including a legacy uppercase `Developer` probe so an unexpected stale ref is visible; see [the two-PC recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md).
 - `scripts/Dheeraj/check_local_only_form_demos.py` — static regression checks for local-only registration, inquiry, and newsletter examples.
 - `.github/workflows/form-demo-safety.yml` — compiles the `scripts/Dheeraj` Python files and checks local-only form demo safety on pull requests and pushes.
@@ -60,40 +61,40 @@ This repository contains learning materials, practical examples, and software pr
 
 ### Current remote synchronization
 
-Live GitHub recheck — 18 December 2026:
+As verified after the remote fast-forward on 18 December 2026:
 - `main`: `f01b5cc25939648e0225d9c26248f97a83371808`
 - `developer`: `f01b5cc25939648e0225d9c26248f97a83371808`
 - GitHub comparison: **0 commits ahead / 0 commits behind**.
 
-The remote primary refs are identical. This does **not** complete issue #28: neither Windows worktree, local-only changes, independent backups, SHA-256 verification, nor restore tests have been verified.
+This proves remote branch equality only. It does **not** complete issue #28: both Windows worktrees, untracked/ignored files, nested repositories, independent backups, SHA-256 verification, and restore tests still require local evidence.
 
 ### Branch inventory and retention
 
-The live GitHub inventory contains **11 refs**. Ahead/behind counts below compare each branch with current `main`.
+The live branch listing returned 11 refs at audit capture:
 
-| Branch | Ahead | Behind | Disposition |
-|---|---:|---:|---|
-| `main` | 0 | 0 | Keep; default |
-| `developer` | 0 | 0 | Keep; primary development branch |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 42 | 465 | Preserve unique CodePilot/recovery history |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 7 | 10 | Preserve unique commits pending backup/content review |
-| `docs/branch-health-developer-2026-12-18` | 1 | 1 | Open draft PR #122; based on prior developer head |
-| `docs/branch-health-refresh-2026-12-18` | 29 | 0 | Open draft PR #120; documentation proposal to main |
-| `docs/live-github-audit-2026-12-07` | 8 | 39 | Preserve historical audit |
-| `docs/live-github-audit-2026-12-12` | 8 | 13 | Preserve dated audit |
-| `docs/post-merge-audit-2026-12-18` | 8 | 0 | Preserve unique documentation history from closed PR #121 |
-| `docs/repository-status-2026-12-10` | 12 | 27 | Preserve governance history |
-| `fix/form-demo-safety-script-path-2026-12-12` | 9 | 14 | Preserve unique commits pending backup/content review |
+| Branch | Purpose / evidence | Disposition |
+|---|---|---|
+| `main` | Default/published source | Keep |
+| `developer` | Primary development branch | Keep; maintain safe fast-forward alignment with `main` |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | CodePilot and recovery history | Preserve |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update with unique commits | Preserve pending backup/content review |
+| `docs/branch-health-developer-2026-12-18` | Draft PR #122 source | Keep through review |
+| `docs/branch-health-refresh-2026-12-18` | Draft PR #120 source | Keep through review |
+| `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
+| `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
+| `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
+| `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
+| `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-safety fix with unique commits | Preserve pending backup/content review |
 
-Every secondary ref contains commits not reachable from `main`. Some branch purposes have been superseded, but ancestry alone does not establish that their commits are disposable. No historical or recovery ref should be deleted until its contents have been reviewed and its unique commits have a verified independent backup.
+All nine secondary refs contained branch-only commits relative to `main` at the comparison point. The Dependabot and form-safety branches are superseded in purpose but still retain unique commits. No branch is approved for deletion based only on age, naming, or ancestry. Keep issue #28 open until independent backups and restore tests are evidenced.
 
-There are two open draft documentation PRs: [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) targets `main`, and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) targets `developer`. PR #121 is closed unmerged; its source branch is retained for history review.
+Open draft PRs at audit capture: [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) targets `main`; [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) targets `developer`. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
 ### Protection evidence and limits
 
-GitHub branch metadata marks `main` and lowercase `developer` as protected. The repository rulesets endpoint returns zero active rulesets. Detailed classic-protection reads return HTTP 403 to the connected integration. The effective pull-request requirements, required checks, review policy, bypass permissions, force-push restrictions, and deletion restrictions therefore remain unverified. Do not treat the `protected=true` summary as proof of a specific policy.
+GitHub branch metadata marks `main` and lowercase `developer` as protected. The repository rulesets endpoint returned zero active rulesets. Detailed classic-protection reads return HTTP 403 to the connected integration, so the effective review, required-check, bypass, conversation-resolution, force-push, and deletion settings cannot be certified from this connection.
 
-This audit covers only Full-Stack-Development. The other six account repositories have not been re-audited in this refresh; see issues #37 and #66 for the separate account-wide review.
+Use GitHub Settings → Rules / Rulesets to verify the effective policy. The `protected=true` summary does not prove that the intended controls are enforced. See [the branch-protection setup guide](docs/BRANCH_PROTECTION_SETUP.md).
 
 ## CI, quality, and security
 
@@ -103,8 +104,7 @@ This audit covers only Full-Stack-Development. The other six account repositorie
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles the Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
 - [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - On 17 December 2026, PR #117 upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`. GitHub's upstream release notes identify this release as the fix for GHSA-r4rr-x8p7-qv2x.
-- The current main commit `f01b5cc25939648e0225d9c26248f97a83371808` has 24/24 successful check-run records. Remote `main` and `developer` are identical at this SHA.
-- PR #120 exact current head `fa71866a51463810deccc3f3b47fd990277d9b8a`: 12/13 checks succeeded and CodeQL is still in progress. PR #122 exact current head `c636f67d900929e3a73729c9496cdd75dd4ef299`: 14/14 checks succeeded; its source branch is 1 ahead / 1 behind the current base. Keep both drafts until their current diffs and base relationships are reviewed.
+- After the non-force fast-forward, `main` and `developer` were verified identical at `f01b5cc25939648e0225d9c26248f97a83371808`. The latest exact-SHA check collection contained completed successes and queued/in-progress records, including CodeQL in progress; do not claim the complete check set is green until all applicable runs finish.
 - CI results are commit-specific. Verify the exact PR head before every merge; after merging, verify the new target-branch checks separately.
 - The nested-tree workflow is a report-only comparison, not an equality gate. Review its report when learning-tree changes are proposed.
 - Complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection, and account-level security inventories remain unavailable through the connected integration. Do not claim zero alerts or complete security clearance; review each repository's Security tab and Security and analysis settings directly.
@@ -144,4 +144,4 @@ Before submitting a change:
 6. Wait for exact-head required checks and review feedback; resolve findings before merging.
 7. After merge, verify the target branch SHA and relevant workflow results.
 
-See the [18 December 2026 live repository audit](docs/live-github-audit-2026-12-18.md), [branch health snapshot](docs/GITHUB_BRANCH_HEALTH_2026-12-18.md), and [post-merge verification](docs/post-merge-verification-2026-12-18.md) for the current remote state, retention decisions, CI results, and remaining owner-side tasks.
+See the [18 December 2026 live repository audit](docs/live-github-audit-2026-12-18.md) for current remote evidence, cleanup decisions, PR disposition, branch retention, CI results, and remaining owner-side tasks.
