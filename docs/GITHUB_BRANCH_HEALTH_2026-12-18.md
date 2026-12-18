@@ -5,8 +5,8 @@
 
 ## Executive status
 
-- `main` and lowercase `developer` were verified identical at synchronization checkpoint `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` (0 ahead / 0 behind).
-- Current branch inventory: **13 refs** — two primary branches and eleven secondary branches.
+- `main` and lowercase `developer` were verified identical at synchronization checkpoint `712c77e955b348b3258f700f0752c68329c100ae` (0 ahead / 0 behind).
+- Current branch inventory: **13 refs** — two primary branches, ten retained secondary history branches, and the temporary documentation review branch.
 - Current open-PR list: **0**. PRs #120, #122, and #123 were closed as superseded without merging after their documentation was incorporated. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed unmerged.
 - Five issues remain open: #28 (two-PC recovery), #37 (account-wide health), #53 (branch governance), #64 (security remediation), and #66 (account-wide audit).
 - Ten secondary branches contain branch-only commits and are retained. `docs/current-state-audit-2026-12-18` is the one exception: it points to the exact same commit as `main`, has no unique commits and no open PR, so it is a deletion candidate pending confirmation that no external process uses it. It was not deleted because the connected GitHub toolset exposes no branch-ref deletion action.
@@ -16,8 +16,8 @@
 
 | Branch | Verified synchronization checkpoint | Protection summary | Relationship |
 |---|---|---|---|
-| `main` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | `protected=true` | Default branch |
-| `developer` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | `protected=true` | Identical to `main` |
+| `main` | `712c77e955b348b3258f700f0752c68329c100ae` | `protected=true` | Default branch |
+| `developer` | `712c77e955b348b3258f700f0752c68329c100ae` | `protected=true` | Identical to `main` |
 
 GitHub comparison returned `status=identical`, `ahead_by=0`, and `behind_by=0`. This proves remote ref equality only. It does not establish that either PC's local worktree is clean or recoverable. Keep issue #28 open until both PCs have independent private backups, verified SHA-256 hashes, and successful restore tests.
 
@@ -35,7 +35,7 @@ Latest comparisons against `main` at the audit capture:
 | `docs/live-github-audit-2026-12-07` | 18 | 67 | 5 | Preserve historical audit |
 | `docs/live-github-audit-2026-12-12` | 18 | 41 | 5 | Preserve historical audit |
 | `docs/post-merge-audit-2026-12-18` | 18 | 28 | 5 | Preserve distinct audit history |
-| `docs/remote-sync-audit-2026-12-18` | 10 | 8 | 6 | Preserve unique local recovery checklist and audit changes |
+| `docs/remote-sync-audit-2026-12-18` | 10 | 13 | 6 | Preserve unique local recovery checklist and audit changes |
 | `docs/repository-status-2026-12-10` | 22 | 55 | 6 | Preserve governance history |
 | `fix/form-demo-safety-script-path-2026-12-12` | 19 | 42 | 5 | Preserve form-safety fix history |
 
@@ -55,12 +55,12 @@ Common health and post-merge reports are distributed to every branch. The recove
 
 ## Pull requests, issues, and CI
 
-- Open PRs: **0**.
+- Open PRs at the baseline audit capture: **0**; PR #124 is the current draft documentation refresh.
 - PRs #120, #122, and #123: closed as superseded without merging after their documentation changes were incorporated. Their source branches and PR records remain.
 - PR #121: closed without merging; its distinct branch history remains.
 - PR #119: merged on 18 December 2026.
 - Open issues: #28, #37, #53, #64, and #66. Keep each open until its own acceptance criteria are evidenced.
-- At checkpoint `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b`, 21 of 22 returned check runs had completed successfully and one CodeQL run was still in progress. Check results are commit-specific.
+- At checkpoint `712c77e955b348b3258f700f0752c68329c100ae`, 21 of 22 returned check runs had completed successfully and one CodeQL run was still in progress. Check results are commit-specific.
 
 ## Branch protection and security
 
