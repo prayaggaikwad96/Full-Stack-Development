@@ -7,8 +7,8 @@
 
 | Ref | Latest audit reference | Branch summary |
 |---|---|---|
-| `main` | See [late-morning remote audit](LIVE_REMOTE_BRANCH_SYNC_AUDIT_2026-12-18.md) | `protected=true` |
-| `developer` | See [late-morning remote audit](LIVE_REMOTE_BRANCH_SYNC_AUDIT_2026-12-18.md) | `protected=true`; identical to `main` |
+| `main` | See [late-morning remote audit](GITHUB_BRANCH_HEALTH_2026-12-18.md) | `protected=true` |
+| `developer` | See [late-morning remote audit](GITHUB_BRANCH_HEALTH_2026-12-18.md) | `protected=true`; identical to `main` |
 
 At the start of the 18 December late-morning refresh, both primary refs pointed to `afd56f53367a831319ac731423f4f2b93edf7b47` and compared 0 ahead / 0 behind. The audit report records the exact baseline and the documentation-only fast-forward that followed. This confirms GitHub refs only; it does not prove either Windows worktree is clean or restorable. Keep issue #28 open until both PCs have separate verified backups and restore tests.
 
