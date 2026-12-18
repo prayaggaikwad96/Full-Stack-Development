@@ -7,18 +7,16 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `f1c79c92f2cbd3fb0c9339257c375310a5dc1af0` | Default branch |
-| `developer` | `f1c79c92f2cbd3fb0c9339257c375310a5dc1af0` | Identical to `main` |
+| `main` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | Default branch |
+| `developer` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `f1c79c92f2cbd3fb0c9339257c375310a5dc1af0` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `3d30f3a8f353448f7a93b6cb631618edfb012dbb` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
 The live inventory at the post-update capture contained 11 refs: the two primary branches and nine secondary branches. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
 
-Open documentation pull requests at capture:
-- [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120): draft documentation refresh targeting `main`.
-- [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122): draft shared branch-health snapshot targeting `developer`.
+At the initial capture, documentation PRs #120 and #122 were open as drafts. Both were later closed as superseded without merging after their content was incorporated into the primary and secondary refs. Their source branches and pull-request records were retained.
 
 PR #119 merged; PR #121 closed without merging. Closed PR records are history and are not cleanup targets.
 
@@ -40,3 +38,12 @@ Neither Windows PC's worktree was inspected. Uncommitted, untracked, ignored, ne
 
 ---
 This report records remote GitHub evidence only. It does not certify local synchronization, backup recovery, effective protection enforcement, or a zero-alert security posture.
+
+## Subsequent cleanup
+
+PRs #120 and #122 were closed as superseded without merging. Their documentation was published to `main` and `developer`, and the shared branch-health and post-merge verification reports were distributed to all 11 branch refs. No PR record or unique-history branch was deleted.
+
+
+## Latest inventory follow-up — 18 December 2026
+
+The current inventory contains 12 refs: `main`, `developer`, and ten secondary branches. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120 and #122 are closed as superseded without merging; no open PRs remain.
