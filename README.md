@@ -75,16 +75,17 @@ The live branch inventory contains **eleven refs** at this snapshot point:
 |---|---:|---:|---|
 | `main` | 0 | 0 | Keep; default |
 | `developer` | 0 | 1 | Keep; do not fast-forward until issue #28's recovery gate |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 41 | 465 | Preserve unique CodePilot/recovery history |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 6 | 10 | Superseded but retains unique commits; preserve pending backup/content review |
-| `docs/branch-health-refresh-2026-12-18` | 19 | 0 | Current draft PR #120; retain through review |
-| `docs/live-github-audit-2026-12-07` | 7 | 39 | Preserve historical audit history |
-| `docs/live-github-audit-2026-12-12` | 7 | 13 | Preserve dated audit history |
-| `docs/post-merge-audit-2026-12-18` | 7 | 0 | Closed duplicate PR #121 branch; docs-only history, review for manual cleanup after PR #120 is merged |
-| `docs/repository-status-2026-12-10` | 11 | 27 | Preserve governance history |
-| `fix/form-demo-safety-script-path-2026-12-12` | 8 | 14 | Superseded but retains unique commits; preserve pending backup/content review |
+| `docs/branch-health-developer-2026-12-18` | 1 | 1 | PR #122 documentation proposal to protected developer |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 42 | 465 | Preserve unique CodePilot/recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 7 | 10 | Superseded but retains unique commits; preserve pending backup/content review |
+| `docs/branch-health-refresh-2026-12-18` | 20 | 0 | Current draft PR #120; retain through review |
+| `docs/live-github-audit-2026-12-07` | 8 | 39 | Preserve historical audit history |
+| `docs/live-github-audit-2026-12-12` | 8 | 13 | Preserve dated audit history |
+| `docs/post-merge-audit-2026-12-18` | 8 | 0 | Closed duplicate PR #121 branch; docs-only history, review for manual cleanup after PR #120 is merged |
+| `docs/repository-status-2026-12-10` | 12 | 27 | Preserve governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | 9 | 14 | Superseded but retains unique commits; preserve pending backup/content review |
 
-The eight pre-existing secondary branches contain the refreshed `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` snapshot; the same document is proposed for `main` through PR #120 and for `developer` through PR #122. PR #120 is the sole open draft review. PR #121 was closed as a duplicate after its documentation scope was identified as overlapping; its five-commit source ref is retained until the report and relevant content are verified in PR #120.
+The eight pre-existing secondary branches contain the refreshed `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` snapshot; the same document is proposed for `main` through PR #120 and for `developer` through PR #122. PR #120 and PR #122 are the two open draft reviews. PR #121 was closed as a duplicate after its documentation scope was identified as overlapping; its source ref is retained until the report and relevant content are verified in PR #120. PR #122 is a separate documentation-only proposal for protected `developer`.
 
 **Deletion decision:** `docs/post-merge-audit-2026-12-18` is no longer identical to `main`: it contains five documentation-only commits and is the source branch of closed duplicate PR #121. Its audit content is being consolidated into PR #120. After PR #120 merges, compare the complete branch-only diff and retain a restorable backup of its unique commits before considering manual cleanup. A copied file alone does not preserve branch commit history; the connected integration has no branch-deletion action. Every other secondary branch has unique commits not reachable from `main`; preserve those refs pending independent backup and content review.
 
