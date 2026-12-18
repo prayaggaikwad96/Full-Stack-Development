@@ -9,7 +9,7 @@
 - Current branch inventory: **13 refs** — two primary branches and eleven secondary branches.
 - Current open-PR list: **0**. PRs #120, #122, and #123 were closed as superseded without merging after their documentation was incorporated. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed unmerged.
 - Five issues remain open: #28 (two-PC recovery), #37 (account-wide health), #53 (branch governance), #64 (security remediation), and #66 (account-wide audit).
-- All eleven secondary branches retain separate commit histories. Ten have branch-specific tree changes; `docs/current-state-audit-2026-12-18` has a final Git tree identical to `main` but retains separate documentation-only commits. It is the only cleanup candidate after confirming no external use; it remains because the connected GitHub toolset exposes no branch-ref deletion action.
+- All eleven secondary branches retain separate commit histories. The principal current documents on `docs/current-state-audit-2026-12-18` were refreshed from `main`, but GitHub's compare endpoint still reports a divergent history. Preserve it pending full ancestry and content review. No secondary branch is proven safe to delete.
 - At the `main` checkpoint above, 22 check-run records were returned: 21 successful and one still in progress (CodeQL). No failing result was returned; do not claim the whole set passed until CodeQL completes.
 
 ## Primary branches
@@ -31,7 +31,7 @@ Latest comparisons against `main` at the audit capture:
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 19 | 38 | 4 | Preserve dependency-update history pending review |
 | `docs/branch-health-developer-2026-12-18` | 17 | 29 | 6 | Preserve closed-PR source history |
 | `docs/branch-health-refresh-2026-12-18` | 55 | 28 | 6 | Preserve closed-PR source history |
-| `docs/current-state-audit-2026-12-18` | — | — | 0 | Same final Git tree as `main`; separate documentation-only commit history | Cleanup candidate after external-use review; retained because no branch-delete action is available |
+| `docs/current-state-audit-2026-12-18` | 27 | 10 | 5 | Separate audit-branch history; principal current docs refreshed from `main` | Preserve pending full ancestry/content review |
 | `docs/live-github-audit-2026-12-07` | 18 | 67 | 5 | Preserve historical audit |
 | `docs/live-github-audit-2026-12-12` | 18 | 41 | 5 | Preserve historical audit |
 | `docs/post-merge-audit-2026-12-18` | 18 | 28 | 5 | Preserve distinct audit history |
@@ -39,7 +39,7 @@ Latest comparisons against `main` at the audit capture:
 | `docs/repository-status-2026-12-10` | 22 | 55 | 6 | Preserve governance history |
 | `fix/form-demo-safety-script-path-2026-12-12` | 19 | 42 | 5 | Preserve form-safety fix history |
 
-All eleven secondary branches retain separate commit history. Ten contain branch-specific current tree changes; the current-state audit branch's final tree matches `main` but its separate documentation-only history remains. The remote-sync branch includes distinct `docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md` changes. Preserve these refs pending external-use and recovery review.
+All eleven secondary branches retain separate commit history. The current-state audit branch's principal current docs match the canonical files when fetched, but the compare endpoint still reports divergent history. The remote-sync branch includes distinct `docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md` changes. Preserve these refs pending full content and recovery review.
 
 ## Documentation distribution
 
@@ -73,7 +73,7 @@ Common health and post-merge reports are distributed to every branch. The recove
 ## Cleanup and local recovery
 
 - No secondary branch was deleted, force-pushed, reset, or rewritten.
-- `docs/current-state-audit-2026-12-18` is the only safe-looking branch retirement candidate because its current Git tree matches `main`; it retains separate documentation-only commits. It remains because no branch-ref deletion action is available through this connection.
+- No secondary branch is proven safe to delete. The current-state audit branch has divergent history even though key docs were refreshed; retain it pending full review. The connected integration does not expose a branch-ref deletion action.
 - All other secondary branches retain branch-only commits and were preserved.
 - Neither Windows PC's worktree was inspected. Staged, unstaged, untracked, ignored, nested-repository, local-only commit, backup-hash, and restore-test status remain unknown.
 - Keep issue #28 open until both PCs have separately stored private backups, matching SHA-256 evidence, and successful restore tests. Do not upload private backup archives to this public repository.
