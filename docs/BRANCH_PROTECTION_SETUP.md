@@ -1,7 +1,7 @@
 # Protecting main and developer
 
-**Prepared:** 17 December 2026  
-**Live verification:** 17 December 2026
+**Prepared:** 18 December 2026  
+**Live verification:** 18 December 2026
 
 ## Current remote evidence
 
@@ -9,10 +9,10 @@ The repository is `prayaggaikwad96/Full-Stack-Development`. The default branch i
 
 | Ref | Current SHA | Branch summary | Required status checks |
 | --- | --- | --- | --- |
-| `main` | `9110eaa0d00fa710641f539aa68aaf6aa0b1356d` | `protected=true` | Enforcement `off`; no contexts |
-| `developer` | `aa0d1890433308e51f54b13ce19be44d7134a69c` | `protected=true` | Enforcement `off`; no contexts |
+| `main` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | `protected=true` | Detailed read blocked (HTTP 403) |
+| `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | `protected=true` | Detailed read blocked (HTTP 403) |
 
-The comparison shows `main` is one commit ahead of `developer`. This is the CodeQL v4.39.7 security update. Do not synchronize the refs until issue #28's independent backup, SHA-256, and restore-test requirements are completed on both Windows PCs.
+The remote refs are synchronized (0 ahead / 0 behind). This is not proof that either Windows worktree is clean or that the two-PC backup/restore requirements in issue #28 are complete. Do not close issue #28 or delete recovery history based only on remote ref equality.
 
 The repository rulesets API returned **zero active rulesets**. Direct reads of classic branch-protection details return HTTP 403 to the connected GitHub integration. The connector also has no action for creating or updating branch protections/rulesets. Therefore, the boolean `protected=true` flag does not prove that pull requests, exact required checks, review conversations, bypass limits, deletion restrictions, or non-fast-forward restrictions are configured as intended.
 
