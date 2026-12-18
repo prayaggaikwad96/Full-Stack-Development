@@ -113,3 +113,18 @@ Before additional cleanup or synchronization:
 
 ---
 This is a point-in-time remote audit. It records only evidence returned by GitHub at capture and explicitly leaves inaccessible or workstation-only state unverified.
+
+## Final post-cleanup verification — 18 December 2026
+
+This section supersedes any implication that the pre-refresh SHA above is the current branch head. It records the final verification performed after the report distribution and removal of the temporary duplicate audit document.
+
+- Final verified `main` and `developer` SHA: `0ab53dd00408b4e0e7da212260ac8251ba19fdc5`. GitHub compare returned `identical`, 0 ahead, 0 behind. The `docs/final-primary-sync-2026-12-18` ref also points to this exact SHA.
+- Final branch count: **14 remote refs**. The branch-health file is retained as the shared report on all 14 refs.
+- `docs/LIVE_REMOTE_BRANCH_SYNC_AUDIT_2026-12-18.md` was a superseded duplicate created during the audit. It was removed from `main`, `developer`, `docs/final-primary-sync-2026-12-18`, and all eleven history-bearing secondary refs. The canonical shared report remains this file.
+- No unique-history branch was deleted. Eleven secondary refs still contain unique history. The `docs/final-primary-sync-2026-12-18` ref is an exact duplicate of the primary head and is a graph-level retirement candidate, but it was retained because the connected GitHub action set exposes no branch-ref deletion action and local usage cannot be checked here.
+- The final open-pull-request list remained empty. Issues #28, #37, #53, #64, and #66 remain open because their local recovery, governance, and security acceptance criteria are not satisfied by remote branch equality.
+- For final primary SHA `0ab53dd00408b4e0e7da212260ac8251ba19fdc5`, the push-run query returned eight records: six completed successfully and two CodeQL runs remained `in_progress`. The combined commit-status endpoint returned no separate status entries. CI is **not fully certified green** until the CodeQL runs finish successfully.
+- Both primary refs report `protected=true`, but the repository rulesets endpoint is empty. The branch protection summary showed required status-check enforcement `off` with no required contexts/checks, and detailed classic-protection reads were inaccessible (HTTP 403). Effective PR/review, required-check, bypass, conversation-resolution, force-push, and deletion enforcement remains unverified.
+- No learning examples, projects, historical audit reports, backup materials, or nested learning-tree content were deleted. The only file removed was the superseded duplicate remote-audit document named above.
+
+Local Windows worktrees, uncommitted/untracked/ignored content, external backups, SHA-256 evidence, and restore tests remain outside this remote audit. The 100% correctness, local synchronization, full CI completion, and full GitHub policy-compliance claims therefore remain unverified.
