@@ -7,10 +7,10 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `f1c79c92f2cbd3fb0c9339257c375310a5dc1af0` | Default branch |
-| `developer` | `f1c79c92f2cbd3fb0c9339257c375310a5dc1af0` | Identical to `main` |
+| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | Default branch |
+| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `f1c79c92f2cbd3fb0c9339257c375310a5dc1af0` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `c04c3547376c6da04ef966bb5ab039bfab07eb22` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
