@@ -75,4 +75,63 @@ The script verifies that the Git bundle can be cloned and that the working-tree 
 
 Compare the origin-branch-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
 
-Remote `main` and lowercase `developer` are already synchronized at `e15d3d73e9ab3df5e92cae0453cc9695c1a9f735` (0 ahead / 0 behind); uppercase `Developer` is absent. This does not prove that either local PC is synchronized. Before treating the two-PC setup as complete, inspect each local branch, upstream, commit SHA, staged/unstaged/untracked/ignored files, nested repositories, and submodules. Create and restore-test independent backups first. Only fast-forward a local branch when its unique work is preserved and the exact local branch name is verified. Do not recreate uppercase `Developer`, force-push, reset, or move remote `main`.
+Remote `main` and lowercase `developer` are already synchronized at `052613d6268007448adb89a53c855df1b66fa584` (0 ahead / 0 behind); uppercase `Developer` is absent. This does not prove that either local PC is synchronized. Before treating the two-PC setup as complete, inspect each local branch, upstream, commit SHA, staged/unstaged/untracked/ignored files, nested repositories, and submodules. Create and restore-test independent backups first. Only fast-forward a local branch when its unique work is preserved and the exact local branch name is verified. Do not recreate uppercase `Developer`, force-push, reset, or move remote `main`.
+
+
+## Safe local fast-forward procedure after both backups pass
+
+Run this procedure separately on **each PC**, only after that PC's backup bundle, complete working-tree archive, independent second copy, SHA-256 checks, and restore test have passed. Do not run it while there are local edits or unknown local-only commits.
+
+Open PowerShell in the repository and set the actual path:
+
+```powershell
+Set-Location "C:\Prayag Gaikwad\Full-Stack-Development"
+
+# Stop if the current worktree contains tracked or untracked changes.
+if ((git status --porcelain).Length -ne 0) {
+    throw "Worktree is not clean. Preserve and review local changes before syncing."
+}
+
+git fetch origin
+if ($LASTEXITCODE -ne 0) { throw "Fetch failed; stop." }
+
+foreach ($branch in @("main", "developer")) {
+    git switch $branch
+    if ($LASTEXITCODE -ne 0) { throw "Could not switch to $branch; stop." }
+
+    if ((git status --porcelain).Length -ne 0) {
+        throw "Worktree is not clean on $branch; stop without merging."
+    }
+
+    # Only allow a fast-forward when the local branch is already an ancestor
+    # of origin/main. A divergent or locally-ahead branch stops here.
+    git merge-base --is-ancestor HEAD origin/main
+    if ($LASTEXITCODE -ne 0) {
+        throw "$branch has unique or divergent local commits. Do not reset or force-push; preserve and review them."
+    }
+
+    git merge --ff-only origin/main
+    if ($LASTEXITCODE -ne 0) { throw "Fast-forward failed on $branch; stop." }
+}
+
+$localMain = (git rev-parse main).Trim()
+$localDeveloper = (git rev-parse developer).Trim()
+$remoteMain = (git rev-parse origin/main).Trim()
+$remoteDeveloper = (git rev-parse origin/developer).Trim()
+
+[pscustomobject]@{
+    LocalMain = $localMain
+    LocalDeveloper = $localDeveloper
+    OriginMain = $remoteMain
+    OriginDeveloper = $remoteDeveloper
+    AllFourEqual = ($localMain -eq $localDeveloper -and $localMain -eq $remoteMain -and $remoteMain -eq $remoteDeveloper)
+}
+
+if ($localMain -ne $localDeveloper -or $localMain -ne $remoteMain -or $remoteMain -ne $remoteDeveloper) {
+    throw "Local and remote refs do not all match. Stop and review; do not force synchronization."
+}
+```
+
+This procedure does not commit, stash, reset, rebase, force-push, or delete branches. If it stops because a local branch has unique commits, leave that branch intact and review its commits against `origin/main` before making a decision. Repeat on the second PC only after the first PC's backup and status evidence have been saved independently.
+
+**Remote audit checkpoint (18 December 2026):** `main` and `developer` were identical at `052613d6268007448adb89a53c855df1b66fa584`. The remote may advance after this snapshot; the commands above intentionally fetch the current `origin/main` rather than hard-coding this SHA. Local completion is established only when the four printed SHAs match on each PC.
