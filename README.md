@@ -80,7 +80,7 @@ The live branch listing returned 13 refs at audit capture:
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already present on both primary branches | Preserve branch and PR history pending backup/content review |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; its documentation was incorporated on primary branches | Preserve branch and PR history pending backup/content review |
-| `docs/current-state-audit-2026-12-18` | Its current Git tree matches `main`; it retains separate documentation-only commit history and no open PR | Cleanup candidate after external-use review; retained because the connector cannot delete branch refs |
+| `docs/current-state-audit-2026-12-18` | Separate audit-branch history; its principal current docs were refreshed, but GitHub comparison still reports divergence | Preserve pending full content and ancestry review |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
@@ -88,7 +88,7 @@ The live branch listing returned 13 refs at audit capture:
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-safety fix with unique commits | Preserve pending backup/content review |
 
-All eleven secondary refs retain separate branch histories. Ten have branch-specific tree changes; `docs/current-state-audit-2026-12-18` currently has the same final file tree as `main` but retains separate documentation-only commits. It is the only cleanup candidate after verifying no external use; it remains because the connector cannot delete branch refs. The remote-sync audit branch contains distinct recovery checklist changes. Keep issue #28 open until independent backups and restore tests are evidenced.
+All eleven secondary refs retain separate branch histories. The principal current documents on `docs/current-state-audit-2026-12-18` were refreshed, but GitHub still reports divergent branch history; preserve it pending full review. No secondary branch has been proven safe to delete. The remote-sync audit branch includes distinct recovery checklist work. Keep issue #28 open until independent backups and restore tests are evidenced. The remote-sync audit branch contains distinct recovery checklist changes. Keep issue #28 open until independent backups and restore tests are evidenced.
 
 PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120), [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122), and [#123](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/123) were closed as superseded without merging after their documentation was incorporated. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
