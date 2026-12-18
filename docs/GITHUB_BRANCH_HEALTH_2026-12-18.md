@@ -88,3 +88,38 @@ The snapshot is maintained on the six long-lived secondary branch heads, the sep
 4. Re-review the superseded Dependabot and form-safety refs only after issue #28's backup and restore gate is met.
 5. Keep branch cleanup report-only; inventory reachability but do not automate deletion.
 6. Re-run the live branch, PR, issue, check-run, ruleset, and protection audit before later cleanup decisions.
+
+
+## Subsequent live revalidation — 18 December 2026
+
+This addendum supersedes earlier cleanup-candidate wording and records the latest remote comparison captured before this documentation-only update.
+
+### Current 10-ref inventory
+
+| Branch | Baseline head SHA | Ahead of main | Behind main | Decision |
+|---|---|---:|---:|---|
+| `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | 0 | 0 | Retain; default |
+| `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | 0 | 1 | Retain; do not fast-forward before issue #28 recovery evidence |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | `e508aaef77c2fa3f117740091460d02d9e2dd417` | 40 | 465 | Preserve unique recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `5015f9d5eca1eee32db64338d3bc444b4331a331` | 5 | 10 | Preserve unique commits pending review/backup |
+| `docs/branch-health-refresh-2026-12-18` | `b0c4f0c8d3ee658fba51001bde769631eaf87fdb` | 10 | 0 | Open draft PR #120; retain |
+| `docs/live-github-audit-2026-12-07` | `2dd0b76b8033a954a7aa086359e6ff09a28c711d` | 6 | 39 | Preserve historical audit |
+| `docs/live-github-audit-2026-12-12` | `d690930d1b24b4a1eaab840fad60c3a88f9ef882` | 6 | 13 | Preserve historical audit |
+| `docs/post-merge-audit-2026-12-18` | `09f5b1f1baa46c00c03285a0471d49b9e74eedfe` | 5 | 0 | Preserve separate post-merge documentation history |
+| `docs/repository-status-2026-12-10` | `5a36b32506e2196f4eabdc6c01fc3174c4b27990` | 10 | 27 | Preserve governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | `52fe16c9622ef00cc16847e66ef28d813bd567ac` | 7 | 14 | Superseded purpose; preserve unique commits pending backup/content review |
+
+Every secondary ref contains commits not reachable from `main`. The previous claim that `docs/post-merge-audit-2026-12-18` was identical to `main` became stale after that branch advanced; it now has five commits ahead and is not a safe deletion candidate. The former PR #121 was closed without merging; its branch remains because it contains unique documentation history.
+
+### Current PR and CI status
+
+- PR #120 is the only open PR and remains draft, targeting `main`.
+- PR #121 is closed unmerged; its head branch has not been deleted.
+- The exact current PR #120 head at this capture had 12 of 13 check runs successful, one pending, and no failures.
+- The current main commit `f01b5cc25939648e0225d9c26248f97a83371808` passed all 12 returned check runs.
+
+### Final cleanup assessment
+
+**No secondary branch is proven safe to delete.** The report-only cleanup workflow remains unchanged. The connected GitHub integration has no branch deletion action, and this audit did not delete, reset, force-push, or rewrite any branch. Keep all unique-history refs until independent backups and content-level review are complete. The only branch deleted during this period was PR #119's temporary head, automatically removed by GitHub after its successful merge with `delete_branch_on_merge=true`.
+
+This remains a remote-only audit. Issue #28's two-PC backups, SHA-256 verification, and restore tests remain unverified.
