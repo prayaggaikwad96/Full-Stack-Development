@@ -10,7 +10,7 @@
 | `main` | See [late-morning remote audit](LIVE_REMOTE_BRANCH_SYNC_AUDIT_2026-12-18.md) | `protected=true` |
 | `developer` | See [late-morning remote audit](LIVE_REMOTE_BRANCH_SYNC_AUDIT_2026-12-18.md) | `protected=true`; identical to `main` |
 
-At the start of the 18 December late-morning refresh, both primary refs pointed to `01c8ecc159350e0e6d43afd461b7c4530c14c25d` and compared 0 ahead / 0 behind. The audit report records the exact baseline and the documentation-only fast-forward that followed. This confirms GitHub refs only; it does not prove either Windows worktree is clean or restorable. Keep issue #28 open until both PCs have separate verified backups and restore tests.
+At the start of the 18 December late-morning refresh, both primary refs pointed to `afd56f53367a831319ac731423f4f2b93edf7b47` and compared 0 ahead / 0 behind. The audit report records the exact baseline and the documentation-only fast-forward that followed. This confirms GitHub refs only; it does not prove either Windows worktree is clean or restorable. Keep issue #28 open until both PCs have separate verified backups and restore tests.
 
 The repository rulesets endpoint returned zero active rulesets. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Therefore, the effective required reviews, status checks, conversation resolution, bypass policy, force-push restrictions, and deletion restrictions are **unverified**. A `protected=true` branch summary is not proof of the exact rules enforced.
 
