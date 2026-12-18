@@ -7,7 +7,7 @@
 
 ## Executive status
 
-- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `c04c3547376c6da04ef966bb5ab039bfab07eb22` (0 ahead / 0 behind).
+- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `052613d6268007448adb89a53c855df1b66fa584` (0 ahead / 0 behind).
 - The live branch listing contained 11 refs: `main`, `developer`, and nine secondary refs.
 - No open PRs remain after draft documentation PRs #120 and #122 were closed as superseded without merging; their source branches and PR records are retained.
 - PR #119 merged. PR #121 is closed without merging and its source branch remains present.
@@ -19,8 +19,8 @@
 
 | Ref | SHA at verification | Branch summary | Relationship |
 |---|---|---|---|
-| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | Default branch |
-| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | 0 ahead / 0 behind `main` |
+| `main` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | Default branch |
+| `developer` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | 0 ahead / 0 behind `main` |
 
 The `developer` update was a non-force fast-forward with an expected-head check against its prior SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`. GitHub confirmed the ref update succeeded, and the subsequent compare returned `status=identical`, `ahead_by=0`, and `behind_by=0`. No history was rewritten.
 
@@ -56,7 +56,7 @@ Before merging any PR, fetch its current head and require all applicable checks 
 
 ## CI and security
 
-The check-runs endpoint returned 24 records for the primary SHA, with a mixture of completed successes and queued/in-progress entries. The push-run endpoint returned successful completed runs and an active CodeQL run. No failure was returned in the latest query, but the full exact-SHA check set was not complete at capture.
+At the audit checkpoint, the exact primary SHA returned 22 check-run records: 20 completed successfully and 2 remained in progress. The combined status was pending. Recheck the current SHA and all applicable CI jobs before any future merge; do not treat in-progress checks as passing.
 
 The CodeQL Action update to immutable upstream v4.39.7 was merged through PR #117. This does not establish that there are no other security alerts.
 
