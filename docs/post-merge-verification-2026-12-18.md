@@ -7,14 +7,14 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `712c77e955b348b3258f700f0752c68329c100ae` | Default branch |
-| `developer` | `712c77e955b348b3258f700f0752c68329c100ae` | Identical to `main` |
+| `main` | `afd56f53367a831319ac731423f4f2b93edf7b47` | Default branch |
+| `developer` | `afd56f53367a831319ac731423f4f2b93edf7b47` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `712c77e955b348b3258f700f0752c68329c100ae` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `afd56f53367a831319ac731423f4f2b93edf7b47` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
-The latest inventory contains 13 refs: the two primary branches and eleven secondary branches. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
+The latest inventory contains 14 refs: the two primary branches and twelve secondary refs. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
 
 At the initial capture, documentation PRs #120 and #122 were open as drafts. Both were later closed as superseded without merging after their content was incorporated into the primary and secondary refs. Their source branches and pull-request records were retained.
 
@@ -22,7 +22,7 @@ PR #119 merged; PR #121 closed without merging. Closed PR records are history an
 
 ## CI and governance
 
-The exact commit check collection returned both completed successes and queued/in-progress runs, including CodeQL. Do not describe the latest check set as fully green until every applicable run on the exact current SHA has completed successfully. Re-fetch exact-head checks before changing a draft PR's state or merging.
+At exact primary checkpoint `afd56f53367a831319ac731423f4f2b93edf7b47`, 24 check-run records were returned: 22 successful and 2 in progress, with no failures. CI is commit-specific; recheck the remaining runs before declaring the set fully green. Re-fetch exact-head checks before changing a draft PR's state or merging.
 
 The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Branch summaries say `protected=true`, but effective required reviews, required checks, bypass permissions, force-push restrictions, and branch-deletion restrictions remain unverified.
 
@@ -46,7 +46,7 @@ PRs #120 and #122 were closed as superseded without merging. Their documentation
 
 ## Latest inventory follow-up — 18 December 2026
 
-The current inventory contains 13 refs: `main`, `developer`, and eleven secondary branches. The `docs/current-state-audit-2026-12-18` branch has separate audit history; its principal current docs were refreshed from `main`, but GitHub still reports divergent branch history. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
+The current inventory contains 14 refs: `main`, `developer`, and twelve secondary refs. The `docs/current-state-audit-2026-12-18` branch has separate, divergent audit history. The `docs/final-primary-sync-2026-12-18` ref is identical to the primary commit and is the one possible retirement candidate after checking external use; no branch-delete action is available. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
 
 
-The additional `docs/current-state-audit-2026-12-18` ref has separate audit history and remains divergent from `main` in GitHub's comparison. Preserve it pending full ancestry and content review; no branch was deleted.
+The `docs/current-state-audit-2026-12-18` ref retains separate, divergent audit history. The `docs/final-primary-sync-2026-12-18` ref is the exact primary-ref duplicate and a cleanup candidate, but it remains because branch deletion is unavailable. No branch was deleted.
