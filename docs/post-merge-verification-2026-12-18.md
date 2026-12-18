@@ -21,6 +21,7 @@
 |---|---|---|---|
 | `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Default |
 | `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | `protected=true` | 1 commit behind main |
+| `docs/branch-health-developer-2026-12-18` | `c636f67d900929e3a73729c9496cdd75dd4ef299` | `protected=false` | PR #122; documentation-only proposal to developer |
 
 The one-commit difference is the documentation-only PR #119 merge. PR #120 proposes another documentation-only commit to `main`. Do not synchronize, fast-forward, reset, rebase, or force-push `developer` until issue #28's two-PC independent backup, SHA-256 verification, and successful restore-test requirements are evidenced.
 
