@@ -32,16 +32,16 @@ Ahead/behind compares each secondary branch with `main` at this report's snapsho
 |---|---|---:|---:|---|
 | `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | 0 | 0 | Keep; default |
 | `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | 0 | 1 | Keep; protected primary |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | `e508aaef77c2fa3f117740091460d02d9e2dd417` | 40 | 465 | Preserve unique CodePilot/recovery commits |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `5015f9d5eca1eee32db64338d3bc444b4331a331` | 5 | 10 | Superseded purpose; preserve unique commits pending backup/content review |
-| `docs/branch-health-refresh-2026-12-18` | `b0c4f0c8d3ee658fba51001bde769631eaf87fdb` | 10 | 0 | Open draft PR #120; retain through review |
-| `docs/live-github-audit-2026-12-07` | `2dd0b76b8033a954a7aa086359e6ff09a28c711d` | 6 | 39 | Preserve historical audit |
-| `docs/live-github-audit-2026-12-12` | `d690930d1b24b4a1eaab840fad60c3a88f9ef882` | 6 | 13 | Preserve dated audit |
-| `docs/post-merge-audit-2026-12-18` | `09f5b1f1baa46c00c03285a0471d49b9e74eedfe` | 5 | 0 | Closed duplicate PR #121 branch; retain pending content comparison |
-| `docs/repository-status-2026-12-10` | `5a36b32506e2196f4eabdc6c01fc3174c4b27990` | 10 | 27 | Preserve governance history |
-| `fix/form-demo-safety-script-path-2026-12-12` | `52fe16c9622ef00cc16847e66ef28d813bd567ac` | 7 | 14 | Superseded purpose; preserve unique commits pending backup/content review |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | `1c70b7ebae60195a42aca2bead0a941782c41cb4` | 42 | 465 | Preserve unique CodePilot/recovery commits |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `a8d9885e5635fc9752cbe758ebdf5af040f1168b` | 7 | 10 | Superseded purpose; preserve unique commits pending backup/content review |
+| `docs/branch-health-refresh-2026-12-18` | `9f4721e70982f13f36eb9bc2b25ebdbd58300819` | 20 | 0 | Open draft PR #120; retain through review |
+| `docs/live-github-audit-2026-12-07` | `cd5050c62e64cee040706e1b5602602ca1e17599` | 8 | 39 | Preserve historical audit |
+| `docs/live-github-audit-2026-12-12` | `4f3cf8acbefba0b62bfa910f11747532ab365d2d` | 8 | 13 | Preserve dated audit |
+| `docs/post-merge-audit-2026-12-18` | `9e2511d132f309abe99af4fcf55e7558904d2848` | 8 | 0 | Closed duplicate PR #121 branch; retain pending content comparison |
+| `docs/repository-status-2026-12-10` | `6092cb7317d77c9ef43be0ad86f57449c2b573b9` | 12 | 27 | Preserve governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | `441425cacb5e9ea0270bd2edd020da1baa598607` | 9 | 14 | Superseded purpose; preserve unique commits pending backup/content review |
 
-All six pre-existing secondary branches contain the dated branch-health snapshot. PR #120 proposes adding the same snapshot to `main`. Every history-bearing branch still has commits not reachable from `main`.
+All eight pre-existing secondary branches now contain the refreshed branch-health snapshot. PR #120 proposes the update to `main`; PR #122 proposes it to protected `developer`. Every history-bearing branch still has commits not reachable from `main`.
 
 The archive, dated audit, and governance refs preserve unique history. The Dependabot and form-safety refs are superseded in purpose but still contain unique branch-only commits. Do not delete them until independent backups for both PCs are verified and their unique commits have received content-level review.
 
@@ -52,7 +52,7 @@ The repository's branch-cleanup workflow is report-only. The connected GitHub in
 ## Pull requests, checks, and issues
 
 - PR #119 merged successfully; its exact head passed 14/14 check-run records before merge.
-- PR #120 is the only open PR and remains draft pending final documentation review and fresh exact-head checks.
+- PR #120 and PR #122 are the two open draft documentation PRs; #120 targets `main`, and #122 targets protected `developer`.
 - PR #121 is closed as a duplicate; no source code or learning content was discarded.
 - The five push workflows on PR #119's main merge SHA all completed successfully, including CodeQL, CodePilot tests, repository consistency, local-only form-demo safety, and root gitignore validation.
 - At the last check capture for PR #120 head `b0c4f0c8d3ee658fba51001bde769631eaf87fdb`, 12/13 returned check runs had succeeded; CodeQL was in progress and no failures were reported. The final docs commit will trigger another check cycle.
