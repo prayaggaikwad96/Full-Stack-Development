@@ -7,10 +7,10 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `052613d6268007448adb89a53c855df1b66fa584` | Default branch |
-| `developer` | `052613d6268007448adb89a53c855df1b66fa584` | Identical to `main` |
+| `main` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | Default branch |
+| `developer` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `052613d6268007448adb89a53c855df1b66fa584` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `3d30f3a8f353448f7a93b6cb631618edfb012dbb` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
@@ -22,7 +22,7 @@ PR #119 merged; PR #121 closed without merging. Closed PR records are history an
 
 ## CI and governance
 
-At the `052613d6268007448adb89a53c855df1b66fa584` audit checkpoint, the exact commit check collection returned 22 records: 20 completed successfully and 2 remained in progress. Do not describe the check set as fully green until both active checks finish successfully. Re-fetch exact-head checks before any future merge.
+The exact commit check collection returned both completed successes and queued/in-progress runs, including CodeQL. Do not describe the latest check set as fully green until every applicable run on the exact current SHA has completed successfully. Re-fetch exact-head checks before changing a draft PR's state or merging.
 
 The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Branch summaries say `protected=true`, but effective required reviews, required checks, bypass permissions, force-push restrictions, and branch-deletion restrictions remain unverified.
 
@@ -42,3 +42,8 @@ This report records remote GitHub evidence only. It does not certify local synch
 ## Subsequent cleanup
 
 PRs #120 and #122 were closed as superseded without merging. Their documentation was published to `main` and `developer`, and the shared branch-health and post-merge verification reports were distributed to all 11 branch refs. No PR record or unique-history branch was deleted.
+
+
+## Latest inventory follow-up — 18 December 2026
+
+The current inventory contains 12 refs: `main`, `developer`, and ten secondary branches. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120 and #122 are closed as superseded without merging; no open PRs remain.
