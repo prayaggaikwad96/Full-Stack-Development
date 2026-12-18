@@ -4,12 +4,12 @@
 **Audit capture:** 18 December 2026, 11:30 IST (Asia/Kolkata)  
 **Scope:** Live remote GitHub metadata, branch refs and comparisons, pull requests, exact-SHA workflow runs, ruleset enumeration, and published documentation. Local workstations and independent backups are outside this remote audit.
 
-> **Snapshot boundary:** SHAs and ahead/behind counts below describe the repository immediately before this documentation refresh, at primary SHA \`01c8ecc159350e0e6d43afd461b7c4530c14c25d\`. This report is then updated on every branch. Re-fetch refs after the writes for the resulting heads. CI records below apply only to the pre-refresh SHA.
+> **Snapshot boundary:** SHAs and ahead/behind counts below describe the repository immediately before this documentation refresh, at primary SHA `01c8ecc159350e0e6d43afd461b7c4530c14c25d`. This report is then updated on every branch. Re-fetch refs after the writes for the resulting heads. CI records below apply only to the pre-refresh SHA.
 
 ## Executive status
 
-- Default branch: \`main\`; repository visibility: public.
-- At capture, \`main\` and lowercase \`developer\` pointed to the same commit: \`01c8ecc159350e0e6d43afd461b7c4530c14c25d\` (0 ahead / 0 behind).
+- Default branch: `main`; repository visibility: public.
+- At capture, `main` and lowercase `developer` pointed to the same commit: `01c8ecc159350e0e6d43afd461b7c4530c14c25d` (0 ahead / 0 behind).
 - Branch inventory: **14 refs** — two primary refs and twelve secondary refs.
 - Open pull requests: **0**.
 - Open repository issues: **5** — #28, #37, #53, #64, and #66.
@@ -21,33 +21,33 @@
 
 | Branch | SHA at capture | Default | Branch summary | Relationship |
 |---|---|---:|---|---|
-| \`main\` | \`01c8ecc159350e0e6d43afd461b7c4530c14c25d\` | Yes | \`protected=true\` | Default/published source |
-| \`developer\` | \`01c8ecc159350e0e6d43afd461b7c4530c14c25d\` | No | \`protected=true\` | Same exact commit as \`main\` |
+| `main` | `01c8ecc159350e0e6d43afd461b7c4530c14c25d` | Yes | `protected=true` | Default/published source |
+| `developer` | `01c8ecc159350e0e6d43afd461b7c4530c14c25d` | No | `protected=true` | Same exact commit as `main` |
 
-The two primary refs were identical by SHA at audit capture. The case-sensitive uppercase ref \`Developer\` is absent. A \`protected=true\` summary flag is not proof that specific protection rules are enabled; see **Branch protection and security limits**.
+The two primary refs were identical by SHA at audit capture. The case-sensitive uppercase ref `Developer` is absent. A `protected=true` summary flag is not proof that specific protection rules are enabled; see **Branch protection and security limits**.
 
 ## Complete live branch inventory
 
-Commit comparisons use \`main\` as the base and each other branch as the head. “Ahead” means commits unique to that branch relative to \`main\`; “behind” means commits on \`main\` not present in that branch.
+Commit comparisons use `main` as the base and each other branch as the head. “Ahead” means commits unique to that branch relative to `main`; “behind” means commits on `main` not present in that branch.
 
-| Branch | Head SHA | Ahead of \`main\` | Behind \`main\` | Protected summary | Audit disposition |
+| Branch | Head SHA | Ahead of `main` | Behind `main` | Protected summary | Audit disposition |
 |---|---|---:|---:|---|---|
-| \`archive/codepilot-feature-history-before-sync-2026-10-27\` | \`a0d8899\` | 60 | 513 | false | Preserve CodePilot/recovery history |
-| \`dependabot/github_actions/github-actions-minor-and-patch-691d920fc0\` | \`1226a5f\` | 25 | 58 | false | Preserve dependency-update history |
-| \`developer\` | \`01c8ecc\` | 0 | 0 | true | Keep; primary development ref |
-| \`docs/branch-health-developer-2026-12-18\` | \`96ab4ca\` | 23 | 49 | false | Preserve audit/PR-source history |
-| \`docs/branch-health-refresh-2026-12-18\` | \`a0f3562\` | 61 | 48 | false | Preserve audit/PR-source history |
-| \`docs/current-state-audit-2026-12-18\` | \`4d4d216\` | 34 | 15 | false | Preserve separate audit history |
-| \`docs/final-primary-sync-2026-12-18\` | \`01c8ecc\` | 0 | 0 | false | Exact duplicate ref to the primary commit; sole graph-level cleanup candidate |
-| \`docs/live-github-audit-2026-12-07\` | \`d0c8fe1\` | 24 | 87 | false | Preserve dated historical audit |
-| \`docs/live-github-audit-2026-12-12\` | \`595935e\` | 24 | 61 | false | Preserve dated historical audit |
-| \`docs/post-merge-audit-2026-12-18\` | \`c11b5c4\` | 24 | 48 | false | Preserve post-merge review history |
-| \`docs/remote-sync-audit-2026-12-18\` | \`0a9d307\` | 16 | 28 | false | Preserve distinct remote-sync/recovery history |
-| \`docs/repository-status-2026-12-10\` | \`dfbe847\` | 28 | 75 | false | Preserve dated governance history |
-| \`fix/form-demo-safety-script-path-2026-12-12\` | \`918dde0\` | 25 | 62 | false | Preserve form-demo safety remediation history |
-| \`main\` | \`01c8ecc\` | 0 | 0 | true | Keep; default/published source |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | `a0d8899` | 60 | 513 | false | Preserve CodePilot/recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `1226a5f` | 25 | 58 | false | Preserve dependency-update history |
+| `developer` | `01c8ecc` | 0 | 0 | true | Keep; primary development ref |
+| `docs/branch-health-developer-2026-12-18` | `96ab4ca` | 23 | 49 | false | Preserve audit/PR-source history |
+| `docs/branch-health-refresh-2026-12-18` | `a0f3562` | 61 | 48 | false | Preserve audit/PR-source history |
+| `docs/current-state-audit-2026-12-18` | `4d4d216` | 34 | 15 | false | Preserve separate audit history |
+| `docs/final-primary-sync-2026-12-18` | `01c8ecc` | 0 | 0 | false | Exact duplicate ref to the primary commit; sole graph-level cleanup candidate |
+| `docs/live-github-audit-2026-12-07` | `d0c8fe1` | 24 | 87 | false | Preserve dated historical audit |
+| `docs/live-github-audit-2026-12-12` | `595935e` | 24 | 61 | false | Preserve dated historical audit |
+| `docs/post-merge-audit-2026-12-18` | `c11b5c4` | 24 | 48 | false | Preserve post-merge review history |
+| `docs/remote-sync-audit-2026-12-18` | `0a9d307` | 16 | 28 | false | Preserve distinct remote-sync/recovery history |
+| `docs/repository-status-2026-12-10` | `dfbe847` | 28 | 75 | false | Preserve dated governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | `918dde0` | 25 | 62 | false | Preserve form-demo safety remediation history |
+| `main` | `01c8ecc` | 0 | 0 | true | Keep; default/published source |
 
-Eleven secondary refs are **diverged** from \`main\` and retain branch-only commits. The \`docs/final-primary-sync-2026-12-18\` ref is the only additional branch that compares as identical (0 ahead / 0 behind) and points to the same commit as \`main\` and \`developer\`. It is the sole graph-level retirement candidate, subject to checking external references and any local use. No branch was deleted in this pass; the connected GitHub actions do not expose a branch-ref deletion operation.
+Eleven secondary refs are **diverged** from `main` and retain branch-only commits. The `docs/final-primary-sync-2026-12-18` ref is the only additional branch that compares as identical (0 ahead / 0 behind) and points to the same commit as `main` and `developer`. It is the sole graph-level retirement candidate, subject to checking external references and any local use. No branch was deleted in this pass; the connected GitHub actions do not expose a branch-ref deletion operation.
 
 ## Pull requests and issues
 
@@ -69,25 +69,25 @@ Do not close issues simply because remote branch heads match or CI succeeds; eac
 
 ## CI and quality checks
 
-For pre-refresh SHA \`01c8ecc159350e0e6d43afd461b7c4530c14c25d\`, GitHub returned 9 push-triggered workflow-run records: **8 success and 1 pending**. The pending record was CodePilot tests. The five distinct workflow names were Validate root gitignore, Local-only form demo safety, Repository consistency audit, CodePilot tests, and CodeQL.
+For pre-refresh SHA `01c8ecc159350e0e6d43afd461b7c4530c14c25d`, GitHub returned 9 push-triggered workflow-run records: **8 success and 1 pending**. The pending record was CodePilot tests. The five distinct workflow names were Validate root gitignore, Local-only form demo safety, Repository consistency audit, CodePilot tests, and CodeQL.
 
 The repository's combined commit-status endpoint returned no separate status entries. These results are specific to the pre-refresh SHA; documentation commits created by this refresh require their own exact-SHA run verification. A green workflow list does not prove local recovery, semantic equivalence of learning trees, complete security-alert clearance, or policy enforcement.
 
 ## Branch protection and security limits
 
-- Branch summaries reported \`protected=true\` for \`main\` and \`developer\`; all twelve secondary refs reported \`protected=false\`.
+- Branch summaries reported `protected=true` for `main` and `developer`; all twelve secondary refs reported `protected=false`.
 - The repository rulesets endpoint returned an empty array.
-- Detailed classic branch-protection reads for \`main\` and \`developer\` returned HTTP 403 to this integration.
+- Detailed classic branch-protection reads for `main` and `developer` returned HTTP 403 to this integration.
 - Therefore, required pull-request approvals, exact required status-check contexts, bypass permissions, conversation-resolution rules, force-push restrictions, and branch-deletion restrictions are **unverified**. Verify them directly in GitHub Repository Settings → Rules / Rulesets.
 - Full Dependabot-alert, code-scanning-alert, secret-scanning-alert, dependency-graph, and push-protection inventories were not available through this audit. No zero-alert or full-security-compliance claim is made.
 
-The prepared \`docs/github-main-branch-ruleset.json\` remains a template unless GitHub Settings shows an active ruleset. A \`protected=true\` branch summary is not enough to certify the intended policy.
+The prepared `docs/github-main-branch-ruleset.json` remains a template unless GitHub Settings shows an active ruleset. A `protected=true` branch summary is not enough to certify the intended policy.
 
 ## Cleanup decision
 
-The scheduled/manual \`.github/workflows/cleanup-redundant-branches.yml\` workflow is explicitly an audit-only workflow: it has read-only contents permission and reports branch reachability without deleting refs. It never deletes, rewrites, or force-updates branches.
+The scheduled/manual `.github/workflows/cleanup-redundant-branches.yml` workflow is explicitly an audit-only workflow: it has read-only contents permission and reports branch reachability without deleting refs. It never deletes, rewrites, or force-updates branches.
 
-No repository file was removed: the dated audit documents, branch-preservation records, nested-tree comparison artifacts, and recovery material are retained because their historical or recovery value has not been disproven. Eleven secondary refs contain branch-only commits and must be preserved. The \`docs/final-primary-sync-2026-12-18\` branch is identical to the primary commit and is the only graph-level cleanup candidate; no delete operation was available through this connected GitHub action set, so it was retained.
+No repository file was removed: the dated audit documents, branch-preservation records, nested-tree comparison artifacts, and recovery material are retained because their historical or recovery value has not been disproven. Eleven secondary refs contain branch-only commits and must be preserved. The `docs/final-primary-sync-2026-12-18` branch is identical to the primary commit and is the only graph-level cleanup candidate; no delete operation was available through this connected GitHub action set, so it was retained.
 
 ## Local workstations and recovery
 
@@ -103,7 +103,7 @@ Keep issue #28 open. Do not reset, force-push, rewrite history, or delete recove
 
 ## Documentation distribution and maintenance
 
-This shared branch-health file is refreshed on all 14 remote branch refs without replacing branch-specific code, examples, or historical reports. The refresh updates only this report on each branch, preserving unique tree content and commit history. The primary README is refreshed on \`main\`; \`developer\` and the identical \`docs/final-primary-sync-2026-12-18\` ref are advanced to the same resulting primary commit without rewriting history.
+This shared branch-health file is refreshed on all 14 remote branch refs without replacing branch-specific code, examples, or historical reports. The refresh updates only this report on each branch, preserving unique tree content and commit history. The primary README is refreshed on `main`; `developer` and the identical `docs/final-primary-sync-2026-12-18` ref are advanced to the same resulting primary commit without rewriting history.
 
 Before additional cleanup or synchronization:
 1. Verify effective branch rules and current security alerts in GitHub Settings.
