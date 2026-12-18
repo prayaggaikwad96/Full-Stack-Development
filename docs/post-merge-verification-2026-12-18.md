@@ -9,9 +9,9 @@
 
 - PR #119 merged by squash at `f01b5cc25939648e0225d9c26248f97a83371808`; the merge contained documentation changes only.
 - `main` is 1 documentation-only commit ahead of lowercase `developer` at `3ddc16c05addc646af74473cd5e8865dec7322aa`.
-- PR #120 is the only open draft documentation PR and carries the updated README, live audit, protection guide, and branch-health snapshot.
+- PR #120 is an open draft documentation PR to `main`; PR #122 is a separate draft documentation PR to protected `developer`. Both carry the refreshed branch-health snapshot.
 - PR #121 was closed without merging as a duplicate. Its source branch remains for content comparison; the closed PR record is retained as historical context.
-- The branch inventory contains 10 refs: two primary branches, six pre-existing secondary branches, the PR #120 branch, and the closed duplicate PR #121 branch.
+- The branch inventory now contains 11 refs: two primary branches, six historical/feature secondary branches, the PR #120 branch, the closed duplicate PR #121 branch, and the new PR #122 documentation branch.
 - Five push workflows on PR #119's main merge commit completed successfully. The latest queried PR #120 head `b0c4f0c8d3ee658fba51001bde769631eaf87fdb` had 12/13 check runs successful, with CodeQL in progress and no failures; later documentation commits require fresh exact-head checks.
 - Issues #28, #37, #53, #64, and #66 remain open.
 
