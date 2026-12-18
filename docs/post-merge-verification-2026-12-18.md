@@ -7,10 +7,10 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | Default branch |
-| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | Identical to `main` |
+| `main` | `052613d6268007448adb89a53c855df1b66fa584` | Default branch |
+| `developer` | `052613d6268007448adb89a53c855df1b66fa584` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `c04c3547376c6da04ef966bb5ab039bfab07eb22` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `052613d6268007448adb89a53c855df1b66fa584` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
@@ -22,7 +22,7 @@ PR #119 merged; PR #121 closed without merging. Closed PR records are history an
 
 ## CI and governance
 
-The exact commit check collection returned both completed successes and queued/in-progress runs, including CodeQL. Do not describe the latest check set as fully green until every applicable run on the exact current SHA has completed successfully. Re-fetch exact-head checks before changing a draft PR's state or merging.
+At the `052613d6268007448adb89a53c855df1b66fa584` audit checkpoint, the exact commit check collection returned 22 records: 20 completed successfully and 2 remained in progress. Do not describe the check set as fully green until both active checks finish successfully. Re-fetch exact-head checks before any future merge.
 
 The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Branch summaries say `protected=true`, but effective required reviews, required checks, bypass permissions, force-push restrictions, and branch-deletion restrictions remain unverified.
 
