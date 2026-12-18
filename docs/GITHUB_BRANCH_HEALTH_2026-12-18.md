@@ -87,3 +87,10 @@ This branch-health report is the shared current snapshot intended to be present 
 
 ---
 This report is a point-in-time remote audit. It does not certify local worktrees, backup restoration, effective protection enforcement, or a zero-alert security posture.
+
+## Follow-up after the initial audit capture
+
+- Draft PRs #120 and #122 were closed as superseded without merging after their documentation was published on the primary branches and distributed across all 11 refs. Their PR records and source branches were retained.
+- The post-merge verification report is available at [`post-merge-verification-2026-12-18.md`](post-merge-verification-2026-12-18.md) on every branch.
+- The final branch listing remains 11 refs. No secondary branch was deleted because each retains unique branch-only commits or a retained review/recovery purpose.
+- The remote `main` and lowercase `developer` refs were verified identical at the synchronization checkpoint recorded above. Their final documentation-only follow-up changes are kept aligned by non-force fast-forward updates.
