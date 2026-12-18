@@ -84,7 +84,7 @@ The live branch listing returned 13 refs at audit capture:
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
-| `docs/remote-sync-audit-2026-12-18` | 6 commits ahead / 2 behind `main`; contains distinct local recovery checklist changes | Preserve unique content |
+| `docs/remote-sync-audit-2026-12-18` | 10 commits ahead / 13 behind `main`; closed PR #123 source with distinct recovery checklist changes | Preserve unique content |
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-safety fix with unique commits | Preserve pending backup/content review |
 
@@ -106,7 +106,7 @@ Use GitHub Settings → Rules / Rulesets to verify the effective policy. The `pr
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles the Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
 - [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - On 17 December 2026, PR #117 upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`. GitHub's upstream release notes identify this release as the fix for GHSA-r4rr-x8p7-qv2x.
-- After the non-force fast-forward, `main` and `developer` were verified identical at `712c77e955b348b3258f700f0752c68329c100ae`. At the `712c77e955b348b3258f700f0752c68329c100ae` checkpoint, the exact-SHA check-runs endpoint returned 22 records: 18 successful and 4 in progress. Do not claim all checks are green until the remaining runs complete.
+- After the non-force fast-forward, `main` and `developer` were verified identical at `712c77e955b348b3258f700f0752c68329c100ae`. At the `712c77e955b348b3258f700f0752c68329c100ae` checkpoint, the exact-SHA check-runs endpoint returned 22 records: 20 successful and 2 in progress. Do not claim all checks are green until the remaining runs complete.
 - CI results are commit-specific. Verify the exact PR head before every merge; after merging, verify the new target-branch checks separately.
 - The nested-tree workflow is a report-only comparison, not an equality gate. Review its report when learning-tree changes are proposed.
 - Complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection, and account-level security inventories remain unavailable through the connected integration. Do not claim zero alerts or complete security clearance; review each repository's Security tab and Security and analysis settings directly.
