@@ -7,22 +7,22 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | Default branch |
-| `developer` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | Identical to `main` |
+| `main` | `712c77e955b348b3258f700f0752c68329c100ae` | Default branch |
+| `developer` | `712c77e955b348b3258f700f0752c68329c100ae` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `712c77e955b348b3258f700f0752c68329c100ae` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
-The latest inventory contains 13 refs: the two primary branches and eleven secondary branches. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
+The branch inventory at the baseline capture contained 13 refs: two primary branches, ten retained history branches, and the temporary PR #124 source branch. The repository deletes PR source heads on merge. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
 
-At the initial capture, documentation PRs #120 and #122 were open as drafts. Both were later closed as superseded without merging after their content was incorporated into the primary and secondary refs. Their source branches and pull-request records were retained.
+PRs #120, #122, and #123 were closed unmerged as superseded; their source branches and PR records remain retained. PR #124 is the current draft documentation refresh at the latest snapshot.
 
 PR #119 merged; PR #121 closed without merging. Closed PR records are history and are not cleanup targets.
 
 ## CI and governance
 
-The exact commit check collection returned both completed successes and queued/in-progress runs, including CodeQL. Do not describe the latest check set as fully green until every applicable run on the exact current SHA has completed successfully. Re-fetch exact-head checks before changing a draft PR's state or merging.
+At checkpoint `712c77e955b348b3258f700f0752c68329c100ae`, the exact primary SHA returned 22 checks: 18 successful and four in progress. Re-fetch exact-head checks before merging; a later SHA needs fresh checks.
 
 The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Branch summaries say `protected=true`, but effective required reviews, required checks, bypass permissions, force-push restrictions, and branch-deletion restrictions remain unverified.
 
