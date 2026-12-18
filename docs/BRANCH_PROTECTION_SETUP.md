@@ -1,7 +1,7 @@
 # Protecting main and developer
 
 **Prepared:** 18 December 2026  
-**Live verification:** 18 December 2026
+**Live verification:** 18 December 2026 (after PR #119 merge; follow-up documentation PR proposed)
 
 ## Current remote evidence
 
@@ -9,10 +9,10 @@ The repository is `prayaggaikwad96/Full-Stack-Development`. The default branch i
 
 | Ref | Current SHA | Branch summary | Required status checks |
 | --- | --- | --- | --- |
-| `main` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | `protected=true` | Detailed read blocked (HTTP 403) |
+| `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Detailed read blocked (HTTP 403) |
 | `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | `protected=true` | Detailed read blocked (HTTP 403) |
 
-The remote refs are synchronized (0 ahead / 0 behind). This is not proof that either Windows worktree is clean or that the two-PC backup/restore requirements in issue #28 are complete. Do not close issue #28 or delete recovery history based only on remote ref equality.
+PR #119 merged on 18 December 2026 at `f01b5cc25939648e0225d9c26248f97a83371808`; its parent was the former shared primary SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`. At this baseline, `main` is 1 commit ahead of `developer` and `developer` is 0 commits ahead. This follow-up documentation PR adds one more documentation-only commit to `main` if merged. Do not synchronize or fast-forward `developer` until issue #28's independent backup, SHA-256, and restore-test requirements are evidenced. These are remote refs only; neither Windows worktree has been inspected or certified.
 
 The repository rulesets API returned **zero active rulesets**. Direct reads of classic branch-protection details return HTTP 403 to the connected GitHub integration. The connector also has no action for creating or updating branch protections/rulesets. Therefore, the boolean `protected=true` flag does not prove that pull requests, exact required checks, review conversations, bypass limits, deletion restrictions, or non-fast-forward restrictions are configured as intended.
 
@@ -82,3 +82,8 @@ The repository's `.github/dependabot.yml` currently checks GitHub Actions weekly
 ## Solo-maintainer note
 
 The zero-approval setting is a deliberate solo-maintainer accommodation, not a claim that independent review occurred. Request an independent human review whenever one is available. When a qualified second reviewer becomes available consistently, update CODEOWNERS and increase the required approval count.
+
+
+## Documentation distribution — 18 December 2026
+
+The branch-health snapshot `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` is present on all six history-bearing secondary branches. This pull request proposes adding the same snapshot to protected `main`. Lowercase `developer` remains unchanged while issue #28's recovery gate is open; do not bypass its protection or move that ref solely to make branch counts appear synchronized.
