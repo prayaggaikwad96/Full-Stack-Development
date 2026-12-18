@@ -45,11 +45,11 @@ The live branch-list response returned the following nine branches. Ahead/behind
 
 The Dependabot and form-demo refs are the only identified retirement candidates. The 18 December audit branch is temporary review work for draft PR #119 and is expected to be removed by GitHub automatically when that PR is merged, because `delete_branch_on_merge=true`. Their branch-only commits are no longer needed for current behavior because the corresponding security and form-safety changes are superseded on `main`. However, the repository's still-open issue #28 requires independent backup, SHA-256, and restore-test evidence before destructive cleanup. No direct branch deletion was performed: the connected GitHub action set has no branch-deletion operation. Once issue #28's backup gate is met, review these two refs again and delete them through GitHub's Branches UI. Preserve the archive and all dated documentation refs unless a separate content-level retention review proves their unique commits are safely archived.
 
-GitHub's `delete_branch_on_merge=true` setting is enabled. It automatically removes eligible merged PR head branches; it does not remove branches from closed-unmerged PRs. Zero open PRs are currently reported.
+GitHub's `delete_branch_on_merge=true` setting is enabled. It automatically removes eligible merged PR head branches; it does not remove branches from closed-unmerged PRs. The only open PR is draft #119, whose head is this audit branch.
 
 ## Pull requests and issue trackers
 
-- Current open PR count: **0**.
+- Current open PR count: **1** — draft PR [#119](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/119), which carries this audit update.
 - Historical PRs #35 and #94 remain closed without merging. Do not reopen or delete closed PR records merely to reduce counts.
 - Current open issues: **#28, #37, #53, #64, and #66**.
 - #28 tracks two-PC backup, hash verification, restore tests, and branch-retention prerequisites.
