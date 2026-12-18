@@ -1,59 +1,42 @@
-# Post-merge repository verification — 18 December 2026 (live recheck)
+# Post-merge verification — 18 December 2026
 
-**Repository:** [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)  
-**Verification baseline:** live recheck after PR #119 merged and PR #121 closed without merging  
-**Current primary SHA:** `f01b5cc25939648e0225d9c26248f97a83371808`  
-**Scope:** Remote GitHub refs, branch comparisons, open PRs/issues, CI evidence, and repository governance. No local worktree or external backup is certified.
+**Repository:** [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
+**Verification scope:** Remote GitHub state only; local worktrees and independent backups are not certified.
 
-## Summary
+## Current primary refs
 
-- `main` and lowercase `developer` are identical at `f01b5cc25939648e0225d9c26248f97a83371808` (0 ahead / 0 behind).
-- The live branch inventory contains 11 refs: two primary branches and nine secondary branches with unique history.
-- PR #120 is an open draft documentation PR to `main`; its current head has 12/13 checks successful, with CodeQL in progress.
-- PR #122 is an open draft documentation PR to `developer`; its current head has 14/14 checks successful, but the branch is 1 ahead / 1 behind the current base.
-- PR #121 is closed without merging; its source branch remains because it has unique documentation commits.
-- The current main commit has 24/24 successful check-run records.
-- Issues #28, #37, #53, #64, and #66 remain open.
+| Branch | Baseline SHA | Status |
+|---|---|---|
+| `main` | `5cfade3ea599b8f8f988f5125276a668e9738e0c` | Default branch |
+| `developer` | `5cfade3ea599b8f8f988f5125276a668e9738e0c` | Identical to `main` |
 
-## Primary refs
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to `5cfade3ea599b8f8f988f5125276a668e9738e0c` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
-| Ref | SHA | Protection summary | Relationship |
-|---|---|---|---|
-| `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Default |
-| `developer` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Identical to main |
+## Branch inventory and pull requests
 
-The GitHub API comparison reports 0 ahead / 0 behind. Uppercase `Developer` is absent. Remote ref equality does not complete issue #28: both Windows worktrees, local-only changes, backups, hashes, and restore tests are still unverified.
+The live inventory at the post-update capture contained 11 refs: the two primary branches and nine secondary branches. The current common inventory, purposes, and retention decisions are in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md).
 
-## Branch retention
+Open documentation pull requests at capture:
+- [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120): draft documentation refresh targeting `main`.
+- [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122): draft shared branch-health snapshot targeting `developer`.
 
-The live inventory has 11 refs. All nine secondary branches contain commits not reachable from `main`. The CodePilot archive, dated audit refs, repository-status ref, form-safety ref, Dependabot ref, and documentation PR/history refs remain preserved. No branch is proven disposable by ancestry alone.
+PR #119 merged; PR #121 closed without merging. Closed PR records are history and are not cleanup targets.
 
-Do not delete the historical archive or any unique-history ref until its full content and commit set have been reviewed and a private, independently restorable backup has been verified. No branch was deleted or rewritten in this recheck.
+## CI and governance
 
-## Pull requests and checks
+The exact commit check collection returned both completed successes and queued/in-progress runs, including CodeQL. Do not describe the latest check set as fully green until every applicable run on the exact current SHA has completed successfully. Re-fetch exact-head checks before changing a draft PR's state or merging.
 
-- PR #119 merged successfully.
-- PR #120 is open and draft, targets `main`, and changes five documentation files. Its current exact head is `fa71866a51463810deccc3f3b47fd990277d9b8a`; 12 of 13 returned checks succeeded, and CodeQL analysis is still running.
-- PR #122 is open and draft, targets `developer`, and changes one branch-health document. Its current exact head is `c636f67d900929e3a73729c9496cdd75dd4ef299`; all 14 returned checks succeeded. Its branch was created from the previous developer head and compares 1 ahead / 1 behind the current primary refs.
-- PR #121 is closed unmerged as a duplicate; its source branch is retained as historical documentation evidence.
-- Current main commit `f01b5cc25939648e0225d9c26248f97a83371808`: 24/24 returned check-run records succeeded.
+The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Branch summaries say `protected=true`, but effective required reviews, required checks, bypass permissions, force-push restrictions, and branch-deletion restrictions remain unverified.
 
-Keep the draft PRs open for exact-diff and base-relationship review. A green check on an older head does not validate a later commit.
+## Retention and cleanup
 
-## Governance and security
+No secondary branch is proven safe to delete. All secondary refs contain branch-only commits. The archive, historical audit, governance, Dependabot, form-safety, and documentation review branches retain unique history. Preserve these until branch-specific content has been reviewed and independent restorable backups are verified.
 
-Both primary branch summaries report `protected=true`. The repository rulesets endpoint returned zero active rulesets. Direct reads of classic branch-protection details returned HTTP 403 to the connected integration. Effective required checks, PR approvals, conversation resolution, bypass policy, force-push restrictions, and deletion enforcement therefore remain unverified.
+No branch was deleted, force-pushed, reset, or rewritten. The connected integration does not expose a branch-ref deletion action.
 
-Complete Dependabot, code-scanning, secret-scanning, dependency-graph, and push-protection inventories were not available through this integration. No zero-alert or complete-security-clearance claim is made.
+## Local recovery
 
-## Local recovery and remaining owner actions
+Neither Windows PC's worktree was inspected. Uncommitted, untracked, ignored, nested-repository, and local-only commit state is unknown. Independent backups, SHA-256 verification, and restore tests have not been evidenced. Keep issue #28 open until both PCs have separate private backups and successful restore tests.
 
-Neither Windows PC's worktree was inspected. Staged, unstaged, untracked, ignored, nested-repository, and local-only commit states remain unknown. Independent external backups, SHA-256 verification, and restore tests have not been evidenced. Keep issue #28 open; do not upload private backup archives to this public repository.
-
-1. Verify both PC worktrees and create separate private Git/ref and full-working-tree backups.
-2. Verify SHA-256 hashes and restore each backup into a separate test location.
-3. Verify effective `main` and `developer` protection in GitHub Settings → Rules / Rulesets.
-4. Review Security and analysis settings and complete alert inventories.
-5. Revisit superseded branches only after full content review and independent backup verification.
-
-This is a remote-only verification. It does not certify local worktrees, external backups, effective protection enforcement, or zero security alerts.
+---
+This report records remote GitHub evidence only. It does not certify local synchronization, backup recovery, effective protection enforcement, or a zero-alert security posture.
