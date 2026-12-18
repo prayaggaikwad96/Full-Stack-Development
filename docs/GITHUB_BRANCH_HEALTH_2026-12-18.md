@@ -9,7 +9,7 @@
 - The default branch is `main`; the intended development branch is lowercase `developer`. The uppercase `Developer` ref is absent.
 - After two non-force, expected-head-checked fast-forward updates, `main` and `developer` were verified identical at SHA `5cfade3ea599b8f8f988f5125276a668e9738e0c` (0 ahead / 0 behind). The first fast-forward brought `developer` to the then-current `main`; the second included the documentation refresh and this shared health snapshot.
 - The live branch listing contained 11 refs: two primary refs and nine secondary refs. The shared snapshot was then propagated to each secondary branch without removing branch-only history.
-- Two draft documentation pull requests were open at audit capture: [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) targeting `main`, and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) targeting `developer`.
+- Draft documentation PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) were later closed as superseded without merging after their docs were published on the primary and secondary refs. Their PR records and source branches are retained.
 - PR #119 had merged; PR #121 was closed without merging. Closed PR records are history and are not deletion targets.
 - Five issues remained open: #28 (two-PC recovery), #37 (account-wide health), #53 (branch governance), #64 (security remediation), and #66 (account-wide audit).
 - No secondary branch was proven safe to delete. Every secondary ref retained branch-only commits at the comparison point.
@@ -32,8 +32,8 @@ The equality is a remote GitHub ref comparison. It does not prove that either PC
 | `developer` | Primary development branch | Keep; keep aligned with `main` by safe fast-forward after reviewed changes |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | CodePilot project and recovery history; many commits are not reachable from `main` | Preserve |
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch; retains unique commits | Preserve until backup and content review |
-| `docs/branch-health-developer-2026-12-18` | Source branch for draft PR #122 | Keep through PR review; snapshot-only work |
-| `docs/branch-health-refresh-2026-12-18` | Source branch for draft PR #120; contains README, governance, and audit documentation changes | Keep through PR review |
+| `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; common snapshot distributed | Preserve source branch and closed PR record |
+| `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; its docs and post-merge report were incorporated | Preserve source branch and closed PR record |
 | `docs/live-github-audit-2026-12-07` | Historical audit snapshot | Preserve as history |
 | `docs/live-github-audit-2026-12-12` | Historical audit snapshot | Preserve as history |
 | `docs/post-merge-audit-2026-12-18` | Source branch for closed duplicate PR #121; distinct documentation history | Preserve pending diff/backup review |
@@ -44,8 +44,8 @@ Branch counts and ancestry are point-in-time evidence. A branch being behind, ol
 
 ## Pull requests and checks
 
-- PR #120: open, draft, documentation refresh targeting `main`.
-- PR #122: open, draft, documentation snapshot targeting `developer`.
+- PR #120: closed as superseded without merging; its documentation was incorporated and its source branch retained.
+- PR #122: closed as superseded without merging; the same snapshot is present on `developer` and every secondary branch.
 - PR #121: closed without merging; its source branch remains and contains separate documentation history.
 - PR #119: merged on 18 December 2026.
 - The current `5cfade3ea599b8f8f988f5125276a668e9738e0c` check collection returned a mixture of completed successes and queued/in-progress runs. The push-run query showed CodeQL still in progress; do not claim the complete current check set has passed until every applicable run on the exact SHA is complete.
