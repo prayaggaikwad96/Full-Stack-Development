@@ -75,7 +75,7 @@ The script verifies that the Git bundle can be cloned and that the working-tree 
 
 Compare the origin-branch-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
 
-Remote `main` and lowercase `developer` are already synchronized at `c2bebe8ba0725b9a93da0a675cba4bc7c34d39c6` (0 ahead / 0 behind); uppercase `Developer` is absent. This does not prove that either local PC is synchronized. Before treating the two-PC setup as complete, inspect each local branch, upstream, commit SHA, staged/unstaged/untracked/ignored files, nested repositories, and submodules. Create and restore-test independent backups first. Only fast-forward a local branch when its unique work is preserved and the exact local branch name is verified. Do not recreate uppercase `Developer`, force-push, reset, or move remote `main`.
+Remote `main` and lowercase `developer` are already synchronized at `712c77e955b348b3258f700f0752c68329c100ae` (0 ahead / 0 behind); uppercase `Developer` is absent. This does not prove that either local PC is synchronized. Before treating the two-PC setup as complete, inspect each local branch, upstream, commit SHA, staged/unstaged/untracked/ignored files, nested repositories, and submodules. Create and restore-test independent backups first. Only fast-forward a local branch when its unique work is preserved and the exact local branch name is verified. Do not recreate uppercase `Developer`, force-push, reset, or move remote `main`.
 
 
 ## Safe local fast-forward procedure after both backups pass
@@ -142,4 +142,4 @@ if ($localMain -ne $localDeveloper -or $localMain -ne $remoteMain -or $remoteMai
 
 This procedure does not commit, stash, reset, rebase, force-push, or delete branches. If it stops because a local branch has unique commits, leave that branch intact and review its commits against its own `origin/$branch` ref before making a decision. Repeat on the second PC only after the first PC's backup and status evidence have been saved independently.
 
-**Remote audit checkpoint (18 December 2026):** `main` and `developer` were identical at `c2bebe8ba0725b9a93da0a675cba4bc7c34d39c6`. The remote may advance after this snapshot; the commands above intentionally fetch the current `origin/main` and `origin/developer` rather than hard-coding this SHA. Local completion is established only when the four printed SHAs match on each PC.
+**Remote audit checkpoint (18 December 2026):** `main` and `developer` were identical at `712c77e955b348b3258f700f0752c68329c100ae`. The remote may advance after this snapshot; the commands above intentionally fetch the current `origin/main` and `origin/developer` rather than hard-coding this SHA. Local completion is established only when the four printed SHAs match on each PC.
