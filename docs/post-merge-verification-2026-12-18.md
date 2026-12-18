@@ -22,7 +22,7 @@ PR #119 merged; PR #121 closed without merging. Closed PR records are history an
 
 ## CI and governance
 
-At checkpoint `712c77e955b348b3258f700f0752c68329c100ae`, the exact primary SHA returned 22 checks: 18 successful and four in progress. Re-fetch exact-head checks before merging; a later SHA needs fresh checks.
+At checkpoint `712c77e955b348b3258f700f0752c68329c100ae`, the exact primary SHA returned 22 checks: 20 successful and two in progress. Re-fetch exact-head checks before merging; a later SHA needs fresh checks.
 
 The repository rulesets endpoint returned an empty list. Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Branch summaries say `protected=true`, but effective required reviews, required checks, bypass permissions, force-push restrictions, and branch-deletion restrictions remain unverified.
 
@@ -46,7 +46,7 @@ PRs #120 and #122 were closed as superseded without merging. Their documentation
 
 ## Latest inventory follow-up — 18 December 2026
 
-The current inventory contains 13 refs: `main`, `developer`, and eleven secondary branches, including one exact mirror of `main` with no unique commits. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
+The current inventory contains 13 refs: `main`, `developer`, ten retained secondary history branches, and the temporary PR #124 source branch. The temporary source contains six documentation commits and is expected to be automatically deleted after merge. The closed `docs/remote-sync-audit-2026-12-18` source has 10 unique commits ahead of main and remains retained. PRs #120, #122, and #123 are closed as superseded.
 
 
 The additional `docs/current-state-audit-2026-12-18` ref matches `main` exactly and has no unique commits. It is the only apparent branch-retirement candidate, but the connected integration does not expose a branch-deletion operation, so it remains in the inventory.
