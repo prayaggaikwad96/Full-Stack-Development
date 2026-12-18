@@ -7,10 +7,10 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | Default branch |
-| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | Identical to `main` |
+| `main` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | Default branch |
+| `developer` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `c04c3547376c6da04ef966bb5ab039bfab07eb22` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `3d30f3a8f353448f7a93b6cb631618edfb012dbb` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
@@ -42,3 +42,8 @@ This report records remote GitHub evidence only. It does not certify local synch
 ## Subsequent cleanup
 
 PRs #120 and #122 were closed as superseded without merging. Their documentation was published to `main` and `developer`, and the shared branch-health and post-merge verification reports were distributed to all 11 branch refs. No PR record or unique-history branch was deleted.
+
+
+## Latest inventory follow-up — 18 December 2026
+
+The current inventory contains 12 refs: `main`, `developer`, and ten secondary branches. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120 and #122 are closed as superseded without merging; no open PRs remain.
