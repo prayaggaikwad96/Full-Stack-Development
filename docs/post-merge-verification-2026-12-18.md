@@ -48,7 +48,7 @@ Current comparison values are a point-in-time remote snapshot and will change as
 
 The former `docs/live-github-audit-2026-12-18` PR #119 head branch was automatically deleted after that PR merged. Every history-bearing secondary branch still has commits not reachable from `main`. The archive, dated audit, and governance branches preserve unique history. The Dependabot and form-safety refs are superseded in purpose but still contain unique branch-only commits. Do not delete any of those branches until both-PC independent backups are verified and the unique commits have undergone content-level review. Issue #28 remains open.
 
-The empty `docs/branch-health-refresh-2026-12-18` ref points at the same SHA as `main`, has 0 ahead / 0 behind, and has no associated open PR. It is a safe cleanup candidate after confirming it is unused. The connected GitHub integration does not expose a branch-deletion action, so remove it through the GitHub Branches UI. The temporary head for this follow-up PR is configured for automatic deletion after merge.
+The `docs/branch-health-refresh-2026-12-18` branch is the source for the open draft PR #120 and contains unique documentation-only commits; retain it while that PR is under review. The `docs/post-merge-audit-2026-12-18` branch was the head of PR #121, which closed without merging; that branch retains distinct post-merge verification documentation and is not identical to `main`. Neither ref is a safe deletion candidate while its unique documentation has not been consolidated and reviewed. The connected GitHub integration does not expose a branch-deletion action. PR #119's temporary head was automatically deleted after its successful merge; this is separate from these two retained review branches.
 
 The workflow `.github/workflows/cleanup-redundant-branches.yml` is report-only. It inventories reachability and does not delete, rewrite, or force-update refs.
 
@@ -79,3 +79,8 @@ Remaining manual actions:
 4. Delete the empty `docs/branch-health-refresh-2026-12-18` ref in GitHub's Branches UI after confirming it has no associated work.
 
 This report is remote-only. It does not certify local backups, effective protection enforcement, or a zero-alert security posture.
+
+
+## Later live revalidation — 18 December 2026
+
+PR #121 closed without merging. Its source branch remains present and has five commits ahead of current `main`; it contains distinct post-merge verification documentation. PR #120 remains the only open draft PR and owns the `docs/branch-health-refresh-2026-12-18` branch. Neither branch should be described as empty or identical to `main`. Preserve both while documentation is reviewed and reconciled. The latest branch inventory contains ten refs, and no secondary branch is proven safe to delete by ancestry.
