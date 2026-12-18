@@ -7,8 +7,8 @@
 
 ## Executive status
 
-- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `c04c3547376c6da04ef966bb5ab039bfab07eb22` (0 ahead / 0 behind).
-- The live branch listing contained 11 refs: `main`, `developer`, and nine secondary refs.
+- `main` and lowercase `developer` were rechecked after synchronization and were identical at synchronization checkpoint `052613d6268007448adb89a53c855df1b66fa584` (0 ahead / 0 behind).
+- The live branch listing contained 12 refs: `main`, `developer`, and ten secondary refs.
 - No open PRs remain after draft documentation PRs #120 and #122 were closed as superseded without merging; their source branches and PR records are retained.
 - PR #119 merged. PR #121 is closed without merging and its source branch remains present.
 - The repository rulesets endpoint returned zero active rulesets. Detailed classic protection reads returned HTTP 403 to the connected integration.
@@ -19,8 +19,8 @@
 
 | Ref | SHA at verification | Branch summary | Relationship |
 |---|---|---|---|
-| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | Default branch |
-| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | 0 ahead / 0 behind `main` |
+| `main` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | Default branch |
+| `developer` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | 0 ahead / 0 behind `main` |
 
 The `developer` update was a non-force fast-forward with an expected-head check against its prior SHA `3ddc16c05addc646af74473cd5e8865dec7322aa`. GitHub confirmed the ref update succeeded, and the subsequent compare returned `status=identical`, `ahead_by=0`, and `behind_by=0`. No history was rewritten.
 
@@ -39,10 +39,11 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
+| `docs/remote-sync-audit-2026-12-18` | Identical to `main` (0 ahead / 0 behind), no unique commits and no open PR | Safe deletion candidate after confirming unused; retained because no branch-delete action is available |
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-All nine secondary refs contain branch-only commits relative to `main` at the comparison point. A branch being superseded in purpose is not enough to justify deletion when its commit history is still unique.
+Nine of the ten secondary refs contain commits not reachable from `main`. The `docs/remote-sync-audit-2026-12-18` ref is the exception: it is identical to `main`, has no unique commits and no open PR, so it is the only identified safe deletion candidate. It was not deleted because the connected integration exposes no branch-ref deletion action.
 
 ## Pull requests and issues
 
