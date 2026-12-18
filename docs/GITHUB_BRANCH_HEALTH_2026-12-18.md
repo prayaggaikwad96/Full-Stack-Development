@@ -123,3 +123,27 @@ Every secondary ref contains commits not reachable from `main`. The previous cla
 **No secondary branch is proven safe to delete.** The report-only cleanup workflow remains unchanged. The connected GitHub integration has no branch deletion action, and this audit did not delete, reset, force-push, or rewrite any branch. Keep all unique-history refs until independent backups and content-level review are complete. The only branch deleted during this period was PR #119's temporary head, automatically removed by GitHub after its successful merge with `delete_branch_on_merge=true`.
 
 This remains a remote-only audit. Issue #28's two-PC backups, SHA-256 verification, and restore tests remain unverified.
+
+
+## Latest live revalidation — 18 December 2026, after PR #121 closure
+
+This section supersedes the earlier table values above for the live comparison captured here. Older rows are retained as dated audit history.
+
+| Branch | Current head SHA | Ahead of `main` | Behind `main` | Disposition |
+|---|---|---:|---:|---|
+| `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | 0 | 0 | Default; retain |
+| `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | 0 | 1 | Protected primary; synchronization blocked by issue #28 |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | `e508aaef77c2fa3f117740091460d02d9e2dd417` | 40 | 465 | Preserve unique CodePilot/recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | `5015f9d5eca1eee32db64338d3bc444b4331a331` | 5 | 10 | Superseded purpose; retain unique commits pending backup/content review |
+| `docs/branch-health-refresh-2026-12-18` | `b0c4f0c8d3ee658fba51001bde769631eaf87fdb` | 10 | 0 | Sole open draft PR #120; retain through review |
+| `docs/live-github-audit-2026-12-07` | `2dd0b76b8033a954a7aa086359e6ff09a28c711d` | 6 | 39 | Preserve historical audit |
+| `docs/live-github-audit-2026-12-12` | `d690930d1b24b4a1eaab840fad60c3a88f9ef882` | 6 | 13 | Preserve dated audit |
+| `docs/post-merge-audit-2026-12-18` | `09f5b1f1baa46c00c03285a0471d49b9e74eedfe` | 5 | 0 | Closed duplicate PR #121 branch; preserve until PR #120 content is merged and reviewed |
+| `docs/repository-status-2026-12-10` | `5a36b32506e2196f4eabdc6c01fc3174c4b27990` | 10 | 27 | Preserve governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | `52fe16c9622ef00cc16847e66ef28d813bd567ac` | 7 | 14 | Superseded purpose; retain unique commits pending backup/content review |
+
+At this capture, the ten refs comprise the two primary branches, six pre-existing history-bearing branches, PR #120's review branch, and the closed duplicate PR #121 branch. PR #121 was closed without merging; its five-commit branch is not identical to `main`. Do not delete it until the relevant documentation is confirmed in PR #120's merged diff. The archive and dated audit refs remain historical/recovery records.
+
+The PR #120 exact head at the last check capture was `b0c4f0c8d3ee658fba51001bde769631eaf87fdb`: 12 of 13 check runs succeeded, with CodeQL analysis in progress and no failures reported. Subsequent documentation changes require fresh exact-head checks.
+
+No branch deletion is authorized by this report. The cleanup workflow is report-only, and the connected GitHub integration has no branch-deletion action.
