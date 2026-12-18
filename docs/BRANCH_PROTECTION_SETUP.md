@@ -75,7 +75,7 @@ GitHub's official guidance: [protected branches](https://docs.github.com/en/repo
 
 ## Security and dependency controls
 
-For a public repository, verify the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning under [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis). The CodeQL workflow is enabled and the patched v4.39.7 action is present on `main`. PR #119's exact head passed 14/14 checks, and all 12 returned check runs on the resulting main commit passed. PR #120 is a documentation-only draft; its previously queried head had 2/12 check runs successful and 10 queued/in progress, with no failures. Fresh checks are required after the latest documentation commit. The connected integration cannot retrieve the complete Dependabot, code-scanning, or secret-scanning alert inventories and cannot change Security and analysis settings. An inaccessible alert endpoint is not evidence of zero alerts.
+For a public repository, verify the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning under [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis). The CodeQL workflow is enabled and the patched v4.39.7 action is present on `main`. PR #119's exact head passed 14/14 checks, and all 12 returned check runs on the resulting main commit passed. PR #120 is the only open documentation draft. Its latest queried head `b0c4f0c8d3ee658fba51001bde769631eaf87fdb` had 12/13 check runs successful and CodeQL in progress; recheck the newest exact head before merge. PR #121 was closed as a duplicate; its five-commit source branch remains for comparison and manual cleanup review after PR #120 lands. The connected integration cannot retrieve the complete Dependabot, code-scanning, or secret-scanning alert inventories and cannot change Security and analysis settings. An inaccessible alert endpoint is not evidence of zero alerts.
 
 The repository's `.github/dependabot.yml` currently checks GitHub Actions weekly. Add other ecosystems only when their actual manifest/lockfile exists. Review every alert; revoke and rotate any exposed credential rather than merely deleting it from the current tree. Keep issue #64 open until alert inventories and settings have been verified.
 
@@ -86,8 +86,12 @@ The zero-approval setting is a deliberate solo-maintainer accommodation, not a c
 
 ## Branch health snapshot
 
-The current eight-ref inventory, post-PR #119 primary-branch relationship, CI evidence, and retention decisions are recorded in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md). This repository-specific snapshot must not be treated as an account-wide audit.
+The current ten-ref inventory, post-PR #119 primary-branch relationship, CI evidence, and retention decisions are recorded in [GITHUB_BRANCH_HEALTH_2026-12-18.md](GITHUB_BRANCH_HEALTH_2026-12-18.md). This repository-specific snapshot must not be treated as an account-wide audit.
 
 ## Current branch-cleanup evidence
 
-The 18 December live inventory contains ten refs. Six retained secondary branches have unique commits and now contain the dated branch-health snapshot. `docs/post-merge-audit-2026-12-18` is identical to `main` (zero ahead/behind) and is the only safe-by-ancestry deletion candidate; confirm no external automation relies on it before deletion. The connected GitHub integration cannot delete branch refs. See [the current audit](live-github-audit-2026-12-18.md) and [branch health snapshot](GITHUB_BRANCH_HEALTH_2026-12-18.md).
+The 18 December live inventory contains ten refs. PR #120 is the only open PR. PR #121 was closed as a duplicate; its `docs/post-merge-audit-2026-12-18` branch contains five documentation-only commits (5 ahead / 0 behind), not an empty or identical-to-main ref. Its post-merge report and overlapping README/protection updates are being consolidated into PR #120. After the content has landed and been compared, the closed duplicate branch may be considered for manual cleanup; the connected GitHub integration does not expose branch deletion.
+
+## Duplicate documentation branch
+
+PR #121 was closed without merging to keep one review/merge path. Its source branch `docs/post-merge-audit-2026-12-18` is retained until PR #120's merged files are compared with the closed PR's documentation-only diff. The connected integration does not expose branch deletion; any later removal must be done through GitHub's Branches UI after content review.
