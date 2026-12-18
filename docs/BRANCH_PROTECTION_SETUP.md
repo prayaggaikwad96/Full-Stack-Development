@@ -7,8 +7,8 @@
 
 | Ref | Current baseline SHA | Branch summary |
 |---|---|---|
-| `main` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | `protected=true` |
-| `developer` | `3d30f3a8f353448f7a93b6cb631618edfb012dbb` | `protected=true` |
+| `main` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | `protected=true` |
+| `developer` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | `protected=true` |
 
 The remote comparison after synchronization returned 0 ahead / 0 behind. The update to `developer` was a non-force fast-forward with an expected-head check. This confirms GitHub refs only; it does not prove either Windows worktree is clean or restorable. Keep issue #28 open until both PCs have separate verified backups and restore tests.
 
