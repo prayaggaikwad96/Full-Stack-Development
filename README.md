@@ -83,11 +83,11 @@ The live branch listing returned 12 refs at audit capture:
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
-| `docs/remote-sync-audit-2026-12-18` | Snapshot ref is identical to `main` (0 ahead / 0 behind) with no open PR | Safe deletion candidate after confirming it is unused; no unique commits |
+| `docs/remote-sync-audit-2026-12-18` | 6 commits ahead / 2 behind `main`; contains distinct local recovery checklist changes | Preserve unique content |
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-safety fix with unique commits | Preserve pending backup/content review |
 
-Nine of the ten secondary refs contain unique branch-only commits relative to `main`. The exception is `docs/remote-sync-audit-2026-12-18`, which compares identical to `main` (0 ahead / 0 behind), has no open PR, and contains no unique commits; it is the only safe deletion candidate, subject to confirming no external use. The connector has no branch-ref deletion action, so it was retained. Keep issue #28 open until independent backups and restore tests are evidenced.
+All ten secondary refs contain unique branch-only commits relative to `main` at the latest comparison capture. The `docs/remote-sync-audit-2026-12-18` branch includes distinct local recovery checklist changes and must be preserved. Keep issue #28 open until independent backups and restore tests are evidenced.
 
 PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) were closed as superseded without merging after their documentation was published on the primary and secondary branch refs. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
