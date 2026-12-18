@@ -7,10 +7,10 @@
 
 | Branch | Baseline SHA | Status |
 |---|---|---|
-| `main` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | Default branch |
-| `developer` | `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` | Identical to `main` |
+| `main` | `712c77e955b348b3258f700f0752c68329c100ae` | Default branch |
+| `developer` | `712c77e955b348b3258f700f0752c68329c100ae` | Identical to `main` |
 
-The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `d67a94f57e0b8dc9d929a6fdbe519126f7ed2d7b` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
+The lowercase `developer` branch was advanced from `3ddc16c05addc646af74473cd5e8865dec7322aa` to `f01b5cc25939648e0225d9c26248f97a83371808`, then to the documentation-updated primary head `712c77e955b348b3258f700f0752c68329c100ae` using normal fast-forward updates with expected-head checks. No force push or history rewrite was used. GitHub compare confirmed 0 ahead / 0 behind at the post-update capture.
 
 ## Branch inventory and pull requests
 
@@ -46,7 +46,7 @@ PRs #120 and #122 were closed as superseded without merging. Their documentation
 
 ## Latest inventory follow-up — 18 December 2026
 
-The current inventory contains 13 refs: `main`, `developer`, and eleven secondary branches, including one exact mirror of `main` with no unique commits. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
+The current inventory contains 13 refs: `main`, `developer`, and eleven secondary branches. The `docs/current-state-audit-2026-12-18` branch has the same final Git tree as `main` but retains separate documentation-only commit history. The additional `docs/remote-sync-audit-2026-12-18` branch contains six branch-only commits and distinct local recovery checklist changes (6 ahead / 2 behind in the latest comparison), so it is retained. PRs #120, #122, and #123 are closed as superseded without merging; no open PRs remain.
 
 
-The additional `docs/current-state-audit-2026-12-18` ref matches `main` exactly and has no unique commits. It is the only apparent branch-retirement candidate, but the connected integration does not expose a branch-deletion operation, so it remains in the inventory.
+The additional `docs/current-state-audit-2026-12-18` ref has a Git tree identical to `main` but separate documentation-only commit history. It is the only apparent branch-retirement candidate after external-use review; it remains because the connected integration does not expose branch deletion.
