@@ -36,7 +36,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update branch with unique commits | Preserve pending backup/content review |
 | `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already distributed | Preserve source branch and PR record |
 | `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; docs integrated into primary refs | Preserve source branch and PR record |
-| `docs/current-state-audit-2026-12-18` | Current Git tree matches `main`; separate documentation-only commit history remains | Cleanup candidate after external-use review; no branch-delete action is available |
+| `docs/current-state-audit-2026-12-18` | Separate audit-branch history; key current docs were refreshed, but GitHub still reports divergence | Preserve pending full content and ancestry review |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
@@ -44,7 +44,7 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-All eleven secondary refs retain separate branch history. Ten have branch-specific tree changes; `docs/current-state-audit-2026-12-18` has a current file tree identical to `main` but keeps its own documentation-only commits. It is the only cleanup candidate after confirming no external use, but no branch-delete action is available. The remote-sync audit branch contains distinct local recovery checklist content and is preserved.
+All eleven secondary refs retain separate branch history. The current-state audit branch's principal current docs were refreshed from `main`, but the compare endpoint continues to report divergence; preserve it pending full review. No secondary branch is proven safe to delete. The remote-sync audit branch contains distinct local recovery checklist content and is preserved.
 
 ## Pull requests and issues
 
