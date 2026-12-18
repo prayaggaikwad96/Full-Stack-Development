@@ -14,7 +14,6 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> [!IMPORTANT]
 > Security PR #117 merged on 17 December 2026 and upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit. PR #119 merged on 18 December 2026 at `f01b5cc25939648e0225d9c26248f97a83371808` with documentation-only changes. `main` is now 1 commit ahead of lowercase `developer` (`3ddc16c05addc646af74473cd5e8865dec7322aa`). Do not fast-forward `developer` until both Windows PCs have independent backups, SHA-256 verification, and successful restore tests. The merged PR's exact head passed 14/14 checks; the new main commit returned 12 check runs, 11 successful and CodeQL still in progress at the latest audit. The branch list has eight refs; no secondary branch is proven safe to delete because every one retains unique commits. Both primary refs report `protected=true`, but rulesets are absent and detailed protections are inaccessible to the integration. Effective enforcement remains unverified. Complete security-alert inventories and local recovery remain outstanding. The uppercase `Developer` ref is absent.
 
 ## Learning path
