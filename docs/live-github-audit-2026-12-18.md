@@ -14,7 +14,7 @@
 - PR #119 merged; PR #120 is the **only open PR** and remains draft. PR #121 is closed without merging; its head branch is retained pending documentation consolidation.
 - Five issues remain open: #28, #37, #53, #64, and #66.
 - The exact PR #119 head passed 14/14 checks before merge. The resulting main commit `f01b5cc25939648e0225d9c26248f97a83371808` passed all 12 returned check-run records.
-- The latest observed PR #120 head `7aaf85ef63fbc06780f0d4184e27ba965d33c664` had 2 of 12 returned check runs successful, 10 queued/in progress, and no failures. The later README/audit/guide commits in this PR trigger a fresh exact-head run.
+- The latest observed PR #120 head `b0c4f0c8d3ee658fba51001bde769631eaf87fdb` had 12 of 13 returned check runs successful and CodeQL analysis still in progress; no failures were returned. Further documentation commits trigger fresh exact-head checks.
 - Rulesets endpoint: zero active rulesets. Detailed classic protection reads return HTTP 403; effective enforcement remains unverified.
 
 ## Primary refs and synchronization
@@ -34,14 +34,14 @@ Ahead/behind values compare each branch with current `main`.
 |---|---:|---:|---|
 | `main` | 0 | 0 | Retain |
 | `developer` | 0 | 1 | Retain; sync gated by issue #28 |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 39 | 465 | Preserve unique history |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 4 | 10 | Preserve unique commits; pending review |
-| `docs/branch-health-refresh-2026-12-18` | 6 | 0 | PR #120 review branch |
-| `docs/live-github-audit-2026-12-07` | 5 | 39 | Preserve historical audit |
-| `docs/live-github-audit-2026-12-12` | 5 | 13 | Preserve historical audit |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 40 | 465 | Preserve unique history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 5 | 10 | Preserve unique commits; pending review |
+| `docs/branch-health-refresh-2026-12-18` | 10 | 0 | PR #120 review branch |
+| `docs/live-github-audit-2026-12-07` | 6 | 39 | Preserve historical audit |
+| `docs/live-github-audit-2026-12-12` | 6 | 13 | Preserve historical audit |
 | `docs/post-merge-audit-2026-12-18` | 5 | 0 | Preserve; unique post-merge documentation history, PR #121 closed unmerged |
-| `docs/repository-status-2026-12-10` | 9 | 27 | Preserve unique governance history |
-| `fix/form-demo-safety-script-path-2026-12-12` | 6 | 14 | Superseded purpose; preserve unique commits pending review |
+| `docs/repository-status-2026-12-10` | 10 | 27 | Preserve unique governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | 7 | 14 | Superseded purpose; preserve unique commits pending review |
 
 Six retained secondary branches contain `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md`. The same snapshot is included in the PR #120 branch for `main`. `developer` remains unchanged until the local recovery gate is satisfied.
 
