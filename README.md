@@ -14,7 +14,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
 
 > [!IMPORTANT]
-> Security PR #117 merged on 17 December 2026 and upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit. PR #119 merged on 18 December 2026 at `f01b5cc25939648e0225d9c26248f97a83371808` with documentation-only changes. `main` is now 1 commit ahead of lowercase `developer` (`3ddc16c05addc646af74473cd5e8865dec7322aa`). Do not fast-forward `developer` until both Windows PCs have independent backups, SHA-256 verification, and successful restore tests. The merged PR's exact head passed 14/14 checks; the new main commit returned 12 check runs, 11 successful and CodeQL still in progress at the latest audit. The branch list has eight refs; no secondary branch is proven safe to delete because every one retains unique commits. Both primary refs report `protected=true`, but rulesets are absent and detailed protections are inaccessible to the integration. Effective enforcement remains unverified. Complete security-alert inventories and local recovery remain outstanding. The uppercase `Developer` ref is absent.
+> Security PR #117 merged on 17 December 2026 and upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit. PR #119 merged on 18 December 2026 at `f01b5cc25939648e0225d9c26248f97a83371808` with documentation-only changes. `main` is 1 commit ahead of lowercase `developer` (`3ddc16c05addc646af74473cd5e8865dec7322aa`); do not fast-forward until issue #28's two-PC independent backup, SHA-256, and restore-test gates are satisfied. The current `main` commit passed 12/12 returned check runs. PR #120 is the sole open draft documentation PR; its latest observed head had 2/12 check runs complete successfully and 10 still queued/in progress, with no failures. The live inventory has ten refs; one ref, `docs/post-merge-audit-2026-12-18`, is identical to `main` and is a safe-by-ancestry deletion candidate, but the connected integration cannot delete branches. All other secondary refs retain unique commits. Effective protection and complete security-alert inventories remain unverified. The uppercase `Developer` ref is absent.
 
 ## Learning path
 
@@ -69,22 +69,26 @@ The difference is the documentation-only PR #119 merge. Do not fast-forward `dev
 
 ### Branch inventory and retention
 
-The live branch inventory contains **eight refs** after PR #119 merged and its head branch was automatically deleted:
+The live branch inventory contains **ten refs** at this snapshot point:
 
-| Branch | Live purpose / evidence | Disposition |
-| --- | --- | --- |
-| `main` | Default/published branch; current head `f01b5cc` | Keep; protected summary present, effective rules need verification |
-| `developer` | Daily development branch; 1 commit behind main | Keep; do not fast-forward until issue #28 backup and restore gate |
-| `archive/codepilot-feature-history-before-sync-2026-10-27` | 37 commits not reachable from main after documentation-only refresh | Preserve recovery history |
-| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 2 branch-only commits; older CodeQL v4.39.6 update is superseded by PR #117 | Preserve pending verified backup and content-level review |
-| `docs/live-github-audit-2026-12-07` | 3 branch-only commits; historical audit source | Preserve audit history |
-| `docs/live-github-audit-2026-12-12` | 3 branch-only commits; dated audit history | Preserve audit history |
-| `docs/repository-status-2026-12-10` | 7 branch-only commits; governance/status history | Preserve audit history |
-| `fix/form-demo-safety-script-path-2026-12-12` | 4 branch-only commits; old implementation superseded on main | Preserve pending verified backup and content-level review |
+| Branch | Ahead | Behind | Disposition |
+|---|---:|---:|---|
+| `main` | 0 | 0 | Keep; default |
+| `developer` | 0 | 1 | Keep; do not fast-forward until issue #28's recovery gate |
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 39 | 465 | Preserve unique CodePilot/recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 4 | 10 | Superseded but retains unique commits; preserve pending review |
+| `docs/branch-health-refresh-2026-12-18` | 6 | 0 | Current draft PR #120; retain through review |
+| `docs/live-github-audit-2026-12-07` | 5 | 39 | Preserve historical audit history |
+| `docs/live-github-audit-2026-12-12` | 5 | 13 | Preserve dated audit history |
+| `docs/post-merge-audit-2026-12-18` | 0 | 0 | Identical to main; safe-by-ancestry deletion candidate after checking external use |
+| `docs/repository-status-2026-12-10` | 9 | 27 | Preserve governance history |
+| `fix/form-demo-safety-script-path-2026-12-12` | 6 | 14 | Superseded but retains unique commits; preserve pending review |
 
-All six secondary branches now contain the current `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` snapshot. The old PR #119 head branch was deleted automatically after its merge. Every remaining secondary branch still contains commits not reachable from main; none is proven safe to delete. The Dependabot and form-safety work is superseded in current behavior but their unique commits must be reviewed and backed up before deletion.
+Six retained secondary branches contain the current `docs/GITHUB_BRANCH_HEALTH_2026-12-18.md` snapshot. The current review branch is the temporary PR #120 source. The old PR #119 source branch was automatically deleted after its merge.
 
-There are **zero open pull requests** at this audit point. PR #119 merged successfully. Closed PR records are historical project context and should not be deleted or reopened merely to change counts.
+**Deletion decision:** `docs/post-merge-audit-2026-12-18` points to the exact same SHA as `main`, has zero commits ahead/behind, and is not the head of an open PR. It can be deleted without losing Git commits after confirming that no external automation depends on it. The connected GitHub integration exposes no branch-deletion action, so it remains present. Every other secondary branch has at least one commit not reachable from `main`; preserve those refs pending independent backup and content review.
+
+There is one open draft PR: [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120), a documentation-only update to the README, branch-protection guide, live audit, and branch-health snapshot. PR #119 merged successfully. Closed PR history remains unchanged.
 
 ### Protection evidence and limits
 
@@ -100,7 +104,8 @@ This audit covers only Full-Stack-Development. The other six account repositorie
 - [Local-only form safety workflow](.github/workflows/form-demo-safety.yml) compiles the Python scripts under `scripts/Dheeraj` and checks educational form demonstrations.
 - [PowerShell syntax workflow](.github/workflows/validate-powershell-syntax.yml) parses tracked `.ps1` scripts on Windows without executing them.
 - On 17 December 2026, PR #117 upgraded both CodeQL Action steps to the verified immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`. GitHub's upstream release notes identify this release as the fix for GHSA-r4rr-x8p7-qv2x.
-- PR #119 merged on 18 December at `f01b5cc25939648e0225d9c26248f97a83371808`; its exact head passed 14/14 check runs before merge. On the resulting main commit, 12 check runs were returned: 11 succeeded and CodeQL was still in progress at the latest audit. Main is 1 commit ahead of developer, pending the two-PC recovery gate.
+- PR #119 merged on 18 December at `f01b5cc25939648e0225d9c26248f97a83371808`; its exact head passed 14/14 checks before merge. The resulting main commit has passed all 12 returned check runs. Main remains 1 documentation-only commit ahead of developer, pending the two-PC recovery gate.
+- PR #120's latest observed exact head `7aaf85ef63fbc06780f0d4184e27ba965d33c664` had 2/12 returned check runs successful and 10 queued/in progress; no failures were returned at the time of capture.
 - CI results are commit-specific. Verify the exact PR head before every merge; after merging, verify the new target-branch checks separately.
 - The nested-tree workflow is a report-only comparison, not an equality gate. Review its report when learning-tree changes are proposed.
 - Complete Dependabot-alert, code-scanning-alert, secret-scanning-alert, push-protection, and account-level security inventories remain unavailable through the connected integration. Do not claim zero alerts or complete security clearance; review each repository's Security tab and Security and analysis settings directly.
