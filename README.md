@@ -9,7 +9,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Latest remote audit:** 18 December 2026
 - **Primary branch baseline:** `main` and lowercase `developer` were verified identical at `5cfade3ea599b8f8f988f5125276a668e9738e0c`.
 - **Live branch inventory:** 11 refs at audit capture.
-- **Open pull requests:** draft documentation PRs #120 and #122.
+- **Open pull requests:** none. Draft documentation PRs #120 and #122 were closed as superseded after their documentation was published.
 - **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
 
 This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
@@ -78,8 +78,8 @@ The live branch listing returned 11 refs at audit capture:
 | `developer` | Primary development branch | Keep; maintain safe fast-forward alignment with `main` |
 | `archive/codepilot-feature-history-before-sync-2026-10-27` | CodePilot and recovery history | Preserve |
 | `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | Superseded CodeQL update with unique commits | Preserve pending backup/content review |
-| `docs/branch-health-developer-2026-12-18` | Draft PR #122 source | Keep through review |
-| `docs/branch-health-refresh-2026-12-18` | Draft PR #120 source | Keep through review |
+| `docs/branch-health-developer-2026-12-18` | Closed PR #122 source; report already present on both primary branches | Preserve branch and PR history pending backup/content review |
+| `docs/branch-health-refresh-2026-12-18` | Closed PR #120 source; its documentation was incorporated on primary branches | Preserve branch and PR history pending backup/content review |
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending review |
@@ -88,7 +88,7 @@ The live branch listing returned 11 refs at audit capture:
 
 All nine secondary refs contained branch-only commits relative to `main` at the comparison point. The Dependabot and form-safety branches are superseded in purpose but still retain unique commits. No branch is approved for deletion based only on age, naming, or ancestry. Keep issue #28 open until independent backups and restore tests are evidenced.
 
-Open draft PRs at audit capture: [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) targets `main`; [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) targets `developer`. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
+PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) were closed as superseded without merging after their documentation was published on the primary and secondary branch refs. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
 ### Protection evidence and limits
 
