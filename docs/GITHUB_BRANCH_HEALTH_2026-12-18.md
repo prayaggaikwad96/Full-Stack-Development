@@ -33,7 +33,7 @@ There are **11 remote branch refs**: the two primary refs and these nine seconda
 
 - The live open-pull-request endpoint returned **zero open PRs**. Closed and merged PR records remain historical records and are not deletion targets.
 - Five open issues remain: #28 (two-PC backup/recovery), #37 (account-wide health), #53 (branch governance), #64 (security remediation), and #66 (account-wide audit). Their separate acceptance criteria remain unresolved; keep them open.
-- The exact current `main` SHA returned **23 check runs: 18 completed successfully, 3 in progress, and 2 cancelled**. The combined commit status is `pending`. The active checks include CodeQL and two Python/Node.js matrix jobs. This is not a fully-green CI result; recheck the exact SHA before a future merge.
+- At the current primary-branch audit checkpoint, `main` and `developer` were identical at SHA `052613d6268007448adb89a53c855df1b66fa584`. The exact-SHA check-runs endpoint returned **22 records: 20 completed successfully and 2 in progress**; the combined status remains pending. Do not describe this SHA as fully green until both active checks complete.
 - No failing conclusion appeared in this check-run snapshot, but in-progress and cancelled runs prevent a “all checks passed” claim.
 
 ### Protection and security verification limits
@@ -56,7 +56,7 @@ There are **11 remote branch refs**: the two primary refs and these nine seconda
 ## Executive status
 
 - The default branch is `main`; the intended development branch is lowercase `developer`. The uppercase `Developer` ref is absent.
-- After two non-force, expected-head-checked fast-forward updates, `main` and `developer` were verified identical at synchronization checkpoint SHA `c04c3547376c6da04ef966bb5ab039bfab07eb22` (0 ahead / 0 behind). The first fast-forward brought `developer` to the then-current `main`; the second included the documentation refresh and this shared health snapshot.
+- After two non-force, expected-head-checked fast-forward updates, `main` and `developer` were verified identical at synchronization checkpoint SHA `052613d6268007448adb89a53c855df1b66fa584` (0 ahead / 0 behind). The first fast-forward brought `developer` to the then-current `main`; the second included the documentation refresh and this shared health snapshot.
 - The live branch listing contained 11 refs: two primary refs and nine secondary refs. The shared snapshot was then propagated to each secondary branch without removing branch-only history.
 - Draft documentation PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120) and [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122) were later closed as superseded without merging after their docs were published on the primary and secondary refs. Their PR records and source branches are retained.
 - PR #119 had merged; PR #121 was closed without merging. Closed PR records are history and are not deletion targets.
@@ -68,8 +68,8 @@ There are **11 remote branch refs**: the two primary refs and these nine seconda
 
 | Branch | Baseline SHA | Protection summary | Remote relationship |
 |---|---|---|---|
-| `main` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | Default branch |
-| `developer` | `c04c3547376c6da04ef966bb5ab039bfab07eb22` | `protected=true` | Identical to `main` |
+| `main` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | Default branch |
+| `developer` | `052613d6268007448adb89a53c855df1b66fa584` | `protected=true` | Identical to `main` |
 
 The equality is a remote GitHub ref comparison. It does not prove that either PC has a clean worktree, no local-only commits, no untracked or ignored files, or a restorable backup. Keep issue #28 open until both PCs have independent backups, matching SHA-256 evidence, and successful restore tests.
 
@@ -97,7 +97,7 @@ Branch counts and ancestry are point-in-time evidence. A branch being behind, ol
 - PR #122: closed as superseded without merging; the same snapshot is present on `developer` and every secondary branch.
 - PR #121: closed without merging; its source branch remains and contains separate documentation history.
 - PR #119: merged on 18 December 2026.
-- The current `c04c3547376c6da04ef966bb5ab039bfab07eb22` check collection returned a mixture of completed successes and queued/in-progress runs. The push-run query showed CodeQL still in progress; do not claim the complete current check set has passed until every applicable run on the exact SHA is complete.
+- The current `052613d6268007448adb89a53c855df1b66fa584` check collection returned 22 records: 20 successful and 2 in progress. The combined status remains pending. Re-fetch exact-SHA checks before any future merge; do not treat the pending runs as successful.
 - No failing result was returned in the latest check query. Re-fetch the Checks tab for the exact head immediately before merging any PR; CI results are commit-specific.
 
 ## Branch protection and GitHub rulesets
