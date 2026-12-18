@@ -76,3 +76,70 @@ The script verifies that the Git bundle can be cloned and that the working-tree 
 Compare the origin-main-developer-remote-refs.txt files and confirm both local origins point to the intended repository. Then inspect the captured status files for local-only commits, uncommitted modifications, untracked work, ignored data, and nested repositories.
 
 Only after the two PC backups have been independently copied and restore-tested should PR #35's content review and synchronization be reconsidered. The PR remains a draft until the reviewed diff is approved and its exact-head checks pass.
+
+
+## Safe local fast-forward procedure after both backups pass
+
+Run this procedure separately on **each PC**, only after that PC's backup bundle, complete working-tree archive, independent second copy, SHA-256 checks, and restore test have passed. Do not run it while there are local edits or unknown local-only commits.
+
+Open PowerShell in the repository and set the actual path:
+
+```powershell
+Set-Location "C:\Prayag Gaikwad\Full-Stack-Development"
+
+# Stop before fetching if the current worktree contains tracked or untracked changes.
+if ((git status --porcelain).Length -ne 0) {
+    throw "Worktree is not clean. Preserve and review local changes before syncing."
+}
+
+git fetch origin
+if ($LASTEXITCODE -ne 0) { throw "Fetch failed; stop." }
+
+# The remote primary refs must agree before either local branch is moved.
+$remoteMain = (git rev-parse origin/main).Trim()
+$remoteDeveloper = (git rev-parse origin/developer).Trim()
+if ($LASTEXITCODE -ne 0 -or $remoteMain -ne $remoteDeveloper) {
+    throw "origin/main and origin/developer differ or could not be read. Stop and review; do not synchronize one onto the other."
+}
+
+foreach ($branch in @("main", "developer")) {
+    $target = "origin/$branch"
+    git switch $branch
+    if ($LASTEXITCODE -ne 0) { throw "Could not switch to $branch; stop." }
+
+    if ((git status --porcelain).Length -ne 0) {
+        throw "Worktree is not clean on $branch; stop without merging."
+    }
+
+    # Stop if the local branch has unique or divergent commits.
+    git merge-base --is-ancestor HEAD $target
+    if ($LASTEXITCODE -ne 0) {
+        throw "$branch has unique or divergent local commits. Do not reset, rebase, or force-push; preserve and review them."
+    }
+
+    # Only a normal fast-forward to that branch's own upstream is allowed.
+    git merge --ff-only $target
+    if ($LASTEXITCODE -ne 0) { throw "Fast-forward failed on $branch; stop." }
+}
+
+$localMain = (git rev-parse main).Trim()
+$localDeveloper = (git rev-parse developer).Trim()
+$remoteMain = (git rev-parse origin/main).Trim()
+$remoteDeveloper = (git rev-parse origin/developer).Trim()
+
+[pscustomobject]@{
+    LocalMain = $localMain
+    LocalDeveloper = $localDeveloper
+    OriginMain = $remoteMain
+    OriginDeveloper = $remoteDeveloper
+    AllFourEqual = ($localMain -eq $localDeveloper -and $localMain -eq $remoteMain -and $remoteMain -eq $remoteDeveloper)
+}
+
+if ($localMain -ne $localDeveloper -or $localMain -ne $remoteMain -or $remoteMain -ne $remoteDeveloper) {
+    throw "Local and remote refs do not all match. Stop and review; do not force synchronization."
+}
+```
+
+This procedure does not commit, stash, reset, rebase, force-push, or delete branches. If it stops because a local branch has unique commits, leave that branch intact and review its commits against its own `origin/$branch` ref before making a decision. Repeat on the second PC only after the first PC's backup and status evidence have been saved independently.
+
+**Remote audit checkpoint (18 December 2026):** `main` and `developer` were identical at `c2bebe8ba0725b9a93da0a675cba4bc7c34d39c6`. The remote may advance after this snapshot; the commands above intentionally fetch the current `origin/main` and `origin/developer` rather than hard-coding this SHA. Local completion is established only when the four printed SHAs match on each PC.
