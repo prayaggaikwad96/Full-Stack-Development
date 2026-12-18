@@ -28,4 +28,4 @@ console.log(divide);
 console.log(modulus);
 console.log(d);
 console.log(e);
-console.log(f);
+console.log(f)
