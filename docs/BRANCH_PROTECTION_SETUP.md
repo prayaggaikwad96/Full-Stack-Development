@@ -8,14 +8,12 @@
 The repository is `prayaggaikwad96/Full-Stack-Development`. The default branch is `main`; the intended daily development branch is lowercase `developer`. The uppercase `Developer` ref is absent.
 
 | Ref | Current SHA | Branch summary | Required status checks |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | `main` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Detailed read blocked (HTTP 403) |
-| `developer` | `3ddc16c05addc646af74473cd5e8865dec7322aa` | `protected=true` | Detailed read blocked (HTTP 403) |
+| `developer` | `f01b5cc25939648e0225d9c26248f97a83371808` | `protected=true` | Detailed read blocked (HTTP 403) |
 
-The remote comparison now shows `main` 1 commit ahead of `developer`; `developer` is 0 ahead. The one-commit difference is the documentation-only PR #119 merge. Do not fast-forward `developer` until issue #28's two-PC independent backup, SHA-256, and restore-test requirements are complete. This is not proof that either Windows worktree is clean or restorable. Keep issue #28 open.
-
-The repository rulesets API returned **zero active rulesets**. Direct reads of classic branch-protection details return HTTP 403 to the connected GitHub integration. The connector also has no action for creating or updating branch protections/rulesets. Therefore, the boolean `protected=true` flag does not prove that pull requests, exact required checks, review conversations, bypass limits, deletion restrictions, or non-fast-forward restrictions are configured as intended.
-
+The live remote comparison is **0 ahead / 0 behind**: `main` and lowercase `developer` point to the same commit. This remote equality does not verify either Windows worktree or complete issue #28's private backup, SHA-256, and restore-test requirements. Keep issue #28 open.
+ 
 ## Recommended policy for `main`
 
 Use an active repository ruleset targeting exactly `refs/heads/main` with an empty bypass list:
@@ -75,7 +73,7 @@ GitHub's official guidance: [protected branches](https://docs.github.com/en/repo
 
 ## Security and dependency controls
 
-For a public repository, verify the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning under [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis). The CodeQL workflow is enabled and the patched v4.39.7 action is present on `main`. PR #119's exact head passed 14/14 checks, and all 12 returned check runs on the resulting main commit passed. PR #120 and PR #122 are the two open documentation drafts; #120 targets `main` and #122 targets protected `developer`. Check its live Checks tab and require all applicable contexts to pass on the exact current head before changing its draft state or merging. Check results on older heads do not validate subsequent commits. PR #121 was closed as a duplicate; its five-commit source branch remains for comparison and manual cleanup review after PR #120 lands. The connected integration cannot retrieve the complete Dependabot, code-scanning, or secret-scanning alert inventories and cannot change Security and analysis settings. An inaccessible alert endpoint is not evidence of zero alerts.
+For a public repository, verify the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning under [Security and analysis settings](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/security_analysis). The CodeQL Action is pinned to immutable upstream v4.39.7. The current main commit has 24/24 successful check-run records. PR #120 is an open draft with 12/13 current checks successful and CodeQL in progress; PR #122 is an open draft with 14/14 successful checks, but its base advanced after branch creation. The connected integration cannot retrieve the complete Dependabot, code-scanning, or secret-scanning alert inventories or change Security and analysis settings. An inaccessible alert endpoint is not evidence of zero alerts.
 
 The repository's `.github/dependabot.yml` currently checks GitHub Actions weekly. Add other ecosystems only when their actual manifest/lockfile exists. Review every alert; revoke and rotate any exposed credential rather than merely deleting it from the current tree. Keep issue #64 open until alert inventories and settings have been verified.
 
@@ -90,8 +88,8 @@ The current eleven-ref inventory, post-PR #119 primary-branch relationship, CI e
 
 ## Current branch-cleanup evidence
 
-The 18 December live inventory now contains eleven refs after the documentation-only PR #122 source branch was created. PR #120 and PR #122 are open draft documentation PRs; #120 targets `main` and #122 targets protected `developer`. PR #121 was closed as a duplicate; its `docs/post-merge-audit-2026-12-18` branch contains five documentation-only commits (5 ahead / 0 behind), not an empty or identical-to-main ref. Its post-merge report and overlapping README/protection updates are being consolidated into PR #120. After the content has landed, compare the entire branch-only diff and retain a restorable backup of its unique commits before considering manual cleanup. A copied file alone does not preserve commit history; the connected GitHub integration does not expose branch deletion.
+The live inventory contains 11 refs: `main`, `developer`, and nine secondary branches. GitHub confirms that the primary refs are identical. Every secondary ref still has at least one commit not reachable from `main`; retain all of them pending content review and independently restorable backups. The Dependabot and form-safety branches have superseded purposes but retain unique commits. PR #120 and PR #122 remain draft documentation proposals; PR #121 is closed unmerged and its source branch is preserved. No deletion is justified solely by the current ancestry comparisons.
 
 ## Duplicate documentation branch
 
-PR #121 was closed without merging to keep one review/merge path. Its source branch `docs/post-merge-audit-2026-12-18` is retained until PR #120's merged files are compared with the closed PR's documentation-only diff. The connected integration does not expose branch deletion; any later removal must be done through GitHub's Branches UI after content review.
+PR #121 was closed without merging. Its source branch `docs/post-merge-audit-2026-12-18` still has eight commits ahead of `main` and is not identical to `main`. Retain it until its complete diff is compared against the consolidated documentation and its unique commits have a verified private backup. The connected integration does not expose branch deletion; any later removal must be done through GitHub's Branches UI after content review.
