@@ -39,11 +39,11 @@ Remote ref equality does not certify local state. Issue #28 remains open because
 | `docs/live-github-audit-2026-12-07` | Historical audit | Preserve |
 | `docs/live-github-audit-2026-12-12` | Historical audit | Preserve |
 | `docs/post-merge-audit-2026-12-18` | Closed PR #121 source; distinct documentation history | Preserve pending comparison and backup |
-| `docs/remote-sync-audit-2026-12-18` | Identical to `main` (0 ahead / 0 behind), no unique commits and no open PR | Safe deletion candidate after confirming unused; retained because no branch-delete action is available |
+| `docs/remote-sync-audit-2026-12-18` | 6 commits ahead / 2 behind `main`; contains distinct local recovery checklist changes | Preserve unique content |
 | `docs/repository-status-2026-12-10` | Historical governance snapshot | Preserve |
 | `fix/form-demo-safety-script-path-2026-12-12` | Superseded form-demo remediation with unique commits | Preserve pending backup/content review |
 
-Nine of the ten secondary refs contain commits not reachable from `main`. The `docs/remote-sync-audit-2026-12-18` ref is the exception: it is identical to `main`, has no unique commits and no open PR, so it is the only identified safe deletion candidate. It was not deleted because the connected integration exposes no branch-ref deletion action.
+All ten secondary refs contain commits not reachable from `main` in the latest comparison capture. The `docs/remote-sync-audit-2026-12-18` branch includes distinct local recovery checklist content and is retained with the other history-bearing refs.
 
 ## Pull requests and issues
 
