@@ -1,5 +1,54 @@
 # GitHub branch health and documentation status — 18 December 2026
 
+
+## Latest live revalidation — 18 December 2026
+
+This section supersedes the earlier branch-head and CI snapshots lower in this document. It records a fresh remote GitHub API recheck; it does not claim local-PC synchronization or complete security verification.
+
+### Primary branch state
+
+- `main` and lowercase `developer` both point to **`bdf858d788c373b9d3f4b6dabf777b6cc5370cb7`**.
+- Direct reads of both Git refs and the GitHub compare endpoint confirm **0 commits ahead / 0 behind**. No remote update was needed during this recheck.
+- Both primary branch summaries report `protected=true`. The uppercase `Developer` branch does not exist.
+
+### Current secondary branch comparison
+
+Counts below compare each secondary branch with current `main`. “Ahead” means commits unique to that secondary branch; these are not safe deletion candidates.
+
+| Branch | Ahead of main | Behind main | Changed files in comparison | Disposition |
+|---|---:|---:|---:|---|
+| `archive/codepilot-feature-history-before-sync-2026-10-27` | 48 | 477 | 12 | Preserve recovery history |
+| `dependabot/github_actions/github-actions-minor-and-patch-691d920fc0` | 13 | 22 | 3 | Preserve unique dependency-update history |
+| `docs/branch-health-developer-2026-12-18` | 8 | 13 | 2 | Preserve closed-PR source history |
+| `docs/branch-health-refresh-2026-12-18` | 48 | 12 | 5 | Preserve closed-PR source history |
+| `docs/live-github-audit-2026-12-07` | 14 | 51 | 4 | Preserve historical audit |
+| `docs/live-github-audit-2026-12-12` | 14 | 25 | 4 | Preserve historical audit |
+| `docs/post-merge-audit-2026-12-18` | 14 | 12 | 4 | Preserve distinct audit history |
+| `docs/repository-status-2026-12-10` | 18 | 39 | 5 | Preserve historical governance work |
+| `fix/form-demo-safety-script-path-2026-12-12` | 15 | 26 | 4 | Preserve unique fix history pending review |
+
+There are **11 remote branch refs**: the two primary refs and these nine secondary refs. Every secondary branch has commits not reachable from `main`; age, naming, closure of a related PR, or a “superseded” purpose is not sufficient evidence for deletion.
+
+### Pull requests, issues, and CI
+
+- The live open-pull-request endpoint returned **zero open PRs**. Closed and merged PR records remain historical records and are not deletion targets.
+- Five open issues remain: #28 (two-PC backup/recovery), #37 (account-wide health), #53 (branch governance), #64 (security remediation), and #66 (account-wide audit). Their separate acceptance criteria remain unresolved; keep them open.
+- The exact current `main` SHA returned **23 check runs: 18 completed successfully, 3 in progress, and 2 cancelled**. The combined commit status is `pending`. The active checks include CodeQL and two Python/Node.js matrix jobs. This is not a fully-green CI result; recheck the exact SHA before a future merge.
+- No failing conclusion appeared in this check-run snapshot, but in-progress and cancelled runs prevent a “all checks passed” claim.
+
+### Protection and security verification limits
+
+- `main` and `developer` both report `protected=true`; the repository rulesets endpoint returned an empty list.
+- Detailed classic branch-protection reads returned HTTP 403 to the connected integration. Effective required reviews, required status contexts, bypass permissions, force-push restrictions, and deletion restrictions therefore remain **unverified**.
+- The integration did not provide a complete Dependabot, code-scanning, secret-scanning, dependency-graph, or push-protection inventory. Do not claim zero security alerts.
+
+### Cleanup and local synchronization
+
+- **No secondary branch is proven safe to delete.** Preserve all nine until each branch’s unique commits have been reviewed and independently restorable backups are evidenced. No branch was deleted, reset, force-pushed, or rewritten in this recheck.
+- The two Windows worktrees were not accessible to the GitHub connector. Their local branches, remotes, staged/unstaged changes, untracked/ignored files, nested repositories, local-only commits, backup hashes, and restore tests remain unknown.
+- Keep issue #28 open until both PCs have separately stored backups, verified SHA-256 hashes, and successful restore tests. Remote ref equality alone does not certify local synchronization.
+
+
 **Repository:** [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 **Audit date:** 18 December 2026
 **Scope:** Remote GitHub refs and selected repository metadata. Local Windows worktrees, external backups, and the full Security and analysis alert inventory are outside this remote audit.
