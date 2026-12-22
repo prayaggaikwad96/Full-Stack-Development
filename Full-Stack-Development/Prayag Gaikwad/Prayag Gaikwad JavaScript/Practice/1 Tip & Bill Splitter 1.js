@@ -33,4 +33,4 @@ console.log("Base Bill: ₹" + bill);
 console.log("Tip (" + tipPercent + "%): ₹" + tipClean);
 console.log("Total Bill: ₹" + totalClean);
 console.log("Each Person Pays: ₹" + splitClean);
-console.log("Splits into exact paise? " + isSplitEvenly);
+console.log("Splits into exact rupees? " + isSplitEvenly);
