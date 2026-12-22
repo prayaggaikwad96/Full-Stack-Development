@@ -378,9 +378,12 @@
             const allSelected = cards.length > 0 && selected.length === cards.length;
             const labels = selected.map((c) => c.dataset.cardLabel || `Card ${c.textContent.trim()}`).join(", ");
 
-            statusEl.innerHTML = selected.length
-                ? `Selected (<strong>${selected.length}</strong>): <strong>${labels}</strong>`
-                : `Selected (<strong>0</strong>): <strong>None</strong>`;
+            const countEl = document.createElement("strong");
+            countEl.textContent = String(selected.length);
+            const labelsEl = document.createElement("strong");
+            labelsEl.textContent = selected.length ? labels : "None";
+
+            statusEl.replaceChildren("Selected (", countEl, "): ", labelsEl);
 
             clearBtn.disabled = selected.length === 0;
             toggleAllBtn.textContent = allSelected ? "Deselect all" : "Select all";
