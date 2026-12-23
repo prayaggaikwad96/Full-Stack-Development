@@ -9,35 +9,38 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Default branch | `main` |
 | `main` SHA | `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` |
 | `developer` SHA | `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` |
-| Remote synchronization | 0 ahead / 0 behind |
-| Branches returned | `main`, `developer`, `fix/codeql-dom-xss-selection-status` |
-| `main` branch flag | `protected=true`; protection enabled |
-| `developer` branch flag | `protected=true`; protection enabled |
-| Required status checks | Enforcement `off`; no required contexts returned for either primary branch |
+| Primary branch synchronization | 0 ahead / 0 behind |
+| Live branch refs | `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, `fix/codeql-dom-xss-selection-status` |
+| `main` branch flag | `protected=true` |
+| `developer` branch flag | `protected=true` |
+| Archive branch | Restored at `6c68a09756d30a004f2519dab06c9da7494005c8`; 36 commits ahead / 534 behind `main`; `protected=false` |
+| Required status checks | Enforcement `off`; no required contexts returned for the two primary branches |
 | Repository rulesets | None returned |
-| Open PR | [#124 — DOM XSS fix](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) |
-| Recent CI | Latest 10 returned workflow runs completed successfully on the synchronized primary SHA |
+| Open PRs | [#124 — DOM XSS fix](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) and [#125 — live health/governance refresh](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/125); both draft |
+| PR #125 exact-head checks | Repository consistency audit, CodePilot tests, CodeQL, local-only form safety, root gitignore validation, and nested-tree audit all passed after restoring the archive ref |
 
-The `protected=true` flag confirms GitHub reports a protection rule as enabled. It does **not** prove that required CI checks, reviews, conversation resolution, bypass restrictions, force-push blocking, or branch-deletion blocking are configured as intended. A branch-protection read for the detailed configuration was denied to this integration (HTTP 403).
+The `protected=true` flag confirms GitHub reports a protection rule as enabled. It does **not** establish that required checks, required reviews, conversation resolution, administrator bypass, force-push restrictions, or deletion restrictions are configured as intended. Detailed branch-protection reads returned HTTP 403 to this integration.
 
-## Recommended controls to verify in GitHub Settings
+## Archive preservation
 
-1. Require pull requests for `main`; configure review expectations that are achievable for a solo maintainer and request independent review when available.
+The archive ref was absent from the live branch inventory but was explicitly documented as containing unique CodePilot application, test, licence, README, launcher, and workflow history. The documented tip was independently retrieved and compared with current `main`: it contains 36 commits not reachable from `main`. The branch has now been restored at that exact SHA. Do not merge it into `main` or delete it as cleanup; it is a historical recovery ref. Configure protection against force-push and deletion in GitHub Settings if appropriate.
+
+## Recommended repository controls
+
+1. Require pull requests for `main`; choose achievable review requirements for a solo-maintainer workflow and seek independent review when available.
 2. Require conversation resolution before merging.
-3. Require stable, exact CI/security check contexts only after confirming they run on pull-request events. At this snapshot no required contexts are configured; do not guess check names.
-4. Block force pushes and branch deletion on `main`; restrict bypass actors to the minimum necessary and review administrator bypass.
-5. Keep workflow permissions least-privilege and continue pinning third-party Actions to full commit SHAs. Existing workflows use explicit permissions and immutable Action references.
-6. Enable and review the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning as applicable to this public repository.
-7. Review the Security tab for unresolved Dependabot, code-scanning, and secret-scanning alerts. The connected integration could not retrieve those alert inventories, so their current counts are unknown.
+3. Require only exact, stable CI/security check names after confirming those checks run on pull requests. The current API snapshot reports no required contexts; do not guess check names.
+4. Block force pushes and branch deletion on `main` and `developer`; keep bypass actors to the minimum necessary.
+5. Keep workflow permissions least-privilege, use immutable full-SHA Action references, and review Dependabot updates before merging.
+6. Enable and review dependency graph, Dependabot alerts/security updates, code scanning, secret scanning, and push protection as applicable.
+7. Review the Security tab for outstanding dependency, code-scanning, and secret-scanning alerts. The connected integration could not retrieve their complete inventories; their counts are unknown.
 
 ## Open security remediation
 
-PR #124 changes the selectable-grid lesson's selection-status rendering from interpolated `innerHTML` to DOM text nodes and `textContent`. The vulnerable code is still present on current `main`. The existing PR is one commit ahead and four commits behind `main`; reconcile it against the current base and require fresh exact-head checks before merge. Do not merge based on checks from an older commit.
+PR #124 changes the selectable-grid lesson's selection-status rendering from interpolated `innerHTML` to DOM text nodes and `textContent`. The fix is security-relevant, but the branch is 1 commit ahead and 4 behind current `main`. It has been returned to draft because exact-head workflow results were not successful. Reconcile it with current `main`, then require fresh tests and CodeQL on the updated head before merge.
 
-## Synchronization and recovery
+## Recovery and verification boundary
 
-The remote `main` and lowercase `developer` refs are identical at the SHA above. This is remote-only evidence. It does not verify local Windows worktrees, untracked/ignored files, nested repositories, local-only commits, or independent backups. Keep [issue #28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) open until both PCs have independent backups, SHA-256 verification, and a restore test from separate storage.
+The remote `main` and `developer` refs are identical at the SHA above. This does not verify local Windows worktrees, untracked/ignored files, nested repositories, local-only commits, or independent backups. Keep [issue #28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) open until both PCs have separate, hash-verified backups and a successful restore test.
 
-## Verification boundary
-
-This document records the remote state retrieved on 23 December 2026. It does not itself modify repository settings, enable security features, inspect local PCs, or certify that the repository has zero security alerts. Recheck the live GitHub Settings and Security pages after every configuration change.
+This document describes remote state retrieved on 23 December 2026. It does not itself modify GitHub settings, enable security features, inspect local PCs, or certify zero security alerts. Recheck GitHub Settings and the Security tab after configuration changes.
