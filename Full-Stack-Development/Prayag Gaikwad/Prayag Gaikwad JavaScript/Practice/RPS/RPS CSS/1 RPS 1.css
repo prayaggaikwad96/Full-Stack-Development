@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #091e16;
+    background-image:
+        linear-gradient(rgba(7, 22, 16, 0.72), rgba(10, 29, 21, 0.78)),
+        url("https: //www.wallsnapy.com/img_gallery/glowing-ornament-christmas-2026-sparkles-4k-hd-wallpaper-877397.jpg"),
+        linear-gradient(140deg, #7f5a3e 0%, #798f84 50%, #d2d3a3 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.game {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 2rem 1rem;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fffbeb;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+    background-color: rgba(10, 28, 20, 0.65);
+    padding: 0.45rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(254, 243, 199, 0.25);
+}
+
+.score {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 360px;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    background-color: rgba(12, 27, 20, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.playerScore,
+.computerScore {
+    text-align: center;
+}
+
+.playerScore h2,
+.computerScore h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fef3c7;
+}
+
+.p-count,
+.c-count {
+    margin-top: 0.4rem;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.move {
+    font-size: 1.55rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background-color: rgba(12, 27, 20, 0.78);
+    padding: 0.4rem 1rem;
+    border-radius: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.movesleft {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fef08a;
+    background-color: rgba(12, 27, 20, 0.78);
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 440px;
+}
+
+.choice-btn,
+.reload {
+    padding: 0.85rem 1.4rem;
+    min-width: 115px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    background-color: #15803d;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.choice-btn:hover,
+.reload:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+}
+
+.choice-btn:active,
+.reload:active {
+    transform: translateY(0);
+}
+
+.result {
+    min-height: 2.2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background-color: rgba(12, 27, 20, 0.82);
+    padding: 0.45rem 1.1rem;
+    border-radius: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.reload {
+    display: none;
+    background-color: #b91c1c;
+}
+
+.reload:hover {
+    background-color: #dc2626;
+}
+
+@media screen and (max-width: 600px) {
+    .title {
+        font-size: 2.1rem;
+    }
+
+    .move {
+        font-size: 1.3rem;
+    }
+}
