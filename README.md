@@ -13,6 +13,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Recent automation:** all 24 check-run records returned for the current shared `main`/`developer` SHA completed successfully; PR-head checks are tracked separately.
 - **Branch governance:** `main` and `developer` report `protected=true`; the rulesets endpoint returned no rulesets. Detailed classic branch-protection reads return HTTP 403 to the connected integration, so exact required-check, review, bypass, force-push, and deletion settings remain unverified.
 - **Security visibility:** this repository has CodeQL and Dependabot configuration, but the connected integration could not retrieve complete Dependabot, code-scanning, or secret-scanning alert inventories. Do not infer zero open alerts.
+- **Pull-request gate:** verify all required workflows on each PR's exact current head SHA before merge; check results from an older commit do not validate a newer head.
 - **Local recovery:** matching GitHub branch heads do not prove that either Windows working copy is clean or backed up. Keep [issue #28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) open until both PCs have independent, hash-verified backups and a successful restore test.
 
 This repository is a learning archive, so individual examples may be educational, incomplete, or dependent on their documented toolchains.
