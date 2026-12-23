@@ -17,7 +17,7 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Detailed classic protection | HTTP 403 from the connected integration; exact settings unverified |
 | PR inventory | 114 total: 2 open, 112 closed (79 merged; 33 closed unmerged) |
 | Current `main` CI | 24 check-run records on the exact shared primary SHA; all completed successfully |
-| PR #124 | Open draft; 2 commits ahead / 0 behind `main` after normal merge commit `93c1908d1a92413b26f2207dec54fb65d1989a35` |
+| PR #124 | Open and ready for independent review; 2 commits ahead / 0 behind `main` after normal merge commit `93c1908d1a92413b26f2207dec54fb65d1989a35` |
 | PR #124 checks | All six workflow groups, including CodeQL, completed successfully on the exact current head |
 | PR #125 prior documented head | At `4e34afe4a22b2ee475d2e2666a379dbb10e93f0a`, 4 of 6 workflow groups passed; CodePilot tests and CodeQL were still running. The factual-status correction below creates a new head requiring fresh checks |
 
@@ -45,7 +45,7 @@ The repository has 114 PR records: 79 merged, 33 closed without merging, and 2 s
 
 PR #124 changes selectable-grid status rendering from interpolated `innerHTML` to DOM text nodes and `textContent`. The patch is limited to one HTML lesson file and keeps markup-looking labels as text.
 
-The branch was brought up to date with current `main` using a normal two-parent merge commit; no force-push or history rewrite was used. The live compare now reports 2 commits ahead / 0 behind. All six PR workflow groups, including CodeQL, completed successfully on the exact current head. Keep the PR open and draft until every exact-head workflow finishes successfully and the fix is reviewed. A mergeable flag alone is not approval.
+The branch was brought up to date with current `main` using a normal two-parent merge commit; no force-push or history rewrite was used. The live compare now reports 2 commits ahead / 0 behind. All six PR workflow groups, including CodeQL, completed successfully on the exact current head. PR #124 is open and ready for independent human review; do not merge before review. A mergeable flag alone is not approval.
 
 ## Synchronization and local recovery
 
