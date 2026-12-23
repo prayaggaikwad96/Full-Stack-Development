@@ -18,8 +18,8 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | PR inventory | 114 total: 2 open, 112 closed (79 merged; 33 closed unmerged) |
 | Current `main` CI | 24 check-run records on the exact shared primary SHA; all completed successfully |
 | PR #124 | Open draft; 2 commits ahead / 0 behind `main` after normal merge commit `93c1908d1a92413b26f2207dec54fb65d1989a35` |
-| PR #124 checks | Five of six workflow runs completed successfully; CodeQL was still running at the latest check |
-| PR #125 current head | 4 of 6 workflow groups successful; CodePilot tests and CodeQL still running |
+| PR #124 checks | All six workflow groups, including CodeQL, completed successfully on the exact current head |
+| PR #125 prior documented head | At `4e34afe4a22b2ee475d2e2666a379dbb10e93f0a`, 4 of 6 workflow groups passed; CodePilot tests and CodeQL were still running. The factual-status correction below creates a new head requiring fresh checks |
 
 The `protected=true` flag confirms GitHub reports a protection rule as enabled. It does **not** prove that required CI checks, reviews, conversation resolution, bypass restrictions, force-push blocking, or branch-deletion blocking are configured as intended. The detailed classic branch-protection endpoint returned HTTP 403 to this integration. Do not infer that required checks are either enabled or disabled. The rulesets endpoint returned no rulesets.
 

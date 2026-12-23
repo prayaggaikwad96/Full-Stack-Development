@@ -66,7 +66,7 @@ The archival ref `archive/codepilot-feature-history-before-sync-2026-10-27` is p
 
 PR #124 was brought up to date with current `main` using a normal merge commit `93c1908d1a92413b26f2207dec54fb65d1989a35`; the branch now compares 2 ahead / 0 behind. All six exact-head workflow groups, including CodeQL, have now completed successfully. Keep it draft until the complete diff receives independent review.
 
-PR #125's current documentation head is `d2e361d5564f52e4fd7091046930d10a58afb7f2`. Four of its six workflow groups have completed successfully; CodePilot tests and CodeQL are still running. Keep it draft until both finish successfully and the documentation is reviewed. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
+At the prior documentation head `4e34afe4a22b2ee475d2e2666a379dbb10e93f0a`, four of six workflow groups had completed successfully; CodePilot tests and CodeQL were still running. This factual-status correction creates a new head, so its own exact-head checks must finish successfully before merge. Keep PR #125 draft pending that validation and review. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
 
 
 ### Branch inventory and retention
