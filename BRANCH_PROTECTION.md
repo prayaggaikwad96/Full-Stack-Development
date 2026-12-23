@@ -1,61 +1,43 @@
-# Branch Protection Baseline — 5 December 2026
+# Branch Protection and Security Baseline — live recheck 23 December 2026
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
 
-> **Historical 5 December baseline — not the current configuration.** The [10 December live audit](docs/live-github-audit-2026-12-10.md) and [setup guide](docs/BRANCH_PROTECTION_SETUP.md) supersede this baseline. After PRs #105 and #106, `main` and `Developer` were again verified identical (0 ahead / 0 behind); consult the [live branches page](https://github.com/prayaggaikwad96/Full-Stack-Development/branches) for their current SHAs. Both branch objects report `protected=true`, but their summaries still report required-status-check enforcement `off` with empty contexts, and no active rulesets were returned. Detailed classic-protection reads remain unavailable to the integration (HTTP 403). Verify the effective live settings in GitHub before relying on required-check enforcement, bypass, deletion, or force-push restrictions.
+## Verified remote state
 
-This is a point-in-time remote audit. Re-fetch GitHub state before making policy or synchronization decisions.
-
-## Verified baseline
-
-| Item | Result at audit capture |
+| Item | Current observation |
 | --- | --- |
 | Default branch | `main` |
-| Main SHA | `8d8f0b8da4866ace0adeb90ce769d410c141de03` |
-| Developer SHA | `50702be32d21c0216a45a2647cd6ebca100a9dda` |
-| Main ahead / Developer behind | 130 / 0 commits |
-| Main protected flag | `false` |
-| Developer protected flag | `true` (effective settings not independently verified) |
-| Repository rulesets | 0 returned |
-| PR #35 | Open, draft; 351 files (41,007 additions; 739 deletions) |
-| Exact main check runs | 25/25 completed successfully |
-| Branch inventory | 38 refs: 2 primary, 20 other non-primary, 16 safety snapshots |
+| `main` SHA | `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` |
+| `developer` SHA | `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` |
+| Remote synchronization | 0 ahead / 0 behind |
+| Branches returned | `main`, `developer`, `fix/codeql-dom-xss-selection-status` |
+| `main` branch flag | `protected=true`; protection enabled |
+| `developer` branch flag | `protected=true`; protection enabled |
+| Required status checks | Enforcement `off`; no required contexts returned for either primary branch |
+| Repository rulesets | None returned |
+| Open PR | [#124 — DOM XSS fix](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) |
+| Recent CI | Latest 10 returned workflow runs completed successfully on the synchronized primary SHA |
 
-The compare confirms remote ancestry only. It does not prove local worktree synchronization, semantic equivalence, a clean local status, or recoverable backups from either PC.
+The `protected=true` flag confirms GitHub reports a protection rule as enabled. It does **not** prove that required CI checks, reviews, conversation resolution, bypass restrictions, force-push blocking, or branch-deletion blocking are configured as intended. A branch-protection read for the detailed configuration was denied to this integration (HTTP 403).
 
-## Protection status and owner action
+## Recommended controls to verify in GitHub Settings
 
-At capture, `main` is unprotected and the repository rulesets collection is empty. The prepared [ruleset JSON](docs/github-main-branch-ruleset.json) is only a template; it is not active. Import it through [Repository Settings → Rules → Rulesets](https://github.com/prayaggaikwad96/Full-Stack-Development/settings/rules) after checking the import preview and exact check names. Target exactly `refs/heads/main`, require pull requests and successful current checks, require conversation resolution, block branch deletion and non-fast-forward updates, and keep the bypass list minimal.
+1. Require pull requests for `main`; configure review expectations that are achievable for a solo maintainer and request independent review when available.
+2. Require conversation resolution before merging.
+3. Require stable, exact CI/security check contexts only after confirming they run on pull-request events. At this snapshot no required contexts are configured; do not guess check names.
+4. Block force pushes and branch deletion on `main`; restrict bypass actors to the minimum necessary and review administrator bypass.
+5. Keep workflow permissions least-privilege and continue pinning third-party Actions to full commit SHAs. Existing workflows use explicit permissions and immutable Action references.
+6. Enable and review the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning as applicable to this public repository.
+7. Review the Security tab for unresolved Dependabot, code-scanning, and secret-scanning alerts. The connected integration could not retrieve those alert inventories, so their current counts are unknown.
 
-The prepared ruleset sets the required approval count to zero for a solo-maintainer workflow. This avoids a self-approval deadlock; seek independent human review whenever available. Confirm the ruleset is Active in GitHub before describing `main` as protected. The connected integration could not read classic branch-protection details (HTTP 403), so the full effective `Developer` rules remain unverified.
+## Open security remediation
 
-## Historical PR #35 synchronization gate (closed without merge)
+PR #124 changes the selectable-grid lesson's selection-status rendering from interpolated `innerHTML` to DOM text nodes and `textContent`. The vulnerable code is still present on current `main`. The existing PR is one commit ahead and four commits behind `main`; reconcile it against the current base and require fresh exact-head checks before merge. Do not merge based on checks from an older commit.
 
-PR #35 has since been closed without merging and is superseded by the completed PR #99/#100 synchronization. Do not reopen or merge it. The review and recovery safeguards below remain applicable to any future large-scale synchronization. A mergeable state or successful CI is not semantic approval.
+## Synchronization and recovery
 
-Before any future large-scale synchronization:
+The remote `main` and lowercase `developer` refs are identical at the SHA above. This is remote-only evidence. It does not verify local Windows worktrees, untracked/ignored files, nested repositories, local-only commits, or independent backups. Keep [issue #28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) open until both PCs have independent backups, SHA-256 verification, and a restore test from separate storage.
 
-1. Review every changed path, including learning examples, images/assets, renamed and removed files, project code, scripts, workflows, and documentation.
-2. Review the canonical `Prayag Gaikwad/` tree against the legacy nested `Full-Stack-Development/Prayag Gaikwad/` tree. Do not overwrite either tree automatically.
-3. Inspect both Windows worktrees, nested repositories/submodules, staged/unstaged changes, untracked/ignored files, local-only commits, and remote configuration.
-4. On each PC, run the [Windows recovery checklist](docs/WINDOWS_LOCAL_RECOVERY_CHECKLIST.md), create private encrypted Git/ref and working-tree backups, copy each to separate independent storage, verify SHA-256 hashes, and restore-test from the independent copy.
-5. Activate and verify main protection.
-6. Review all security alerts and enable the applicable repository security features.
-7. Obtain independent review where available.
-8. Re-fetch both refs, the exact PR diff, and required checks immediately before merging.
+## Verification boundary
 
-Remote safety refs preserve committed Git history only; they do not capture uncommitted, untracked, ignored, or local-only work. The backup helper and checklist are documented but have not been run or restore-tested on either PC.
-
-## Branch retention
-
-No branch is approved for deletion at this audit. All 20 other non-primary refs have branch-only history relative to `main`; retain and review their purpose and references. The 16 `safety/*` snapshots are behind `main` with no branch-only commits, but keep them until external recovery copies and restore tests are independently verified. Do not delete based on age, name, or apparent reachability alone.
-
-## CI and security coverage
-
-The 25/25 successful check-run records are point-in-time evidence for main SHA `8d8f0b8da4866ace0adeb90ce769d410c141de03`. They include push and pull-request events; repeat names can occur across events. The nested-tree workflow reports differences and is not a semantic equality gate. A green check inventory does not certify local recovery, browser QA, or the absence of security alerts.
-
-The connected integration did not expose complete Dependabot, code-scanning, secret-scanning, push-protection, or account-wide security inventories. No zero-alert claim is made. Review the repository Security tab and account security overview directly.
-
-## Local synchronization status
-
-Neither Windows PC has been inspected in this remote audit. Local synchronization, local-only work, independent backup copies, SHA-256 verification, and restore tests remain unverified. Keep both primary branches and all recovery refs intact until these steps are complete.
+This document records the remote state retrieved on 23 December 2026. It does not itself modify repository settings, enable security features, inspect local PCs, or certify that the repository has zero security alerts. Recheck the live GitHub Settings and Security pages after every configuration change.
