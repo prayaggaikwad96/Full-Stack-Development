@@ -9,7 +9,7 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Live GitHub recheck:** 23 December 2026
 - **Remote branch synchronization:** `main` and lowercase `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind).
 - **Current branch inventory (23 December 2026):** `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, and `fix/codeql-dom-xss-selection-status`.
-- **Open pull requests:** [#124 — Fix DOM XSS in grid selection status](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) and [#125 — live GitHub health and governance](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/125). Both remain drafts. PR #124 is now 2 commits ahead / 0 behind `main`; its five workflow runs have passed and CodeQL was still running at the latest check.
+- **Open pull requests:** [#124 — Fix DOM XSS in grid selection status](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) and [#125 — live GitHub health and governance](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/125). Both remain drafts. PR #124 is now 2 commits ahead / 0 behind `main`; all six exact-head workflow groups, including CodeQL, have passed. It remains draft pending independent review.
 - **Recent automation:** all 24 check-run records returned for the current shared `main`/`developer` SHA completed successfully; PR-head checks are tracked separately.
 - **Branch governance:** `main` and `developer` report `protected=true`; the rulesets endpoint returned no rulesets. Detailed classic branch-protection reads return HTTP 403 to the connected integration, so exact required-check, review, bypass, force-push, and deletion settings remain unverified.
 - **Security visibility:** this repository has CodeQL and Dependabot configuration, but the connected integration could not retrieve complete Dependabot, code-scanning, or secret-scanning alert inventories. Do not infer zero open alerts.
@@ -64,9 +64,9 @@ At the live recheck on 23 December 2026, `main` and lowercase `developer` both p
 
 The archival ref `archive/codepilot-feature-history-before-sync-2026-10-27` is present at `6c68a09756d30a004f2519dab06c9da7494005c8`. Its comparison shows 36 commits ahead / 534 behind `main`, including unique CodePilot source, tests, licence, README, launcher, and workflow history. Preserve it; do not merge it into the primary branches or delete it as cleanup.
 
-PR #124 was brought up to date with current `main` using a normal merge commit `93c1908d1a92413b26f2207dec54fb65d1989a35`; the branch now compares 2 ahead / 0 behind. At the latest check, five of its six workflow runs had succeeded and CodeQL was still in progress. Keep it draft until the exact-head checks finish successfully and the fix is reviewed.
+PR #124 was brought up to date with current `main` using a normal merge commit `93c1908d1a92413b26f2207dec54fb65d1989a35`; the branch now compares 2 ahead / 0 behind. All six exact-head workflow groups, including CodeQL, have now completed successfully. Keep it draft until the complete diff receives independent review.
 
-PR #125's previous head `e2066e535d6be91addc1e4603d2c9ec92b716cab` had 13 completed successful check runs and one CodeQL check still in progress. This documentation refresh creates a new head, so its exact-head workflows must be checked again before merge. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
+PR #125's current documentation head is `d2e361d5564f52e4fd7091046930d10a58afb7f2`. Four of its six workflow groups have completed successfully; CodePilot tests and CodeQL are still running. Keep it draft until both finish successfully and the documentation is reviewed. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
 
 
 ### Branch inventory and retention
