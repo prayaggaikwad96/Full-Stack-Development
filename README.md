@@ -6,17 +6,16 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Latest remote audit:** 18 December 2026
-- **Primary branch baseline (pre-refresh audit capture):** `main` and lowercase `developer` both pointed to `01c8ecc159350e0e6d43afd461b7c4530c14c25d`; the current branch-health report records the full 14-ref inventory and this documentation refresh.
-- **Live branch inventory:** 14 refs at audit capture.
-- **Open pull requests:** none. Draft documentation PRs #120, #122, and #123 were closed as superseded after their changes were incorporated.
-- **Account:** [@prayaggaikwad96](https://github.com/prayaggaikwad96)
+- **Live GitHub recheck:** 23 December 2026
+- **Remote branch synchronization:** `main` and lowercase `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind).
+- **Current branch inventory:** `main`, `developer`, and `fix/codeql-dom-xss-selection-status`.
+- **Open pull request:** [#124 — Fix DOM XSS in grid selection status](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124). Its branch is 1 commit ahead and 4 commits behind current `main`; rebase/reconcile it and rerun exact-head checks before merging.
+- **Recent automation:** the latest 10 workflow-run records returned for this repository all completed successfully on the current shared `main`/`developer` commit.
+- **Branch governance:** `main` and `developer` report `protected=true`, but the branch API snapshot reports required-status-check enforcement `off` with no required contexts. The rulesets endpoint returned no rulesets. Treat effective merge gates as unverified until checked in repository Settings.
+- **Security visibility:** this repository has CodeQL and Dependabot configuration, but the connected integration could not retrieve complete Dependabot, code-scanning, or secret-scanning alert inventories. Do not infer zero open alerts.
+- **Local recovery:** matching GitHub branch heads do not prove that either Windows working copy is clean or backed up. Keep [issue #28](https://github.com/prayaggaikwad96/Full-Stack-Development/issues/28) open until both PCs have independent, hash-verified backups and a successful restore test.
 
-This repository contains learning materials, practical examples, and software projects. Individual examples may be educational, incomplete, or dependent on their documented toolchains.
-
-> [!IMPORTANT]
-> At the 18 December 2026 11:30 IST remote audit capture, `main` and lowercase `developer` were identical at `01c8ecc159350e0e6d43afd461b7c4530c14c25d`. Nine workflow-run records existed for that exact SHA: eight succeeded and one CodePilot test remained pending. The live inventory contained 14 refs: eleven secondary branches have unique history, while `docs/final-primary-sync-2026-12-18` is identical to the primary commit. Both primary branches report `protected=true`, but the rulesets endpoint returned zero rulesets and detailed classic-protection reads returned HTTP 403. Local Windows worktrees, independent backups, SHA-256 verification, and restore tests remain unverified. See the current branch-health report for the complete snapshot.
-
+This repository is a learning archive, so individual examples may be educational, incomplete, or dependent on their documented toolchains.
 ## Learning path
 
 1. HTML and CSS fundamentals
