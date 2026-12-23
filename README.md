@@ -8,8 +8,8 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Visibility:** Public
 - **Live GitHub recheck:** 23 December 2026
 - **Remote branch synchronization:** `main` and lowercase `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind).
-- **Current branch inventory:** `main`, `developer`, and `fix/codeql-dom-xss-selection-status`.
-- **Open pull request:** [#124 — Fix DOM XSS in grid selection status](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124). Its branch is 1 commit ahead and 4 commits behind current `main`; rebase/reconcile it and rerun exact-head checks before merging.
+- **Current branch inventory (23 December 2026):** `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, and `fix/codeql-dom-xss-selection-status`.
+- **Open pull requests:** [#124 — Fix DOM XSS in grid selection status](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) (draft; 1 ahead / 4 behind, requires reconciliation and fresh exact-head CI) and [#125 — live GitHub health and governance](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/125) (draft; archive reference restored and invariant check now passes).
 - **Recent automation:** the latest 10 workflow-run records returned for this repository all completed successfully on the current shared `main`/`developer` commit.
 - **Branch governance:** `main` and `developer` report `protected=true`, but the branch API snapshot reports required-status-check enforcement `off` with no required contexts. The rulesets endpoint returned no rulesets. Treat effective merge gates as unverified until checked in repository Settings.
 - **Security visibility:** this repository has CodeQL and Dependabot configuration, but the connected integration could not retrieve complete Dependabot, code-scanning, or secret-scanning alert inventories. Do not infer zero open alerts.
@@ -60,15 +60,17 @@ This repository is a learning archive, so individual examples may be educational
 
 ### Current remote synchronization
 
-Immediately before this documentation refresh, `main` and `developer` pointed to the same commit, `01c8ecc159350e0e6d43afd461b7c4530c14c25d` (0 ahead / 0 behind). The documentation refresh is committed without rewriting history; the resulting primary refs are verified again after the write.
+At the live recheck on 23 December 2026, `main` and `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind). No primary ref was changed during this audit.
 
-The workflow records reported for that pre-refresh SHA are commit-specific. Re-fetch checks for the resulting documentation commit before treating its CI state as green. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
+The previously missing archival ref `archive/codepilot-feature-history-before-sync-2026-10-27` was restored at its documented tip `6c68a09756d30a004f2519dab06c9da7494005c8`. It contains 36 commits not reachable from current `main`, including CodePilot application code, tests, licence, documentation, and its workflow. Preserve it; its current comparison is 36 ahead / 534 behind `main`.
+
+PR #125's repository consistency workflow was rerun after restoring the archive ref. The invariant job and all other returned checks passed on PR head `11f91443a87866cda2586afc1b76c26780958f30`. PR #125 remains a draft until the documentation is reviewed. PR #124 remains a draft and still requires reconciliation with current `main`, then fresh tests and CodeQL. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
 
 ### Branch inventory and retention
 
-The live 18 December 2026 audit returned 14 refs: `main`, `developer`, and twelve secondary refs. Eleven secondary branches are diverged and contain branch-only commits, so preserve them pending content and backup review. `docs/final-primary-sync-2026-12-18` is the only secondary ref that currently points to the same commit as both primary branches (0 ahead / 0 behind); it is the only graph-level cleanup candidate, but no branch deletion was performed.
+The live 23 December 2026 branch inventory contains five refs: `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, and `fix/codeql-dom-xss-selection-status`. Keep `main` and `developer` as the synchronized primary refs. Preserve the archive ref because it contains 36 unique commits of CodePilot application and recovery history. Keep the two PR head branches while PRs #124 and #125 remain open. The archive branch currently reports `protected=false`; configure protection against force-push and deletion in GitHub Settings when operationally appropriate.
 
-The scheduled/manual `.github/workflows/cleanup-redundant-branches.yml` workflow is report-only with read-only contents permission. It does not delete or rewrite refs. See [the current branch-health report](docs/GITHUB_BRANCH_HEALTH_2026-12-18.md) for the complete branch-by-branch SHA and ahead/behind inventory.
+The scheduled/manual `.github/workflows/cleanup-redundant-branches.yml` workflow is report-only with read-only contents permission. It does not delete or rewrite refs. Remote refs and PR history are reviewed separately; do not treat historical or backup branches as disposable based only on age.
 
 PRs [#120](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/120), [#122](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/122), and [#123](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/123) were closed as superseded without merging after their documentation was incorporated. Their source branches and PR records are retained. PR #119 merged; PR #121 remains closed without merging. Closed PR records are historical context and are not cleanup targets.
 
