@@ -1,68 +1,68 @@
-const MAX_MOVES = 10;
-const CHOICES = ['rock', 'paper', 'scissors'];
+const MAX_MOVES = 10
+const CHOICES = ['rock', 'paper', 'scissors']
 
 const initGame = () => {
-    let playerScore = 0;
-    let computerScore = 0;
-    let movesUsed = 0;
-    let gameEnded = false;
+    let playerScore = 0
+    let computerScore = 0
+    let movesUsed = 0
+    let gameEnded = false
 
-    const choiceButtons = Array.from(document.querySelectorAll('.choice-btn'));
-    const playerScoreEl = document.querySelector('.p-count');
-    const computerScoreEl = document.querySelector('.c-count');
-    const movePromptEl = document.querySelector('.move');
-    const movesLeftEl = document.querySelector('.movesleft');
-    const resultEl = document.querySelector('.result');
-    const reloadBtn = document.querySelector('.reload');
+    const choiceButtons = Array.from(document.querySelectorAll('.choice-btn'))
+    const playerScoreEl = document.querySelector('.p-count')
+    const computerScoreEl = document.querySelector('.c-count')
+    const movePromptEl = document.querySelector('.move')
+    const movesLeftEl = document.querySelector('.movesleft')
+    const resultEl = document.querySelector('.result')
+    const reloadBtn = document.querySelector('.reload')
 
-    const formatMove = (move) => move.charAt(0).toUpperCase() + move.slice(1);
+    const formatMove = (move) => move.charAt(0).toUpperCase() + move.slice(1)
 
     const updateUI = () => {
-        playerScoreEl.textContent = String(playerScore);
-        computerScoreEl.textContent = String(computerScore);
-        movesLeftEl.textContent = `Moves Left: ${MAX_MOVES - movesUsed}`;
+        playerScoreEl.textContent = String(playerScore)
+        computerScoreEl.textContent = String(computerScore)
+        movesLeftEl.textContent = `Moves Left: ${MAX_MOVES - movesUsed}`
     };
 
     const decideWinner = (playerMove, computerMove) => {
         if (playerMove === computerMove) {
-            return 'tie';
+            return 'tie'
         }
         if (
             (playerMove === 'rock' && computerMove === 'scissors') ||
             (playerMove === 'paper' && computerMove === 'rock') ||
             (playerMove === 'scissors' && computerMove === 'paper')
         ) {
-            return 'player';
+            return 'player'
         }
-        return 'computer';
+        return 'computer'
     };
 
     const finishGame = () => {
-        gameEnded = true;
+        gameEnded = true
         choiceButtons.forEach((btn) => {
-            btn.style.display = 'none';
+            btn.style.display = 'none'
         });
-        movesLeftEl.style.display = 'none';
-        movePromptEl.textContent = 'Game Over!';
-        resultEl.style.fontSize = '1.75rem';
+        movesLeftEl.style.display = 'none'
+        movePromptEl.textContent = 'Game Over!'
+        resultEl.style.fontSize = '1.75rem'
 
         if (playerScore > computerScore) {
-            resultEl.textContent = 'You Won The Game!';
-            resultEl.style.color = '#86efac';
+            resultEl.textContent = 'You Won The Game!'
+            resultEl.style.color = '#86efac'
         } else if (computerScore > playerScore) {
-            resultEl.textContent = 'You Lost The Game!';
-            resultEl.style.color = '#fca5a5';
+            resultEl.textContent = 'You Lost The Game!'
+            resultEl.style.color = '#fca5a5'
         } else {
-            resultEl.textContent = 'Game Tied!';
-            resultEl.style.color = '#fef08a';
+            resultEl.textContent = 'Game Tied!'
+            resultEl.style.color = '#fef08a'
         }
 
-        reloadBtn.style.display = 'inline-block';
+        reloadBtn.style.display = 'inline-block'
     };
 
     const playRound = (playerMove) => {
         if (gameEnded || !CHOICES.includes(playerMove)) {
-            return;
+            return
         }
 
         movesUsed += 1;

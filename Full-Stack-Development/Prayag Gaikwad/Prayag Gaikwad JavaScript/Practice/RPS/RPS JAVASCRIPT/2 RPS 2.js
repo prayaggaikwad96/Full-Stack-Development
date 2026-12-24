@@ -1,84 +1,42 @@
-const readline = require('readline'); // Load Node's built-in readline module to read input from the terminal
+const readline = require('readline').createInterface({ input: process.stdin, output: process.stdout }); // Create a terminal input/output interface using Node's built-in readline module
+const moves = ['rock', 'paper', 'scissors']; // Store valid choices in an array (0: rock, 1: paper, 2: scissors)
+const map = { r: 0, p: 1, s: 2, rock: 0, paper: 1, scissors: 2 }; // Map shortcuts and full words to their array index
+let round = 0, you = 0, bot = 0; // Track completed rounds, your score, and the computer's score
 
-const MAX_MOVES = 10; // Set the total number of valid rounds in one game
-const CHOICES = ['rock', 'paper', 'scissors']; // List of valid choices in order: 0 = rock, 1 = paper, 2 = scissors
+function askReplay() { // Define helper function to ask if the player wants another 10-round match
+    readline.question('\nPlay again? (y/n): ', (ans) => { // Prompt the user for a replay answer
+        const choice = ans.trim().toLowerCase(); // Trim spaces and convert input to lowercase
+        if (choice === 'y' || choice === 'yes') { // Check if the user wants to play again
+            round = 0; // Reset completed round count to 0
+            you = 0; // Reset player score to 0
+            bot = 0; // Reset computer score to 0
+            return play(); // Restart the game loop and exit askReplay
+        } // End positive replay branch
+        if (choice === 'n' || choice === 'no') { // Check if the user wants to quit
+            return readline.close(); // Close the readline interface and exit the program
+        } // End quit branch
+        console.log('Please enter y or n.'); // Warn if input is neither yes nor no
+        askReplay(); // Ask again until a valid yes/no answer is given
+    }); // End the replay question callback
+} // End the askReplay function
 
-const SHORTCUTS = { // Map single-letter shortcuts to full choice names
-    r: 'rock', // 'r' means 'rock'
-    p: 'paper', // 'p' means 'paper'
-    s: 'scissors' // 's' means 'scissors'
-}; // End of SHORTCUTS object
+function play() { // Define the function that runs each round
+    if (round === 10) { // Stop after 10 valid rounds
+        console.log(`\nFinal: You ${you} - ${bot} Bot | ${you > bot ? 'You win!' : you < bot ? 'Bot wins!' : 'Tie!'}`); // Print final score and overall winner
+        return askReplay(); // Ask to play again instead of closing immediately
+    } // End the 10-round check
+    readline.question(`\nRound ${round + 1}/10 (r/p/s): `, (ans) => { // Prompt the user for the current round number
+        const p = map[ans.trim().toLowerCase()]; // Clean the input and look up its index (undefined if invalid)
+        if (p === undefined) return console.log('Invalid input. Use r, p, or s.'), play(); // Reject invalid inputs and retry the same round
+        const c = Math.floor(Math.random() * 3); // Pick a random index (0, 1, or 2) for the computer
+        const diff = (p - c + 3) % 3; // Compute round outcome: 0 = tie, 1 = player win, 2 = bot win
+        round++; // Increment the valid round counter
+        if (diff === 1) { you++; console.log(`You win! ${moves[p]} beats ${moves[c]}.`); } // Award point to player on a win
+        else if (diff === 2) { bot++; console.log(`Bot wins! ${moves[c]} beats ${moves[p]}.`); } // Award point to computer on a loss
+        else console.log(`Tie! Both picked ${moves[p]}.`); // Handle a draw
+        console.log(`Score — You: ${you} | Bot: ${bot}`); // Display the updated scoreboard
+        play(); // Run the next round
+    }); // End the question callback
+} // End the play function
 
-const outcomeCode = (p, c) => (p - c + 3) % 3; // Compute round result: 0 = tie, 1 = player wins, 2 = computer wins
-
-const rl = readline.createInterface({ // Create a readline interface for terminal input and output
-    input: process.stdin, // Read keystrokes/lines from standard input (keyboard)
-    output: process.stdout // Print prompts and messages to standard output (screen)
-}); // End of readline interface setup
-
-let pScore = 0; // Track the player's score starting at 0
-let cScore = 0; // Track the computer's score starting at 0
-let moves = 0; // Track how many valid moves have been played so far
-
-function normalizeMove(rawInput) { // Convert user input into 'rock', 'paper', 'scissors', or null if invalid
-    const cleaned = rawInput.trim().toLowerCase(); // Remove extra spaces and convert text to lowercase
-    if (SHORTCUTS[cleaned]) { // Check if the cleaned input matches 'r', 'p', or 's'
-        return SHORTCUTS[cleaned]; // Return the matching full word ('rock', 'paper', or 'scissors')
-    } // End of shortcut check
-    if (CHOICES.includes(cleaned)) { // Check if the cleaned input is already a valid full word
-        return cleaned; // Return the valid choice word
-    } // End of full-word check
-    return null; // Return null when input is not a valid move
-} // End of normalizeMove function
-
-function printFinalResult() { // Display the final score and overall winner when all moves are done
-    console.log(`\nFinal Score — You: ${pScore} | Computer: ${cScore}`); // Print final scores for both sides
-    if (pScore > cScore) { // Check if the player has more points than the computer
-        console.log('Result: You Won The Game!'); // Announce player victory
-    } else if (cScore > pScore) { // Check if the computer has more points than the player
-        console.log('Result: You Lost The Game!'); // Announce computer victory
-    } else { // Otherwise, both scores must be equal
-        console.log('Result: Game Tied!'); // Announce a tie game
-    } // End of winner check
-    rl.close(); // Close the readline interface so the program exits cleanly
-} // End of printFinalResult function
-
-function ask() { // Prompt the player for the next move
-    if (moves >= MAX_MOVES) { // Stop asking once the maximum number of moves is reached
-        printFinalResult(); // Show the final result and close the game
-        return; // Exit the ask function early
-    } // End of max-moves check
-
-    const promptText = `\n[Move ${moves + 1}/${MAX_MOVES}] Choose (R)ock, (P)aper, or (S)cissors: `; // Build prompt showing current round
-
-    rl.question(promptText, (input) => { // Ask the user and run this callback once they press Enter
-        const move = normalizeMove(input); // Convert input ('r'/'R'/'rock', etc.) into a standard move
-
-        if (!move) { // Check if the input was invalid
-            console.log('Invalid move. Type R, P, S, or rock, paper, scissors.'); // Warn the user without counting a move
-            ask(); // Ask the same round again
-            return; // Stop processing this invalid turn
-        } // End of invalid-input check
-
-        const pIdx = CHOICES.indexOf(move); // Get player's index (0, 1, or 2)
-        const cIdx = Math.floor(Math.random() * CHOICES.length); // Pick a random computer index (0, 1, or 2)
-        const code = outcomeCode(pIdx, cIdx); // Calculate who won the round (0, 1, or 2)
-
-        moves += 1; // Increment completed valid moves by 1
-
-        if (code === 0) { // Check if both chose the same move
-            console.log(`Tie! Both chose ${CHOICES[pIdx]}.`); // Print tie message
-        } else if (code === 1) { // Check if the player won the round
-            pScore += 1; // Add 1 point to player's score
-            console.log(`You won! ${CHOICES[pIdx]} beats ${CHOICES[cIdx]}.`); // Print player win message
-        } else { // Otherwise, the computer won the round
-            cScore += 1; // Add 1 point to computer's score
-            console.log(`Computer won! ${CHOICES[cIdx]} beats ${CHOICES[pIdx]}.`); // Print computer win message
-        } // End of round outcome handling
-
-        console.log(`Score — You: ${pScore}, Computer: ${cScore}, Moves left: ${MAX_MOVES - moves}`); // Show updated scoreboard
-        ask(); // Prompt for the next round after this round finishes
-    }); // End of rl.question callback
-} // End of ask function
-
-ask(); // Start the first round of the game
+play(); // Start the game
