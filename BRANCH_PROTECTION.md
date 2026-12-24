@@ -10,16 +10,18 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | `main` SHA | `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` |
 | `developer` SHA | `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` |
 | Primary branch synchronization | 0 ahead / 0 behind |
-| Live branch refs | `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, `fix/codeql-dom-xss-selection-status` |
+| Live branch refs | 7 refs: `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, `fix/codeql-dom-xss-selection-status`, `fix/dom-xss-focused-2026-12-24`, `fix/rps-portable-paths-2026-12-24` |
 | Archive branch | 36 commits ahead / 534 behind `main`; 36 unique commits; currently reports `protected=false` |
 | `main` and `developer` flags | Both report `protected=true` |
 | Repository rulesets | None returned by the rulesets endpoint |
 | Detailed classic protection | HTTP 403 from the connected integration; exact settings unverified |
-| PR inventory | 114 total: 2 open, 112 closed (79 merged; 33 closed unmerged) |
+| PR inventory | 116 total: 3 open, 113 closed (79 merged; 34 closed unmerged) |
 | Current `main` CI | 24 check-run records on the exact shared primary SHA; all completed successfully |
-| PR #124 | Open draft; 12 changed files (720 additions, 3 deletions), including the DOM-XSS fix plus unrelated learning-content additions |
-| PR #124 checks | Reported exact-head CI and CodeQL checks succeeded; draft remains necessary because the diff is mixed-scope and includes non-portable RPS paths |
-| PR #125 pre-edit documentation head | At `084189a25c54fda9ae572adc07c50cb17ec5a8a9`, all 14 reported check runs succeeded. This 24 December documentation correction creates a new head; rerun exact-head checks before merge |
+| PR #126 | Open draft; two files correct RPS relative asset paths and remove malformed external background URL; standard checks passed, CodeQL in progress |
+| Branch auto-delete | Repository setting `delete_branch_on_merge=true`; GitHub deletes merged PR heads automatically |
+| PR #124 | Closed unmerged as superseded by focused PR #127; old head branch retained temporarily |
+| PR #127 | Open draft; one modified HTML lesson file; exact-head CI/CodeQL checks pending or queued |
+| PR #125 | Open draft; documentation-only audit correction; previous head passed 14/14 checks, but this update creates a new head that requires fresh exact-head checks |
 
 The `protected=true` flag confirms GitHub reports a protection rule as enabled. It does **not** prove that required CI checks, reviews, conversation resolution, bypass restrictions, force-push blocking, or branch-deletion blocking are configured as intended. The detailed classic branch-protection endpoint returned HTTP 403 to this integration. Do not infer that required checks are either enabled or disabled. The rulesets endpoint returned no rulesets.
 
@@ -27,9 +29,9 @@ The `protected=true` flag confirms GitHub reports a protection rule as enabled. 
 
 The archive branch `archive/codepilot-feature-history-before-sync-2026-10-27` is not redundant. Its comparison with current `main` shows 36 commits ahead and 534 behind, including unique CodePilot application, test, licence, README, launcher, and workflow history. Preserve it as recovery/history material. It currently reports `protected=false`; review protection for this recovery ref directly in GitHub Settings.
 
-The two other non-primary refs are active PR heads: #124 contains the DOM-XSS remediation and #125 contains this documentation refresh. Preserve them while their PRs remain open. No branch in the current five-ref inventory is proven redundant or approved for deletion.
+The non-primary refs are the CodePilot archive, PR #125's documentation head, the superseded PR #124 head, and active PR heads #126 and #127. Preserve the archive because it contains 36 unique commits. Keep active PR heads while their PRs are open. The closed #124 branch is a superseded historical head; it is not needed for future work, but it remains temporarily because the connected GitHub actions do not provide branch deletion. After #127 is accepted, the owner can review and manually delete only that old head ref. The repository's `delete_branch_on_merge=true` setting handles merged PR head cleanup automatically.
 
-The repository has 114 PR records: 79 merged, 33 closed without merging, and 2 still open (#124 and #125). The closed-unmerged records include intentionally superseded documentation and duplicate attempts. Closed PRs are historical records; do not reopen or change them merely to reduce counts.
+The repository has **116 PR records**: 79 merged, 34 closed without merging, and 3 open (#125, #126, and #127). PR #124 is closed as superseded by #127. The other closed-unmerged records remain historical discussion and are not reopened or deleted just to change the counts.
 
 ## Recommended controls to verify directly in GitHub Settings
 
@@ -41,11 +43,13 @@ The repository has 114 PR records: 79 merged, 33 closed without merging, and 2 s
 6. Enable and review the dependency graph, Dependabot alerts, secret scanning, push protection, and code scanning as applicable.
 7. Review the Security tab for unresolved dependency, code-scanning, and secret-scanning alerts. The connected integration cannot retrieve complete alert inventories; their current counts are unknown.
 
-## Open security remediation — PR #124
+## Open remediation PRs — security and learning content
 
-PR #124 changes selectable-grid status rendering from interpolated `innerHTML` to DOM text nodes and `textContent`, which is a valid DOM-XSS remediation. However, the actual PR diff is 12 files (720 additions, 3 deletions), not one file: it also adds Rock Paper Scissors and Tip & Bill Splitter learning examples under the legacy nested tree. The RPS HTML file references its stylesheet and JavaScript through machine-specific absolute Windows paths, so the example is not portable as committed.
+- **PR #127 — DOM-XSS remediation:** a new draft created directly from current `main`. Its diff contains exactly one modified HTML lesson file: the status is built from DOM text nodes and `textContent`, not interpolated `innerHTML`. Exact-head CI/CodeQL checks are still pending or queued. Do not merge until all required checks complete and the diff is reviewed.
+- **PR #126 — RPS portability:** a separate two-file draft. The HTML now uses repository-relative sibling paths for CSS and JavaScript. The malformed external background URL was removed while preserving the existing gradient fallback. Standard checks passed at the current audit snapshot; CodeQL was still running.
+- **PR #124:** closed as superseded after the old PR file listing continued to show the pre-sync 12-file scope despite a newer branch compare. Its old branch is retained temporarily; no force-push or deletion was performed.
 
-The branch was brought up to date with current `main` using a normal two-parent merge commit; no force-push or history rewrite was used. The live compare reports 2 commits ahead / 0 behind. Reported CI and CodeQL checks completed successfully on the exact current head. PR #124 was converted to draft and its description now records the required scope split and path corrections. Do not merge the combined diff. Create a focused security PR for the one-file XSS fix, and a separate learning-content PR after correcting the RPS paths. A mergeable flag or green CI alone is not approval.
+The old RPS/Tip & Bill Splitter learning changes are already reachable from current `main`; they are not being merged again. The RPS asset defect found in that existing main-branch content is isolated in #126.
 
 ## Synchronization and local recovery
 
