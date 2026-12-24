@@ -8,8 +8,9 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 - **Visibility:** Public
 - **Live GitHub recheck:** 24 December 2026
 - **Remote branch synchronization:** `main` and lowercase `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind).
-- **Current branch inventory (24 December 2026):** `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, and `fix/codeql-dom-xss-selection-status`.
-- **Open pull requests:** [#124 — Fix DOM XSS in grid selection status](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/124) and [#125 — live GitHub health and governance](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/125). PR #124 is intentionally draft after scope review: its 12-file diff combines the DOM-XSS fix with unrelated RPS and Tip & Bill Splitter learning additions; the RPS HTML uses machine-specific absolute Windows paths. Its reported exact-head CI/CodeQL checks passed, but it must be split and its paths fixed before merging. PR #125 remains a draft documentation refresh; its pre-edit head `084189a25c54fda9ae572adc07c50cb17ec5a8a9` had 14 successful check runs, and this update creates a new head that requires fresh exact-head checks.
+- **Current branch inventory (24 December 2026):** seven refs: `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, `fix/codeql-dom-xss-selection-status`, `fix/dom-xss-focused-2026-12-24`, and `fix/rps-portable-paths-2026-12-24`.
+- **Open pull requests:** [#125 — live GitHub health and governance](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/125) (draft documentation refresh), [#126 — make RPS assets portable](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/126) (draft, two files), and [#127 — focused DOM-XSS remediation](https://github.com/prayaggaikwad96/Full-Stack-Development/pull/127) (draft, one file). PR #124 was closed as superseded by #127; its old branch is retained pending safe manual cleanup.
+
 - **Recent automation:** all 24 check-run records returned for the current shared `main`/`developer` SHA completed successfully; PR-head checks are tracked separately.
 - **Branch governance:** `main` and `developer` report `protected=true`; the rulesets endpoint returned no rulesets. Detailed classic branch-protection reads return HTTP 403 to the connected integration, so exact required-check, review, bypass, force-push, and deletion settings remain unverified.
 - **Security visibility:** this repository has CodeQL and Dependabot configuration, but the connected integration could not retrieve complete Dependabot, code-scanning, or secret-scanning alert inventories. Do not infer zero open alerts.
@@ -61,23 +62,25 @@ This repository is a learning archive, so individual examples may be educational
 
 ### Current remote synchronization
 
-At the live recheck on 23 December 2026, `main` and lowercase `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind). All 24 check-run records returned for that exact shared primary-branch SHA completed successfully.
+At the live recheck on 24 December 2026, `main` and lowercase `developer` both point to `9984a6af0cc9f6401f50fd2d394c8411c59f4a51` (0 ahead / 0 behind). All 24 check-run records returned for that exact shared primary-branch SHA completed successfully.
 
 The archival ref `archive/codepilot-feature-history-before-sync-2026-10-27` is present at `6c68a09756d30a004f2519dab06c9da7494005c8`. Its comparison shows 36 commits ahead / 534 behind `main`, including unique CodePilot source, tests, licence, README, launcher, and workflow history. Preserve it; do not merge it into the primary branches or delete it as cleanup.
 
-PR #124 is up to date with current `main` at head `93c1908d1a92413b26f2207dec54fb65d1989a35` and has 12 changed files (720 additions, 3 deletions). Only one file contains the selectable-grid DOM-XSS remediation; the other changes add RPS and Tip & Bill Splitter learning content under the legacy nested tree. The RPS HTML contains machine-specific absolute Windows stylesheet and script paths. PR #124 was converted to draft, and its description and review comment now require a focused security PR, a separate learning-content PR, and portable paths before merge. All reported exact-head CI/CodeQL checks passed, but those checks do not make this combined diff safe to merge.
+PR #124 was closed as superseded on 24 December after its PR-specific diff remained ambiguous in the pull-request file listing. Its security change was recreated from current `main` in PR #127 as a one-file, one-commit focused draft. PR #127's exact-head CI/CodeQL checks are pending or queued; keep it draft until every required check completes successfully and the patch receives review. The superseded #124 branch remains visible as `fix/codeql-dom-xss-selection-status`; no branch deletion was performed.
 
-PR #125's pre-edit documentation head `084189a25c54fda9ae572adc07c50cb17ec5a8a9` had 14 successful check runs. This 24 December status correction creates a new head, so rerun and verify all required exact-head checks before merge. Keep PR #125 draft pending fresh validation and review. Remote ref equality does not verify either Windows worktree or satisfy issue #28.
+The RPS HTML portability defect was verified directly on `main`: the HTML referenced CSS and JavaScript through a machine-specific Windows drive path, and the CSS contained a malformed external image URL. PR #126 contains only the two-file correction (repository-relative asset paths and the existing self-contained gradient fallback); its standard checks have passed while CodeQL is still running.
 
+PR #125 remains a draft documentation refresh. Its previous head passed 14/14 returned checks, but this audit correction adds new commits to the documentation branch and therefore requires fresh exact-head CI/CodeQL validation before review or merge.
 
 ### Branch inventory and retention
 
-The live 24 December 2026 branch inventory contains five refs: `main`, `developer`, `archive/codepilot-feature-history-before-sync-2026-10-27`, `chore/live-github-health-2026-12-23`, and `fix/codeql-dom-xss-selection-status`. Keep `main` and `developer` as the synchronized primary refs. Preserve the archive because it contains 36 commits not reachable from `main`; the archive branch currently reports `protected=false`. Keep the two PR head branches while PRs #124 and #125 remain open. No branch in the current inventory is proven redundant or approved for deletion.
+The live 24 December 2026 branch inventory contains seven refs: `main`, `developer`, the CodePilot archive branch, the PR #125 documentation branch, the superseded PR #124 security branch, the PR #126 RPS portability branch, and the focused PR #127 DOM-XSS branch. The archive contains unique history and is preserved. Keep the three active PR head branches while their PRs are open. The superseded #124 head is retained as a historical reference until the replacement security PR is accepted and safe manual cleanup is possible. No primary or recovery ref was deleted.
+
+The repository setting `delete_branch_on_merge=true` is enabled, so GitHub is configured to delete head branches automatically after successful merges. The connected GitHub actions do not expose a branch-delete operation for manually deleting a closed PR head.
 
 The cleanup workflow `.github/workflows/cleanup-redundant-branches.yml` is report-only with read-only contents permission. It does not delete or rewrite refs. Do not treat historical or backup branches as disposable based only on age or apparent reachability.
 
-The repository has 114 pull-request records: 2 open (#124 and #125) and 112 closed (79 merged; 33 closed without merging). PRs #120, #121, #122, and #123 were closed without merging as superseded documentation work. Closed PRs are historical records, not cleanup targets; do not reopen or change them merely to alter lifecycle counts.
-
+The repository has **116 pull-request records**: 3 open (#125, #126, and #127) and 113 closed (79 merged; 34 closed without merging). PR #124 was closed as superseded after a clean replacement was opened. Historical closed PR records remain intact; they are not deletion targets.
 
 ### Protection evidence and limits
 
