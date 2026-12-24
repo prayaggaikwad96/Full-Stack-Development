@@ -17,7 +17,7 @@ Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayagga
 | Detailed classic protection | HTTP 403 from the connected integration; exact settings unverified |
 | PR inventory | 116 total: 3 open, 113 closed (79 merged; 34 closed unmerged) |
 | Current `main` CI | 24 check-run records on the exact shared primary SHA; all completed successfully |
-| PR #126 | Open draft; two files correct RPS relative asset paths and remove malformed external background URL; standard checks passed, CodeQL in progress |
+| PR #126 | Open draft; two files correct RPS relative asset paths and remove malformed external background URL; all 14 reported exact-head checks, including CodeQL, passed; marked ready for review |
 | Branch auto-delete | Repository setting `delete_branch_on_merge=true`; GitHub deletes merged PR heads automatically |
 | PR #124 | Closed unmerged as superseded by focused PR #127; old head branch retained temporarily |
 | PR #127 | Open draft; one modified HTML lesson file; exact-head CI/CodeQL checks pending or queued |
