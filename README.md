@@ -68,7 +68,7 @@ The archival ref `archive/codepilot-feature-history-before-sync-2026-10-27` is p
 
 PR #124 was closed as superseded on 24 December after its PR-specific diff remained ambiguous in the pull-request file listing. Its security change was recreated from current `main` in PR #127 as a one-file, one-commit focused draft. PR #127's exact-head CI/CodeQL checks are pending or queued; keep it draft until every required check completes successfully and the patch receives review. The superseded #124 branch remains visible as `fix/codeql-dom-xss-selection-status`; no branch deletion was performed.
 
-The RPS HTML portability defect was verified directly on `main`: the HTML referenced CSS and JavaScript through a machine-specific Windows drive path, and the CSS contained a malformed external image URL. PR #126 contains only the two-file correction (repository-relative asset paths and the existing self-contained gradient fallback); its standard checks have passed while CodeQL is still running.
+The RPS HTML portability defect was verified directly on `main`: the HTML referenced CSS and JavaScript through a machine-specific Windows drive path, and the CSS contained a malformed external image URL. PR #126 contains only the two-file correction (repository-relative asset paths and the existing self-contained gradient fallback); all 14 reported exact-head checks, including CodeQL, completed successfully; the PR is marked ready for review.
 
 PR #125 remains a draft documentation refresh. Its previous head passed 14/14 returned checks, but this audit correction adds new commits to the documentation branch and therefore requires fresh exact-head CI/CodeQL validation before review or merge.
 
