@@ -11,3 +11,8 @@ const userStatus = age >= 60 ? "Senior" : age >= 18 ? "Major" : "Minor";
 // Print the value of 'userStatus' to the console.
 // Output: Minor
 console.log(userStatus);
+
+// Declare multiple variables with 'let' and print their values.
+// Output: 10 20 30
+const a = 10, b = 20, c = 30;
+console.log(a, b, c);
