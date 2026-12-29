@@ -4,6 +4,10 @@ A hands-on full-stack learning archive with web-development exercises and CodePi
 
 ## Repository status
 
+
+> [!NOTE]
+> **Live remote status correction — 29 December 2026.** This paragraph supersedes older dated branch/PR counts and commit snapshots elsewhere in this README. The default branch is `main`; `main` and lowercase `developer` are identical at `d609ed2c64b428b8f7952a527522eada7b174148` (0 ahead / 0 behind). The current remote inventory is 7 branches. Open PRs are #126 (RPS asset portability) and #127 (DOM-XSS remediation). PR #125 was closed without merging because its documentation snapshot was stale; its branch and commits are retained. Exact-head workflow snapshots queried for #126 and #127 each returned six successful runs. This is remote-only evidence: local worktrees and two-PC backups are not verified; effective branch-protection settings and complete security-alert inventories remain unverified because the connected integration cannot read them. See [the 29 December health audit](docs/GITHUB_HEALTH_AUDIT_2026-12-29.md).
+
 - **Default branch:** `main`
 - **Visibility:** Public
 - **Latest remote audit:** 18 December 2026
