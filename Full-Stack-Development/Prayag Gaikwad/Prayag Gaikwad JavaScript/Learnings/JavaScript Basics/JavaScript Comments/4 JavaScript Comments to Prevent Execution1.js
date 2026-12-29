@@ -1,0 +1,8 @@
+function sum() {
+    let a = 12;
+    let b = 2;
+    let c = a + b;
+    //console.log(a + b);  
+    console.log(c);
+}
+sum();
