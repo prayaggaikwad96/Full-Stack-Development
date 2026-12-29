@@ -1,3 +1,27 @@
+# Branch Protection Baseline — 29 December 2026
+
+> **Current evidence addendum.** The remainder of this file contains historical baselines and must not be treated as current configuration.
+
+Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
+
+## Live remote snapshot
+
+- Default branch: `main`.
+- `main` and lowercase `developer` are identical at `d609ed2c64b428b8f7952a527522eada7b174148` (0 ahead / 0 behind).
+- Remote branch inventory: 7 refs.
+- Open PRs: #126 and #127. PR #125 was closed unmerged as superseded; its source branch was retained.
+- Exact-head PR-event workflow snapshots queried for #126 and #127 each returned six successful runs.
+- The connected integration cannot read detailed classic branch-protection settings (HTTP 403); this audit did not change any protection settings. Do not infer effective rules from a `protected=true` summary.
+- Security alert inventories, local worktrees, independent backups, SHA-256 verification, and restore tests remain unverified.
+
+## Required owner-side verification
+
+In GitHub repository Settings → Rules / Rulesets, verify that `main` is protected with pull requests required, the intended successful CI checks required by exact context name, conversation resolution enabled where appropriate, force pushes blocked, branch deletion blocked, and bypass access minimized. Apply a compatible policy to `developer` if direct pushes are not intended there. Confirm the active ruleset/rule in the UI after saving; do not assume an imported JSON template is active.
+
+GitHub's official guidance: [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [managing branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule), and [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
+
+---
+
 # Branch Protection Baseline — 5 December 2026
 
 Repository: [prayaggaikwad96/Full-Stack-Development](https://github.com/prayaggaikwad96/Full-Stack-Development)
