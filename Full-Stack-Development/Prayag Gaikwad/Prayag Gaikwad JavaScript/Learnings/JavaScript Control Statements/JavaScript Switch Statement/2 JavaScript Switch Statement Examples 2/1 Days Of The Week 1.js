@@ -1,6 +1,6 @@
 {
     // const dayNumber = new Date().getDay(); // 0 (Sunday) to 6 (Saturday)
-    let dayNumber = 6;
+    let dayNumber = 6
     let dayName;
 
     switch (dayNumber) {

@@ -1,4 +1,5 @@
 {
+    // Game main menu switch with integer-validated prompt input.
     // Menu-driven switch statement using strict equality (===) matching on integer literals.
     const rawInput = prompt("1) Play\n2) Settings\n3) About\n4) Exit\n\nEnter Your Choice:");
 
@@ -13,21 +14,21 @@
 
     switch (opt) {
         case 1:
-            console.log("Starting game...");
+            alert("Starting game...");
             break;
         case 2:
-            console.log("Opening settings...");
+            alert("Opening settings...");
             break;
         case 3:
-            console.log("About: Menu demo v1.0");
+            alert("Game v1.0 - About");
             break;
         case 4:
-            console.log("Exiting...");
+            alert("Exiting game...");
             break;
         case null:
-            console.log("Menu cancelled.");
+            alert("Menu cancelled.");
             break;
         default:
-            console.log("Invalid choice. Please enter a number from 1 to 4.");
+            alert("Invalid choice. Please enter a number from 1 to 4.");
     }
 }
